@@ -5,8 +5,10 @@ export default function HeaderDesktop(props: HeaderProps) {
   return (
     <HeaderShell>
       <MainNav className="hnav" {...props} />
-      <LanguageSwitch {...props} />
-      <LoginLink />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 'none' }}>
+        <LanguageSwitch {...props} />
+        <LoginLink />
+      </div>
     </HeaderShell>
   )
 }

@@ -11,12 +11,21 @@ export default function Header() {
   const [language, setLanguage] = useState('en')
 
   useEffect(() => {
-    if (!openMenu) return
+    if (!openMenu && !navOpen) return
     const onPointerDown = (e: PointerEvent) => {
-      if (!(e.target instanceof Element && e.target.closest('.hsub'))) setOpenMenu(null)
+      const target = e.target instanceof Element ? e.target : null
+      if (openMenu && !target?.closest('.hsub') && !target?.closest('.hlang')) {
+        setOpenMenu(null)
+      }
+      if (navOpen && !target?.closest('.hd')) {
+        setNavOpen(false)
+      }
     }
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpenMenu(null)
+      if (e.key === 'Escape') {
+        setOpenMenu(null)
+        setNavOpen(false)
+      }
     }
     document.addEventListener('pointerdown', onPointerDown)
     document.addEventListener('keydown', onKeyDown)
@@ -24,7 +33,7 @@ export default function Header() {
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [openMenu])
+  }, [openMenu, navOpen])
 
   return useVariant<HeaderProps>(
     { desktop: Desktop, tablet: Tablet, mobile: Mobile },
@@ -32,9 +41,15 @@ export default function Header() {
       openMenu,
       onToggleMenu: (id) => setOpenMenu((current) => (current === id ? null : id)),
       navOpen,
-      onToggleNav: () => setNavOpen((open) => !open),
+      onToggleNav: () => {
+        setOpenMenu(null)
+        setNavOpen((open) => !open)
+      },
       language,
-      onLanguage: setLanguage,
+      onLanguage: (code) => {
+        setLanguage(code)
+        setOpenMenu(null)
+      },
     },
   )
 }

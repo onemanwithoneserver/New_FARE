@@ -1,45 +1,86 @@
+import { CheckCircle2, CircleAlert, Target } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { darkGold, green, h2, h3, lead, line, ring, sectionStyle, tight, wrap } from '../shared/theme'
-import { Button } from '../shared/ui'
+import { Reveal } from '../shared/motion'
+import { darkGold, gold, green, h2, h3, lead, line, ring, sectionStyle, tight, wrap } from '../shared/theme'
+import { Button, IconBadge } from '../shared/ui'
 import { callout, gaps, gapsTitle, subtitle, title } from './data'
 
 export function LostSection({ children }: { children: ReactNode }) {
   return (
     <section id="lost" style={sectionStyle}>
       <div style={wrap}>
-        <h2 style={h2}>{title}</h2>
-        <p style={lead}>{subtitle}</p>
+        <Reveal>
+          <h2 style={h2}>{title}</h2>
+          <p style={lead}>{subtitle}</p>
+        </Reveal>
         {children}
-        <div className="zgw" style={{ display: 'grid', marginTop: 'clamp(48px, 5cqw, 74px)' }}>
-          <h3 style={h3}>{gapsTitle}</h3>
-          <ul style={{ margin: 0, padding: 0, borderBottom: line(0.22) }}>
-            {gaps.map(([strength, gap]) => (
-              <li key={strength} className="zg" style={{ listStyle: 'none', display: 'grid', borderTop: line(0.22), padding: '16px 0', fontSize: 'clamp(18px, 1.4cqw, 20px)', lineHeight: 1.4 }}>
-                <span style={{ fontWeight: 600, color: green }}>{strength}</span>
-                <span style={{ fontWeight: 600, color: darkGold }}>{gap}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div
-          style={{
-            marginTop: 'clamp(30px, 3.2cqw, 46px)',
-            background: '#FAF3DD',
-            borderRadius: 16,
-            padding: 'clamp(24px, 2.8cqw, 40px) clamp(20px, 3.4cqw, 50px)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '20px 40px',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            boxShadow: ring(0.09),
-          }}
-        >
-          <p style={{ margin: 0, flex: '1 1 420px', color: green, fontSize: 'clamp(25px, 2.5cqw, 36px)', lineHeight: 1.12, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
-            {callout.text}
-          </p>
-          <Button href={callout.href}>{callout.action}</Button>
-        </div>
+        <Reveal delay={0.05}>
+          <div className="zgw" style={{ display: 'grid', marginTop: 'clamp(50px, 5.2cqw, 78px)', alignItems: 'start' }}>
+            <h3 style={h3}>{gapsTitle}</h3>
+            <ul style={{ margin: 0, padding: 0, borderBottom: line(0.18) }}>
+              {gaps.map(([strength, gap]) => (
+                <li
+                  key={strength}
+                  className="zg"
+                  style={{
+                    listStyle: 'none',
+                    display: 'grid',
+                    borderTop: line(0.18),
+                    padding: '16px 8px',
+                    fontSize: 'clamp(17.5px, 1.38cqw, 19.5px)',
+                    lineHeight: 1.42,
+                    borderRadius: 6,
+                  }}
+                >
+                  <span style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontWeight: 600, color: green }}>
+                    <CheckCircle2 aria-hidden="true" size={18} strokeWidth={2} style={{ color: '#1F7A70', flex: 'none', marginTop: 4 }} />
+                    <span>{strength}</span>
+                  </span>
+                  <span style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontWeight: 600, color: darkGold }}>
+                    <CircleAlert aria-hidden="true" size={18} strokeWidth={2} style={{ color: darkGold, flex: 'none', marginTop: 4 }} />
+                    <span>{gap}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <div
+            style={{
+              marginTop: 'clamp(32px, 3.4cqw, 48px)',
+              background: '#FAF3DD',
+              borderRadius: 18,
+              padding: 'clamp(24px, 2.8cqw, 38px) clamp(20px, 3.4cqw, 46px)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '20px 36px',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              boxShadow: `inset 4px 0 0 ${gold}, ${ring(0.1)}`,
+            }}
+          >
+            <div style={{ flex: '1 1 420px', display: 'flex', alignItems: 'center', gap: 18 }}>
+              <IconBadge size={44} radius={12} background="#FFFFFF" color={green} borderColor="rgba(11,59,54,0.1)">
+                <Target size={21} strokeWidth={1.9} />
+              </IconBadge>
+              <p
+                style={{
+                  margin: 0,
+                  color: green,
+                  fontSize: 'clamp(23px, 2.35cqw, 34px)',
+                  lineHeight: 1.15,
+                  fontWeight: 600,
+                  letterSpacing: tight,
+                  textWrap: 'balance',
+                }}
+              >
+                {callout.text}
+              </p>
+            </div>
+            <Button href={callout.href}>{callout.action}</Button>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

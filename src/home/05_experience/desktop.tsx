@@ -1,3 +1,4 @@
+import { Reveal } from '../shared/motion'
 import { green, grey, panel, ring, tight } from '../shared/theme'
 import { areas, heading, introGrid, type ExperienceProps } from './data'
 import { ExperienceSection, FlipCard, RequestPanel } from './parts'
@@ -5,25 +6,27 @@ import { ExperienceSection, FlipCard, RequestPanel } from './parts'
 export default function ExperienceDesktop({ flips, onFlip, areaRef }: ExperienceProps) {
   return (
     <ExperienceSection>
-      <ul ref={areaRef} className="xwide" style={{ margin: 0, padding: 0, gap: 12 }}>
-        <li style={{ listStyle: 'none', display: 'grid' }}>
-          <div className="xhb" style={{ ...panel, background: '#F0F5F2', boxShadow: ring(0.12) }}>
-            <h2 style={{ margin: 0, color: green, fontWeight: 600, letterSpacing: tight, fontSize: 27, lineHeight: 1.12 }}>
-              {heading.lead}
-              <span style={{ color: '#1F7A70' }}>{heading.highlight}</span>
-            </h2>
-            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.45, color: grey, textWrap: 'pretty' }}>{introGrid}</p>
-          </div>
-        </li>
-        {areas.map((area, i) => (
-          <li key={area.title} style={{ listStyle: 'none', display: 'grid', minHeight: 252 }}>
-            <FlipCard area={area} flipped={!!flips[i]} onFlip={() => onFlip(i)} />
+      <Reveal>
+        <ul ref={areaRef} className="xwide" style={{ margin: 0, padding: 0, gap: 12 }}>
+          <li style={{ listStyle: 'none', display: 'grid' }}>
+            <div className="xhb" style={{ ...panel, background: '#F0F5F2', boxShadow: ring(0.11) }}>
+              <h2 style={{ margin: 0, color: green, fontWeight: 600, letterSpacing: tight, fontSize: 26, lineHeight: 1.15 }}>
+                {heading.lead}
+                <span style={{ color: '#1F7A70' }}>{heading.highlight}</span>
+              </h2>
+              <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.48, color: grey, textWrap: 'pretty' }}>{introGrid}</p>
+            </div>
           </li>
-        ))}
-        <li style={{ listStyle: 'none', display: 'grid' }}>
-          <RequestPanel />
-        </li>
-      </ul>
+          {areas.map((area, i) => (
+            <li key={area.title} style={{ listStyle: 'none', display: 'grid', minHeight: 264 }}>
+              <FlipCard area={area} flipped={!!flips[i]} onFlip={() => onFlip(i)} />
+            </li>
+          ))}
+          <li style={{ listStyle: 'none', display: 'grid' }}>
+            <RequestPanel />
+          </li>
+        </ul>
+      </Reveal>
     </ExperienceSection>
   )
 }

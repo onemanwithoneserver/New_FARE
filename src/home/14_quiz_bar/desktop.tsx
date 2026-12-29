@@ -1,5 +1,5 @@
+import { ArrowRight, Trophy, X } from 'lucide-react'
 import { gold, green } from '../shared/theme'
-import { Icon } from '../shared/ui'
 import { quizBar, type QuizBarProps } from './data'
 
 export default function QuizBarDesktop({ barRef, visible, onClose }: QuizBarProps) {
@@ -8,40 +8,87 @@ export default function QuizBarDesktop({ barRef, visible, onClose }: QuizBarProp
       ref={barRef}
       className={visible ? 'qstrip show' : 'qstrip'}
       aria-label={quizBar.label}
-      style={{ position: 'sticky', zIndex: 20, background: green, borderTop: `3px solid ${gold}`, boxShadow: '0 0 0 1px rgba(11,59,54,.1)', containerType: 'inline-size' }}
+      style={{
+        position: 'sticky',
+        zIndex: 20,
+        background: 'rgba(11, 59, 54, 0.96)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        borderTop: `2.5px solid ${gold}`,
+        boxShadow: '0 -6px 24px -14px rgba(7,42,38,0.35)',
+        containerType: 'inline-size',
+      }}
     >
-      <div className="qsrow" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, padding: '9px 56px 9px 20px', position: 'relative' }}>
-        <span className="qic" style={{ flex: 'none', width: 38, height: 38, borderRadius: '50%', background: 'rgba(227,195,90,.18)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Icon size={21} stroke={gold} style={undefined}>
-            <path d="M7.2 15 2.7 7.1a2 2 0 0 1 .1-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.1a2 2 0 0 1 .1 2.2L16.8 15" />
-            <circle cx="12" cy="17" r="5" />
-          </Icon>
+      <div className="qsrow" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, padding: '10px 56px 10px 20px', position: 'relative' }}>
+        <span
+          className="qic"
+          style={{
+            flex: 'none',
+            width: 38,
+            height: 38,
+            borderRadius: '50%',
+            background: 'rgba(227,195,90,0.16)',
+            boxShadow: 'inset 0 0 0 1px rgba(227,195,90,0.28)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: gold,
+          }}
+        >
+          <Trophy aria-hidden="true" size={19} strokeWidth={2} />
         </span>
         <div className="qtx">
-          <p className="q1" style={{ color: '#FFFFFF', fontSize: 20 }}>
+          <p className="q1" style={{ color: '#FFFFFF', fontSize: 19 }}>
             {quizBar.title}
           </p>
-          <p className="q2" style={{ color: gold, fontSize: 17 }}>
+          <p className="q2" style={{ color: gold, fontSize: 16.5 }}>
             {quizBar.subtitle}
           </p>
         </div>
-        <a className="qgo" href={quizBar.href} style={{ marginLeft: 10, display: 'inline-flex', alignItems: 'center', minHeight: 44, textDecoration: 'none' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, borderRadius: 10, background: gold, color: green, fontSize: 17, lineHeight: '22px', fontWeight: 600, padding: '10px 20px', whiteSpace: 'nowrap' }}>
-            {quizBar.action}
-            <Icon size={17} strokeWidth={2.2}>
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </Icon>
+        <a className="qgo" href={quizBar.href} style={{ marginLeft: 10, display: 'inline-flex', alignItems: 'center', minHeight: 42, textDecoration: 'none' }}>
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              borderRadius: 10,
+              background: gold,
+              color: green,
+              fontSize: 16,
+              lineHeight: '22px',
+              fontWeight: 600,
+              padding: '9px 18px',
+              whiteSpace: 'nowrap',
+              transition: 'background-color 0.2s ease',
+            }}
+          >
+            <span>{quizBar.action}</span>
+            <ArrowRight aria-hidden="true" size={16} strokeWidth={2.2} />
           </span>
         </a>
         <button
           type="button"
+          className="qclose"
           onClick={onClose}
           aria-label="Close this bar"
-          style={{ position: 'absolute', right: 6, top: '50%', transform: 'translateY(-50%)', width: 44, height: 44, border: 0, background: 'transparent', color: '#B9D8D5', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          style={{
+            position: 'absolute',
+            right: 8,
+            top: '50%',
+            transform: 'translateY(-50%)',
+            width: 38,
+            height: 38,
+            borderRadius: '50%',
+            border: 0,
+            background: 'transparent',
+            color: '#B9D8D5',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
         >
-          <Icon size={20} strokeWidth={2} style={undefined}>
-            <path d="M6 6l12 12M18 6L6 18" />
-          </Icon>
+          <X aria-hidden="true" size={18} strokeWidth={2.1} />
         </button>
       </div>
     </aside>

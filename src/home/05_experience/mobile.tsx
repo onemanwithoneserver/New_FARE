@@ -1,5 +1,5 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { gold, green, panel, tight } from '../shared/theme'
-import { Icon } from '../shared/ui'
 import { areas, heading, introSlider, type ExperienceProps } from './data'
 import { ExperienceSection, FlipCard, RequestPanel } from './parts'
 
@@ -15,19 +15,19 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
   }
 
   const arrows = [
-    { label: 'Previous area', path: 'M15 5l-7 7 7 7', target: slide - 1, atEnd: slide === 0 },
-    { label: 'Next area', path: 'M9 5l7 7-7 7', target: slide + 1, atEnd: slide === areas.length - 1 },
+    { label: 'Previous area', Icon: ChevronLeft, target: slide - 1, atEnd: slide === 0 },
+    { label: 'Next area', Icon: ChevronRight, target: slide + 1, atEnd: slide === areas.length - 1 },
   ]
 
   return (
     <ExperienceSection>
       <div className="xslim">
         <div className="xhb" style={{ ...panel, background: green }}>
-          <h2 style={{ margin: 0, color: '#FFFFFF', fontWeight: 600, letterSpacing: tight, fontSize: 31, lineHeight: 1.12 }}>
+          <h2 style={{ margin: 0, color: '#FFFFFF', fontWeight: 600, letterSpacing: tight, fontSize: 30, lineHeight: 1.14 }}>
             {heading.lead}
             <span style={{ color: gold }}>{heading.highlight}</span>
           </h2>
-          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.45, color: '#E6DCC4', textWrap: 'pretty' }}>{introSlider}</p>
+          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.48, color: '#E6DCC4', textWrap: 'pretty' }}>{introSlider}</p>
         </div>
         <ul
           ref={areaRef}
@@ -35,7 +35,7 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
           className="slide"
           aria-label="Ten areas of Real Estate"
           style={{
-            margin: `12px calc(-1 * ${edge}) 0`,
+            margin: `14px calc(-1 * ${edge}) 0`,
             padding: `4px ${edge} 14px`,
             scrollPadding: `0 ${edge}`,
             display: 'flex',
@@ -46,7 +46,7 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
           }}
         >
           {areas.map((area, i) => (
-            <li key={area.title} className="xsl" style={{ listStyle: 'none', minHeight: 262, display: 'grid' }}>
+            <li key={area.title} className="xsl" style={{ listStyle: 'none', minHeight: 272, display: 'grid' }}>
               <FlipCard area={area} flipped={!!flips[i]} onFlip={() => onFlip(i)} darkBack />
             </li>
           ))}
@@ -55,11 +55,11 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
             <div aria-hidden="true" style={{ display: 'flex', gap: 5 }}>
               {areas.map((area, i) => (
-                <span key={area.title} style={{ width: i === slide ? 24 : 8, height: 8, borderRadius: 9, background: i === slide ? green : '#B9CECC', transition: 'width .2s' }} />
+                <span key={area.title} style={{ width: i === slide ? 24 : 8, height: 8, borderRadius: 9, background: i === slide ? green : '#B9CECC', transition: 'width 0.24s cubic-bezier(0.22, 1, 0.36, 1)' }} />
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
-              {arrows.map(({ label, path, target, atEnd }) => (
+              {arrows.map(({ label, Icon: Arrow, target, atEnd }) => (
                 <button
                   key={label}
                   type="button"
@@ -68,21 +68,19 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
                   style={{
                     cursor: 'pointer',
                     border: 0,
-                    width: 46,
-                    height: 46,
+                    width: 44,
+                    height: 44,
                     borderRadius: '50%',
                     background: '#FFFFFF',
                     color: green,
-                    boxShadow: 'inset 0 0 0 1px rgba(11,59,54,.18)',
+                    boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.16)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     opacity: atEnd ? 0.35 : 1,
                   }}
                 >
-                  <Icon size={20} strokeWidth={2.2}>
-                    <path d={path} />
-                  </Icon>
+                  <Arrow size={20} strokeWidth={2.1} />
                 </button>
               ))}
             </div>
