@@ -21,8 +21,8 @@ export default function HireChannelPartnerHeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.48} />
-        <HeroScene3D opacity={0.4} />
+        <DotPattern opacity={0.48} gap={24} color="rgba(230,194,88,0.2)" />
+        <HeroScene3D variant="network" opacity={0.48} />
         <div
           aria-hidden="true"
           className="zw"

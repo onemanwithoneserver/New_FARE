@@ -64,7 +64,7 @@ export default function Header({ currentPath = '/' }: { currentPath?: string }) 
         position: 'sticky',
         top: 0,
         zIndex: 95,
-        padding: '12px clamp(12px, 3.4cqw, 48px) 0',
+        padding: isScrolled ? '6px clamp(12px, 3.4cqw, 48px) 0' : '4px clamp(12px, 3.4cqw, 48px)',
         pointerEvents: isHidden ? 'none' : 'auto',
       }}
     >

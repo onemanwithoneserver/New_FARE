@@ -1,8 +1,8 @@
 import { Clock } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
-import { RiveInteractiveAccent } from '../../../../shared/AnimatedIllustrations'
 import { AnimatedShinyPill, BlurText, DotPattern } from '../../../../shared/AnimatedUI'
 import { HeroScene3D } from '../../../../shared/HeroScene3D'
+import { HyderabadRingRouteVisual } from '../../../../shared/HyderabadRingRoute'
 import { GsapFloat } from '../../../../shared/motion'
 import { EASE, gold, heroGradient, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
@@ -23,8 +23,8 @@ export default function FreelanceHeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.5} />
-        <HeroScene3D opacity={0.42} />
+        <DotPattern opacity={0.46} gap={28} color="rgba(91,183,173,0.2)" />
+        <HeroScene3D variant="radar" opacity={0.34} style={{ width: '58%' }} />
         <div className="thb frh" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -70,44 +70,8 @@ export default function FreelanceHeroDesktop() {
               transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
               style={{ minWidth: 0, position: 'relative' }}
             >
-              <GsapFloat y={7} duration={4.8} style={{ position: 'relative' }}>
-                <RiveInteractiveAccent size={48} style={{ position: 'absolute', top: 10, right: 12, zIndex: 2 }} />
-                <svg aria-hidden="true" viewBox="0 0 560 400" style={{ display: 'block', width: '100%', height: 'auto', fontFamily: 'Figtree, sans-serif' }}>
-                    <g stroke="#8FC7BE" strokeOpacity=".22">
-                      <path d="M90 0V400" />
-                      <path d="M210 0V400" />
-                      <path d="M350 0V400" />
-                      <path d="M470 0V400" />
-                      <path d="M0 90H560" />
-                      <path d="M0 180H560" />
-                      <path d="M0 280H560" />
-                      <path d="M0 350H560" />
-                    </g>
-                    <g fill="none" stroke="#FFFFFF" strokeOpacity=".18" strokeLinecap="round">
-                      <path d="M-10 330C90 280 150 300 240 262S340 130 570 90" strokeWidth="17" />
-                      <path d="M110 -10C200 90 232 200 226 410" strokeWidth="11" />
-                    </g>
-                    <g fill="none" stroke="#E6C258" strokeDasharray="5 8">
-                      <circle cx="318" cy="200" r="66" strokeOpacity=".92" fill="#E6C258" fillOpacity=".1" />
-                      <circle cx="318" cy="200" r="118" strokeOpacity=".64" />
-                      <circle cx="318" cy="200" r="172" strokeOpacity=".36" />
-                    </g>
-                    <path d="M318 236c-24-30-34-46-34-62a34 34 0 0 1 68 0c0 16-10 32-34 62z" fill="#E6C258" />
-                    <circle cx="318" cy="174" r="12" fill="#0A3D37" />
-                    <g fill="#FFFFFF">
-                      <circle cx="404" cy="124" r="9" />
-                      <circle cx="214" cy="262" r="9" />
-                      <circle cx="456" cy="304" r="9" />
-                    </g>
-                    {hero.distances.map((d) => (
-                      <g key={d.label}>
-                        <rect x={d.x} y={d.y} width={d.width} height="34" rx="17" fill="#FFFFFF" fillOpacity=".18" />
-                        <text x={d.textX} y={d.textY} textAnchor="middle" fontSize="17" fontWeight="600" fill="#FFFFFF">
-                          {d.label}
-                        </text>
-                      </g>
-                    ))}
-                </svg>
+              <GsapFloat y={6} duration={5} style={{ position: 'relative' }}>
+                <HyderabadRingRouteVisual distances={hero.distances} />
               </GsapFloat>
             </motion.div>
         </div>

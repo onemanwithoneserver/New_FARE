@@ -24,8 +24,8 @@ export default function PracticeHeroDesktop() {
             borderRadius: 0,
           }}
         >
-          <DotPattern opacity={0.5} />
-          <HeroScene3D opacity={0.44} />
+          <DotPattern opacity={0.5} gap={18} color="rgba(97,190,180,0.22)" />
+          <HeroScene3D variant="wave" opacity={0.5} />
           <div className="thb frh" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
               <motion.div
                 initial={{ opacity: 0, y: 14 }}

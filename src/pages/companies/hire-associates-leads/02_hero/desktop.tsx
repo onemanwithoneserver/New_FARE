@@ -21,8 +21,8 @@ export default function HireAssociatesHeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.48} />
-        <HeroScene3D opacity={0.42} />
+        <DotPattern opacity={0.46} gap={26} color="rgba(143,199,190,0.22)" />
+        <HeroScene3D variant="pyramid" opacity={0.48} />
         <div className="thr" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
               <div style={{ margin: '0 0 18px' }}>

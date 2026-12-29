@@ -34,8 +34,8 @@ export default function TrainersHeroDesktop() {
         overflow: 'hidden',
       }}
     >
-      <DotPattern opacity={0.44} />
-      <HeroScene3D opacity={0.36} />
+      <DotPattern opacity={0.44} gap={30} color="rgba(150,211,204,0.2)" />
+      <HeroScene3D variant="grid3d" opacity={0.44} />
       <div
         style={{
           ...wrap,

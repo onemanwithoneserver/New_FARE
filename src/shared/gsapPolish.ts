@@ -38,12 +38,12 @@ export function useGsapPagePolish(containerRef: RefObject<HTMLDivElement | null>
                 if (kind === 'step') {
                   gsap.fromTo(
                     target,
-                    { y: 16, scaleY: 0.9, opacity: 0.3, transformOrigin: 'bottom center' },
+                    { y: 18, scaleY: 0.86, opacity: 0.12, transformOrigin: 'bottom center' },
                     {
                       y: 0,
                       scaleY: 1,
                       opacity: 1,
-                      duration: 0.5,
+                      duration: 0.52,
                       delay: (idx % 5) * staggerStep,
                       ease: 'power3.out',
                       clearProps: 'transform,opacity,transformOrigin',
@@ -52,12 +52,12 @@ export function useGsapPagePolish(containerRef: RefObject<HTMLDivElement | null>
                 } else if (kind === 'hero') {
                   gsap.fromTo(
                     target,
-                    { y: 18, opacity: 0.35 },
+                    { y: 20, opacity: 0.14 },
                     {
                       y: 0,
                       opacity: 1,
-                      duration: 0.56,
-                      delay: 0.06,
+                      duration: 0.58,
+                      delay: 0.05,
                       ease: 'power3.out',
                       clearProps: 'transform,opacity',
                     },
@@ -65,12 +65,12 @@ export function useGsapPagePolish(containerRef: RefObject<HTMLDivElement | null>
                 } else {
                   gsap.fromTo(
                     target,
-                    { y: 16, opacity: 0.3, scale: 0.99 },
+                    { y: 18, opacity: 0.12, scale: 0.986 },
                     {
                       y: 0,
                       opacity: 1,
                       scale: 1,
-                      duration: 0.48,
+                      duration: 0.5,
                       delay: (idx % 4) * staggerStep,
                       ease: 'power3.out',
                       clearProps: 'transform,opacity',
@@ -88,10 +88,10 @@ export function useGsapPagePolish(containerRef: RefObject<HTMLDivElement | null>
         })
       }
 
-      animateWhenVisible(el.querySelectorAll('.hcf, .sub-zhf, .zhf, .tds'), 0.04, 'hero')
+      animateWhenVisible(el.querySelectorAll('.hcf, .sub-zhf, .zhf, .tds, .zh .zhi, .zh .zh-visual, .hcp .hci, .herotx'), 0.04, 'hero')
       animateWhenVisible(el.querySelectorAll('.zst, .st, .lv3, .cst > li'), 0.055, 'step')
       animateWhenVisible(
-        el.querySelectorAll('.zfl > li, .fare-card, .zpl, .cct, .mod, .a3, .wbc, .fc, .cg3 > li, .twk > li, .pbk > li'),
+        el.querySelectorAll('.zfl > li, .fare-card, .zpl, .cct, .mod, .a3, .wbc, .fc, .cg3 > li, .twk > li, .pbk > li, .jrw, .zg, .goal-row, .lkw, .pst, .cof, .pcp'),
         0.045,
         'card',
       )

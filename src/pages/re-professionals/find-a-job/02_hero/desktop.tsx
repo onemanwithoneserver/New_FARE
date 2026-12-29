@@ -25,8 +25,8 @@ export default function FindAJobHeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.5} />
-        <HeroScene3D opacity={0.4} />
+        <DotPattern opacity={0.5} gap={20} color="rgba(230,194,88,0.2)" />
+        <HeroScene3D variant="steps" opacity={0.46} />
         <div className="thr" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
               <p style={{ margin: '0 0 18px' }}>

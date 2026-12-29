@@ -60,9 +60,9 @@ export function HeaderShell({
         borderRadius: 999,
         border: isScrolled ? '1px solid rgba(10,61,55,0.14)' : '1px solid transparent',
         boxShadow: isScrolled
-          ? '0 10px 26px -18px rgba(6,38,34,0.18)'
+          ? '0 8px 22px -12px rgba(6,38,34,0.2)'
           : 'none',
-        padding: isScrolled ? (compact ? '7px 12px' : '9px 14px 9px 18px') : compact ? '6px 4px' : '8px 4px',
+        padding: isScrolled ? (compact ? '4px 10px' : '5px 10px 5px 14px') : compact ? '3px 4px' : '4px 4px',
         transition: 'background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease',
       }}
     >
@@ -90,7 +90,7 @@ export function HeaderShell({
               transition={{ duration: 0.22, ease: EASE }}
               style={{ display: 'inline-flex' }}
             >
-              <FareLogoMark style={{ width: compact ? (isScrolled ? 76 : 82) : isScrolled ? 88 : 98 }} />
+              <FareLogoMark style={{ width: compact ? (isScrolled ? 66 : 72) : isScrolled ? 76 : 84 }} />
             </motion.div>
           </SmartLink>
         </motion.div>
@@ -120,8 +120,8 @@ export function HamburgerButton({
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        width: 38,
-        height: 38,
+        width: 34,
+        height: 34,
         borderRadius: '50%',
         border: isOpen ? '1px solid rgba(10,61,55,0.22)' : '1px solid rgba(10,61,55,0.1)',
         background: isOpen ? green : '#F4F0E5',
@@ -296,7 +296,7 @@ export function MobileNavDrawer({
 const linkStyle: CSSProperties = {
   color: green,
   textDecoration: 'none',
-  padding: '9px 14px',
+  padding: '6px 11px',
   borderRadius: 999,
   transition: 'background-color 0.2s ease, color 0.2s ease',
 }
@@ -456,10 +456,10 @@ export function LanguageSwitch({
           boxSizing: 'border-box',
           cursor: 'pointer',
           fontFamily: 'inherit',
-          fontSize: compact ? 14 : 15,
+          fontSize: compact ? 13.5 : 14.5,
           fontWeight: 600,
-          lineHeight: '22px',
-          padding: compact ? '8px 10px' : '9px 13px 9px 12px',
+          lineHeight: '20px',
+          padding: compact ? '6px 9px' : '6px 12px 6px 11px',
           borderRadius: 999,
           color: green,
           background: isOpen ? '#ECE6D6' : '#F4F0E4',
@@ -586,10 +586,10 @@ export function LoginLink() {
         color: '#FFFFFF',
         background: `linear-gradient(135deg, ${green} 0%, #12544C 100%)`,
         textDecoration: 'none',
-        fontSize: 15,
+        fontSize: 14.5,
         fontWeight: 600,
-        lineHeight: '22px',
-        padding: '9px 20px',
+        lineHeight: '20px',
+        padding: '7px 17px',
         borderRadius: 999,
         whiteSpace: 'nowrap',
         transition: 'background-color 0.2s ease, transform 0.2s ease',

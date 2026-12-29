@@ -1,10 +1,9 @@
-import { Buildings, ChalkboardTeacher, Compass, UserCircleCheck } from '@phosphor-icons/react'
+import { Buildings, ChalkboardTeacher, Compass, SealCheck, UserCircleCheck } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import type { MouseEvent } from 'react'
 import heroPhoto from '../../../assets/images/home/hero-architecture.jpg'
-import { LottieOrbitCompass } from '../../../shared/AnimatedIllustrations'
 import { AnimatedShinyPill, BlurText, BorderBeam, DotPattern, SpotlightCard } from '../../../shared/AnimatedUI'
-import { HeroScene3D } from '../../../shared/HeroScene3D'
+import { HeroIcon3D, HeroScene3D } from '../../../shared/HeroScene3D'
 import { GsapFloat } from '../../../shared/motion'
 import { darkGold, EASE, gold, green, heroGradient, tight, wrap } from '../../../shared/theme'
 import { ArrowIcon, Button, IconBadge } from '../../../shared/ui'
@@ -35,37 +34,8 @@ export default function HeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.45} />
-        <HeroScene3D opacity={0.42} />
-
-        <div
-          aria-hidden="true"
-          className="zw"
-          style={{
-            position: 'absolute',
-            right: 0,
-            top: 0,
-            bottom: 0,
-            width: '58%',
-            opacity: 0.24,
-            maskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 30%, #000 72%)',
-            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 30%, #000 72%)',
-          }}
-        >
-          <img
-            src={heroPhoto}
-            alt=""
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center right',
-              filter: 'hue-rotate(-14deg) saturate(1.06)',
-            }}
-          />
-        </div>
+        <DotPattern opacity={0.45} gap={26} />
+        <HeroScene3D variant="skyline" opacity={0.5} />
 
         <div
           className="zhero-grid"
@@ -127,119 +97,144 @@ export default function HeroDesktop() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-              style={{ position: 'relative', justifySelf: 'end', width: '100%', maxWidth: 520 }}
+              style={{ position: 'relative', justifySelf: 'end', width: '100%', maxWidth: 530, perspective: 1200 }}
             >
               <div
                 aria-hidden="true"
                 style={{
                   position: 'absolute',
-                  inset: '-18px -18px -18px -22px',
-                  background: 'radial-gradient(circle at 60% 45%, rgba(230,194,88,0.2) 0%, rgba(27,118,107,0.18) 45%, transparent 74%)',
-                  filter: 'blur(20px)',
+                  inset: '-20px -20px -20px -24px',
+                  background: 'radial-gradient(circle at 60% 45%, rgba(230,194,88,0.22) 0%, rgba(36,138,110,0.22) 48%, transparent 74%)',
+                  filter: 'blur(24px)',
                   pointerEvents: 'none',
                 }}
               />
               <GsapFloat y={7} duration={4.8} style={{ position: 'relative' }}>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 520 390"
-                  style={{
-                    position: 'absolute',
-                    inset: '-16px -14px auto auto',
-                    width: 140,
-                    height: 140,
-                    opacity: 0.45,
-                    pointerEvents: 'none',
-                    zIndex: 0,
-                  }}
-                >
-                  <g stroke="#E6C258" strokeWidth="1.2" fill="none" strokeDasharray="4 5">
-                    <rect x="340" y="14" width="160" height="160" rx="8" />
-                    <circle cx="420" cy="94" r="54" />
-                  </g>
-                </svg>
-
-                <div
+                <motion.div
+                  initial={{ rotateY: -5, rotateX: 2 }}
+                  whileHover={{ rotateY: 0, rotateX: 0, scale: 1.015 }}
+                  transition={{ type: 'spring', stiffness: 180, damping: 20 }}
                   style={{
                     position: 'relative',
-                    zIndex: 1,
+                    transformStyle: 'preserve-3d',
                     borderRadius: 8,
-                    overflow: 'hidden',
-                    border: '1px solid rgba(255,255,255,0.16)',
-                    boxShadow: '0 32px 64px -20px rgba(2,16,14,0.72), 0 12px 26px -10px rgba(2,16,14,0.45)',
-                    background: '#062622',
-                  }}
-                >
-                  <img
-                    src={heroPhoto}
-                    alt=""
-                    style={{
-                      display: 'block',
-                      width: '100%',
-                      height: 'auto',
-                      aspectRatio: '4 / 3',
-                      objectFit: 'cover',
-                      objectPosition: 'center',
-                    }}
-                  />
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(180deg, rgba(6,38,34,0.06) 0%, rgba(6,38,34,0.14) 60%, rgba(6,38,34,0.52) 100%)',
-                      pointerEvents: 'none',
-                    }}
-                  />
-                  <BorderBeam duration={11} borderRadius={8} />
-                </div>
-
-                <div
-                  aria-hidden="true"
-                  style={{
-                    position: 'absolute',
-                    left: -18,
-                    bottom: 22,
-                    zIndex: 2,
-                    width: 64,
-                    height: 64,
-                    borderRadius: 8,
-                    background: 'rgba(6, 38, 34, 0.92)',
+                    padding: 10,
+                    background: 'linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(6,38,34,0.68) 100%)',
                     backdropFilter: 'blur(12px)',
                     WebkitBackdropFilter: 'blur(12px)',
-                    border: '1px solid rgba(230, 194, 88, 0.42)',
-                    boxShadow: '0 18px 34px -12px rgba(2,16,14,0.65)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    border: '1px solid rgba(255,255,255,0.18)',
+                    boxShadow: '0 34px 72px -22px rgba(2,16,14,0.78), 0 14px 32px -12px rgba(2,16,14,0.48)',
                   }}
                 >
-                  <LottieOrbitCompass size={50} />
-                </div>
+                  <BorderBeam duration={10} borderRadius={8} />
+                  <div
+                    style={{
+                      position: 'relative',
+                      borderRadius: 4,
+                      overflow: 'hidden',
+                      background: '#062622',
+                    }}
+                  >
+                    <img
+                      src={heroPhoto}
+                      alt=""
+                      loading="eager"
+                      decoding="async"
+                      style={{
+                        display: 'block',
+                        width: '100%',
+                        height: 'auto',
+                        aspectRatio: '16 / 11',
+                        objectFit: 'cover',
+                        objectPosition: 'center',
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'linear-gradient(180deg, rgba(6,38,34,0.08) 0%, rgba(6,38,34,0.16) 58%, rgba(6,38,34,0.58) 100%)',
+                        pointerEvents: 'none',
+                      }}
+                    />
 
-                <motion.div
-                  aria-hidden="true"
-                  animate={{ rotate: [0, 10, -6, 0], scale: [1, 1.04, 1] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                  style={{
-                    position: 'absolute',
-                    right: 16,
-                    top: 16,
-                    zIndex: 2,
-                    width: 44,
-                    height: 44,
-                    borderRadius: 8,
-                    background: 'rgba(6, 38, 34, 0.78)',
-                    backdropFilter: 'blur(10px)',
-                    WebkitBackdropFilter: 'blur(10px)',
-                    border: '1px solid rgba(255,255,255,0.2)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: gold,
-                  }}
-                >
-                  <Compass size={22} weight="duotone" />
+                    <motion.div
+                      aria-hidden="true"
+                      animate={{ rotateY: [0, 360] }}
+                      transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
+                      style={{
+                        position: 'absolute',
+                        right: 14,
+                        top: 14,
+                        zIndex: 2,
+                        width: 42,
+                        height: 42,
+                        borderRadius: 8,
+                        background: 'rgba(6, 38, 34, 0.78)',
+                        backdropFilter: 'blur(10px)',
+                        WebkitBackdropFilter: 'blur(10px)',
+                        border: '1px solid rgba(230,194,88,0.36)',
+                        boxShadow: '0 10px 22px -8px rgba(2,16,14,0.55)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: gold,
+                      }}
+                    >
+                      <Compass size={21} weight="duotone" />
+                    </motion.div>
+
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        left: 14,
+                        bottom: 14,
+                        zIndex: 2,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 10,
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: 68,
+                          height: 68,
+                          borderRadius: 8,
+                          background: 'rgba(6, 38, 34, 0.84)',
+                          backdropFilter: 'blur(12px)',
+                          WebkitBackdropFilter: 'blur(12px)',
+                          border: '1px solid rgba(230, 194, 88, 0.42)',
+                          boxShadow: '0 14px 30px -12px rgba(2,16,14,0.7)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <HeroIcon3D size={64} />
+                      </div>
+                      <motion.span
+                        animate={{ y: [0, -4, 0] }}
+                        transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+                        style={{
+                          width: 42,
+                          height: 42,
+                          borderRadius: 8,
+                          background: 'rgba(6, 38, 34, 0.8)',
+                          backdropFilter: 'blur(10px)',
+                          WebkitBackdropFilter: 'blur(10px)',
+                          border: '1px solid rgba(91,183,173,0.38)',
+                          color: '#5BB7AD',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <SealCheck size={20} weight="duotone" />
+                      </motion.span>
+                    </div>
+                  </div>
                 </motion.div>
               </GsapFloat>
             </motion.div>

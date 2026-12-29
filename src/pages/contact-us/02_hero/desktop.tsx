@@ -45,8 +45,8 @@ export default function ContactHeroDesktop({ name, onName, intent, onIntent, mes
         }}
       >
         <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-          <DotPattern opacity={0.42} />
-          <HeroScene3D opacity={0.38} />
+          <DotPattern opacity={0.42} gap={26} color="rgba(230,194,88,0.19)" />
+          <HeroScene3D variant="compass" opacity={0.46} />
         </div>
         <div style={wrap}>
           <div className="cth" style={{ position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>

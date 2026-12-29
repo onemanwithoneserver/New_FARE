@@ -33,12 +33,12 @@ export function Reveal({ children, delay = 0, y = 16, className, style }: Reveal
           gsap.killTweensOf(el)
           gsap.fromTo(
             el,
-            { y: offset, opacity: 0.25, scale: 0.992 },
+            { y: offset, opacity: 0.08, scale: 0.985 },
             {
               y: 0,
               opacity: 1,
               scale: 1,
-              duration: 0.54,
+              duration: 0.56,
               delay,
               ease: 'power3.out',
               clearProps: 'transform,opacity',

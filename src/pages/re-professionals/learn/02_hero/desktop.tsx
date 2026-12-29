@@ -23,8 +23,8 @@ export default function LearnHeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.5} />
-        <HeroScene3D opacity={0.44} />
+        <DotPattern opacity={0.46} gap={24} radius={1.6} color="rgba(244,220,139,0.22)" />
+        <HeroScene3D variant="helix" opacity={0.48} />
         <div className="thb frh" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div
               initial={{ opacity: 0, y: 14 }}

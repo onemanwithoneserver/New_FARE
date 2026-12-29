@@ -22,8 +22,8 @@ export default function HireEmployeeHeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.48} />
-        <HeroScene3D opacity={0.38} />
+        <DotPattern opacity={0.46} gap={22} color="rgba(143,199,190,0.2)" />
+        <HeroScene3D variant="cards3d" opacity={0.46} />
         <div
           aria-hidden="true"
           className="tw"
