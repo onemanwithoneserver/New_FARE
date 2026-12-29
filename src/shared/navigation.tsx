@@ -11,6 +11,7 @@ export type PageViewId =
   | 'contact-us'
   | 'hire-an-employee'
   | 'hire-a-channel-partner'
+  | 'hire-a-trainer'
   | 'hire-associates-leads'
   | 'improve-team-performance'
 
@@ -38,6 +39,7 @@ export const pagePaths: Record<PageViewId, string> = {
   'contact-us': '/contact-us',
   'hire-an-employee': '/hire-an-employee',
   'hire-a-channel-partner': '/hire-a-channel-partner',
+  'hire-a-trainer': '/hire-a-trainer',
   'hire-associates-leads': '/hire-associates-leads',
   'improve-team-performance': '/improve-team-performance',
 }
@@ -50,7 +52,7 @@ const pathToPageMap: Record<string, PageViewId> = {
   '/learn': 'learn',
   '/practice': 'practice',
   '/trainers': 'trainers',
-  '/hire-a-trainer': 'trainers',
+  '/hire-a-trainer': 'hire-a-trainer',
   '/contact': 'contact-us',
   '/contact-us': 'contact-us',
   '/hire-an-employee': 'hire-an-employee',
@@ -77,7 +79,7 @@ const internalRouteMap: Record<string, PageViewId> = {
   '/contact-us': 'contact-us',
   '/hire-an-employee': 'hire-an-employee',
   '/hire-a-channel-partner': 'hire-a-channel-partner',
-  '/hire-a-trainer': 'trainers',
+  '/hire-a-trainer': 'hire-a-trainer',
   '/hire-associates-leads': 'hire-associates-leads',
   '/improve-team-performance': 'improve-team-performance',
   '/re-companies': 'hire-an-employee',
@@ -89,7 +91,7 @@ const internalRouteMap: Record<string, PageViewId> = {
   'https://fare.training/learn': 'learn',
   'https://fare.training/practice': 'practice',
   'https://fare.training/trainers': 'trainers',
-  'https://fare.training/hire-a-trainer': 'trainers',
+  'https://fare.training/hire-a-trainer': 'hire-a-trainer',
   'https://fare.training/contact': 'contact-us',
   'https://fare.training/contact-us': 'contact-us',
   'https://fare.training/hire-an-employee': 'hire-an-employee',

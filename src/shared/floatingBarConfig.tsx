@@ -142,6 +142,16 @@ const pageConfigs: Record<PageViewId, FloatingBarRouteConfig> = {
     external: true,
     iconKey: 'handshake',
   },
+  'hire-a-trainer': {
+    id: 'hire-a-trainer',
+    shortName: 'Hire a Trainer',
+    title: 'Last training.',
+    subtitle: 'What changed after it?',
+    action: 'Book a call',
+    href: 'https://wa.me/919502537979?text=Hi%20FARE%2C%20I%20want%20to%20book%20a%20call%20about%20a%20trainer%20for%20our%20team.',
+    external: true,
+    iconKey: 'chalkboard',
+  },
   'hire-associates-leads': {
     id: 'hire-associates-leads',
     shortName: 'Hire Associates',
@@ -166,15 +176,6 @@ const pageConfigs: Record<PageViewId, FloatingBarRouteConfig> = {
 }
 
 const exactPathOverrides: Record<string, Partial<FloatingBarRouteConfig>> = {
-  '/hire-a-trainer': {
-    id: 'hire-a-trainer',
-    shortName: 'Hire a Trainer',
-    titleGold: '2X',
-    titleTail: ' your revenue now',
-    title: '2X your revenue now',
-    action: 'Book a demo',
-    iconKey: 'chalkboard',
-  },
   '/re-companies': {
     id: 're-companies',
     shortName: 'For Companies',

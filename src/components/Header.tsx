@@ -36,6 +36,7 @@ export default function Header({
     { value: "contact-us", label: "Contact Us" },
     { value: "hire-an-employee", label: "Hire an Employee" },
     { value: "hire-a-channel-partner", label: "Hire a Channel Partner" },
+    { value: "hire-a-trainer", label: "Hire a Trainer" },
     { value: "improve-team-performance", label: "Improve Team Performance" },
     { value: "hire-associates-leads", label: "Hire Associates & Leads" },
   ];

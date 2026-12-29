@@ -10,6 +10,7 @@ import FindFreelanceWorkPage from './pages/re-professionals/find-freelance-work'
 import HireAChannelPartnerPage from './pages/companies/hire-a-channel-partner'
 import HireAnEmployeePage from './pages/companies/hire-an-employee'
 import HireAssociatesLeadsPage from './pages/companies/hire-associates-leads'
+import HireATrainerPage from './pages/companies/hire-a-trainer'
 import Home from './pages/home'
 import { deviceFor } from './shared/device'
 import { LanguageProvider } from './shared/LanguageProvider'
@@ -44,6 +45,8 @@ function renderActivePage(view: PageViewId) {
       return <HireAnEmployeePage />
     case 'hire-a-channel-partner':
       return <HireAChannelPartnerPage />
+    case 'hire-a-trainer':
+      return <HireATrainerPage />
     case 'hire-associates-leads':
       return <HireAssociatesLeadsPage />
     case 'improve-team-performance':

@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   BookOpenText,
   Briefcase,
   CaretDown,
@@ -17,6 +18,7 @@ import {
 import { AnimatePresence, motion } from 'motion/react'
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { FareLogoMark } from '../../../components/FareLogoMark'
+import { resolveInternalPage, usePageNavigation } from '../../../shared/navigation'
 import { darkGold, EASE, gold, green, sandMist } from '../../../shared/theme'
 import { SmartLink } from '../../../shared/SmartLink'
 import { languages, loginHref, navItems, type HeaderProps } from './data'
@@ -144,9 +146,13 @@ export function MobileNavDrawer({
   onClose: () => void
   currentPath?: string
 }) {
+  const { activePage } = usePageNavigation()
+  const isHrefActive = (href: string) =>
+    resolveInternalPage(href)?.page === activePage || (currentPath !== '/' && href.endsWith(currentPath))
+
   const [expandedGroup, setExpandedGroup] = useState<string | null>(() => {
     const activeGroup = navItems.find(
-      (item) => 'links' in item && item.links.some((link) => currentPath !== '/' && link.href.endsWith(currentPath)),
+      (item) => 'links' in item && item.links.some((link) => resolveInternalPage(link.href)?.page === activePage || (currentPath !== '/' && link.href.endsWith(currentPath))),
     )
     return activeGroup && 'id' in activeGroup ? activeGroup.id : 'prosub'
   })
@@ -168,12 +174,11 @@ export function MobileNavDrawer({
             right: 0,
             top: 'calc(100% + 10px)',
             zIndex: 9999,
-            background: 'rgba(255,255,255,0.98)',
-            backdropFilter: 'blur(18px)',
-            WebkitBackdropFilter: 'blur(18px)',
+            background: '#FFFFFF',
             borderRadius: 8,
-            border: '1px solid rgba(10,61,55,0.14)',
-            boxShadow: '0 16px 36px -18px rgba(6,38,34,0.22)',
+            border: '1px solid rgba(10,61,55,0.12)',
+            borderTop: '2.5px solid #C4962B',
+            boxShadow: '0 18px 40px -18px rgba(6,38,34,0.24)',
             padding: 8,
             boxSizing: 'border-box',
           }}
@@ -182,7 +187,7 @@ export function MobileNavDrawer({
             {navItems.map((item) => {
               if ('links' in item) {
                 const isGroupOpen = expandedGroup === item.id
-                const hasActiveChild = item.links.some((link) => currentPath !== '/' && link.href.endsWith(currentPath))
+                const hasActiveChild = item.links.some((link) => isHrefActive(link.href))
                 return (
                   <li key={item.id} style={{ listStyle: 'none' }}>
                     <button
@@ -196,7 +201,7 @@ export function MobileNavDrawer({
                         borderRadius: 8,
                         padding: '9px 12px',
                         background: hasActiveChild || isGroupOpen ? sandMist : 'transparent',
-                        color: green,
+                        color: hasActiveChild || isGroupOpen ? '#966E1B' : green,
                         fontFamily: 'inherit',
                         fontSize: 15,
                         fontWeight: 600,
@@ -232,7 +237,7 @@ export function MobileNavDrawer({
                         >
                           <div style={{ padding: '4px 0 4px 4px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 4 }}>
                             {item.links.map((link) => {
-                              const isCurrentLink = currentPath !== '/' && link.href.endsWith(currentPath)
+                              const isCurrentLink = isHrefActive(link.href)
                               return (
                                 <SmartLink
                                   key={link.href}
@@ -245,7 +250,10 @@ export function MobileNavDrawer({
                                   <span className="hsp-icon" aria-hidden="true">
                                     {dropdownIcons[link.label]}
                                   </span>
-                                  <span>{link.label}</span>
+                                  <span style={{ flex: 1, minWidth: 0 }}>{link.label}</span>
+                                  <span className="hsp-arrow" aria-hidden="true">
+                                    <ArrowRight size={14} weight="bold" />
+                                  </span>
                                 </SmartLink>
                               )
                             })}
@@ -257,7 +265,7 @@ export function MobileNavDrawer({
                 )
               }
 
-              const isCurrent = item.href === currentPath
+              const isCurrent = isHrefActive(item.href)
               return (
                 <li key={item.label} style={{ listStyle: 'none' }}>
                   <SmartLink
@@ -274,7 +282,7 @@ export function MobileNavDrawer({
                       fontSize: 15.5,
                       fontWeight: 600,
                       lineHeight: 1.35,
-                      color: green,
+                      color: isCurrent ? '#966E1B' : green,
                       background: isCurrent ? sandMist : 'transparent',
                     }}
                   >
@@ -295,7 +303,7 @@ const linkStyle: CSSProperties = {
   color: green,
   textDecoration: 'none',
   padding: '6px 11px',
-  borderRadius: 999,
+  borderRadius: 4,
   transition: 'background-color 0.2s ease, color 0.2s ease',
 }
 
@@ -306,6 +314,10 @@ export function MainNav({
   currentPath = '/',
   navId = 'mainnav',
 }: Pick<HeaderProps, 'openMenu' | 'onToggleMenu' | 'currentPath'> & { className: string; navId?: string }) {
+  const { activePage } = usePageNavigation()
+  const isHrefActive = (href: string) =>
+    resolveInternalPage(href)?.page === activePage || (currentPath !== '/' && href.endsWith(currentPath))
+
   return (
     <nav
       id={navId}
@@ -315,16 +327,17 @@ export function MainNav({
     >
       {navItems.map((item) => {
         if ('links' in item) {
-          const hasActiveChild = item.links.some((link) => link.href.endsWith(currentPath) && currentPath !== '/')
+          const hasActiveChild = item.links.some((link) => isHrefActive(link.href))
+          const isOpen = openMenu === item.id
+          const subClass = ['hsub', isOpen ? 'on' : '', hasActiveChild ? 'has-active' : ''].filter(Boolean).join(' ')
           return (
-            <div key={item.id} className={openMenu === item.id ? 'hsub on' : 'hsub'}>
+            <div key={item.id} className={subClass}>
               <button
                 type="button"
                 className="hsb"
                 onClick={() => onToggleMenu(item.id)}
-                aria-expanded={openMenu === item.id}
+                aria-expanded={isOpen}
                 aria-controls={item.id}
-                style={{ background: openMenu === item.id || hasActiveChild ? sandMist : 'transparent' }}
               >
                 <span>{item.label}</span>
                 <CaretDown
@@ -335,12 +348,12 @@ export function MainNav({
                     flex: 'none',
                     display: 'block',
                     transition: 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)',
-                    transform: openMenu === item.id ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                   }}
                 />
               </button>
               <AnimatePresence>
-                {openMenu === item.id && (
+                {isOpen && (
                   <motion.div
                     id={item.id}
                     className="hsp"
@@ -350,7 +363,7 @@ export function MainNav({
                     transition={{ duration: 0.18, ease: EASE }}
                   >
                     {item.links.map((link) => {
-                      const isCurrentLink = currentPath !== '/' && link.href.endsWith(currentPath)
+                      const isCurrentLink = isHrefActive(link.href)
                       return (
                         <SmartLink
                           key={link.href}
@@ -362,7 +375,10 @@ export function MainNav({
                           <span className="hsp-icon" aria-hidden="true">
                             {dropdownIcons[link.label]}
                           </span>
-                          <span>{link.label}</span>
+                          <span style={{ flex: 1, minWidth: 0 }}>{link.label}</span>
+                          <span className="hsp-arrow" aria-hidden="true">
+                            <ArrowRight size={15} weight="bold" />
+                          </span>
                         </SmartLink>
                       )
                     })}
@@ -372,14 +388,14 @@ export function MainNav({
             </div>
           )
         }
-        const isCurrent = item.href === currentPath
+        const isCurrent = isHrefActive(item.href)
         return (
           <SmartLink
             key={item.label}
             href={item.href}
-            className="hlink"
+            className={isCurrent ? 'hlink active' : 'hlink'}
             aria-current={isCurrent ? 'page' : undefined}
-            style={{ ...linkStyle, background: isCurrent ? sandMist : 'transparent' }}
+            style={linkStyle}
           >
             {item.label}
           </SmartLink>
