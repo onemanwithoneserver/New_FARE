@@ -1,5 +1,7 @@
-import { ArrowRight, ChatCircleDots, X } from '@phosphor-icons/react'
+import { ChatCircleDots, X } from '@phosphor-icons/react'
+import { SmartLink } from '../../../../shared/SmartLink'
 import { gold, green } from '../../../../shared/theme'
+import { ArrowIcon } from '../../../../shared/ui'
 import { promoBar, type PromoBarProps } from './data'
 
 export default function PracticePromoBarDesktop({ barRef, visible, onClose }: PromoBarProps) {
@@ -44,7 +46,7 @@ export default function PracticePromoBarDesktop({ barRef, visible, onClose }: Pr
             {promoBar.subtitle}
           </p>
         </div>
-        <a className="qgo" href={promoBar.href} style={{ marginLeft: 10, display: 'inline-flex', alignItems: 'center', minHeight: 42, textDecoration: 'none' }}>
+        <SmartLink className="qgo" href={promoBar.href} style={{ marginLeft: 10, display: 'inline-flex', alignItems: 'center', minHeight: 42, textDecoration: 'none' }}>
           <span
             style={{
               display: 'inline-flex',
@@ -61,9 +63,9 @@ export default function PracticePromoBarDesktop({ barRef, visible, onClose }: Pr
             }}
           >
             <span>{promoBar.action}</span>
-            <ArrowRight aria-hidden="true" size={16} weight="bold" />
+            <ArrowIcon size={16} />
           </span>
-        </a>
+        </SmartLink>
         <button
           type="button"
           className="qclose"

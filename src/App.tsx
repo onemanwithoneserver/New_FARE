@@ -1,5 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import Header, { type ViewMode } from './components/Header'
 import MobileViewport from './components/MobileViewport'
 import ContactUsPage from './pages/contact-us'
@@ -12,7 +13,7 @@ import HireAssociatesLeadsPage from './pages/companies/hire-associates-leads'
 import Home from './pages/home'
 import { deviceFor } from './shared/device'
 import { LanguageProvider } from './shared/LanguageProvider'
-import { NavigationContext, scrollToHash, type PageViewId } from './shared/navigation'
+import { NavigationContext, pageForPath, pagePaths, scrollToHash, type PageViewId } from './shared/navigation'
 import ImproveTeamPerformancePage from './pages/companies/improve-team-performance'
 import LearnPage from './pages/re-professionals/learn'
 import PracticePage from './pages/re-professionals/practice'
@@ -57,20 +58,32 @@ function App() {
   const [showToolbar, setShowToolbar] = useState(true)
   const [viewMode, setViewMode] = useState<ViewMode | null>(null)
   const windowDevice = useSyncExternalStore(onResize, () => deviceFor(window.innerWidth))
-  const [view, setView] = useState<PageViewId>('home')
+  const location = useLocation()
+  const navigate = useNavigate()
+  const view = pageForPath(location.pathname)
   const viewportRef = useRef<HTMLDivElement>(null)
 
-  const handleNavigate = useCallback((nextPage: PageViewId, hash?: string) => {
-    setView(nextPage)
-    requestAnimationFrame(() => {
-      if (hash) {
-        scrollToHash(hash)
-      } else {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        viewportRef.current?.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
-      }
-    })
-  }, [])
+  const handleNavigate = useCallback(
+    (nextPage: PageViewId, hash?: string) => {
+      const targetUrl = `${pagePaths[nextPage]}${hash ?? ''}`
+      navigate(targetUrl)
+      requestAnimationFrame(() => {
+        if (hash) {
+          scrollToHash(hash)
+        } else {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          viewportRef.current?.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+        }
+      })
+    },
+    [navigate],
+  )
+
+  useEffect(() => {
+    if (location.hash) {
+      scrollToHash(location.hash)
+    }
+  }, [location.pathname, location.hash])
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {

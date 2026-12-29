@@ -42,8 +42,10 @@ const MobileViewport = forwardRef<HTMLDivElement, MobileViewportProps>(
       return () => observer.disconnect();
     }, []);
     useEffect(() => {
-      scrollRef.current?.scrollTo(0, 0);
-    }, [location.pathname]);
+      if (!location.hash) {
+        scrollRef.current?.scrollTo(0, 0);
+      }
+    }, [location.pathname, location.hash]);
 
     const framed = mode === "tablet" || mode === "mobile";
     const { width, height, scale } = frameSize(mode, space);

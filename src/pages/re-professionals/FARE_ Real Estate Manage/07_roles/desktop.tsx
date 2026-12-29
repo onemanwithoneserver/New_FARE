@@ -1,5 +1,6 @@
 import { SpotlightCard } from '../../../../shared/AnimatedUI'
 import { Reveal } from '../../../../shared/motion'
+import { SmartLink } from '../../../../shared/SmartLink'
 import { green, h2, h3, sectionStyle, textLink, wrap } from '../../../../shared/theme'
 import { ArrowIcon } from '../../../../shared/ui'
 import { roles, title } from './data'
@@ -67,10 +68,10 @@ export default function RolesDesktop() {
                   ))}
                 </ol>
                 <p style={{ margin: '20px 0 4px', fontSize: 19, lineHeight: 1.4, fontWeight: 600, color: green }}>{role.promise}</p>
-                <a href={role.link.href} className="fare-link" style={textLink(role.link.color)}>
+                <SmartLink href={role.link.href} className="fare-link" style={textLink(role.link.color)}>
                   <span>{role.link.label}</span>
                   <ArrowIcon size={16} />
-                </a>
+                </SmartLink>
               </div>
             </SpotlightCard>
           ))}

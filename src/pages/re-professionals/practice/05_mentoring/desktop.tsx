@@ -48,7 +48,8 @@ export default function PracticeMentoringDesktop() {
                 alt={mentoring.imageAlt}
                 width={714}
                 height={584}
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 src={mentorMeetImg}
                 style={{
                   display: 'block',

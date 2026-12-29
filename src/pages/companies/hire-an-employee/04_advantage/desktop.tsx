@@ -66,7 +66,8 @@ export default function HireEmployeeAdvantageDesktop() {
                   <img
                     alt={card.imageAlt}
                     src={cardImages[card.id]}
-                    loading="lazy"
+                    loading="eager"
+                    decoding="async"
                     style={{
                       display: 'block',
                       width: '100%',

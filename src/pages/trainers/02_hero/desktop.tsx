@@ -24,21 +24,26 @@ const plotCells = plotRows.flatMap((row) => row.cols.map((x) => ({ x, y: row.y }
 
 export default function TrainersHeroDesktop() {
   return (
-    <section style={{ padding: '18px clamp(20px, 3.4cqw, 48px) 0' }}>
+    <section
+      style={{
+        padding: 0,
+        width: '100%',
+        position: 'relative',
+        background: heroGradient,
+        color: '#FFFFFF',
+        overflow: 'hidden',
+      }}
+    >
+      <DotPattern opacity={0.44} />
+      <HeroScene3D opacity={0.36} />
       <div
         style={{
           ...wrap,
           position: 'relative',
-          background: heroGradient,
-          color: '#FFFFFF',
-          borderRadius: 8,
-          overflow: 'hidden',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(440px, 100%), 1fr))',
-                  }}
+        }}
       >
-        <DotPattern opacity={0.44} />
-        <HeroScene3D opacity={0.36} />
         <motion.div
           className="herotx"
           initial={{ opacity: 0, y: 14 }}

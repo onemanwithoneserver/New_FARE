@@ -11,21 +11,22 @@ import { hero, jumpLinks, mockCall } from './data'
 export default function PracticeHeroDesktop() {
   return (
     <>
-      <section style={{ padding: '18px clamp(20px, 3.4cqw, 48px) 0' }}>
-        <div style={wrap}>
-          <div
-            className="zh thz"
-            style={{
-              background: heroGradient,
-              position: 'relative',
-              overflow: 'hidden',
-              color: '#FFFFFF',
-              borderRadius: 8,
-            }}
-          >
-            <DotPattern opacity={0.5} />
-            <HeroScene3D opacity={0.44} />
-            <div className="thb frh" style={{ position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
+      <section style={{ padding: 0 }}>
+        <div
+          className="zh thz"
+          style={{
+            width: '100%',
+            boxSizing: 'border-box',
+            background: heroGradient,
+            position: 'relative',
+            overflow: 'hidden',
+            color: '#FFFFFF',
+            borderRadius: 0,
+          }}
+        >
+          <DotPattern opacity={0.5} />
+          <HeroScene3D opacity={0.44} />
+          <div className="thb frh" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -119,7 +120,6 @@ export default function PracticeHeroDesktop() {
               </motion.div>
             </div>
           </div>
-        </div>
       </section>
 
       <div className="tds" style={{ position: 'relative', zIndex: 2 }}>

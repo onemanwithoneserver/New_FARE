@@ -8,92 +8,94 @@ import { heroContent, networkNodes } from './data'
 
 export default function HireChannelPartnerHeroDesktop() {
   return (
-    <section style={{ padding: '20px clamp(20px, 3.4cqw, 48px) 0' }}>
-      <div style={wrap}>
+    <section style={{ padding: 0 }}>
+      <div
+        className="zh"
+        style={{
+          width: '100%',
+          boxSizing: 'border-box',
+          background: heroGradient,
+          position: 'relative',
+          overflow: 'hidden',
+          color: '#FFFFFF',
+          borderRadius: 0,
+        }}
+      >
+        <DotPattern opacity={0.48} />
+        <HeroScene3D opacity={0.4} />
         <div
-          className="zh"
+          aria-hidden="true"
+          className="zw"
           style={{
-            background: heroGradient,
-            position: 'relative',
-            overflow: 'hidden',
-            color: '#FFFFFF',
-            borderRadius: 8,
-                      }}
+            position: 'absolute',
+            right: 0,
+            top: 0,
+            bottom: 0,
+            width: '50%',
+            maskImage: 'linear-gradient(90deg, transparent, #000 30%)',
+            WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 30%)',
+          }}
         >
-          <DotPattern opacity={0.48} />
-          <HeroScene3D opacity={0.4} />
-          <div
+          <svg
             aria-hidden="true"
-            className="zw"
-            style={{
-              position: 'absolute',
-              right: 0,
-              top: 0,
-              bottom: 0,
-              width: '50%',
-              maskImage: 'linear-gradient(90deg, transparent, #000 30%)',
-              WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 30%)',
-            }}
+            viewBox="0 0 900 880"
+            preserveAspectRatio="xMidYMid slice"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 900 880"
-              preserveAspectRatio="xMidYMid slice"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-            >
-              {networkNodes.map((n) => (
-                <path
-                  key={`line-${n.x}-${n.y}`}
-                  d={`M520 440L${n.x} ${n.y}`}
-                  stroke={n.active ? '#E6C258' : '#8FC7BE'}
-                  strokeWidth={n.active ? 2 : 1.2}
-                  opacity={n.active ? 0.88 : 0.22}
-                />
-              ))}
-              {networkNodes.map((n) => {
-                const headR = n.r * 0.304
-                const headY = n.y - n.r * 0.33
-                const shoulderY = n.y + n.r * 0.58
-                const shoulderX = n.r * 0.53
-                return (
-                  <g key={`node-${n.x}-${n.y}`}>
-                    <circle cx={n.x} cy={n.y} r={n.r} fill="#0D433D" />
-                    <g
-                      opacity={n.opacity}
-                      stroke={n.active ? '#E6C258' : '#8FC7BE'}
-                      strokeWidth={n.active ? 2.2 : 1.6}
-                      strokeLinecap="round"
-                      fill="none"
-                    >
-                      <circle cx={n.x} cy={n.y} r={n.r} fill={n.active ? 'rgba(230,194,88,.14)' : 'none'} />
-                      <circle cx={n.x} cy={headY} r={headR} />
-                      <path
-                        d={`M${(n.x - shoulderX).toFixed(1)} ${shoulderY.toFixed(1)}c2 -13 10 -18 ${shoulderX.toFixed(1)} -18s${(shoulderX - 2).toFixed(1)} 5 ${shoulderX.toFixed(1)} 18`}
-                      />
-                    </g>
-                    {n.active && (
-                      <>
-                        <circle cx={n.x + 27} cy={n.y - 27} r="13" fill="#E6C258" />
-                        <path
-                          d={`M${n.x + 21} ${n.y - 26.5}l4.2 4.2 7.8 -8.3`}
-                          fill="none"
-                          stroke="#0A3D37"
-                          strokeWidth="3"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </>
-                    )}
+            {networkNodes.map((n) => (
+              <path
+                key={`line-${n.x}-${n.y}`}
+                d={`M520 440L${n.x} ${n.y}`}
+                stroke={n.active ? '#E6C258' : '#8FC7BE'}
+                strokeWidth={n.active ? 2 : 1.2}
+                opacity={n.active ? 0.88 : 0.22}
+              />
+            ))}
+            {networkNodes.map((n) => {
+              const headR = n.r * 0.304
+              const headY = n.y - n.r * 0.33
+              const shoulderY = n.y + n.r * 0.58
+              const shoulderX = n.r * 0.53
+              return (
+                <g key={`node-${n.x}-${n.y}`}>
+                  <circle cx={n.x} cy={n.y} r={n.r} fill="#0D433D" />
+                  <g
+                    opacity={n.opacity}
+                    stroke={n.active ? '#E6C258' : '#8FC7BE'}
+                    strokeWidth={n.active ? 2.2 : 1.6}
+                    strokeLinecap="round"
+                    fill="none"
+                  >
+                    <circle cx={n.x} cy={n.y} r={n.r} fill={n.active ? 'rgba(230,194,88,.14)' : 'none'} />
+                    <circle cx={n.x} cy={headY} r={headR} />
+                    <path
+                      d={`M${(n.x - shoulderX).toFixed(1)} ${shoulderY.toFixed(1)}c2 -13 10 -18 ${shoulderX.toFixed(1)} -18s${(shoulderX - 2).toFixed(1)} 5 ${shoulderX.toFixed(1)} 18`}
+                    />
                   </g>
-                )
-              })}
-              <circle cx="520" cy="440" r="62" fill="#E6C258" />
-              <g fill="none" stroke="#0A3D37" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M494 468v-50l26 -13 26 13v50zM513 468v-15h14v15M508 430h.1M532 430h.1M508 443h.1M532 443h.1" />
-              </g>
-            </svg>
-          </div>
+                  {n.active && (
+                    <>
+                      <circle cx={n.x + 27} cy={n.y - 27} r="13" fill="#E6C258" />
+                      <path
+                        d={`M${n.x + 21} ${n.y - 26.5}l4.2 4.2 7.8 -8.3`}
+                        fill="none"
+                        stroke="#0A3D37"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </>
+                  )}
+                </g>
+              )
+            })}
+            <circle cx="520" cy="440" r="62" fill="#E6C258" />
+            <g fill="none" stroke="#0A3D37" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M494 468v-50l26 -13 26 13v50zM513 468v-15h14v15M508 430h.1M532 430h.1M508 443h.1M532 443h.1" />
+            </g>
+          </svg>
+        </div>
 
+        <div style={{ ...wrap, position: 'relative', zIndex: 2 }}>
           <motion.div
             className="zhi"
             initial={{ opacity: 0, y: 14 }}
@@ -133,9 +135,11 @@ export default function HireChannelPartnerHeroDesktop() {
             </div>
           </motion.div>
         </div>
+      </div>
 
+      <div style={{ ...wrap, position: 'relative', zIndex: 3, padding: '0 clamp(20px, 3.4cqw, 48px)' }}>
         <div className="zhf" style={{ position: 'relative' }}>
-          <div style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, boxShadow: hairlineShadow }}>
+          <div style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, border: '1px solid rgba(10,61,55,0.1)', boxShadow: hairlineShadow }}>
             <BorderBeam duration={11} borderRadius={8} />
             <ul className="zau" style={{ margin: 0, display: 'grid' }}>
               {heroContent.jumpCards.map((card) => (

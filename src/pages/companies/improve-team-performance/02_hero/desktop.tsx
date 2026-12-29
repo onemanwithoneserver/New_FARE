@@ -28,21 +28,22 @@ function FunnelAvatar() {
 
 export default function ImproveTeamHeroDesktop() {
   return (
-    <section style={{ padding: '20px clamp(20px, 3.4cqw, 48px) 0' }}>
-      <div style={wrap}>
-        <div
-          className="zh tzh"
-          style={{
-            background: heroGradient,
-            position: 'relative',
-            overflow: 'hidden',
-            color: '#FFFFFF',
-            borderRadius: 8,
-                      }}
-        >
-          <DotPattern opacity={0.48} />
-          <HeroScene3D opacity={0.42} />
-          <div className="thr" style={{ position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
+    <section style={{ padding: 0 }}>
+      <div
+        className="zh tzh"
+        style={{
+          width: '100%',
+          boxSizing: 'border-box',
+          background: heroGradient,
+          position: 'relative',
+          overflow: 'hidden',
+          color: '#FFFFFF',
+          borderRadius: 0,
+        }}
+      >
+        <DotPattern opacity={0.48} />
+        <HeroScene3D opacity={0.42} />
+        <div className="thr" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
               <p style={{ margin: '0 0 18px' }}>
                 <AnimatedShinyPill>{heroContent.eyebrow}</AnimatedShinyPill>
@@ -108,10 +109,11 @@ export default function ImproveTeamHeroDesktop() {
               ))}
             </motion.ol>
           </div>
-        </div>
+      </div>
 
+      <div style={{ ...wrap, position: 'relative', zIndex: 3, padding: '0 clamp(20px, 3.4cqw, 48px)' }}>
         <div className="zhf" style={{ position: 'relative' }}>
-          <div className="tsc" style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, boxShadow: hairlineShadow }}>
+          <div className="tsc" style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, border: '1px solid rgba(10,61,55,0.1)', boxShadow: hairlineShadow }}>
             <BorderBeam duration={12} borderRadius={8} />
             <p style={{ margin: '0 0 18px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{heroContent.scanLabel}</p>
             <ol className="z3b" style={{ margin: 0, padding: 0, display: 'grid' }}>

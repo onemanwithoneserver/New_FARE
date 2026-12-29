@@ -19,51 +19,82 @@ export function useGsapPagePolish(containerRef: RefObject<HTMLDivElement | null>
     const observers: IntersectionObserver[] = []
 
     const ctx = gsap.context(() => {
-      const heroFloats = el.querySelectorAll('.hcf, .sub-zhf')
-      if (heroFloats.length > 0) {
-        gsap.fromTo(
-          heroFloats,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.56, delay: 0.08, ease: 'power3.out', clearProps: 'all' },
-        )
-      }
-
-      const animateWhenVisible = (targets: NodeListOf<Element>, staggerStep = 0.055) => {
-        if (targets.length === 0) return
-        if (typeof IntersectionObserver === 'undefined') return
+      const animateWhenVisible = (
+        targets: NodeListOf<Element>,
+        staggerStep = 0.05,
+        kind: 'card' | 'step' | 'hero' = 'card',
+      ) => {
+        if (targets.length === 0 || typeof IntersectionObserver === 'undefined') return
         targets.forEach((node, idx) => {
           const target = node as HTMLElement
+          let wasIntersecting = false
           const obs = new IntersectionObserver(
             (entries) => {
               const entry = entries[entries.length - 1]
               if (!entry) return
-              if (entry.isIntersecting) {
+              if (entry.isIntersecting && !wasIntersecting) {
+                wasIntersecting = true
                 gsap.killTweensOf(target)
-                gsap.fromTo(
-                  target,
-                  { y: 18, opacity: 0 },
-                  {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.5,
-                    delay: (idx % 4) * staggerStep,
-                    ease: 'power3.out',
-                    clearProps: 'all',
-                  },
-                )
-              } else if (entry.intersectionRatio === 0) {
-                gsap.killTweensOf(target)
-                gsap.set(target, { y: 18, opacity: 0 })
+                if (kind === 'step') {
+                  gsap.fromTo(
+                    target,
+                    { y: 16, scaleY: 0.9, opacity: 0.3, transformOrigin: 'bottom center' },
+                    {
+                      y: 0,
+                      scaleY: 1,
+                      opacity: 1,
+                      duration: 0.5,
+                      delay: (idx % 5) * staggerStep,
+                      ease: 'power3.out',
+                      clearProps: 'transform,opacity,transformOrigin',
+                    },
+                  )
+                } else if (kind === 'hero') {
+                  gsap.fromTo(
+                    target,
+                    { y: 18, opacity: 0.35 },
+                    {
+                      y: 0,
+                      opacity: 1,
+                      duration: 0.56,
+                      delay: 0.06,
+                      ease: 'power3.out',
+                      clearProps: 'transform,opacity',
+                    },
+                  )
+                } else {
+                  gsap.fromTo(
+                    target,
+                    { y: 16, opacity: 0.3, scale: 0.99 },
+                    {
+                      y: 0,
+                      opacity: 1,
+                      scale: 1,
+                      duration: 0.48,
+                      delay: (idx % 4) * staggerStep,
+                      ease: 'power3.out',
+                      clearProps: 'transform,opacity',
+                    },
+                  )
+                }
+              } else if (!entry.isIntersecting) {
+                wasIntersecting = false
               }
             },
-            { root: scroller, threshold: [0, 0.05], rootMargin: '0px 0px -16px 0px' },
+            { root: scroller, threshold: 0.02 },
           )
           obs.observe(target)
           observers.push(obs)
         })
       }
 
-      animateWhenVisible(el.querySelectorAll('.zfl > li, .zst, .st, .lv3, .cst > li, .fare-card'))
+      animateWhenVisible(el.querySelectorAll('.hcf, .sub-zhf, .zhf, .tds'), 0.04, 'hero')
+      animateWhenVisible(el.querySelectorAll('.zst, .st, .lv3, .cst > li'), 0.055, 'step')
+      animateWhenVisible(
+        el.querySelectorAll('.zfl > li, .fare-card, .zpl, .cct, .mod, .a3, .wbc, .fc, .cg3 > li, .twk > li, .pbk > li'),
+        0.045,
+        'card',
+      )
     }, el)
 
     return () => {

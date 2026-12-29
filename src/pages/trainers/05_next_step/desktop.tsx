@@ -1,6 +1,5 @@
-import { motion } from 'motion/react'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, EASE, green, h2, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { darkGold, green, h2, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { nextStepCopy, trainerStages } from './data'
 
 export default function TrainersNextStepDesktop() {
@@ -17,13 +16,9 @@ export default function TrainersNextStepDesktop() {
               <p style={{ margin: '0 0 14px', fontSize: 16, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{nextStepCopy.stageLabel}</p>
               <ol className="stair" style={{ margin: 0, padding: 0, display: 'flex' }}>
                 {trainerStages.map((stage, i) => (
-                  <motion.li
+                  <li
                     key={stage.title}
                     className={`st st${i} tst`}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.4, delay: i * 0.055, ease: EASE }}
                     style={{
                       background: stage.background,
                       color: green,
@@ -34,7 +29,7 @@ export default function TrainersNextStepDesktop() {
                   >
                     <strong style={{ display: 'block', fontSize: 17.5, lineHeight: 1.25, fontWeight: 600, letterSpacing: tight }}>{stage.title}</strong>
                     <span style={{ display: 'block', marginTop: 6, fontSize: 15.5, lineHeight: 1.4, fontWeight: 500 }}>{stage.text}</span>
-                  </motion.li>
+                  </li>
                 ))}
               </ol>
             </div>

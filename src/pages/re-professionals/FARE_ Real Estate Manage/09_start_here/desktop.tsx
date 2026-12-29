@@ -34,7 +34,8 @@ export default function StartHereDesktop() {
                 <img
                   src={careerGrowthArt}
                   alt=""
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
                   style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'cover' }}
                 />
                 <BorderBeam duration={10} borderRadius={8} />

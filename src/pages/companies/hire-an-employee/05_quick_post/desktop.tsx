@@ -71,7 +71,8 @@ export default function HireEmployeeQuickPostDesktop() {
                     <img
                       alt={quickPostHeader.step1.desktopAlt}
                       src={templatesDesktopImg}
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                       style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '1296 / 1440' }}
                     />
                   </div>
@@ -79,7 +80,8 @@ export default function HireEmployeeQuickPostDesktop() {
                     <img
                       alt={quickPostHeader.step1.mobileAlt}
                       src={templatesMobileImg}
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                       style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '816 / 1610', objectFit: 'cover', objectPosition: 'center top' }}
                     />
                   </div>
@@ -101,7 +103,8 @@ export default function HireEmployeeQuickPostDesktop() {
                     <img
                       alt={quickPostHeader.step2.alt}
                       src={jobDesktopImg}
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                       style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '1120 / 1111' }}
                     />
                   </div>
@@ -109,7 +112,8 @@ export default function HireEmployeeQuickPostDesktop() {
                     <img
                       alt={quickPostHeader.step2.alt}
                       src={jobMobileImg}
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                       style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '808 / 1312' }}
                     />
                   </div>

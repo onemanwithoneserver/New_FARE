@@ -95,7 +95,7 @@ export default function FooterDesktop() {
           ))}
           <div className="ftc">
             <h2 style={title}>
-              <a
+              <SmartLink
                 className="flk"
                 href={contact.href}
                 style={{
@@ -108,7 +108,7 @@ export default function FooterDesktop() {
                 }}
               >
                 {contact.title}
-              </a>
+              </SmartLink>
             </h2>
             <address style={{ fontStyle: 'normal', maxWidth: 330, display: 'grid', gap: 2 }}>
               <a className="flk" href={contact.phoneHref} style={contactRow}>

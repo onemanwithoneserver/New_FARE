@@ -10,7 +10,11 @@ export function SmartLink({ href = '#', onClick, ...props }: AnchorHTMLAttribute
 
     if (href.startsWith('#')) {
       e.preventDefault()
-      scrollToHash(href)
+      if (onNavigate) {
+        onNavigate(activePage, href)
+      } else {
+        scrollToHash(href)
+      }
       return
     }
 
@@ -18,7 +22,7 @@ export function SmartLink({ href = '#', onClick, ...props }: AnchorHTMLAttribute
     if (resolved && onNavigate) {
       e.preventDefault()
       if (resolved.page === activePage && resolved.hash) {
-        scrollToHash(resolved.hash)
+        onNavigate(activePage, resolved.hash)
       } else {
         onNavigate(resolved.page, resolved.hash)
       }

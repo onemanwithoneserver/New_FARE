@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
 import { motion } from 'motion/react'
 import type { CSSProperties, ReactNode, SVGProps } from 'react'
 import { SmartLink } from './SmartLink'
@@ -25,7 +25,22 @@ export function Icon({ size = 18, strokeWidth = 1.85, children, ...props }: SVGP
 }
 
 export const ArrowIcon = ({ size = 17 }: { size?: number }) => (
-  <ArrowRight aria-hidden="true" size={size} strokeWidth={2.1} className="fare-arrow" style={{ flex: 'none', display: 'block' }} />
+  <span
+    aria-hidden="true"
+    className="fare-arrow"
+    style={{
+      position: 'relative',
+      width: size,
+      height: size,
+      flex: 'none',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+    }}
+  >
+    <ChevronRight size={size} strokeWidth={2.25} className="fare-caret" style={{ display: 'block' }} />
+    <ArrowRight size={size} strokeWidth={2.15} className="fare-arrow-full" style={{ position: 'absolute', inset: 0, display: 'block' }} />
+  </span>
 )
 
 interface IconBadgeProps {

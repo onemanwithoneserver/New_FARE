@@ -1,8 +1,7 @@
 import gsap from 'gsap'
-import { motion } from 'motion/react'
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { findScrollContainer } from './gsapPolish'
-import { EASE, gold } from './theme'
+import { gold } from './theme'
 
 interface RevealProps {
   children: ReactNode
@@ -12,40 +11,56 @@ interface RevealProps {
   style?: CSSProperties
 }
 
-export function Reveal({ children, delay = 0, y = 20, className, style }: RevealProps) {
+export function Reveal({ children, delay = 0, y = 16, className, style }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') {
-      const id = requestAnimationFrame(() => setVisible(true))
-      return () => cancelAnimationFrame(id)
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') {
+      return
     }
 
     const root = findScrollContainer(el)
+    const offset = Math.min(20, Math.max(8, y))
+    let wasIntersecting = false
+
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => setVisible(entry.isIntersecting))
+        const entry = entries[entries.length - 1]
+        if (!entry) return
+        if (entry.isIntersecting && !wasIntersecting) {
+          wasIntersecting = true
+          gsap.killTweensOf(el)
+          gsap.fromTo(
+            el,
+            { y: offset, opacity: 0.25, scale: 0.992 },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.54,
+              delay,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+          )
+        } else if (!entry.isIntersecting) {
+          wasIntersecting = false
+        }
       },
-      { root, threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
+      { root, threshold: 0.02 },
     )
     observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      observer.disconnect()
+      gsap.killTweensOf(el)
+    }
+  }, [delay, y])
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y }}
-      animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration: visible ? 0.52 : 0.2, delay: visible ? delay : 0, ease: EASE }}
-      className={className}
-      style={style}
-    >
+    <div ref={ref} className={className} style={style}>
       {children}
-    </motion.div>
+    </div>
   )
 }
 

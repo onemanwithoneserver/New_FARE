@@ -1,7 +1,7 @@
-import { ArrowRight } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { SmartLink } from '../../../../shared/SmartLink'
 import { darkGold, gold, green, grey, tight, wrap } from '../../../../shared/theme'
+import { ArrowIcon } from '../../../../shared/ui'
 import { teamCtaContent } from './data'
 
 export default function ImproveTeamCtaDesktop() {
@@ -59,7 +59,7 @@ export default function ImproveTeamCtaDesktop() {
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                     <span>{teamCtaContent.primaryCta.label}</span>
-                    <ArrowRight aria-hidden="true" size={18} weight="bold" />
+                    <ArrowIcon size={18} />
                   </span>
                 </a>
                 <a
@@ -120,7 +120,7 @@ export default function ImproveTeamCtaDesktop() {
             }}
           >
             <span>{teamCtaContent.nextLinkLabel}</span>
-            <ArrowRight aria-hidden="true" size={19} weight="bold" style={{ flex: 'none' }} />
+            <ArrowIcon size={19} />
           </SmartLink>
         </div>
       </nav>

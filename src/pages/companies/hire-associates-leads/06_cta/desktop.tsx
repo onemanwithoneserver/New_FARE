@@ -1,7 +1,8 @@
-import { ArrowRight, ShieldCheck } from '@phosphor-icons/react'
+import { ShieldCheck } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { SmartLink } from '../../../../shared/SmartLink'
 import { darkGold, green, grey, tight, wrap } from '../../../../shared/theme'
+import { ArrowIcon } from '../../../../shared/ui'
 import { associatesCtaContent } from './data'
 
 export default function HireAssociatesCtaDesktop() {
@@ -67,7 +68,7 @@ export default function HireAssociatesCtaDesktop() {
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                     <span>{associatesCtaContent.primaryCta.label}</span>
-                    <ArrowRight aria-hidden="true" size={18} weight="bold" />
+                    <ArrowIcon size={18} />
                   </span>
                 </a>
                 <a
@@ -128,7 +129,7 @@ export default function HireAssociatesCtaDesktop() {
             }}
           >
             <span>{associatesCtaContent.nextLinkLabel}</span>
-            <ArrowRight aria-hidden="true" size={19} weight="bold" style={{ flex: 'none' }} />
+            <ArrowIcon size={19} />
           </SmartLink>
         </div>
       </nav>

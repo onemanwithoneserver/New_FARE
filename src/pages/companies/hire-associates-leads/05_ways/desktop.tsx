@@ -87,7 +87,8 @@ export default function HireAssociatesWaysDesktop() {
                         alt={fig.alt}
                         width={fig.width}
                         height={fig.height}
-                        loading="lazy"
+                        loading="eager"
+                        decoding="async"
                         src={imageMap[fig.id]}
                         style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 8 }}
                       />

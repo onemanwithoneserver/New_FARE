@@ -1,7 +1,7 @@
-import { ArrowRight } from '@phosphor-icons/react'
 import { DotPattern, NumberTicker } from '../../../../shared/AnimatedUI'
 import { Reveal } from '../../../../shared/motion'
 import { gold, green, heroGradient, tight } from '../../../../shared/theme'
+import { ArrowIcon } from '../../../../shared/ui'
 import { interviewTimeContent, type TimeSegment } from './data'
 
 function InterviewBar({ title, summary, segments }: { title: string; summary: string; segments: TimeSegment[] }) {
@@ -148,7 +148,7 @@ export default function HireEmployeeInterviewTimeDesktop() {
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                   <span>{interviewTimeContent.ctaLabel}</span>
-                  <ArrowRight aria-hidden="true" size={19} weight="bold" className="fare-arrow" />
+                  <ArrowIcon size={19} />
                 </span>
               </a>
             </div>

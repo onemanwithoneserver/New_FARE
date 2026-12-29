@@ -20,7 +20,8 @@ export const EASE = [0.22, 1, 0.36, 1] as const
 
 export const line = (alpha: number) => `1px solid rgba(10,61,55,${alpha})`
 export const ring = (alpha: number) => `inset 0 0 0 1px rgba(10,61,55,${alpha})`
-export const hairlineShadow = '0 12px 28px -20px rgba(6,38,34,0.16)'
+export const hairlineShadow = '0 4px 12px -4px rgba(6,38,34,0.06), 0 22px 42px -20px rgba(6,38,34,0.18)'
+export const cardShadow = '0 2px 6px -2px rgba(6,38,34,0.05), 0 12px 26px -18px rgba(6,38,34,0.13)'
 
 export const sectionStyle: CSSProperties = { padding: 'clamp(56px, 5.2cqw, 84px) clamp(20px, 3.4cqw, 48px) 0' }
 export const wrap: CSSProperties = { maxWidth: 1296, margin: '0 auto', boxSizing: 'border-box' }

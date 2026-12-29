@@ -1,8 +1,8 @@
-import { ArrowRight } from '@phosphor-icons/react'
 import { Fragment } from 'react'
 import { BorderBeam, DotPattern } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
 import { gold, green, grey, heroGradient, sandMist, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { ArrowIcon } from '../../../shared/ui'
 import { getWeekStatusMessage, weekBands, weekContent, weekDays, weekRows, type BandKey, type WeekProps } from './data'
 
 const bandColors: Record<BandKey, string> = {
@@ -230,7 +230,7 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                   <span>{weekContent.ctaLabel}</span>
-                  <ArrowRight aria-hidden="true" size={19} weight="bold" className="fare-arrow" />
+                  <ArrowIcon size={19} />
                 </span>
               </a>
             </div>

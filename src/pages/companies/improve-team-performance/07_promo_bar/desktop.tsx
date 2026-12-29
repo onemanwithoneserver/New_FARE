@@ -1,5 +1,6 @@
-import { ArrowRight, ChatCircleDots, X } from '@phosphor-icons/react'
+import { ChatCircleDots, X } from '@phosphor-icons/react'
 import { gold, green } from '../../../../shared/theme'
+import { ArrowIcon } from '../../../../shared/ui'
 import { teamPromoBar, type TeamPromoBarProps } from './data'
 
 export default function ImproveTeamPromoBarDesktop({ barRef, visible, onClose }: TeamPromoBarProps) {
@@ -67,7 +68,7 @@ export default function ImproveTeamPromoBarDesktop({ barRef, visible, onClose }:
             }}
           >
             <span>{teamPromoBar.action}</span>
-            <ArrowRight aria-hidden="true" size={17} weight="bold" />
+            <ArrowIcon size={17} />
           </span>
         </a>
         <button

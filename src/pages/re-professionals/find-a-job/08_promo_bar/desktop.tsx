@@ -1,5 +1,6 @@
-import { ArrowRight, UserCircle, X } from '@phosphor-icons/react'
+import { UserCircle, X } from '@phosphor-icons/react'
 import { gold, green } from '../../../../shared/theme'
+import { ArrowIcon } from '../../../../shared/ui'
 import { promoBar, type PromoBarProps } from './data'
 
 export default function FindAJobPromoBarDesktop({ barRef, visible, onClose }: PromoBarProps) {
@@ -62,7 +63,7 @@ export default function FindAJobPromoBarDesktop({ barRef, visible, onClose }: Pr
             }}
           >
             <span>{promoBar.action}</span>
-            <ArrowRight aria-hidden="true" size={16} weight="bold" />
+            <ArrowIcon size={16} />
           </span>
         </a>
         <button

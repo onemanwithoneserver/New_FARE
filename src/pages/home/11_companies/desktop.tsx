@@ -1,6 +1,7 @@
 import { Check } from '@phosphor-icons/react'
 import { SpotlightCard } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
+import { SmartLink } from '../../../shared/SmartLink'
 import { body, darkGold, green, h2, h3, lead, sectionStyle, textLink, tight, wrap } from '../../../shared/theme'
 import { ArrowIcon, Button } from '../../../shared/ui'
 import { closing, eyebrow, intro, offers, title } from './data'
@@ -49,7 +50,7 @@ export default function CompaniesDesktop() {
                 <ul style={{ margin: '20px 0 0', padding: 0 }}>
                   {offer.links.map((link) => (
                     <li key={link.label} style={{ listStyle: 'none', borderTop: '1px solid rgba(10,61,55,0.22)', padding: '13px 0' }}>
-                      <a href={link.href} className="co-link" style={{ display: 'block', color: green, textDecoration: 'none' }}>
+                      <SmartLink href={link.href} className="co-link" style={{ display: 'block', color: green, textDecoration: 'none' }}>
                         <span
                           className="co-link-title"
                           style={{
@@ -69,7 +70,7 @@ export default function CompaniesDesktop() {
                           <ArrowIcon size={16} />
                         </span>
                         <span style={{ display: 'block', marginTop: 5, fontSize: 17.5, lineHeight: 1.45, color: offer.textColor }}>{link.text}</span>
-                      </a>
+                      </SmartLink>
                     </li>
                   ))}
                   {offer.points.map((point) => (
@@ -104,10 +105,10 @@ export default function CompaniesDesktop() {
               <Button href={closing.call.href} external>
                 {closing.call.label}
               </Button>
-              <a href={closing.path.href} className="fare-link" style={textLink(green)}>
+              <SmartLink href={closing.path.href} className="fare-link" style={textLink(green)}>
                 <span>{closing.path.label}</span>
                 <ArrowIcon size={16} />
-              </a>
+              </SmartLink>
             </div>
           </div>
         </Reveal>

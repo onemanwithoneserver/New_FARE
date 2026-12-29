@@ -23,20 +23,76 @@ export const NavigationContext = createContext<NavigationContextValue>({
   activePage: 'home',
 })
 
+export const pagePaths: Record<PageViewId, string> = {
+  home: '/',
+  'fare-real-estate-manage': '/fare-real-estate-manage',
+  'find-a-job': '/find-a-job',
+  'find-freelance-work': '/find-freelance-work',
+  learn: '/learn',
+  practice: '/practice',
+  trainers: '/trainers',
+  'contact-us': '/contact-us',
+  'hire-an-employee': '/hire-an-employee',
+  'hire-a-channel-partner': '/hire-a-channel-partner',
+  'hire-associates-leads': '/hire-associates-leads',
+  'improve-team-performance': '/improve-team-performance',
+}
+
+const pathToPageMap: Record<string, PageViewId> = {
+  '/': 'home',
+  '/fare-real-estate-manage': 'fare-real-estate-manage',
+  '/find-a-job': 'find-a-job',
+  '/find-freelance-work': 'find-freelance-work',
+  '/learn': 'learn',
+  '/practice': 'practice',
+  '/trainers': 'trainers',
+  '/hire-a-trainer': 'trainers',
+  '/contact': 'contact-us',
+  '/contact-us': 'contact-us',
+  '/hire-an-employee': 'hire-an-employee',
+  '/hire-a-channel-partner': 'hire-a-channel-partner',
+  '/hire-associates-leads': 'hire-associates-leads',
+  '/improve-team-performance': 'improve-team-performance',
+  '/re-companies': 'hire-an-employee',
+}
+
+export function pageForPath(pathname: string): PageViewId {
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname || '/'
+  return pathToPageMap[normalized] ?? 'home'
+}
+
 const internalRouteMap: Record<string, PageViewId> = {
-  '/': 'fare-real-estate-manage',
-  'https://fare.training': 'fare-real-estate-manage',
-  'https://fare.training/': 'fare-real-estate-manage',
+  '/': 'home',
+  '/fare-real-estate-manage': 'fare-real-estate-manage',
+  '/find-a-job': 'find-a-job',
+  '/find-freelance-work': 'find-freelance-work',
+  '/learn': 'learn',
+  '/practice': 'practice',
+  '/trainers': 'trainers',
+  '/contact': 'contact-us',
+  '/contact-us': 'contact-us',
+  '/hire-an-employee': 'hire-an-employee',
+  '/hire-a-channel-partner': 'hire-a-channel-partner',
+  '/hire-a-trainer': 'trainers',
+  '/hire-associates-leads': 'hire-associates-leads',
+  '/improve-team-performance': 'improve-team-performance',
+  '/re-companies': 'hire-an-employee',
+  'https://fare.training': 'home',
+  'https://fare.training/': 'home',
+  'https://fare.training/fare-real-estate-manage': 'fare-real-estate-manage',
   'https://fare.training/find-a-job': 'find-a-job',
   'https://fare.training/find-freelance-work': 'find-freelance-work',
   'https://fare.training/learn': 'learn',
   'https://fare.training/practice': 'practice',
   'https://fare.training/trainers': 'trainers',
+  'https://fare.training/hire-a-trainer': 'trainers',
+  'https://fare.training/contact': 'contact-us',
   'https://fare.training/contact-us': 'contact-us',
   'https://fare.training/hire-an-employee': 'hire-an-employee',
   'https://fare.training/hire-a-channel-partner': 'hire-a-channel-partner',
   'https://fare.training/hire-associates-leads': 'hire-associates-leads',
   'https://fare.training/improve-team-performance': 'improve-team-performance',
+  'https://fare.training/re-companies': 'hire-an-employee',
 }
 
 export function resolveInternalPage(href: string): { page: PageViewId; hash?: string } | null {
@@ -54,6 +110,14 @@ export function usePageNavigation() {
 export function scrollToHash(hash: string) {
   const id = hash.startsWith('#') ? hash.slice(1) : hash
   if (!id) return
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+  const scrollTarget = () => {
+    const el = document.getElementById(id)
+    if (!el) return false
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+    return true
+  }
+  if (!scrollTarget()) {
+    window.setTimeout(scrollTarget, 90)
+  }
 }

@@ -1,8 +1,8 @@
 import { Buildings, GraduationCap, Medal } from '@phosphor-icons/react'
-import { motion } from 'motion/react'
 import { SpotlightCard } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
-import { body, darkGold, EASE, green, h2, h3Small, lead, sectionStyle, textLink, wrap } from '../../../shared/theme'
+import { SmartLink } from '../../../shared/SmartLink'
+import { body, darkGold, green, h2, h3Small, lead, sectionStyle, textLink, wrap } from '../../../shared/theme'
 import { ArrowIcon, IconBadge } from '../../../shared/ui'
 import { help, intro, paths, title } from './data'
 
@@ -20,12 +20,8 @@ export default function JourneyDesktop() {
           {paths.map((path, idx) => {
             const PathIcon = pathIcons[idx] ?? GraduationCap
             return (
-              <motion.li
+              <li
                 key={path.title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
                 style={{ listStyle: 'none', display: 'flex' }}
               >
                 <SpotlightCard
@@ -55,7 +51,7 @@ export default function JourneyDesktop() {
                     <h3 style={{ ...h3Small, fontSize: 'clamp(22px, 1.85cqw, 26px)' }}>{path.title}</h3>
                     <p style={{ ...body, margin: '10px 0 0', color: path.textColor }}>{path.text}</p>
                   </div>
-                  <a
+                  <SmartLink
                     href={path.action.href}
                     className="jcta fare-shimmer-btn"
                     style={{
@@ -78,9 +74,9 @@ export default function JourneyDesktop() {
                   >
                     <span>{path.action.label}</span>
                     <ArrowIcon size={16} />
-                  </a>
+                  </SmartLink>
                 </SpotlightCard>
-              </motion.li>
+              </li>
             )
           })}
         </ul>

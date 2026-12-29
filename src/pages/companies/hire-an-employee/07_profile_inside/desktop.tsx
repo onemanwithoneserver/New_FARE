@@ -71,7 +71,9 @@ export default function HireEmployeeProfileInsideDesktop() {
               borderRadius: 8,
               overflow: 'hidden',
               background: '#FBF9F4',
-                          }}
+              border: '1px solid rgba(10,61,55,0.1)',
+              boxShadow: '0 4px 12px -4px rgba(6,38,34,0.06), 0 20px 40px -18px rgba(6,38,34,0.16)',
+            }}
           >
             <div style={{ background: '#FFFFFF', padding: '9px 14px', display: 'flex', gap: 12, alignItems: 'center' }}>
               <span aria-hidden="true" style={{ display: 'flex', gap: 6 }}>
@@ -100,14 +102,16 @@ export default function HireEmployeeProfileInsideDesktop() {
               className="dwide"
               alt={profileInsideContent.imageAlt}
               src={profileDesktopImg}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               style={{ width: '100%', height: 'auto', aspectRatio: '1480 / 1226' }}
             />
             <img
               className="dslim"
               alt={profileInsideContent.imageAlt}
               src={profileMobileImg}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               style={{ width: '100%', height: 'auto', aspectRatio: '780 / 1546' }}
             />
           </figure>

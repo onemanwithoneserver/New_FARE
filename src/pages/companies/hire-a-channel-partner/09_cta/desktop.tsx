@@ -1,6 +1,6 @@
-import { ArrowRight } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { green, grey, tight, wrap } from '../../../../shared/theme'
+import { ArrowIcon } from '../../../../shared/ui'
 import { ctaContent } from './data'
 
 export default function HireChannelPartnerCtaDesktop() {
@@ -62,7 +62,7 @@ export default function HireChannelPartnerCtaDesktop() {
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
               <span>{ctaContent.buttonLabel}</span>
-              <ArrowRight aria-hidden="true" size={18} weight="bold" />
+              <ArrowIcon size={18} />
             </span>
           </a>
         </div>

@@ -1,10 +1,12 @@
 import { MapPin } from '@phosphor-icons/react'
-import { LottieOrbitCompass } from '../../../shared/AnimatedIllustrations'
 import { BorderBeam, SpotlightCard } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, h2, lead, sageMist, sectionStyle, wrap } from '../../../shared/theme'
+import { darkGold, green, h2, lead, sageMist, sectionStyle, wrap } from '../../../shared/theme'
 import { Button, IconBadge } from '../../../shared/ui'
 import { visit } from './data'
+
+const mapEmbedSrc =
+  'https://maps.google.com/maps?q=Mercado%20Building%2C%20Vijetha%20Supermarket%2C%20Gundlapochampally%2C%20Hyderabad%20500100&t=&z=15&ie=UTF8&iwloc=&output=embed'
 
 export default function ContactVisitDesktop() {
   return (
@@ -19,11 +21,11 @@ export default function ContactVisitDesktop() {
               borderRadius: 8,
               overflow: 'hidden',
               display: 'grid',
-              alignItems: 'center',
-                          }}
+              alignItems: 'stretch',
+            }}
           >
             <BorderBeam duration={12} borderRadius={8} />
-            <div className="cot">
+            <div className="cot" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <IconBadge size={44} radius={8} background="#FFFFFF" color={darkGold} style={{ marginBottom: 16 }}>
                 <MapPin size={22} weight="duotone" />
               </IconBadge>
@@ -35,36 +37,55 @@ export default function ContactVisitDesktop() {
                 </Button>
               </div>
             </div>
-            <div className="cmp" style={{ minWidth: 0, position: 'relative' }}>
-              <LottieOrbitCompass size={54} style={{ position: 'absolute', top: 14, right: 16, zIndex: 2 }} />
-              <svg aria-hidden="true" viewBox="0 0 560 400" style={{ display: 'block', width: '100%', height: 'auto', fontFamily: 'Figtree, sans-serif' }}>
-                <g stroke="#5BB7AD" strokeOpacity=".24">
-                  <path d="M90 0V400" />
-                  <path d="M210 0V400" />
-                  <path d="M350 0V400" />
-                  <path d="M470 0V400" />
-                  <path d="M0 90H560" />
-                  <path d="M0 180H560" />
-                  <path d="M0 280H560" />
-                  <path d="M0 350H560" />
-                </g>
-                <g fill="none" stroke="#0A3D37" strokeOpacity=".16" strokeLinecap="round">
-                  <path d="M-10 330C90 280 150 300 240 262S340 130 570 90" strokeWidth="17" />
-                  <path d="M110 -10C200 90 232 200 226 410" strokeWidth="11" />
-                </g>
-                <g fill="none" stroke="#966E1B" strokeDasharray="5 8">
-                  <circle cx="318" cy="200" r="66" strokeOpacity=".9" fill="#E6C258" fillOpacity=".14" />
-                  <circle cx="318" cy="200" r="118" strokeOpacity=".6" />
-                  <circle cx="318" cy="200" r="172" strokeOpacity=".34" />
-                </g>
-                <path d="M318 236c-24-30-34-46-34-62a34 34 0 0 1 68 0c0 16-10 32-34 62z" fill="#966E1B" />
-                <circle cx="318" cy="174" r="12" fill="#FFFFFF" />
-                <g fill="#0A3D37">
-                  <circle cx="404" cy="124" r="9" />
-                  <circle cx="214" cy="262" r="9" />
-                  <circle cx="456" cy="304" r="9" />
-                </g>
-              </svg>
+            <div
+              className="cmp"
+              style={{
+                minWidth: 0,
+                minHeight: 360,
+                position: 'relative',
+                background: '#DFECE7',
+                borderLeft: '1px solid rgba(10,61,55,0.1)',
+              }}
+            >
+              <iframe
+                title="FARE Hyderabad office map"
+                src={mapEmbedSrc}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  height: '100%',
+                  minHeight: 360,
+                  border: 0,
+                }}
+              />
+              <a
+                href={visit.ctaHref}
+                target="_blank"
+                rel="noopener"
+                style={{
+                  position: 'absolute',
+                  right: 12,
+                  bottom: 12,
+                  zIndex: 2,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '6px 12px',
+                  borderRadius: 999,
+                  background: 'rgba(255,255,255,0.95)',
+                  border: '1px solid rgba(10,61,55,0.14)',
+                  color: green,
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  boxShadow: '0 6px 16px -8px rgba(6,38,34,0.28)',
+                }}
+              >
+                <MapPin size={15} weight="duotone" style={{ color: darkGold }} />
+                <span>Gundlapochampally, Hyderabad</span>
+              </a>
             </div>
           </SpotlightCard>
         </Reveal>

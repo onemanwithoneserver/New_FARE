@@ -1,5 +1,6 @@
-import { ArrowRight, Trophy, X } from '@phosphor-icons/react'
+import { Trophy, X } from '@phosphor-icons/react'
 import { gold, green } from '../../../shared/theme'
+import { ArrowIcon } from '../../../shared/ui'
 import { quizBar, type QuizBarProps } from './data'
 
 export default function QuizBarDesktop({ barRef, visible, onClose }: QuizBarProps) {
@@ -62,7 +63,7 @@ export default function QuizBarDesktop({ barRef, visible, onClose }: QuizBarProp
             }}
           >
             <span>{quizBar.action}</span>
-            <ArrowRight aria-hidden="true" size={16} weight="bold" />
+            <ArrowIcon size={16} />
           </span>
         </a>
         <button

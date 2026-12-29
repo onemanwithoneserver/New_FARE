@@ -12,21 +12,22 @@ const stripIcons = [Sparkle, Buildings, Target]
 
 export default function FindAJobHeroDesktop() {
   return (
-    <section style={{ padding: '18px clamp(20px, 3.4cqw, 48px) 0' }}>
-      <div style={wrap}>
-        <div
-          className="zh tzh"
-          style={{
-            background: heroGradient,
-            position: 'relative',
-            overflow: 'hidden',
-            color: '#FFFFFF',
-            borderRadius: 8,
-                      }}
-        >
-          <DotPattern opacity={0.5} />
-          <HeroScene3D opacity={0.4} />
-          <div className="thr" style={{ position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
+    <section style={{ padding: 0 }}>
+      <div
+        className="zh tzh"
+        style={{
+          width: '100%',
+          boxSizing: 'border-box',
+          background: heroGradient,
+          position: 'relative',
+          overflow: 'hidden',
+          color: '#FFFFFF',
+          borderRadius: 0,
+        }}
+      >
+        <DotPattern opacity={0.5} />
+        <HeroScene3D opacity={0.4} />
+        <div className="thr" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
               <p style={{ margin: '0 0 18px' }}>
                 <AnimatedShinyPill>{hero.eyebrow}</AnimatedShinyPill>
@@ -154,8 +155,9 @@ export default function FindAJobHeroDesktop() {
               </div>
             </motion.div>
           </div>
-        </div>
+      </div>
 
+      <div style={{ ...wrap, position: 'relative', zIndex: 3, padding: '0 clamp(20px, 3.4cqw, 48px)' }}>
         <motion.div
           className="sub-zhf"
           initial={{ opacity: 0, y: 16 }}

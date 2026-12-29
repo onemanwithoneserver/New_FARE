@@ -116,6 +116,44 @@ html .fare-site a:focus-visible {
   outline-offset: 3px;
 }
 
+html .fare-site .fare-caret,
+html .fare-site .fare-arrow-full {
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html .fare-site .fare-caret {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+html .fare-site .fare-arrow-full {
+  opacity: 0;
+  transform: translateX(-5px) scale(0.9);
+}
+html .fare-site a:hover .fare-caret,
+html .fare-site button:hover .fare-caret,
+html .fare-site .btn:hover .fare-caret,
+html .fare-site .fare-link:hover .fare-caret,
+html .fare-site .co-link:hover .fare-caret,
+html .fare-site .zal:hover .fare-caret,
+html .fare-site .cpl:hover .fare-caret,
+html .fare-site .fcl:hover .fare-caret,
+html .fare-site .jcta:hover .fare-caret,
+html .fare-site .qgo:hover .fare-caret {
+  opacity: 0;
+  transform: translateX(4px) scale(0.85);
+}
+html .fare-site a:hover .fare-arrow-full,
+html .fare-site button:hover .fare-arrow-full,
+html .fare-site .btn:hover .fare-arrow-full,
+html .fare-site .fare-link:hover .fare-arrow-full,
+html .fare-site .co-link:hover .fare-arrow-full,
+html .fare-site .zal:hover .fare-arrow-full,
+html .fare-site .cpl:hover .fare-arrow-full,
+html .fare-site .fcl:hover .fare-arrow-full,
+html .fare-site .jcta:hover .fare-arrow-full,
+html .fare-site .qgo:hover .fare-arrow-full {
+  opacity: 1;
+  transform: translateX(2px) scale(1);
+}
 html .fare-site .btn {
   transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
 }
@@ -131,17 +169,17 @@ html .fare-site .btn:active {
 }
 html .fare-site .btn:hover .fare-arrow,
 html .fare-site .fare-link:hover .fare-arrow {
-  transform: translateX(3px);
+  transform: translateX(2px);
 }
 html .fare-site .btn-gold:hover {
   background: #EED070 !important;
   color: #0A3D37 !important;
-  box-shadow: 0 10px 22px -14px rgba(150, 110, 27, 0.45);
+  box-shadow: 0 6px 14px -6px rgba(150, 110, 27, 0.25), 0 16px 32px -14px rgba(150, 110, 27, 0.35);
 }
 html .fare-site .btn-dark:hover {
   background: #12544C !important;
   color: #FFFFFF !important;
-  box-shadow: 0 10px 22px -14px rgba(6, 38, 34, 0.35);
+  box-shadow: 0 6px 14px -6px rgba(6, 38, 34, 0.2), 0 16px 32px -14px rgba(6, 38, 34, 0.3);
 }
 html .fare-site .btn-ghost:hover {
   background: rgba(255, 255, 255, 0.15) !important;
@@ -436,12 +474,13 @@ html .fare-site .hsp a:hover svg {
   transform: scale(1.12);
 }
 html .fare-site .fare-card {
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  box-shadow: 0 2px 6px -2px rgba(6, 38, 34, 0.045), 0 12px 26px -18px rgba(6, 38, 34, 0.12);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.24s ease;
 }
 html .fare-site .fare-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: rgba(10, 61, 55, 0.24) !important;
-  box-shadow: 0 14px 28px -20px rgba(6, 38, 34, 0.16);
+  box-shadow: 0 8px 16px -6px rgba(6, 38, 34, 0.07), 0 24px 44px -20px rgba(6, 38, 34, 0.22);
 }
 
 html .fare-site .zh { padding: clamp(42px, 5.2cqw, 78px) clamp(22px, 4.4cqw, 64px) 184px; }
@@ -473,12 +512,13 @@ html .fare-site .zg:hover { background: rgba(10, 61, 55, 0.03); }
 html .fare-site .zp3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 html .fare-site .z2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
 html .fare-site .zpl {
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  box-shadow: 0 2px 6px -2px rgba(6, 38, 34, 0.045), 0 12px 26px -18px rgba(6, 38, 34, 0.12);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.24s ease;
 }
 html .fare-site .zpl:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: rgba(10, 61, 55, 0.24) !important;
-  box-shadow: 0 14px 28px -20px rgba(6, 38, 34, 0.14);
+  box-shadow: 0 8px 16px -6px rgba(6, 38, 34, 0.07), 0 24px 44px -20px rgba(6, 38, 34, 0.2);
 }
 
 html .fare-site .slide::-webkit-scrollbar { display: none; }
@@ -495,11 +535,12 @@ html .fare-site .xsl { flex: 0 0 min(272px, 74cqw); scroll-snap-align: center; }
 html .fare-site .fin { transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1); }
 html .fare-site .fcard .fin > span {
   border: 1px solid rgba(10, 61, 55, 0.09);
-  transition: border-color 0.22s ease, box-shadow 0.24s ease;
+  box-shadow: 0 2px 6px -2px rgba(6, 38, 34, 0.04), 0 10px 24px -18px rgba(6, 38, 34, 0.12);
+  transition: border-color 0.22s ease, box-shadow 0.26s ease;
 }
 html .fare-site .fcard:hover .fin > span:first-child {
   border-color: rgba(10, 61, 55, 0.26);
-  box-shadow: 0 14px 30px -18px rgba(6, 38, 34, 0.18);
+  box-shadow: 0 8px 16px -6px rgba(6, 38, 34, 0.08), 0 22px 42px -18px rgba(6, 38, 34, 0.22);
 }
 html .fare-site .fcard:hover .flip-cue svg {
   transform: rotate(90deg);

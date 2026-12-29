@@ -50,7 +50,7 @@ export default function SegmentsDesktop() {
                     background: '#E8E2D2',
                   }}
                 >
-                  <img src={residentialPhoto} alt="" loading="lazy" />
+                  <img src={residentialPhoto} alt="" loading="eager" decoding="async" />
                 </div>
               </div>
               <div className="z3l" style={{ display: 'grid' }}>

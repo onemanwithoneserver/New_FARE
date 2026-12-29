@@ -1,5 +1,6 @@
-import { motion, useInView } from 'motion/react'
+import { motion } from 'motion/react'
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { findScrollContainer } from './gsapPolish'
 import { EASE, gold } from './theme'
 
 export function BorderBeam({
@@ -151,7 +152,7 @@ export function NumberTicker({
   value,
   suffix = '',
   prefix = '',
-  duration = 900,
+  duration = 820,
 }: {
   value: number
   suffix?: string
@@ -159,24 +160,49 @@ export function NumberTicker({
   duration?: number
 }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.4 })
   const [display, setDisplay] = useState(value)
 
   useEffect(() => {
-    if (!inView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') {
       return
     }
+
+    const root = findScrollContainer(el)
     let raf = 0
-    const start = performance.now()
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration)
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setDisplay(Math.round(eased * value))
-      if (progress < 1) raf = requestAnimationFrame(tick)
+    let wasIntersecting = false
+
+    const runCount = () => {
+      cancelAnimationFrame(raf)
+      const start = performance.now()
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - start) / duration)
+        const eased = 1 - Math.pow(1 - progress, 3)
+        setDisplay(Math.round(eased * value))
+        if (progress < 1) raf = requestAnimationFrame(tick)
+      }
+      raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [inView, value, duration])
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1]
+        if (!entry) return
+        if (entry.isIntersecting && !wasIntersecting) {
+          wasIntersecting = true
+          runCount()
+        } else if (!entry.isIntersecting) {
+          wasIntersecting = false
+        }
+      },
+      { root, threshold: 0.2 },
+    )
+    observer.observe(el)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(raf)
+    }
+  }, [value, duration])
 
   return (
     <span ref={ref}>

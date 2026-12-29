@@ -31,22 +31,24 @@ export default function ContactHeroDesktop({ name, onName, intent, onIntent, mes
   const waHref = `https://wa.me/${formCopy.whatsappPhone}?text=${encodeURIComponent(lines.join('\n'))}`
 
   return (
-    <section style={{ padding: '18px clamp(20px, 3.4cqw, 48px) 0' }}>
-      <div style={wrap}>
-        <div
-          className="zh czh"
-          style={{
-            background: heroGradient,
-            position: 'relative',
-            overflow: 'visible',
-            color: '#FFFFFF',
-            borderRadius: 8,
-          }}
-        >
-          <div aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: 8, overflow: 'hidden', pointerEvents: 'none' }}>
-            <DotPattern opacity={0.42} />
-            <HeroScene3D opacity={0.38} />
-          </div>
+    <section style={{ padding: 0 }}>
+      <div
+        className="zh czh"
+        style={{
+          width: '100%',
+          boxSizing: 'border-box',
+          background: heroGradient,
+          position: 'relative',
+          overflow: 'visible',
+          color: '#FFFFFF',
+          borderRadius: 0,
+        }}
+      >
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+          <DotPattern opacity={0.42} />
+          <HeroScene3D opacity={0.38} />
+        </div>
+        <div style={wrap}>
           <div className="cth" style={{ position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div
               initial={{ opacity: 0, y: 14 }}
