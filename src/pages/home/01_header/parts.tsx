@@ -9,6 +9,7 @@ import {
   Globe,
   Handshake,
   List,
+  SignIn,
   Target,
   TrendUp,
   UserCheck,
@@ -21,7 +22,7 @@ import { FareLogoMark } from '../../../components/FareLogoMark'
 import { resolveInternalPage, usePageNavigation } from '../../../shared/navigation'
 import { darkGold, EASE, gold, green, sandMist } from '../../../shared/theme'
 import { SmartLink } from '../../../shared/SmartLink'
-import { languages, loginHref, navItems, type HeaderProps } from './data'
+import { contactItem, languages, loginHref, navItems, type HeaderProps } from './data'
 
 const dropdownIcons: Record<string, ReactNode> = {
   'Find a Job': <Briefcase size={16} weight="duotone" />,
@@ -53,7 +54,8 @@ export function HeaderShell({
     <header
       className={headerClass}
       style={{
-        maxWidth: 1296,
+        width: '100%',
+        maxWidth: isScrolled ? (compact ? 500 : 800) : 1296,
         margin: '0 auto',
         boxSizing: 'border-box',
         background: isScrolled ? 'rgba(255,255,255,0.97)' : 'transparent',
@@ -64,8 +66,8 @@ export function HeaderShell({
         boxShadow: isScrolled
           ? '0 8px 22px -12px rgba(6,38,34,0.2)'
           : 'none',
-        padding: isScrolled ? (compact ? '4px 10px' : '5px 10px 5px 14px') : compact ? '3px 4px' : '4px 4px',
-        transition: 'background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease',
+        padding: isScrolled ? (compact ? '4px 10px' : '5px 12px 5px 16px') : compact ? '3px 4px' : '4px 4px',
+        transition: 'background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease, max-width 0.28s ease',
       }}
     >
       <div className="hd-inner">
@@ -235,7 +237,7 @@ export function MobileNavDrawer({
                           transition={{ duration: 0.2, ease: EASE }}
                           style={{ overflow: 'hidden' }}
                         >
-                          <div style={{ padding: '4px 0 4px 4px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 4 }}>
+                          <div style={{ padding: '4px 0 4px 4px', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 4 }}>
                             {item.links.map((link) => {
                               const isCurrentLink = isHrefActive(link.href)
                               return (
@@ -292,6 +294,29 @@ export function MobileNavDrawer({
                 </li>
               )
             })}
+            <li style={{ listStyle: 'none' }}>
+              <SmartLink
+                href={contactItem.href}
+                aria-current={isHrefActive(contactItem.href) ? 'page' : undefined}
+                onClick={onClose}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '11px 14px',
+                  borderRadius: 8,
+                  textDecoration: 'none',
+                  fontSize: 15.5,
+                  fontWeight: 600,
+                  lineHeight: 1.35,
+                  color: isHrefActive(contactItem.href) ? '#966E1B' : green,
+                  background: isHrefActive(contactItem.href) ? sandMist : 'transparent',
+                }}
+              >
+                <span>{contactItem.label}</span>
+                {isHrefActive(contactItem.href) && <Check size={15} weight="bold" style={{ color: darkGold }} />}
+              </SmartLink>
+            </li>
           </ul>
         </motion.nav>
       )}
@@ -588,7 +613,32 @@ export function LanguageSwitch({
   )
 }
 
-export function LoginLink() {
+export function ContactLink({ currentPath = '/', isScrolled = false }: { currentPath?: string; isScrolled?: boolean }) {
+  const { activePage } = usePageNavigation()
+  const isCurrent =
+    resolveInternalPage(contactItem.href)?.page === activePage ||
+    (currentPath !== '/' && contactItem.href.endsWith(currentPath))
+
+  return (
+    <SmartLink
+      href={contactItem.href}
+      className={isCurrent ? 'hlink active' : 'hlink'}
+      aria-current={isCurrent ? 'page' : undefined}
+      style={{
+        ...linkStyle,
+        fontSize: isScrolled ? 13.5 : 15.5,
+        lineHeight: '24px',
+        fontWeight: 600,
+        whiteSpace: 'nowrap',
+        padding: isScrolled ? '6px 8px' : '6px 11px',
+      }}
+    >
+      {contactItem.label}
+    </SmartLink>
+  )
+}
+
+export function LoginLink({ isScrolled = false }: { isScrolled?: boolean }) {
   return (
     <a
       href={loginHref}
@@ -597,19 +647,24 @@ export function LoginLink() {
         flex: 'none',
         position: 'relative',
         overflow: 'hidden',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 7,
         color: '#FFFFFF',
         background: `linear-gradient(135deg, ${green} 0%, #12544C 100%)`,
         textDecoration: 'none',
         fontSize: 14.5,
         fontWeight: 600,
         lineHeight: '20px',
-        padding: '7px 17px',
-        borderRadius: 999,
+        padding: '7px 16px',
+        borderRadius: isScrolled ? 999 : 4,
         whiteSpace: 'nowrap',
-        transition: 'background-color 0.2s ease, transform 0.2s ease',
+        transition: 'background-color 0.2s ease, transform 0.2s ease, border-radius 0.25s ease',
       }}
     >
-      Log in
+      <SignIn aria-hidden="true" size={16} weight="bold" />
+      <span>Log in</span>
     </a>
   )
 }

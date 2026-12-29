@@ -1,6 +1,7 @@
 import { Check } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import { SpotlightCard } from '../../../shared/AnimatedUI'
+import { CompanyLinkBadge, CompanyOfferIconChip, CompanyOfferIllustration } from '../../../shared/CompanyOfferIllustrations'
 import { Reveal } from '../../../shared/motion'
 import { SmartLink } from '../../../shared/SmartLink'
 import { body, darkGold, green, h2, h3, lead, sectionStyle, textLink, tight, wrap } from '../../../shared/theme'
@@ -46,10 +47,14 @@ export default function CompaniesDesktop() {
                   flexDirection: 'column',
                 }}
               >
-                <div style={{ padding: 'clamp(26px, 3cqw, 44px) clamp(22px, 3cqw, 44px)', flex: 1 }}>
-                  <p style={{ margin: '0 0 8px', fontSize: 17, lineHeight: 1.35, fontWeight: 600, color: idx === 0 ? darkGold : green }}>
-                    {offer.label}
-                  </p>
+                <div style={{ padding: 'clamp(22px, 2.8cqw, 36px) clamp(20px, 2.8cqw, 38px)', flex: 1 }}>
+                  <CompanyOfferIllustration index={idx} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                    <CompanyOfferIconChip index={idx} />
+                    <p style={{ margin: 0, fontSize: 17, lineHeight: 1.35, fontWeight: 600, color: idx === 0 ? darkGold : green }}>
+                      {offer.label}
+                    </p>
+                  </div>
                   <h3 style={h3}>{offer.title}</h3>
                   <p style={{ ...body, margin: '10px 0 0', color: offer.textColor }}>{offer.text}</p>
                   <ul style={{ margin: '20px 0 0', padding: 0 }}>
@@ -61,7 +66,7 @@ export default function CompaniesDesktop() {
                             style={{
                               display: 'inline-flex',
                               alignItems: 'center',
-                              gap: 8,
+                              gap: 10,
                               fontSize: 21,
                               lineHeight: 1.28,
                               fontWeight: 600,
@@ -71,6 +76,7 @@ export default function CompaniesDesktop() {
                               textUnderlineOffset: 5,
                             }}
                           >
+                            <CompanyLinkBadge label={link.label} />
                             <span>{link.label}</span>
                             <ArrowIcon size={16} />
                           </span>

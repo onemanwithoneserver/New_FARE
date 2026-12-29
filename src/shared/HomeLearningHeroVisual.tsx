@@ -192,43 +192,32 @@ export function HomeSpeechBubbleBackdrop({
 }
 
 export function FareLearningHeroExperience() {
+  const [step, setStep] = useState(0)
   const [selectedIds, setSelectedIds] = useState<Set<number>>(() => new Set([1, 5, 10, 14, 19, 23, 28, 31, 34]))
-  const [allAnswered, setAllAnswered] = useState(false)
 
   useEffect(() => {
-    let answerAllTimer = 0
-    let resetTimer = 0
-
-    const startCycle = () => {
-      const few = pickRandomSubset(bubbleGrid.length, 0.3)
-      setSelectedIds(new Set(few))
-      setAllAnswered(false)
-
-      answerAllTimer = window.setTimeout(() => {
-        setAllAnswered(true)
-      }, 2600)
-
-      resetTimer = window.setTimeout(() => {
-        const nextFew = pickRandomSubset(bubbleGrid.length, 0.3)
+    let tick = 0
+    const sequence = [0, 1, 2, 3, 3]
+    const interval = window.setInterval(() => {
+      tick = (tick + 1) % sequence.length
+      const nextStep = sequence[tick]
+      if (tick === 0) {
+        const nextFew = pickRandomSubset(bubbleGrid.length, 0.28)
         setSelectedIds(new Set(nextFew))
-        setAllAnswered(false)
-      }, 6200)
-    }
-
-    const cycleInterval = window.setInterval(startCycle, 6500)
-    answerAllTimer = window.setTimeout(() => {
-      setAllAnswered(true)
-    }, 2600)
+      } else if (nextStep === 1 || nextStep === 2) {
+        const targetRatio = nextStep === 1 ? 0.5 : 0.75
+        setSelectedIds(new Set(pickRandomSubset(bubbleGrid.length, targetRatio)))
+      }
+      setStep(nextStep)
+    }, 1150)
 
     return () => {
-      window.clearInterval(cycleInterval)
-      window.clearTimeout(answerAllTimer)
-      window.clearTimeout(resetTimer)
+      window.clearInterval(interval)
     }
   }, [])
 
-  const answeredCount = allAnswered ? bubbleGrid.length : selectedIds.size
-  const answeredPct = Math.round((answeredCount / bubbleGrid.length) * 100)
+  const allAnswered = step === 3
+  const answeredPct = (step + 1) * 25
 
   return {
     selectedIds,
@@ -269,6 +258,9 @@ export function FareLearningHeroExperience() {
               <stop offset="0%" stopColor="#E6C258" />
               <stop offset="100%" stopColor="#F5DC89" />
             </linearGradient>
+            <clipPath id="hl-prog-clip">
+              <rect x="16" y="42" width="228" height="8" rx="4" />
+            </clipPath>
           </defs>
 
           <ellipse cx="300" cy="412" rx="236" ry="20" fill="rgba(4, 24, 21, 0.56)" />
@@ -378,18 +370,22 @@ export function FareLearningHeroExperience() {
 
           <g transform="translate(294 124)">
             {[
-              { label: 'Site & Location', tag: 'Mastered', baseActive: true, step: '01', y: 0 },
-              { label: 'Price Objections', tag: 'Ready', baseActive: false, step: '02', y: 58 },
-              { label: 'RERA & Approvals', tag: 'Ready', baseActive: false, step: '03', y: 116 },
-              { label: 'Client Closing', tag: 'Ready', baseActive: false, step: '04', y: 174 },
+              { label: 'Site & Location', tag: 'Mastered', stepLabel: '01', y: 0 },
+              { label: 'Price Objections', tag: 'Answered', stepLabel: '02', y: 58 },
+              { label: 'RERA & Approvals', tag: 'Answered', stepLabel: '03', y: 116 },
+              { label: 'Client Closing', tag: 'Answered', stepLabel: '04', y: 174 },
             ].map((item, idx) => {
-              const rowLit = allAnswered || item.baseActive
+              const rowLit = idx <= step
+              const isCurrent = idx === step
               return (
                 <g key={item.label} transform={`translate(0 ${item.y})`}>
                   <motion.g
                     initial={false}
-                    animate={{ scale: rowLit ? 1 : 0.995 }}
-                    transition={{ duration: 0.32, delay: idx * 0.08, ease: EASE }}
+                    animate={{
+                      y: isCurrent ? [0, -6, 0] : 0,
+                      scale: isCurrent ? 1.02 : rowLit ? 1 : 0.995,
+                    }}
+                    transition={{ duration: 0.42, ease: EASE }}
                     style={{ transformOrigin: '132px 24px' }}
                   >
                     <rect
@@ -398,9 +394,9 @@ export function FareLearningHeroExperience() {
                       width="264"
                       height="48"
                       rx="8"
-                      fill={rowLit ? 'rgba(230, 194, 88, 0.16)' : '#0B3E38'}
+                      fill={isCurrent ? 'rgba(230, 194, 88, 0.24)' : rowLit ? 'rgba(230, 194, 88, 0.14)' : '#0B3E38'}
                       stroke={rowLit ? gold : '#4C9B91'}
-                      strokeWidth={rowLit ? '1.6' : '1.2'}
+                      strokeWidth={isCurrent ? '2' : rowLit ? '1.5' : '1.2'}
                     />
                     <circle
                       cx="24"
@@ -429,7 +425,7 @@ export function FareLearningHeroExperience() {
                         fill="#E5F2EF"
                         fontFamily="'Figtree', sans-serif"
                       >
-                        {item.step}
+                        {item.stepLabel}
                       </text>
                     )}
                     <text
@@ -519,16 +515,17 @@ export function FareLearningHeroExperience() {
                 {answeredPct}%
               </text>
               <rect x="16" y="42" width="228" height="8" rx="4" fill="rgba(255,255,255,0.16)" />
-              <motion.rect
-                x="16"
-                y="42"
-                height="8"
-                rx="4"
-                fill="url(#hl-gold)"
-                initial={false}
-                animate={{ width: Math.max(12, (228 * answeredPct) / 100) }}
-                transition={{ duration: 0.55, ease: EASE }}
-              />
+              <g clipPath="url(#hl-prog-clip)">
+                <motion.rect
+                  x="16"
+                  y="42"
+                  height="8"
+                  fill="url(#hl-gold)"
+                  initial={false}
+                  animate={{ width: Math.round((228 * answeredPct) / 100) }}
+                  transition={{ duration: 0.45, ease: EASE }}
+                />
+              </g>
             </motion.g>
           </g>
         </svg>

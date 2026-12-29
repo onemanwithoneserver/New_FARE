@@ -1,4 +1,4 @@
-import { CaretUp, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocation } from 'react-router-dom'
 import { getFloatingBarConfig, renderFloatingBarIcon } from './floatingBarConfig'
@@ -47,7 +47,7 @@ export function FloatingRouteBar() {
             alignItems: 'center',
             gap: 9,
             height: 44,
-            padding: '5px 14px 5px 6px',
+            padding: '5px 15px 5px 6px',
             borderRadius: 999,
             background: 'rgba(6, 38, 34, 0.96)',
             backdropFilter: 'blur(12px)',
@@ -84,7 +84,6 @@ export function FloatingRouteBar() {
             {renderFloatingBarIcon(config.iconKey, 18)}
           </motion.span>
           <span style={{ color: '#FFFFFF', letterSpacing: '-0.01em' }}>{config.shortName}</span>
-          <CaretUp aria-hidden="true" size={13} weight="bold" style={{ color: gold, flex: 'none', opacity: 0.9 }} />
         </motion.button>
       </div>
     )

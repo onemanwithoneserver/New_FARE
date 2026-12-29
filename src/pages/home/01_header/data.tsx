@@ -27,8 +27,9 @@ export const navItems: NavItem[] = [
       { label: 'Hire Associates & Leads', href: `${SITE}/hire-associates-leads` },
     ],
   },
-  { label: 'Contact', href: `${SITE}/contact-us` },
 ]
+
+export const contactItem = { label: 'Contact Us', href: `${SITE}/contact-us` }
 
 export const languages = [
   { code: 'en', name: 'English', short: 'EN' },

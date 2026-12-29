@@ -2,6 +2,7 @@ import { Desktop, DeviceMobile, DeviceTablet, X } from "@phosphor-icons/react";
 import { useRef } from "react";
 import { useDomTranslator, useLanguage } from "../shared/useI18n";
 import Dropdown from "./Dropdown";
+import { FareLogoMark } from "./FareLogoMark";
 export type ViewMode = "desktop" | "tablet" | "mobile";
 const viewModes = [
   { mode: "desktop", label: "Desktop", Icon: Desktop },
@@ -43,10 +44,7 @@ export default function Header({
   return (
     <header ref={barRef} className="h-[58px] bg-[#FBF9F4]/95 backdrop-blur-md border-b border-[#0A3D37]/10 px-3 sm:px-4 md:px-6 flex items-center justify-between shrink-0 relative z-[200] gap-2 sm:gap-4 pointer-events-auto">
       <div className="flex items-center gap-3 md:gap-6 shrink-0" data-no-translate="true">
-        <div className="flex items-center gap-2 text-[#0A3D37] font-black text-lg md:text-xl tracking-wide">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#E6C258]" />
-          <span>FARE</span>
-        </div>
+        <FareLogoMark style={{ width: 68 }} />
       </div>
       <div className="flex items-center justify-center">
         <div role="group" aria-label="Preview device" className="flex bg-[#F4F0E5] p-0.5 md:p-1 rounded-[8px] border border-transparent hover:border-[#0A3D37]/12 transition-colors">

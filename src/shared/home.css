@@ -393,7 +393,7 @@ html .fare-site .hd-actions-slot {
 html .fare-site .hd.is-scrolled .hd-inner {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-areas: 'nav logo actions';
-  gap: 8px 12px;
+  gap: 8px 16px;
 }
 html .fare-site .hd.is-scrolled .hd-logo-slot {
   justify-self: center;
@@ -431,8 +431,19 @@ html .fare-site .hd.hd-compact .hd-inner {
   gap: 8px 10px;
 }
 html .fare-site .hd.hd-compact.is-scrolled .hd-inner {
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-areas: 'nav logo actions';
+  gap: 8px 12px;
+}
+@container pg (max-width: 520px) {
+  html .fare-site .hd.hd-compact.is-scrolled .hd-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px 8px;
+  }
+  html .fare-site .hd.hd-compact.is-scrolled .hlogin {
+    padding: 6px 12px !important;
+    font-size: 13.5px !important;
+  }
 }
 html .fare-site .hd.hd-compact .hd-nav-slot {
   width: auto;

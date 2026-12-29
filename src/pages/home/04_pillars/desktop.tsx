@@ -1,5 +1,6 @@
 import { SpotlightCard } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
+import { PillarIconChip, PillarIllustration, PillarsHeaderBridge, type PillarKind } from '../../../shared/PillarIllustrations'
 import { body, green, grey, h2, h3, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { LineList } from '../../../shared/ui'
 import { banner, note, pillars, title } from './data'
@@ -28,6 +29,7 @@ export default function PillarsDesktop() {
               textWrap: 'balance',
             }}
           >
+            <PillarsHeaderBridge />
             {banner}
           </div>
           <ul className="zp3" style={{ margin: '10px 0 0', padding: 0, display: 'grid' }}>
@@ -51,9 +53,13 @@ export default function PillarsDesktop() {
                     flexDirection: 'column',
                   }}
                 >
-                  <div style={{ padding: '26px 26px 24px', flex: 1 }}>
-                    <h3 style={h3}>{pillar.title}</h3>
-                    <p style={{ margin: '6px 0 0', color: pillar.taglineColor, fontSize: 18.5, lineHeight: 1.38, fontWeight: 600 }}>{pillar.tagline}</p>
+                  <div style={{ padding: '22px 24px 24px', flex: 1 }}>
+                    <PillarIllustration index={i as PillarKind} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <PillarIconChip index={i as PillarKind} />
+                      <h3 style={h3}>{pillar.title}</h3>
+                    </div>
+                    <p style={{ margin: '8px 0 0', color: pillar.taglineColor, fontSize: 18.5, lineHeight: 1.38, fontWeight: 600 }}>{pillar.tagline}</p>
                     <p style={{ ...body, margin: '10px 0 0', color: pillar.textColor }}>{pillar.description}</p>
                     <div style={{ marginTop: 20 }}>
                       <LineList className="z2" items={pillar.items} alpha={pillar.itemAlpha} />

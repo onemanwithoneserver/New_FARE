@@ -4,7 +4,8 @@ import { EASE, gold, greenDeep } from './theme'
 
 interface OrrStop {
   name: string
-  distance: string
+  question: string
+  answer: string
   workTitle: string
   workNote: string
   t: number
@@ -17,12 +18,12 @@ const orrPath =
   'M 136 154 C 154 114, 184 96, 224 102 C 254 106, 266 72, 304 68 C 344 64, 362 96, 398 92 C 440 88, 472 118, 466 158 C 460 192, 496 212, 488 250 C 480 288, 444 294, 422 318 C 398 344, 356 324, 318 338 C 280 352, 246 348, 212 326 C 180 306, 134 316, 114 282 C 94 248, 128 220, 118 192 C 110 170, 122 164, 136 154 Z'
 
 const orrStops: OrrStop[] = [
-  { name: 'Kompally', distance: '12 km', workTitle: 'Sales & CP', workNote: 'Ready apartments', t: 0.14, labelDx: 0, labelDy: -22, align: 'middle' },
-  { name: 'Ghatkesar', distance: '18 km', workTitle: 'Site Visits', workNote: 'Weekend buyer tours', t: 0.31, labelDx: 14, labelDy: -16, align: 'start' },
-  { name: 'LB Nagar', distance: '9.4 km', workTitle: 'Buyer Calls', workNote: 'Leads & support', t: 0.49, labelDx: 12, labelDy: 24, align: 'start' },
-  { name: 'Shamshabad', distance: '14 km', workTitle: 'Plot Tours', workNote: 'Open plots & farms', t: 0.65, labelDx: -10, labelDy: 26, align: 'middle' },
-  { name: 'Gachibowli', distance: '2.4 km', workTitle: 'Villa Launch', workNote: 'Channel partners', t: 0.81, labelDx: -14, labelDy: 18, align: 'end' },
-  { name: 'Miyapur', distance: '7.8 km', workTitle: 'Project Reels', workNote: 'Content & video', t: 0.94, labelDx: -14, labelDy: -14, align: 'end' },
+  { name: 'Kompally', question: 'Need full-time hours?', answer: 'Take weekend projects.', workTitle: 'Sales & CP', workNote: 'Ready apartments', t: 0.14, labelDx: 0, labelDy: -22, align: 'middle' },
+  { name: 'Ghatkesar', question: 'How do payouts work?', answer: 'Direct pay per closing.', workTitle: 'Site Visits', workNote: 'Weekend buyer tours', t: 0.31, labelDx: 14, labelDy: -16, align: 'start' },
+  { name: 'LB Nagar', question: 'Who gives the leads?', answer: 'Verified firms on FARE.', workTitle: 'Buyer Calls', workNote: 'Leads & support', t: 0.49, labelDx: 12, labelDy: 24, align: 'start' },
+  { name: 'Shamshabad', question: 'Only apartments?', answer: 'Open plots & villas too.', workTitle: 'Plot Tours', workNote: 'Open plots & farms', t: 0.65, labelDx: -10, labelDy: 26, align: 'middle' },
+  { name: 'Gachibowli', question: 'Need your own office?', answer: 'Pitch & host site visits.', workTitle: 'Villa Launch', workNote: 'Channel partners', t: 0.81, labelDx: -14, labelDy: 18, align: 'end' },
+  { name: 'Miyapur', question: 'Work near home?', answer: 'Pick projects in your zone.', workTitle: 'Project Reels', workNote: 'Content & video', t: 0.94, labelDx: -14, labelDy: -14, align: 'end' },
 ]
 
 function easeInOutCubic(x: number): number {
@@ -313,24 +314,32 @@ export function HyderabadRingRouteVisual() {
               transition={{ duration: 0.24, ease: EASE }}
               style={{
                 position: 'absolute',
-                left: `${Math.min(82, Math.max(18, (activeCoord.x / 580) * 100))}%`,
+                left: `${Math.min(76, Math.max(24, (activeCoord.x / 580) * 100))}%`,
                 top: `${(((isTopEdge ? activeCoord.y + 24 : activeCoord.y - 26) / 410) * 100).toFixed(2)}%`,
                 transform: isTopEdge ? 'translate(-50%, 0%)' : 'translate(-50%, -100%)',
                 pointerEvents: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '6px 12px',
+                display: 'grid',
+                gap: 5,
+                padding: '8px 12px',
                 borderRadius: 8,
-                background: 'rgba(6, 38, 34, 0.94)',
+                background: 'rgba(6, 38, 34, 0.96)',
                 border: '1px solid rgba(230, 194, 88, 0.58)',
                 boxShadow: '0 10px 26px -8px rgba(2, 16, 14, 0.65)',
                 whiteSpace: 'nowrap',
               }}
             >
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: gold, flex: 'none' }} />
-              <span style={{ fontSize: 14, fontWeight: 600, color: '#FFFFFF' }}>{activeStop.name}</span>
-              <span style={{ fontSize: 12.5, fontWeight: 600, color: gold }}>{activeStop.distance}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 12.5, fontWeight: 600, color: '#FFFFFF' }}>
+                <span style={{ padding: '1px 6px', borderRadius: 4, background: 'rgba(230, 194, 88, 0.18)', color: gold, fontSize: 11, fontWeight: 700 }}>
+                  Q
+                </span>
+                <span>{activeStop.question}</span>
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 12.5, fontWeight: 600, color: '#F5DC89' }}>
+                <span style={{ padding: '1px 6px', borderRadius: 4, background: 'rgba(91, 183, 173, 0.2)', color: '#7FE0D5', fontSize: 11, fontWeight: 700 }}>
+                  A
+                </span>
+                <span>{activeStop.answer}</span>
+              </span>
             </motion.div>
           )
         })()}

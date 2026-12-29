@@ -1,5 +1,5 @@
 import type { HeaderProps } from './data'
-import { HeaderShell, LanguageSwitch, LoginLink, MainNav } from './parts'
+import { ContactLink, HeaderShell, LanguageSwitch, LoginLink, MainNav } from './parts'
 
 export default function HeaderDesktop(props: HeaderProps) {
   return (
@@ -8,8 +8,9 @@ export default function HeaderDesktop(props: HeaderProps) {
       nav={<MainNav className="hnav" {...props} />}
       actions={
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 'none' }}>
+          <ContactLink currentPath={props.currentPath} isScrolled={props.isScrolled} />
           <LanguageSwitch {...props} compact={props.isScrolled} />
-          <LoginLink />
+          <LoginLink isScrolled={props.isScrolled} />
         </div>
       }
     />

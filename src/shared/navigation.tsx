@@ -44,6 +44,22 @@ export const pagePaths: Record<PageViewId, string> = {
   'improve-team-performance': '/improve-team-performance',
 }
 
+export const pageTitles: Record<PageViewId, string> = {
+  home: 'FARE — Finishing Academy for Real Estate',
+  'fare-real-estate-manage': 'FARE — Real Estate Manage',
+  'find-a-job': 'Find a Job | FARE',
+  'find-freelance-work': 'Find Freelance Work | FARE',
+  learn: 'Learn | FARE',
+  practice: 'Practice | FARE',
+  trainers: 'FARE for Trainers | FARE',
+  'contact-us': 'Contact Us | FARE',
+  'hire-an-employee': 'Hire an Employee | FARE',
+  'hire-a-channel-partner': 'Hire a Channel Partner | FARE',
+  'hire-a-trainer': 'Hire a Trainer | FARE',
+  'hire-associates-leads': 'Hire Associates & Leads | FARE',
+  'improve-team-performance': 'Improve Team Performance | FARE',
+}
+
 const pathToPageMap: Record<string, PageViewId> = {
   '/': 'home',
   '/fare-real-estate-manage': 'fare-real-estate-manage',

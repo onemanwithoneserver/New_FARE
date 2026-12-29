@@ -14,7 +14,7 @@ import HireATrainerPage from './pages/companies/hire-a-trainer'
 import Home from './pages/home'
 import { deviceFor } from './shared/device'
 import { LanguageProvider } from './shared/LanguageProvider'
-import { NavigationContext, pageForPath, pagePaths, scrollToHash, type PageViewId } from './shared/navigation'
+import { NavigationContext, pageForPath, pagePaths, pageTitles, scrollToHash, type PageViewId } from './shared/navigation'
 import ImproveTeamPerformancePage from './pages/companies/improve-team-performance'
 import LearnPage from './pages/re-professionals/learn'
 import PracticePage from './pages/re-professionals/practice'
@@ -82,6 +82,10 @@ function App() {
     },
     [navigate],
   )
+
+  useEffect(() => {
+    document.title = pageTitles[view]
+  }, [view])
 
   useEffect(() => {
     if (location.hash) {
