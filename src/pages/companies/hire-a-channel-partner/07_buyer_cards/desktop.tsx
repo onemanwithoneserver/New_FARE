@@ -1,4 +1,4 @@
-import { Award } from 'lucide-react'
+import { Medal } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { gold, green, tight, wrap } from '../../../../shared/theme'
 import { ProjectBuildingArt } from '../05_project_course/desktop'
@@ -63,7 +63,7 @@ export default function HireChannelPartnerBuyerCardsDesktop() {
                   style={{
                     background: card.bg,
                     color: green,
-                    borderRadius: 16,
+                    borderRadius: 8,
                     overflow: 'hidden',
                     boxSizing: 'border-box',
                     display: 'flex',
@@ -71,7 +71,7 @@ export default function HireChannelPartnerBuyerCardsDesktop() {
                   }}
                 >
                   {card.hasArt && (
-                    <div className="zart" style={{ background: '#F5F1E6', boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)' }}>
+                    <div className="zart" style={{ background: '#F4F0E5' }}>
                       <ProjectBuildingArt />
                     </div>
                   )}
@@ -109,7 +109,7 @@ export default function HireChannelPartnerBuyerCardsDesktop() {
                           color: card.badgeColor,
                         }}
                       >
-                        <Award aria-hidden="true" size={20} strokeWidth={2} style={{ flex: 'none' }} />
+                        <Medal aria-hidden="true" size={20} weight="duotone" style={{ flex: 'none' }} />
                         <span>{card.badge}</span>
                       </p>
                     </div>
@@ -118,7 +118,7 @@ export default function HireChannelPartnerBuyerCardsDesktop() {
                         margin: '16px 0 0',
                         background: green,
                         color: '#FFFFFF',
-                        borderRadius: 10,
+                        borderRadius: 8,
                         padding: '12px 14px',
                         textAlign: 'center',
                         fontSize: 17,

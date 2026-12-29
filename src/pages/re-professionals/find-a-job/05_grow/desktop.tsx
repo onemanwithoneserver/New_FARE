@@ -1,18 +1,18 @@
-import { Award, Presentation, Trophy } from 'lucide-react'
+import { ChalkboardTeacher, Medal, Trophy } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { SmartLink } from '../../../../shared/SmartLink'
 import { gold, green, h2, h3Small, wrap } from '../../../../shared/theme'
 import { ArrowIcon, IconBadge } from '../../../../shared/ui'
 import { grow } from './data'
 
-const growIcons = [Trophy, Presentation, Award]
+const growIcons = [Trophy, ChalkboardTeacher, Medal]
 
 export default function FindAJobGrowDesktop() {
   return (
     <section
       id="grow"
       style={{
-        background: `linear-gradient(145deg, #08302C 0%, ${green} 58%, #104842 100%)`,
+        background: `linear-gradient(145deg, #062622 0%, ${green} 58%, #104842 100%)`,
         marginTop: 'clamp(56px, 5.6cqw, 82px)',
         padding: 'clamp(56px, 5.6cqw, 82px) clamp(20px, 3.4cqw, 48px)',
       }}
@@ -28,8 +28,8 @@ export default function FindAJobGrowDesktop() {
               const ItemIcon = growIcons[idx] ?? Trophy
               return (
                 <li key={item.title} style={{ listStyle: 'none', borderTop: `3px solid ${gold}`, paddingTop: 18 }}>
-                  <IconBadge size={38} radius={10} background="rgba(227,195,90,0.14)" color={gold} borderColor="rgba(227,195,90,0.26)" style={{ marginBottom: 14 }}>
-                    <ItemIcon size={18} strokeWidth={1.9} />
+                  <IconBadge size={40} radius={8} background="rgba(227,195,90,0.14)" color={gold} style={{ marginBottom: 14 }}>
+                    <ItemIcon size={20} weight="duotone" />
                   </IconBadge>
                   <h3 style={{ ...h3Small, color: '#FFFFFF' }}>{item.title}</h3>
                   <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: '#D9E3DF', textWrap: 'pretty' }}>{item.text}</p>

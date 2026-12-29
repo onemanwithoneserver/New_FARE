@@ -49,7 +49,7 @@ const MobileViewport = forwardRef<HTMLDivElement, MobileViewportProps>(
     const { width, height, scale } = frameSize(mode, space);
     const measured = space.width > 0;
     return (
-      <div className={`h-full w-full box-border ${framed ? "bg-[#0f172a]/10 lg:p-6" : ""}`}>
+      <div className={`h-full w-full box-border ${framed ? "bg-[#0A3D37]/8 lg:p-6" : ""}`}>
         <div ref={stageRef} className="flex h-full w-full items-center justify-center overflow-hidden">
           <div
             className="relative shrink-0"
@@ -59,7 +59,7 @@ const MobileViewport = forwardRef<HTMLDivElement, MobileViewportProps>(
               ref={setRef}
               role="main"
               aria-label={mode ? `${mode} preview` : "Page"}
-              className={`overflow-y-auto overflow-x-hidden overscroll-y-contain scrollbar-hide flex flex-col [&>*]:shrink-0 bg-fare-bg @container ${framed ? "lg:rounded-[4px] shadow-2xl" : ""} ${className}`}
+              className={`scroll-smooth overflow-y-auto overflow-x-hidden overscroll-y-contain scrollbar-hide flex flex-col [&>*]:shrink-0 bg-[#FBF9F4] @container ${framed ? "lg:rounded-[8px] ring-1 ring-[#0A3D37]/15 shadow-2xl" : ""} ${className}`}
               style={
                 measured
                   ? { width, height, transform: scale < 1 ? `scale(${scale})` : undefined, transformOrigin: "top left" }

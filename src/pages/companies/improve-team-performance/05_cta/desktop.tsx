@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { SmartLink } from '../../../../shared/SmartLink'
 import { darkGold, gold, green, grey, tight, wrap } from '../../../../shared/theme'
@@ -14,7 +14,7 @@ export default function ImproveTeamCtaDesktop() {
               className="pst"
               style={{
                 background: green,
-                borderRadius: 16,
+                borderRadius: 8,
                 display: 'flex',
                 gap: '24px 40px',
                 alignItems: 'center',
@@ -47,7 +47,7 @@ export default function ImproveTeamCtaDesktop() {
                     display: 'inline-block',
                     textDecoration: 'none',
                     boxSizing: 'border-box',
-                    borderRadius: 10,
+                    borderRadius: 8,
                     fontSize: 17,
                     lineHeight: '24px',
                     fontWeight: 600,
@@ -59,7 +59,7 @@ export default function ImproveTeamCtaDesktop() {
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                     <span>{teamCtaContent.primaryCta.label}</span>
-                    <ArrowRight aria-hidden="true" size={18} strokeWidth={2} />
+                    <ArrowRight aria-hidden="true" size={18} weight="bold" />
                   </span>
                 </a>
                 <a
@@ -71,15 +71,14 @@ export default function ImproveTeamCtaDesktop() {
                     display: 'inline-block',
                     textDecoration: 'none',
                     boxSizing: 'border-box',
-                    borderRadius: 10,
+                    borderRadius: 8,
                     fontSize: 17,
                     lineHeight: '24px',
                     fontWeight: 600,
                     textAlign: 'center',
                     padding: '14px 26px',
-                    background: 'rgba(255, 255, 255, 0.1)',
+                    background: 'rgba(255, 255, 255, 0.14)',
                     color: '#FFFFFF',
-                    boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.3)',
                   }}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
@@ -121,7 +120,7 @@ export default function ImproveTeamCtaDesktop() {
             }}
           >
             <span>{teamCtaContent.nextLinkLabel}</span>
-            <ArrowRight aria-hidden="true" size={19} strokeWidth={2.4} style={{ flex: 'none' }} />
+            <ArrowRight aria-hidden="true" size={19} weight="bold" style={{ flex: 'none' }} />
           </SmartLink>
         </div>
       </nav>

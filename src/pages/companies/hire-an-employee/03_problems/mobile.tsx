@@ -1,5 +1,6 @@
-import { Check, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
-import { darkGold, green, grey, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { CaretLeft, CaretRight, Check, Pause, Play } from '@phosphor-icons/react'
+import { Reveal } from '../../../../shared/motion'
+import { darkGold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { hiringProblems, problemsHeader, type ProblemsProps } from './data'
 import { ProblemGraphic } from './desktop'
 
@@ -19,6 +20,7 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
   return (
     <section id="stuck" className="probwrap" style={{ ...sectionStyle, paddingTop: 40, overflow: 'hidden' }}>
       <div style={wrap}>
+        <Reveal>
         <div style={{ marginBottom: 22 }}>
           <h2 style={{ margin: 0, color: green, fontWeight: 600, letterSpacing: tight, fontSize: 30, lineHeight: 1.1, textWrap: 'balance' }}>
             {problemsHeader.title}
@@ -52,12 +54,12 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
                 boxSizing: 'border-box',
                 listStyle: 'none',
                 background: '#FFFFFF',
-                borderRadius: 14,
-                boxShadow: ring(0.1),
+                borderRadius: 8,
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                 overflow: 'hidden',
               }}
             >
-              <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E3C35A 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
+              <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E6C258 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
               <div style={{ padding: 22 }}>
                 <div style={{ color: green }}>
                   <ProblemGraphic id={problem.id} large />
@@ -68,8 +70,8 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
                 <p
                   style={{
                     margin: '0 0 16px',
-                    background: '#F6F2E9',
-                    borderRadius: 12,
+                    background: '#F4F0E5',
+                    borderRadius: 8,
                     padding: 18,
                     minHeight: 112,
                     boxSizing: 'border-box',
@@ -83,7 +85,7 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
                   {problem.quote}
                 </p>
                 <p style={{ margin: 0, display: 'flex', gap: 9, alignItems: 'center', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>
-                  <Check aria-hidden="true" size={19} strokeWidth={2.6} style={{ flex: 'none', display: 'block' }} />
+                  <Check aria-hidden="true" size={19} weight="bold" style={{ flex: 'none', display: 'block' }} />
                   <span>{problem.help.charAt(0).toUpperCase() + problem.help.slice(1)}</span>
                 </p>
               </div>
@@ -99,7 +101,7 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
                 style={{
                   width: i === slide ? 24 : 8,
                   height: 8,
-                  borderRadius: 9,
+                  borderRadius: 8,
                   background: i === slide ? green : '#B9CECC',
                   transition: 'width 0.2s',
                 }}
@@ -119,13 +121,13 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.18)',
+                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              {paused ? <Play size={19} strokeWidth={2.2} /> : <Pause size={19} strokeWidth={2.2} />}
+              {paused ? <Play size={19} weight="bold" /> : <Pause size={19} weight="bold" />}
             </button>
             <button
               type="button"
@@ -139,14 +141,14 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.18)',
+                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 opacity: slide === 0 ? 0.35 : 1,
               }}
             >
-              <ChevronLeft size={20} strokeWidth={2.2} />
+              <CaretLeft size={20} weight="bold" />
             </button>
             <button
               type="button"
@@ -160,17 +162,18 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.18)',
+                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 opacity: slide === hiringProblems.length - 1 ? 0.35 : 1,
               }}
             >
-              <ChevronRight size={20} strokeWidth={2.2} />
+              <CaretRight size={20} weight="bold" />
             </button>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   )

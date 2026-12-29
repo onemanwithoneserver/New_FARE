@@ -1,24 +1,25 @@
-import { FileCheck2, MapPin, PhoneCall, Quote, RefreshCw, Scale, Users } from 'lucide-react'
+import { ArrowsClockwise, MapPin, PhoneCall, Quotes, Scales, SealCheck, UsersThree } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, EASE, gold, green, grey, line, ring, tight } from '../../../../shared/theme'
+import { darkGold, EASE, gold, green, grey, tight } from '../../../../shared/theme'
+import { IconBadge } from '../../../../shared/ui'
 import { stages, type LostProps } from './data'
 import { LostSection } from './parts'
 
-const stageIcons = [Users, PhoneCall, RefreshCw, MapPin, Scale, FileCheck2]
+const stageIcons = [UsersThree, PhoneCall, ArrowsClockwise, MapPin, Scales, SealCheck]
 const dot = { width: 18, height: 18, borderRadius: '50%' }
 
 export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
   const active = stages[stage]
-  const ActiveIcon = stageIcons[stage] ?? Users
+  const ActiveIcon = stageIcons[stage] ?? UsersThree
 
   return (
     <LostSection>
       <Reveal delay={0.04}>
         <div className="zpw" style={{ display: 'grid', marginTop: 'clamp(28px, 2.8cqw, 42px)', alignItems: 'stretch' }}>
-          <ul aria-label="Sales stages" style={{ margin: 0, padding: 0, borderBottom: line(0.18) }}>
+          <ul aria-label="Sales stages" style={{ margin: 0, padding: 0, display: 'grid', gap: 4, alignContent: 'start' }}>
             {stages.map(({ name }, i) => {
-              const StageIcon = stageIcons[i] ?? Users
+              const StageIcon = stageIcons[i] ?? UsersThree
               const isSelected = stage === i
               return (
                 <li key={name} style={{ listStyle: 'none' }}>
@@ -31,8 +32,8 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
                       font: 'inherit',
                       cursor: 'pointer',
                       border: 0,
-                      borderTop: line(0.18),
-                      borderRadius: isSelected ? 10 : 0,
+                      borderBottom: isSelected ? '1px solid transparent' : '1px solid rgba(10,61,55,0.08)',
+                      borderRadius: 8,
                       background: isSelected ? gold : 'transparent',
                       color: green,
                       width: '100%',
@@ -45,12 +46,13 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
                       display: 'flex',
                       alignItems: 'center',
                       gap: 12,
+                      boxShadow: isSelected ? '0 10px 24px -14px rgba(150,110,27,0.42)' : 'none',
                     }}
                   >
                     <StageIcon
                       aria-hidden="true"
-                      size={18}
-                      strokeWidth={isSelected ? 2.2 : 1.85}
+                      size={20}
+                      weight="duotone"
                       style={{ color: isSelected ? green : darkGold, flex: 'none' }}
                     />
                     <span>{name}</span>
@@ -62,23 +64,23 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
           <div
             aria-live="polite"
             style={{
-              background: '#F0F5F2',
-              borderRadius: 18,
+              background: '#EBF3F0',
+              borderRadius: 8,
               padding: 'clamp(30px, 4cqw, 56px)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
               boxSizing: 'border-box',
-              boxShadow: ring(0.1),
+              boxShadow: '0 16px 36px -22px rgba(6,38,34,0.16)',
               position: 'relative',
               overflow: 'hidden',
             }}
           >
-            <Quote
+            <Quotes
               aria-hidden="true"
-              size={56}
-              strokeWidth={1.3}
-              style={{ position: 'absolute', top: 24, right: 28, color: 'rgba(11,59,54,0.08)', pointerEvents: 'none' }}
+              size={64}
+              weight="duotone"
+              style={{ position: 'absolute', top: 22, right: 28, color: 'rgba(10,61,55,0.08)', pointerEvents: 'none' }}
             />
             <AnimatePresence mode="wait">
               <motion.div
@@ -88,9 +90,9 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.24, ease: EASE }}
               >
-                <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 42, height: 42, borderRadius: 12, background: '#FFFFFF', color: green, boxShadow: ring(0.09), marginBottom: 20 }}>
-                  <ActiveIcon aria-hidden="true" size={20} strokeWidth={1.9} />
-                </div>
+                <IconBadge size={44} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 20 }}>
+                  <ActiveIcon aria-hidden="true" size={22} weight="duotone" />
+                </IconBadge>
                 <p
                   style={{
                     margin: 0,
@@ -121,7 +123,7 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
                         initial={{ scale: 0.6, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ duration: 0.22, delay: (active.talking + i) * 0.02, ease: EASE }}
-                        style={{ ...dot, boxSizing: 'border-box', border: `3px solid ${gold}`, background: '#FAF3DD' }}
+                        style={{ ...dot, boxSizing: 'border-box', border: `2.5px solid ${gold}`, background: '#FBF3DB' }}
                       />
                     ))}
                   </span>

@@ -1,11 +1,12 @@
-import { Award, Briefcase, Compass, Rocket, TrendingUp, Trophy, Users } from 'lucide-react'
+import { Briefcase, Compass, Medal, RocketLaunch, TrendUp, Trophy, UsersThree } from '@phosphor-icons/react'
 import careerGrowthArt from '../../../assets/images/home/career-growth-art.jpg'
-import { Reveal } from '../../../shared/motion'
-import { darkGold, green, h2, line, ring, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { BorderBeam } from '../../../shared/AnimatedUI'
+import { GsapFloat, Reveal } from '../../../shared/motion'
+import { darkGold, green, h2, sandMist, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { Button } from '../../../shared/ui'
 import { goals, register, title } from './data'
 
-const goalIcons = [Briefcase, TrendingUp, Trophy, Compass, Rocket, Users, Award]
+const goalIcons = [Briefcase, TrendUp, Trophy, Compass, RocketLaunch, UsersThree, Medal]
 
 export default function StartHereDesktop() {
   return (
@@ -17,25 +18,29 @@ export default function StartHereDesktop() {
             <div style={{ marginTop: 26 }}>
               <Button href={register.href}>{register.label}</Button>
             </div>
-            <div
-              style={{
-                marginTop: 30,
-                borderRadius: 16,
-                overflow: 'hidden',
-                boxShadow: ring(0.09),
-                background: '#F5F1E6',
-                maxWidth: 440,
-              }}
-            >
-              <img
-                src={careerGrowthArt}
-                alt=""
-                loading="lazy"
-                style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'cover' }}
-              />
-            </div>
+            <GsapFloat y={6} duration={4.8}>
+              <div
+                style={{
+                  position: 'relative',
+                  marginTop: 30,
+                  borderRadius: 8,
+                  overflow: 'hidden',
+                  boxShadow: '0 18px 36px -22px rgba(6,38,34,0.24)',
+                  background: sandMist,
+                  maxWidth: 440,
+                }}
+              >
+                <img
+                  src={careerGrowthArt}
+                  alt=""
+                  loading="lazy"
+                  style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'cover' }}
+                />
+                <BorderBeam duration={10} borderRadius={8} />
+              </div>
+            </GsapFloat>
           </div>
-          <ul style={{ margin: 0, padding: 0, borderBottom: line(0.18) }}>
+          <ul style={{ margin: 0, padding: 0, borderBottom: '1px solid rgba(10,61,55,0.09)' }}>
             {goals.map((goal, i) => {
               const GoalIcon = goalIcons[i] ?? Briefcase
               return (
@@ -44,7 +49,7 @@ export default function StartHereDesktop() {
                   className="goal-row"
                   style={{
                     listStyle: 'none',
-                    borderTop: line(0.18),
+                    borderTop: '1px solid rgba(10,61,55,0.09)',
                     padding: '15px 6px',
                     fontSize: 'clamp(20px, 1.85cqw, 26px)',
                     lineHeight: 1.24,
@@ -54,7 +59,7 @@ export default function StartHereDesktop() {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 14,
-                    borderRadius: 6,
+                    borderRadius: 4,
                   }}
                 >
                   <span
@@ -62,17 +67,17 @@ export default function StartHereDesktop() {
                     aria-hidden="true"
                     style={{
                       flex: 'none',
-                      width: 34,
-                      height: 34,
-                      borderRadius: 9,
-                      background: '#F2EDE1',
+                      width: 36,
+                      height: 36,
+                      borderRadius: 8,
+                      background: sandMist,
                       color: darkGold,
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}
                   >
-                    <GoalIcon size={16} strokeWidth={2} />
+                    <GoalIcon size={18} weight="duotone" />
                   </span>
                   <span>{goal}</span>
                 </li>

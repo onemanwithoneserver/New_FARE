@@ -89,7 +89,7 @@ export default function HireAssociatesWaysDesktop() {
                         height={fig.height}
                         loading="lazy"
                         src={imageMap[fig.id]}
-                        style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 12 }}
+                        style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 8 }}
                       />
                       <figcaption style={{ margin: '12px 0 0', fontSize: 17, lineHeight: 1.4, color: '#D9E3DF' }}>{fig.caption}</figcaption>
                     </figure>

@@ -1,10 +1,14 @@
-import { Building2, Clock, FileText, ShieldCheck, Sparkles, Target, User } from 'lucide-react'
+import { Buildings, Clock, FileText, Sparkle, Target, UserCircle } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
-import { darkGold, EASE, gold, green, grey, hairlineShadow, h3Small, ring, tight, wrap } from '../../../../shared/theme'
+import { LottieVerifiedPulse } from '../../../../shared/AnimatedIllustrations'
+import { AnimatedShinyPill, BlurText, BorderBeam, DotPattern, SpotlightCard } from '../../../../shared/AnimatedUI'
+import { HeroScene3D } from '../../../../shared/HeroScene3D'
+import { GsapFloat } from '../../../../shared/motion'
+import { darkGold, EASE, gold, green, grey, hairlineShadow, heroGradient, h3Small, tight, wrap } from '../../../../shared/theme'
 import { Button, IconBadge } from '../../../../shared/ui'
 import { hero, highlightsStrip, profilePreview, resumePreview } from './data'
 
-const stripIcons = [Sparkles, Building2, Target]
+const stripIcons = [Sparkle, Buildings, Target]
 
 export default function FindAJobHeroDesktop() {
   return (
@@ -13,29 +17,20 @@ export default function FindAJobHeroDesktop() {
         <div
           className="zh tzh"
           style={{
-            background: `linear-gradient(135deg, #08302C 0%, ${green} 56%, #0F4741 100%)`,
+            background: heroGradient,
             position: 'relative',
+            overflow: 'hidden',
             color: '#FFFFFF',
-            borderRadius: 20,
-            boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+            borderRadius: 8,
+            boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
           }}
         >
-          <div className="thr" style={{ display: 'grid', alignItems: 'center' }}>
+          <DotPattern opacity={0.5} />
+          <HeroScene3D opacity={0.4} />
+          <div className="thr" style={{ position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
-              <p
-                style={{
-                  margin: '0 0 18px',
-                  color: gold,
-                  fontSize: 17,
-                  lineHeight: 1.35,
-                  fontWeight: 600,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 9,
-                }}
-              >
-                <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: '50%', background: gold, flex: 'none' }} />
-                <span>{hero.eyebrow}</span>
+              <p style={{ margin: '0 0 18px' }}>
+                <AnimatedShinyPill>{hero.eyebrow}</AnimatedShinyPill>
               </p>
               <h1
                 style={{
@@ -49,7 +44,9 @@ export default function FindAJobHeroDesktop() {
                 }}
               >
                 {hero.headlineLead}
-                <span style={{ color: gold }}>{hero.headlineHighlight}</span>
+                <BlurText delay={0.14} style={{ color: gold }}>
+                  {hero.headlineHighlight}
+                </BlurText>
               </h1>
               <p style={{ margin: '22px 0 28px', maxWidth: 470, fontSize: 'clamp(18px, 1.55cqw, 20.5px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>
                 {hero.intro}
@@ -63,7 +60,7 @@ export default function FindAJobHeroDesktop() {
                 </Button>
               </div>
               <p style={{ margin: '18px 0 0', display: 'flex', gap: 9, alignItems: 'center', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: gold }}>
-                <Clock aria-hidden="true" size={19} strokeWidth={2} style={{ color: gold, flex: 'none' }} />
+                <Clock aria-hidden="true" size={20} weight="duotone" style={{ color: gold, flex: 'none' }} />
                 <span>{hero.earlyNote}</span>
               </p>
             </motion.div>
@@ -80,13 +77,14 @@ export default function FindAJobHeroDesktop() {
                 style={{
                   boxSizing: 'border-box',
                   border: '1.5px solid rgba(143,199,190,0.48)',
-                  borderRadius: 16,
-                  background: 'rgba(11,59,54,0.86)',
+                  borderRadius: 8,
+                  background: 'rgba(6,38,34,0.82)',
+                  backdropFilter: 'blur(8px)',
                   padding: '24px 24px 32px',
                 }}
               >
                 <p style={{ margin: '0 0 12px', fontSize: 16, lineHeight: 1.4, fontWeight: 600, color: '#B9DDD8', display: 'flex', alignItems: 'center', gap: 7 }}>
-                  <FileText aria-hidden="true" size={15} strokeWidth={2} />
+                  <FileText aria-hidden="true" size={17} weight="duotone" />
                   <span>{resumePreview.label}</span>
                 </p>
                 <p style={{ margin: 0, fontSize: 20, lineHeight: 1.28, fontWeight: 600, letterSpacing: tight, color: '#D9E3DF' }}>{resumePreview.role}</p>
@@ -95,59 +93,64 @@ export default function FindAJobHeroDesktop() {
                   <span
                     key={width}
                     aria-hidden="true"
-                    style={{ display: 'block', width, height: 9, borderRadius: 5, background: 'rgba(143,199,190,0.28)', marginTop: 13 }}
+                    style={{ display: 'block', width, height: 9, borderRadius: 4, background: 'rgba(143,199,190,0.28)', marginTop: 13 }}
                   />
                 ))}
               </div>
 
-              <div
-                className="jpf"
-                style={{
-                  boxSizing: 'border-box',
-                  background: '#FFFFFF',
-                  color: green,
-                  borderRadius: 16,
-                  padding: '24px 24px 22px',
-                  boxShadow: `0 0 0 1px rgba(11,59,54,0.12), ${hairlineShadow}`,
-                }}
-              >
-                <p style={{ margin: '0 0 14px', fontSize: 16, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{profilePreview.label}</p>
-                <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginBottom: 16 }}>
-                  <span
-                    aria-hidden="true"
+              <div className="jpf">
+                <GsapFloat y={7} duration={4.5}>
+                  <div
                     style={{
-                      flex: 'none',
-                      width: 54,
-                      height: 54,
-                      borderRadius: '50%',
-                      background: '#D3E6E1',
+                      position: 'relative',
+                      boxSizing: 'border-box',
+                      background: '#FFFFFF',
                       color: green,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      borderRadius: 8,
+                      padding: '24px 24px 22px',
+                      boxShadow: hairlineShadow,
                     }}
                   >
-                    <User size={26} strokeWidth={2} />
-                  </span>
-                  <div>
-                    <p style={{ margin: 0, fontSize: 22, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight }}>{profilePreview.name}</p>
-                    <p style={{ margin: '3px 0 0', fontSize: 16, lineHeight: 1.4, color: grey }}>{profilePreview.subtitle}</p>
+                    <BorderBeam duration={10} borderRadius={8} />
+                    <p style={{ margin: '0 0 14px', fontSize: 16, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{profilePreview.label}</p>
+                    <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginBottom: 16 }}>
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          flex: 'none',
+                          width: 54,
+                          height: 54,
+                          borderRadius: '50%',
+                          background: '#DFF0EC',
+                          color: green,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <UserCircle size={30} weight="duotone" />
+                      </span>
+                      <div>
+                        <p style={{ margin: 0, fontSize: 22, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight }}>{profilePreview.name}</p>
+                        <p style={{ margin: '3px 0 0', fontSize: 16, lineHeight: 1.4, color: grey }}>{profilePreview.subtitle}</p>
+                      </div>
+                    </div>
+                    <ul style={{ margin: 0, padding: 0 }}>
+                      {profilePreview.highlights.map((item) => (
+                        <li
+                          key={item}
+                          style={{ listStyle: 'none', borderTop: '1px solid rgba(10,61,55,0.14)', padding: '8px 0', fontSize: 16.5, lineHeight: 1.38, fontWeight: 600, color: green }}
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <p style={{ margin: '10px 0 0', display: 'flex', gap: 8, alignItems: 'center', fontSize: 15.5, lineHeight: 1.4, fontWeight: 600, color: green }}>
+                      <LottieVerifiedPulse size={28} />
+                      <span>{profilePreview.badge}</span>
+                    </p>
                   </div>
-                </div>
-                <ul style={{ margin: 0, padding: 0 }}>
-                  {profilePreview.highlights.map((item) => (
-                    <li
-                      key={item}
-                      style={{ listStyle: 'none', borderTop: '1px solid rgba(11,59,54,0.14)', padding: '8px 0', fontSize: 16.5, lineHeight: 1.38, fontWeight: 600, color: green }}
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p style={{ margin: '12px 0 0', display: 'flex', gap: 7, alignItems: 'center', fontSize: 15.5, lineHeight: 1.4, fontWeight: 600, color: green }}>
-                  <ShieldCheck aria-hidden="true" size={18} strokeWidth={2} style={{ color: darkGold, flex: 'none' }} />
-                  <span>{profilePreview.badge}</span>
-                </p>
+                </GsapFloat>
               </div>
             </motion.div>
           </div>
@@ -160,19 +163,25 @@ export default function FindAJobHeroDesktop() {
           transition={{ duration: 0.52, delay: 0.14, ease: EASE }}
           style={{ position: 'relative' }}
         >
-          <div className="tsc" style={{ background: '#FFFFFF', borderRadius: 18, boxShadow: `${ring(0.09)}, ${hairlineShadow}` }}>
+          <div className="tsc" style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, boxShadow: hairlineShadow }}>
+            <BorderBeam duration={12} borderRadius={8} />
             <ol className="z3b" style={{ margin: 0, padding: 0, display: 'grid' }}>
               {highlightsStrip.map((item, idx) => {
-                const StripIcon = stripIcons[idx] ?? Sparkles
+                const StripIcon = stripIcons[idx] ?? Sparkle
                 return (
-                  <li key={item.title} style={{ listStyle: 'none', borderTop: `3px solid ${gold}`, padding: '16px 0 0' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <IconBadge size={32} radius={9} background="#FAF3DD" color={darkGold} borderColor="rgba(138,102,32,0.16)">
-                        <StripIcon size={15} strokeWidth={2} />
-                      </IconBadge>
-                      <h3 style={h3Small}>{item.title}</h3>
-                    </div>
-                    <p style={{ margin: '8px 0 0', fontSize: 16.5, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{item.text}</p>
+                  <li key={item.title} style={{ listStyle: 'none', display: 'flex' }}>
+                    <SpotlightCard
+                      spotlightColor="rgba(230,194,88,0.14)"
+                      style={{ flex: 1, borderTop: `3px solid ${gold}`, padding: '16px 8px 4px', borderRadius: '0 0 8px 8px' }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                        <IconBadge size={34} radius={8} background="#FBF3DB" color={darkGold}>
+                          <StripIcon size={17} weight="duotone" />
+                        </IconBadge>
+                        <h3 style={h3Small}>{item.title}</h3>
+                      </div>
+                      <p style={{ margin: '8px 0 0', fontSize: 16.5, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{item.text}</p>
+                    </SpotlightCard>
                   </li>
                 )
               })}

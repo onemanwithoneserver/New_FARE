@@ -1,6 +1,7 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from '@phosphor-icons/react'
+import { DotPattern, NumberTicker } from '../../../../shared/AnimatedUI'
 import { Reveal } from '../../../../shared/motion'
-import { gold, green, tight } from '../../../../shared/theme'
+import { gold, green, heroGradient, tight } from '../../../../shared/theme'
 import { interviewTimeContent, type TimeSegment } from './data'
 
 function InterviewBar({ title, summary, segments }: { title: string; summary: string; segments: TimeSegment[] }) {
@@ -48,7 +49,9 @@ function InterviewBar({ title, summary, segments }: { title: string; summary: st
             }}
           >
             <span>{seg.label}</span>
-            <span style={{ whiteSpace: 'nowrap' }}>{seg.minutes} min</span>
+            <span style={{ whiteSpace: 'nowrap' }}>
+              <NumberTicker value={seg.minutes} /> min
+            </span>
           </li>
         ))}
       </ul>
@@ -58,9 +61,19 @@ function InterviewBar({ title, summary, segments }: { title: string; summary: st
 
 export default function HireEmployeeInterviewTimeDesktop() {
   return (
-    <section id="book" style={{ background: green, padding: '0 clamp(20px, 5cqw, 72px)', marginTop: 'clamp(48px, 5cqw, 72px)' }}>
+    <section
+      id="book"
+      style={{
+        position: 'relative',
+        overflow: 'hidden',
+        background: heroGradient,
+        padding: '0 clamp(20px, 5cqw, 72px)',
+        marginTop: 'clamp(48px, 5cqw, 72px)',
+      }}
+    >
+      <DotPattern opacity={0.38} />
       <Reveal>
-        <div style={{ maxWidth: 1240, margin: '0 auto', padding: 'clamp(52px, 4.7cqw, 68px) 0' }}>
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: 1240, margin: '0 auto', padding: 'clamp(52px, 4.7cqw, 68px) 0' }}>
           <h2
             style={{
               margin: 0,
@@ -116,24 +129,26 @@ export default function HireEmployeeInterviewTimeDesktop() {
                 href={interviewTimeContent.ctaHref}
                 target="_blank"
                 rel="noopener"
-                className="btn"
+                className="btn btn-gold fare-shimmer-btn"
                 style={{
+                  position: 'relative',
+                  overflow: 'hidden',
                   display: 'inline-block',
                   textDecoration: 'none',
                   boxSizing: 'border-box',
-                  borderRadius: 10,
+                  borderRadius: 8,
                   fontSize: 19,
                   lineHeight: '24px',
                   fontWeight: 600,
                   textAlign: 'center',
                   padding: '18px 32px',
-                  background: gold,
+                  background: `linear-gradient(135deg, ${gold} 0%, #F1D47C 100%)`,
                   color: green,
                 }}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                   <span>{interviewTimeContent.ctaLabel}</span>
-                  <ArrowRight aria-hidden="true" size={18} strokeWidth={2} />
+                  <ArrowRight aria-hidden="true" size={19} weight="bold" className="fare-arrow" />
                 </span>
               </a>
             </div>

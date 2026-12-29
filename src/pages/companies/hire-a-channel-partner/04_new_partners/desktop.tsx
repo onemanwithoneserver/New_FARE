@@ -1,4 +1,4 @@
-import { ShieldCheck } from 'lucide-react'
+import { ShieldCheck } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { darkGold, green, grey, tight, wrap } from '../../../../shared/theme'
 import { newPartnersContent } from './data'
@@ -31,9 +31,9 @@ export default function HireChannelPartnerNewPartnersDesktop() {
                 style={{
                   listStyle: 'none',
                   background: step.bg,
-                  borderRadius: 16,
+                  borderRadius: 8,
                   padding: '28px 26px 30px',
-                  boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.1)',
+                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                 }}
               >
                 <span
@@ -64,7 +64,7 @@ export default function HireChannelPartnerNewPartnersDesktop() {
                       key={item}
                       style={{
                         listStyle: 'none',
-                        borderTop: `1px solid ${step.borderColor}`,
+                        borderTop: '1px solid rgba(10, 61, 55, 0.09)',
                         padding: '8px 0',
                         fontSize: 18,
                         lineHeight: 1.35,
@@ -81,7 +81,7 @@ export default function HireChannelPartnerNewPartnersDesktop() {
           </ol>
 
           <div style={{ marginTop: 24, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-            <ShieldCheck aria-hidden="true" size={28} strokeWidth={1.7} style={{ color: darkGold, flex: 'none', display: 'block' }} />
+            <ShieldCheck aria-hidden="true" size={28} weight="duotone" style={{ color: darkGold, flex: 'none', display: 'block' }} />
             <p style={{ margin: 0, fontSize: 20, lineHeight: 1.45, fontWeight: 600, color: green }}>
               {newPartnersContent.verifiedLead}
               <span style={{ fontWeight: 400, color: grey }}>{newPartnersContent.verifiedRest}</span>

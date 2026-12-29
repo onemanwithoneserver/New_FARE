@@ -3,10 +3,10 @@ export const existingPartnersContent = {
   title: 'Your group is big. Now see who is ready.',
   subtitle: 'Send them the same quiz. Each one moves up as they learn your project.',
   stages: [
-    { className: 'cs0', title: 'Not started', body: 'Call them first.', bg: '#F5F1E6' },
+    { className: 'cs0', title: 'Not started', body: 'Call them first.', bg: '#F4F0E5' },
     { className: 'cs1', title: 'Project Basics', body: 'They know the location and the homes.', bg: '#E8F2EF' },
     { className: 'cs2', title: 'Pitch Ready', body: 'They can explain price, plans and approvals.', bg: '#E3EFEC' },
-    { className: 'cs3', title: 'Project Master', body: 'They can handle your toughest buyer.', bg: '#FAF3DD' },
+    { className: 'cs3', title: 'Project Master', body: 'They can handle your toughest buyer.', bg: '#FBF3DB' },
   ],
   leaderboardTitle: 'Put the leaderboard in front of the group.',
   leaderboardBody: 'You decide who sees it. The top names get noticed. The quiet ones want to catch up.',

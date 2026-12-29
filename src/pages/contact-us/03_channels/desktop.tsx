@@ -1,13 +1,14 @@
-import { Mail, MessageCircle, Phone } from 'lucide-react'
+import { EnvelopeSimple, PhoneCall, WhatsappLogo } from '@phosphor-icons/react'
+import { SpotlightCard } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, green, grey, ring, tight, wrap } from '../../../shared/theme'
+import { darkGold, green, grey, tight, wrap } from '../../../shared/theme'
 import { IconBadge } from '../../../shared/ui'
 import { channels } from './data'
 
 const iconMap = {
-  phone: Phone,
-  whatsapp: MessageCircle,
-  email: Mail,
+  phone: PhoneCall,
+  whatsapp: WhatsappLogo,
+  email: EnvelopeSimple,
 }
 
 export default function ContactChannelsDesktop() {
@@ -19,33 +20,39 @@ export default function ContactChannelsDesktop() {
             {channels.map((item) => {
               const ChannelIcon = iconMap[item.kind]
               return (
-                <li key={item.title} style={{ listStyle: 'none' }}>
-                  <a
-                    className="cct"
-                    href={item.href}
-                    {...(item.external && { target: '_blank', rel: 'noopener' })}
-                    style={{
-                      display: 'flex',
-                      gap: 16,
-                      alignItems: 'center',
-                      height: '100%',
-                      boxSizing: 'border-box',
-                      textDecoration: 'none',
-                      background: '#FFFFFF',
-                      color: green,
-                      borderRadius: 18,
-                      padding: '22px clamp(20px, 2cqw, 28px)',
-                      boxShadow: ring(0.1),
-                    }}
+                <li key={item.title} style={{ listStyle: 'none', display: 'flex' }}>
+                  <SpotlightCard
+                    spotlightColor="rgba(230,194,88,0.16)"
+                    style={{ flex: 1, borderRadius: 8, display: 'flex' }}
                   >
-                    <IconBadge size={46} radius={12} background="#FAF3DD" color={darkGold} borderColor="rgba(138,102,32,0.16)">
-                      <ChannelIcon size={21} strokeWidth={1.9} />
-                    </IconBadge>
-                    <span>
-                      <strong style={{ display: 'block', fontSize: 22, lineHeight: 1.22, fontWeight: 600, letterSpacing: tight }}>{item.title}</strong>
-                      <span style={{ display: 'block', marginTop: 4, fontSize: 17.5, lineHeight: 1.4, color: grey }}>{item.value}</span>
-                    </span>
-                  </a>
+                    <a
+                      className="cct"
+                      href={item.href}
+                      {...(item.external && { target: '_blank', rel: 'noopener' })}
+                      style={{
+                        flex: 1,
+                        display: 'flex',
+                        gap: 16,
+                        alignItems: 'center',
+                        height: '100%',
+                        boxSizing: 'border-box',
+                        textDecoration: 'none',
+                        background: '#FFFFFF',
+                        color: green,
+                        borderRadius: 8,
+                        padding: '22px clamp(20px, 2cqw, 28px)',
+                        boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
+                      }}
+                    >
+                      <IconBadge size={48} radius={8} background="#FBF3DB" color={darkGold}>
+                        <ChannelIcon size={23} weight="duotone" />
+                      </IconBadge>
+                      <span>
+                        <strong style={{ display: 'block', fontSize: 22, lineHeight: 1.22, fontWeight: 600, letterSpacing: tight }}>{item.title}</strong>
+                        <span style={{ display: 'block', marginTop: 4, fontSize: 17.5, lineHeight: 1.4, color: grey }}>{item.value}</span>
+                      </span>
+                    </a>
+                  </SpotlightCard>
                 </li>
               )
             })}

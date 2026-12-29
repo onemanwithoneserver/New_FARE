@@ -42,9 +42,8 @@ export const loginHref = `${SITE}/login`
 export interface HeaderProps {
   openMenu: string | null
   onToggleMenu: (id: string) => void
-  navOpen: boolean
-  onToggleNav: () => void
   language: string
   onLanguage: (code: string) => void
   currentPath?: string
+  isScrolled?: boolean
 }

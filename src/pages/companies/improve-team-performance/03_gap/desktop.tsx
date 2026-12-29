@@ -7,10 +7,9 @@ export default function ImproveTeamGapDesktop() {
     <section
       id="gap"
       style={{
-        background: '#F0F5F2',
+        background: '#EBF3F0',
         marginTop: 'clamp(56px, 5.6cqw, 80px)',
         padding: 'clamp(56px, 5.6cqw, 80px) clamp(20px, 3.4cqw, 48px)',
-        boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.12)',
       }}
     >
       <div style={wrap}>
@@ -41,7 +40,7 @@ export default function ImproveTeamGapDesktop() {
                 style={{
                   display: 'grid',
                   padding: '0 0 10px',
-                  borderBottom: '1px solid rgba(11, 59, 54, 0.18)',
+                  borderBottom: '1px solid rgba(10, 61, 55, 0.09)',
                   fontSize: 17,
                   lineHeight: 1.4,
                   fontWeight: 600,
@@ -62,7 +61,7 @@ export default function ImproveTeamGapDesktop() {
                       listStyle: 'none',
                       display: 'grid',
                       alignItems: 'center',
-                      borderTop: idx === 0 ? '1px solid transparent' : '1px solid rgba(11, 59, 54, 0.18)',
+                      borderTop: idx === 0 ? '1px solid transparent' : '1px solid rgba(10, 61, 55, 0.09)',
                       padding: '15px 0',
                       color: green,
                     }}
@@ -88,7 +87,7 @@ export default function ImproveTeamGapDesktop() {
                       style={{
                         background: '#F3E3B0',
                         color: green,
-                        borderRadius: 10,
+                        borderRadius: 8,
                         padding: '9px 14px',
                         fontSize: 17,
                         lineHeight: 1.4,

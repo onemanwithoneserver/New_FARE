@@ -1,10 +1,12 @@
-import { Clock, FileText, MapPin, MessageSquare, Video } from 'lucide-react'
+import { ChatsCircle, Clock, FileText, MapPin, VideoCamera } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
-import { EASE, gold, green, tight, wrap } from '../../../../shared/theme'
+import { AnimatedShinyPill, BlurText, DotPattern, SpotlightCard } from '../../../../shared/AnimatedUI'
+import { HeroScene3D } from '../../../../shared/HeroScene3D'
+import { EASE, gold, heroGradient, tight, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import { hero, topics } from './data'
 
-const topicIcons = [MapPin, FileText, MessageSquare, Video]
+const topicIcons = [MapPin, FileText, ChatsCircle, VideoCamera]
 
 export default function LearnHeroDesktop() {
   return (
@@ -13,35 +15,25 @@ export default function LearnHeroDesktop() {
         <div
           className="zh thz"
           style={{
-            background: `linear-gradient(135deg, #08302C 0%, ${green} 56%, #0F4741 100%)`,
+            background: heroGradient,
             position: 'relative',
             overflow: 'hidden',
             color: '#FFFFFF',
-            borderRadius: 20,
-            boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+            borderRadius: 8,
+            boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
           }}
         >
-          <div className="thb frh" style={{ position: 'relative', display: 'grid', alignItems: 'center' }}>
+          <DotPattern opacity={0.5} />
+          <HeroScene3D opacity={0.44} />
+          <div className="thb frh" style={{ position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE }}
               style={{ minWidth: 0 }}
             >
-              <p
-                style={{
-                  margin: '0 0 18px',
-                  color: gold,
-                  fontSize: 17,
-                  lineHeight: 1.35,
-                  fontWeight: 600,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 9,
-                }}
-              >
-                <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: '50%', background: gold, flex: 'none' }} />
-                <span>{hero.eyebrow}</span>
+              <p style={{ margin: '0 0 18px' }}>
+                <AnimatedShinyPill>{hero.eyebrow}</AnimatedShinyPill>
               </p>
               <h1
                 style={{
@@ -55,7 +47,9 @@ export default function LearnHeroDesktop() {
                 }}
               >
                 {hero.headlineLead}
-                <span style={{ display: 'block', color: gold }}>{hero.headlineHighlight}</span>
+                <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
+                  {hero.headlineHighlight}
+                </BlurText>
               </h1>
               <p style={{ margin: '22px 0 28px', maxWidth: 480, fontSize: 'clamp(18px, 1.55cqw, 20.5px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>
                 {hero.intro}
@@ -64,7 +58,7 @@ export default function LearnHeroDesktop() {
                 {hero.cta.label}
               </Button>
               <p style={{ margin: '18px 0 0', display: 'flex', gap: 9, alignItems: 'center', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: gold }}>
-                <Clock aria-hidden="true" size={19} strokeWidth={2} style={{ color: gold, flex: 'none' }} />
+                <Clock aria-hidden="true" size={20} weight="duotone" style={{ color: gold, flex: 'none' }} />
                 <span>{hero.earlyNote}</span>
               </p>
             </motion.div>
@@ -79,41 +73,42 @@ export default function LearnHeroDesktop() {
               {topics.map((topic, idx) => {
                 const TopicIcon = topicIcons[idx] ?? MapPin
                 return (
-                  <li
-                    key={topic.title}
-                    style={{
-                      listStyle: 'none',
-                      display: 'flex',
-                      gap: 16,
-                      alignItems: 'center',
-                      background: 'rgba(255,255,255,0.07)',
-                      boxShadow: 'inset 0 0 0 1px rgba(143,199,190,0.34)',
-                      borderRadius: 14,
-                      padding: '15px 20px',
-                    }}
-                  >
-                    <span
-                      aria-hidden="true"
+                  <li key={topic.title} style={{ listStyle: 'none' }}>
+                    <SpotlightCard
+                      spotlightColor="rgba(230,194,88,0.18)"
                       style={{
-                        flex: 'none',
-                        width: 42,
-                        height: 42,
-                        borderRadius: 11,
-                        background: 'rgba(227,195,90,0.13)',
-                        color: gold,
-                        display: 'inline-flex',
+                        display: 'flex',
+                        gap: 16,
                         alignItems: 'center',
-                        justifyContent: 'center',
+                        background: 'rgba(255,255,255,0.09)',
+                        backdropFilter: 'blur(8px)',
+                        borderRadius: 8,
+                        padding: '15px 20px',
                       }}
                     >
-                      <TopicIcon size={21} strokeWidth={1.85} />
-                    </span>
-                    <span>
-                      <strong style={{ display: 'block', fontSize: 19.5, lineHeight: 1.28, fontWeight: 600, letterSpacing: tight, color: '#FFFFFF' }}>
-                        {topic.title}
-                      </strong>
-                      <span style={{ display: 'block', marginTop: 2, fontSize: 16.5, lineHeight: 1.4, color: '#D9E3DF' }}>{topic.subtitle}</span>
-                    </span>
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          flex: 'none',
+                          width: 44,
+                          height: 44,
+                          borderRadius: 8,
+                          background: 'rgba(230,194,88,0.16)',
+                          color: gold,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <TopicIcon size={22} weight="duotone" />
+                      </span>
+                      <span>
+                        <strong style={{ display: 'block', fontSize: 19.5, lineHeight: 1.28, fontWeight: 600, letterSpacing: tight, color: '#FFFFFF' }}>
+                          {topic.title}
+                        </strong>
+                        <span style={{ display: 'block', marginTop: 2, fontSize: 16.5, lineHeight: 1.4, color: '#D9E3DF' }}>{topic.subtitle}</span>
+                      </span>
+                    </SpotlightCard>
                   </li>
                 )
               })}

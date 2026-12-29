@@ -1,6 +1,6 @@
-import { Headphones } from 'lucide-react'
+import { Headphones } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, green, grey, h2, lead, ring, sectionStyle, wrap } from '../../../../shared/theme'
+import { darkGold, green, grey, h2, lead, sectionStyle, wrap } from '../../../../shared/theme'
 import { IconBadge, LineList } from '../../../../shared/ui'
 import { reviews } from './data'
 
@@ -21,14 +21,14 @@ export default function PracticeReviewsDesktop() {
             <div
               style={{
                 background: '#FFFFFF',
-                borderRadius: 18,
-                boxShadow: ring(0.1),
+                borderRadius: 8,
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                 padding: 'clamp(22px, 2.4cqw, 34px)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-                <IconBadge size={34} radius={9} background="#FAF3DD" color={darkGold} borderColor="rgba(138,102,32,0.16)">
-                  <Headphones size={16} strokeWidth={2} />
+                <IconBadge size={36} radius={8} background="#FBF3DB" color={darkGold}>
+                  <Headphones size={18} weight="duotone" />
                 </IconBadge>
                 <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{reviews.cardEyebrow}</p>
               </div>
@@ -39,7 +39,7 @@ export default function PracticeReviewsDesktop() {
                     <span
                       style={{
                         background: line.tone === 'good' ? '#D3E6E1' : '#F3E3B0',
-                        borderRadius: 6,
+                        borderRadius: 4,
                         padding: '2px 6px',
                       }}
                     >
@@ -52,10 +52,10 @@ export default function PracticeReviewsDesktop() {
               <div
                 style={{
                   marginTop: 20,
-                  background: '#FAF3DD',
-                  borderRadius: 14,
+                  background: '#FBF3DB',
+                  borderRadius: 8,
                   padding: '16px 20px 10px',
-                  boxShadow: ring(0.09),
+                  boxShadow: '0 6px 16px -10px rgba(150,110,27,0.18)',
                 }}
               >
                 <strong style={{ display: 'block', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, marginBottom: 6, color: green }}>

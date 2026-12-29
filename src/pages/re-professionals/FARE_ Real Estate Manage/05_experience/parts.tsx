@@ -1,33 +1,33 @@
 import {
-  ClipboardCheck,
+  ArrowsClockwise,
+  Buildings,
+  ChatCircleDots,
+  ChatsTeardrop,
+  ClipboardText,
   Compass,
-  HeartHandshake,
-  Landmark,
-  Layers,
-  MessageCircle,
-  MessageSquare,
-  Network,
-  RotateCw,
-  Smartphone,
-  TrendingUp,
-  UserSearch,
-} from 'lucide-react'
+  DeviceMobile,
+  Handshake,
+  ShareNetwork,
+  Stack,
+  TrendUp,
+  UserFocus,
+} from '@phosphor-icons/react'
 import type { CSSProperties, ReactNode } from 'react'
-import { darkGold, gold, green, grey, panel, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, gold, green, grey, panel, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { IconBadge } from '../../../../shared/ui'
 import { request, seeAreas, type Area } from './data'
 
 const areaIcons: Record<string, ReactNode> = {
-  'Sales Skills': <TrendingUp size={17} strokeWidth={1.9} />,
-  'Market and Regulatory': <Landmark size={17} strokeWidth={1.9} />,
-  'Buyer Personas and Advisory': <UserSearch size={17} strokeWidth={1.9} />,
-  'Digital Skills': <Smartphone size={17} strokeWidth={1.9} />,
-  'Functional Skills': <ClipboardCheck size={17} strokeWidth={1.9} />,
-  'Cross-functional Skills': <Layers size={17} strokeWidth={1.9} />,
-  'Communication and Language': <MessageSquare size={17} strokeWidth={1.9} />,
-  'Interpersonal Skills': <HeartHandshake size={17} strokeWidth={1.9} />,
-  Leadership: <Compass size={17} strokeWidth={1.9} />,
-  'Channel Partner Path': <Network size={17} strokeWidth={1.9} />,
+  'Sales Skills': <TrendUp size={19} weight="duotone" />,
+  'Market and Regulatory': <Buildings size={19} weight="duotone" />,
+  'Buyer Personas and Advisory': <UserFocus size={19} weight="duotone" />,
+  'Digital Skills': <DeviceMobile size={19} weight="duotone" />,
+  'Functional Skills': <ClipboardText size={19} weight="duotone" />,
+  'Cross-functional Skills': <Stack size={19} weight="duotone" />,
+  'Communication and Language': <ChatsTeardrop size={19} weight="duotone" />,
+  'Interpersonal Skills': <Handshake size={19} weight="duotone" />,
+  Leadership: <Compass size={19} weight="duotone" />,
+  'Channel Partner Path': <ShareNetwork size={19} weight="duotone" />,
 }
 
 export function ExperienceSection({ children }: { children: ReactNode }) {
@@ -41,7 +41,7 @@ export function ExperienceSection({ children }: { children: ReactNode }) {
 const face: CSSProperties = {
   gridArea: '1 / 1',
   boxSizing: 'border-box',
-  borderRadius: 16,
+  borderRadius: 8,
   padding: '20px 18px 18px',
   display: 'flex',
   flexDirection: 'column',
@@ -77,21 +77,20 @@ export function FlipCard({ area, flipped, onFlip, darkBack }: FlipCardProps) {
       }}
     >
       <span className="fin" style={{ display: 'grid', transformStyle: 'preserve-3d', transform: `rotateY(${flipped ? 180 : 0}deg)` }}>
-        <span style={{ ...face, background: area.background, boxShadow: ring(0.09) }}>
+        <span style={{ ...face, background: area.background, boxShadow: '0 10px 26px -18px rgba(6,38,34,0.14)' }}>
           <IconBadge
-            size={36}
-            radius={10}
+            size={38}
+            radius={8}
             background="#FFFFFF"
             color={area.background === '#EEF5F2' ? green : darkGold}
-            borderColor="rgba(11,59,54,0.09)"
             style={{ marginBottom: 14 }}
           >
-            {areaIcons[area.title] ?? <TrendingUp size={17} strokeWidth={1.9} />}
+            {areaIcons[area.title] ?? <TrendUp size={19} weight="duotone" />}
           </IconBadge>
           <strong style={{ fontSize: 20, lineHeight: 1.24, fontWeight: 600, letterSpacing: tight, color: green }}>{area.title}</strong>
           <span style={{ margin: '7px 0 16px', fontSize: 15.5, lineHeight: 1.45, color: grey, textWrap: 'pretty' }}>{area.summary}</span>
           <span className="flip-cue" style={{ marginTop: 'auto', display: 'flex', gap: 7, alignItems: 'center', fontSize: 14.5, lineHeight: 1.3, fontWeight: 600, color: darkGold }}>
-            <RotateCw aria-hidden="true" size={14} strokeWidth={2.2} style={{ flex: 'none', display: 'block' }} />
+            <ArrowsClockwise aria-hidden="true" size={15} weight="duotone" style={{ flex: 'none', display: 'block' }} />
             <span>{seeAreas}</span>
           </span>
         </span>
@@ -100,7 +99,7 @@ export function FlipCard({ area, flipped, onFlip, darkBack }: FlipCardProps) {
           style={{
             ...face,
             transform: 'rotateY(180deg)',
-            ...(darkBack ? { background: green, color: '#FFFFFF' } : { background: '#EEF5F2', color: green, boxShadow: ring(0.14) }),
+            ...(darkBack ? { background: green, color: '#FFFFFF' } : { background: '#EEF5F2', color: green, boxShadow: '0 14px 30px -18px rgba(6,38,34,0.18)' }),
           }}
         >
           <strong style={{ fontSize: 16.5, lineHeight: 1.25, fontWeight: 600, letterSpacing: tight, color: darkBack ? gold : darkGold }}>{area.title}</strong>
@@ -120,10 +119,18 @@ export function FlipCard({ area, flipped, onFlip, darkBack }: FlipCardProps) {
 
 export function RequestPanel() {
   return (
-    <div className="xrb" style={{ ...panel, background: '#FAF6EC', boxShadow: 'inset 0 3px 0 #E3C35A, inset 0 0 0 1px rgba(138,102,32,0.22)' }}>
+    <div
+      className="xrb"
+      style={{
+        ...panel,
+        background: '#FAF6EC',
+        borderTop: `3px solid ${gold}`,
+        boxShadow: '0 14px 30px -20px rgba(150,110,27,0.18)',
+      }}
+    >
       <div>
-        <IconBadge size={36} radius={10} background="#FFFFFF" color={darkGold} borderColor="rgba(138,102,32,0.18)" style={{ marginBottom: 14 }}>
-          <MessageCircle size={17} strokeWidth={1.9} />
+        <IconBadge size={38} radius={8} background="#FFFFFF" color={darkGold} style={{ marginBottom: 14 }}>
+          <ChatCircleDots size={19} weight="duotone" />
         </IconBadge>
         <h3 style={{ margin: 0, color: green, fontWeight: 600, letterSpacing: tight, fontSize: 22, lineHeight: 1.2 }}>{request.title}</h3>
         <p style={{ margin: '8px 0 0', fontSize: 15.5, lineHeight: 1.48, color: grey }}>{request.text}</p>
@@ -139,7 +146,7 @@ export function RequestPanel() {
           alignItems: 'center',
           justifyContent: 'center',
           textDecoration: 'none',
-          borderRadius: 11,
+          borderRadius: 8,
           background: green,
           color: '#FFFFFF',
           fontSize: 16.5,
@@ -148,7 +155,7 @@ export function RequestPanel() {
           padding: '12px 14px',
         }}
       >
-        <MessageCircle aria-hidden="true" size={17} strokeWidth={2} style={{ color: gold, flex: 'none' }} />
+        <ChatCircleDots aria-hidden="true" size={18} weight="duotone" style={{ color: gold, flex: 'none' }} />
         <span>{request.action}</span>
       </a>
     </div>

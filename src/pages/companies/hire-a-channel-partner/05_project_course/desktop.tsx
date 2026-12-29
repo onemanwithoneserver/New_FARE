@@ -1,6 +1,6 @@
-import { Building2, Play } from 'lucide-react'
+import { Buildings, Play } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, gold, green, grey, ring, tight, wrap } from '../../../../shared/theme'
+import { darkGold, gold, green, grey, tight, wrap } from '../../../../shared/theme'
 import { projectCourseContent, type CourseLesson } from './data'
 
 export function ProjectBuildingArt() {
@@ -8,26 +8,26 @@ export function ProjectBuildingArt() {
     <svg aria-hidden="true" viewBox="0 0 600 186" preserveAspectRatio="xMidYMid slice" style={{ display: 'block', width: '100%', height: 'auto' }}>
       <rect width="600" height="186" fill="#EEE8D8" />
       <path d="M0 162V108h44V84h50v30h40v48zM466 162v-54h38V78h48v26h48v58z" fill="#E5DBC2" />
-      <g stroke="#0B3B36" strokeWidth="2" strokeLinejoin="round">
+      <g stroke="#0A3D37" strokeWidth="2" strokeLinejoin="round">
         <path d="M164 58h70v104h-70zM366 58h70v104h-70z" fill="#F2EDE1" />
-        <path d="M282 12h36v14h-36z" fill="#E3C35A" />
+        <path d="M282 12h36v14h-36z" fill="#E6C258" />
         <path d="M234 26h132v136H234z" fill="#fff" />
-        <path d="M158 52h76v6h-76zM366 52h76v6h-76zM228 22h144v6H228z" fill="#0B3B36" />
+        <path d="M158 52h76v6h-76zM366 52h76v6h-76zM228 22h144v6H228z" fill="#0A3D37" />
       </g>
       <g fill="none" stroke="#3EB1A4" strokeWidth="10">
         <path d="M174 70h50M174 88h50M174 106h50M174 124h50M174 142h50M376 70h50M376 88h50M376 106h50M376 124h50M376 142h50" strokeDasharray="20 10" />
         <path d="M244 40h16M340 40h16M244 58h16M340 58h16M244 76h16M340 76h16M244 94h16M340 94h16M244 112h16M340 112h16M244 130h16M340 130h16" />
       </g>
       <path d="M274 34h52v12h-52zM274 52h52v12h-52zM274 70h52v12h-52zM274 88h52v12h-52zM274 106h52v12h-52zM274 124h52v12h-52z" fill="#27665E" />
-      <path d="M274 70h52v12h-52z" fill="#E3C35A" />
+      <path d="M274 70h52v12h-52z" fill="#E6C258" />
       <path d="M270 43h60M270 61h60M270 79h60M270 97h60M270 115h60M270 133h60" stroke="#fff" strokeWidth="6" />
-      <path d="M270 40h60v6h-60zM270 58h60v6h-60zM270 76h60v6h-60zM270 94h60v6h-60zM270 112h60v6h-60zM270 130h60v6h-60zM300 34v102" fill="none" stroke="#0B3B36" strokeWidth="1.3" />
-      <path d="M284 146h32v16h-32z" fill="#0B3B36" />
-      <path d="M276 142h48v5h-48z" fill="#E3C35A" stroke="#0B3B36" strokeWidth="1.3" />
+      <path d="M270 40h60v6h-60zM270 58h60v6h-60zM270 76h60v6h-60zM270 94h60v6h-60zM270 112h60v6h-60zM270 130h60v6h-60zM300 34v102" fill="none" stroke="#0A3D37" strokeWidth="1.3" />
+      <path d="M284 146h32v16h-32z" fill="#0A3D37" />
+      <path d="M276 142h48v5h-48z" fill="#E6C258" stroke="#0A3D37" strokeWidth="1.3" />
       <path d="M0 162h600v24H0z" fill="#E0D6B8" />
       <path d="M284 162h32l14 24h-60z" fill="#fff" />
-      <path d="M0 162h600" stroke="#0B3B36" strokeWidth="2" />
-      <g stroke="#0B3B36" strokeWidth="2">
+      <path d="M0 162h600" stroke="#0A3D37" strokeWidth="2" />
+      <g stroke="#0A3D37" strokeWidth="2">
         <path d="M36 164v-24M78 164v-32M132 164v-26M470 164v-26M524 164v-32M566 164v-24M248 164v-8M352 164v-8" />
         <g fill="#35A99B">
           <circle cx="36" cy="132" r="13" />
@@ -49,9 +49,9 @@ function LessonPart({ label, title, bg, lessons }: { label: string; title: strin
     <div
       style={{
         background: bg,
-        borderRadius: 16,
+        borderRadius: 8,
         padding: 'clamp(24px, 2.8cqw, 38px) clamp(24px, 2.8cqw, 40px)',
-        boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
+        boxShadow: '0 12px 28px -18px rgba(6,38,34,0.14)',
       }}
     >
       <p style={{ margin: 0, fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{label}</p>
@@ -71,7 +71,7 @@ function LessonPart({ label, title, bg, lessons }: { label: string; title: strin
                     gap: '0 14px',
                     alignItems: 'start',
                     background: '#F3E3B0',
-                    borderRadius: 10,
+                    borderRadius: 8,
                     padding: '13px 14px',
                     margin: '8px -14px 0',
                   }
@@ -81,7 +81,7 @@ function LessonPart({ label, title, bg, lessons }: { label: string; title: strin
                     gridTemplateColumns: '38px minmax(0, 1fr)',
                     gap: '0 14px',
                     alignItems: 'start',
-                    borderTop: '1px solid rgba(11, 59, 54, 0.22)',
+                    borderTop: '1px solid rgba(10, 61, 55, 0.09)',
                     padding: '12px 0',
                   }
             }
@@ -135,7 +135,6 @@ export default function HireChannelPartnerCourseDesktop() {
                   color: green,
                   padding: '24px 26px 28px',
                   boxSizing: 'border-box',
-                  boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
                 }}
               >
                 <p style={{ margin: 0, fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: item.speakerColor }}>{item.speaker}</p>
@@ -156,7 +155,7 @@ export default function HireChannelPartnerCourseDesktop() {
               </p>
             </div>
 
-            <div style={{ background: '#FFFFFF', borderRadius: 16, overflow: 'hidden', boxShadow: ring(0.1) }}>
+            <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden', boxShadow: '0 16px 36px -22px rgba(6,38,34,0.16)' }}>
               <p
                 style={{
                   margin: 0,
@@ -171,10 +170,10 @@ export default function HireChannelPartnerCourseDesktop() {
                   color: '#FFFFFF',
                 }}
               >
-                <Building2 aria-hidden="true" size={24} strokeWidth={1.8} style={{ color: gold, flex: 'none' }} />
+                <Buildings aria-hidden="true" size={24} weight="duotone" style={{ color: gold, flex: 'none' }} />
                 <span>{projectCourseContent.previewCompany}</span>
               </p>
-              <div className="cpv" style={{ position: 'relative', overflow: 'hidden', background: '#EEF5F2', boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)' }}>
+              <div className="cpv" style={{ position: 'relative', overflow: 'hidden', background: '#EEF5F2' }}>
                 <div className="cpa" aria-hidden="true">
                   <ProjectBuildingArt />
                 </div>
@@ -189,13 +188,13 @@ export default function HireChannelPartnerCourseDesktop() {
                     margin: '-34px 0 0 -34px',
                     borderRadius: '50%',
                     background: green,
-                    boxShadow: ring(0.1),
+                    boxShadow: '0 10px 24px -10px rgba(6,38,34,0.45)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Play size={28} fill={gold} color={gold} style={{ marginLeft: 3 }} />
+                  <Play size={28} weight="fill" color={gold} style={{ marginLeft: 3 }} />
                 </span>
               </div>
               <div style={{ padding: '20px 24px 24px' }}>
@@ -203,7 +202,7 @@ export default function HireChannelPartnerCourseDesktop() {
                   {projectCourseContent.previewTitle}
                 </p>
                 <p style={{ margin: '5px 0 16px', fontSize: 17, lineHeight: 1.45, color: grey }}>{projectCourseContent.previewMeta}</p>
-                <div aria-hidden="true" style={{ height: 6, borderRadius: 3, background: '#ECE5D3', overflow: 'hidden' }}>
+                <div aria-hidden="true" style={{ height: 6, borderRadius: 2, background: '#ECE5D3', overflow: 'hidden' }}>
                   <div style={{ width: '25%', height: '100%', background: gold }} />
                 </div>
                 <p style={{ margin: '11px 0 0', fontSize: 16, lineHeight: 1.4, fontWeight: 600, color: green }}>

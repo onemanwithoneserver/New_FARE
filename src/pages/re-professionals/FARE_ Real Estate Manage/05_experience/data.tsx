@@ -12,7 +12,7 @@ export const request = {
   href: 'https://wa.me/919502537979?text=Hi%20FARE%2C%20I%20want%20to%20learn%20about%3A%20',
 }
 
-const cream = '#F5F1E6'
+const cream = '#F4F0E5'
 const mint = '#EEF5F2'
 
 export interface Area {

@@ -1,6 +1,6 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, green, grey, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { hiringProblems, problemsHeader, type HiringProblemId, type ProblemsProps } from './data'
 
 export function ProblemGraphic({ id, large = false }: { id: HiringProblemId; large?: boolean }) {
@@ -107,13 +107,13 @@ export default function HireEmployeeProblemsDesktop({ selected, onSelect }: Prob
           <div
             style={{
               background: '#FFFFFF',
-              borderRadius: 14,
-              boxShadow: ring(0.1),
+              borderRadius: 8,
+              boxShadow: '0 14px 34px -22px rgba(6,38,34,0.14)',
               boxSizing: 'border-box',
               overflow: 'hidden',
             }}
           >
-            <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E3C35A 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
+            <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E6C258 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
             <div style={{ padding: 'clamp(20px, 2.6cqw, 34px)' }}>
               <h3 style={{ margin: '0 0 18px', fontWeight: 600, letterSpacing: tight, fontSize: 20, lineHeight: 1.28, color: '#1D1D1F' }}>
                 {problemsHeader.tapPrompt}
@@ -132,11 +132,11 @@ export default function HireEmployeeProblemsDesktop({ selected, onSelect }: Prob
                         font: 'inherit',
                         cursor: 'pointer',
                         border: 0,
-                        borderRadius: 12,
+                        borderRadius: 8,
                         padding: '20px 8px 16px',
-                        background: isActive ? green : '#FFFFFF',
+                        background: isActive ? green : '#F8F5EC',
                         color: isActive ? '#FFFFFF' : green,
-                        boxShadow: ring(0.1),
+                        boxShadow: isActive ? '0 12px 26px -14px rgba(6,38,34,0.34)' : 'none',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
@@ -157,8 +157,8 @@ export default function HireEmployeeProblemsDesktop({ selected, onSelect }: Prob
                 aria-live="polite"
                 style={{
                   marginTop: 16,
-                  background: '#F6F2E9',
-                  borderRadius: 12,
+                  background: '#F4F0E5',
+                  borderRadius: 8,
                   padding: 'clamp(22px, 2.6cqw, 34px)',
                   minHeight: 150,
                   boxSizing: 'border-box',
@@ -181,7 +181,7 @@ export default function HireEmployeeProblemsDesktop({ selected, onSelect }: Prob
                     {active.quote}
                   </p>
                   <p style={{ margin: 0, display: 'flex', gap: 9, alignItems: 'center', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>
-                    <Check aria-hidden="true" size={19} strokeWidth={2.6} style={{ flex: 'none', display: 'block' }} />
+                    <Check aria-hidden="true" size={19} weight="bold" style={{ flex: 'none', display: 'block' }} />
                     <span>{helpDisplay}</span>
                   </p>
                 </div>

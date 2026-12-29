@@ -13,7 +13,7 @@ export const projectCourseContent = {
     {
       speaker: 'You say',
       quote: '“Low-density homes. Big balconies. 15 minutes from work.”',
-      bg: '#FAF3DD',
+      bg: '#FBF3DB',
       speakerColor: '#3B3410',
     },
     {
@@ -26,7 +26,7 @@ export const projectCourseContent = {
       speaker: 'Their team tells the buyer',
       quote: '“Best price, sir. Book today.”',
       bg: '#DCE6E3',
-      speakerColor: '#4A4C55',
+      speakerColor: '#3F484A',
     },
   ],
   coursePitchTitle: 'One course. One pitch. Their whole team.',
@@ -52,7 +52,7 @@ export const projectCourseContent = {
   part2: {
     label: 'Part 2',
     title: 'Sell it the right way',
-    bg: '#F5F1E6',
+    bg: '#F4F0E5',
     lessons: [
       { num: '7', title: 'Price and payment plans', description: 'Explain the cost sheet without confusing the buyer.' },
       { num: '8', title: 'Comparing with other projects', description: 'What to say when the buyer brings one up.' },

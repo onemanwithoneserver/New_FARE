@@ -13,9 +13,9 @@ export default function TrainersCategoriesDesktop({ flips, onFlip, areaRef }: Ca
               className="xhb"
               style={{
                 ...panel,
-                borderRadius: 14,
-                background: '#F0F5F2',
-                boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.12)',
+                borderRadius: 8,
+                background: '#EBF3F0',
+                boxShadow: '0 12px 28px -20px rgba(6,38,34,0.14)',
               }}
             >
               <h2

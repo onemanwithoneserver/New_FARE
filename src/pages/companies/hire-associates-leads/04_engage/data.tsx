@@ -5,7 +5,7 @@ export const engageContent = {
   columns: [
     {
       title: 'How we bring them',
-      borderColor: '#E3C35A',
+      borderColor: '#E6C258',
       items: [
         { title: 'Free quizzes', body: 'On areas, approvals and projects they already sell.' },
         { title: 'Score cards', body: 'They share their score. Their friends want to try it.' },

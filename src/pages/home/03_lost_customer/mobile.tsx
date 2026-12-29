@@ -1,33 +1,33 @@
-import { FileCheck2, MapPin, PhoneCall, RefreshCw, Scale, Users } from 'lucide-react'
-import { darkGold, green, ring, tight } from '../../../shared/theme'
+import { ArrowsClockwise, MapPin, PhoneCall, Scales, SealCheck, UsersThree } from '@phosphor-icons/react'
+import { darkGold, green, tight } from '../../../shared/theme'
 import { IconBadge } from '../../../shared/ui'
 import { stages } from './data'
 import { LostSection } from './parts'
 
-const stageIcons = [Users, PhoneCall, RefreshCw, MapPin, Scale, FileCheck2]
+const stageIcons = [UsersThree, PhoneCall, ArrowsClockwise, MapPin, Scales, SealCheck]
 
 export default function LostCustomerMobile() {
   return (
     <LostSection>
       <ul className="zps" style={{ margin: '26px 0 0', padding: 0, display: 'grid', gap: 10 }}>
         {stages.map(({ name, quote }, i) => {
-          const StageIcon = stageIcons[i] ?? Users
+          const StageIcon = stageIcons[i] ?? UsersThree
           return (
             <li
               key={name}
               style={{
                 listStyle: 'none',
-                background: '#F0F5F2',
-                borderRadius: 14,
+                background: '#EBF3F0',
+                borderRadius: 8,
                 padding: '16px 18px',
-                boxShadow: ring(0.09),
+                boxShadow: '0 10px 24px -16px rgba(6,38,34,0.14)',
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: 13,
               }}
             >
-              <IconBadge size={34} radius={9} background="#FFFFFF" color={darkGold} borderColor="rgba(11,59,54,0.09)" style={{ marginTop: 2 }}>
-                <StageIcon size={16} strokeWidth={2} />
+              <IconBadge size={36} radius={8} background="#FFFFFF" color={darkGold} style={{ marginTop: 2 }}>
+                <StageIcon size={18} weight="duotone" />
               </IconBadge>
               <div>
                 <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.35, fontWeight: 600, color: darkGold }}>{name}</p>

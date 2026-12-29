@@ -1,5 +1,7 @@
 import { motion } from 'motion/react'
-import { EASE, gold, green, grey, ring, tight, wrap } from '../../../../shared/theme'
+import { AnimatedShinyPill, BlurText, BorderBeam, DotPattern } from '../../../../shared/AnimatedUI'
+import { HeroScene3D } from '../../../../shared/HeroScene3D'
+import { EASE, gold, grey, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import listDesktopImg from '../../../../assets/images/hire-an-employee/v2-list-d.jpg'
 import listMobileImg from '../../../../assets/images/hire-an-employee/v2-list-m.jpg'
@@ -12,14 +14,16 @@ export default function HireEmployeeHeroDesktop() {
         <div
           className="hcp"
           style={{
-            background: `linear-gradient(135deg, #08302C 0%, ${green} 56%, #0F4741 100%)`,
+            background: heroGradient,
             position: 'relative',
             overflow: 'hidden',
             color: '#FFFFFF',
-            borderRadius: 18,
-            boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+            borderRadius: 8,
+            boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
           }}
         >
+          <DotPattern opacity={0.48} />
+          <HeroScene3D opacity={0.38} />
           <div
             aria-hidden="true"
             className="tw"
@@ -45,7 +49,7 @@ export default function HireEmployeeHeroDesktop() {
                     <g
                       opacity={c.opacity}
                       fill="none"
-                      stroke={c.verified ? '#E3C35A' : '#8FC7BE'}
+                      stroke={c.verified ? '#E6C258' : '#8FC7BE'}
                       strokeWidth={c.verified ? 2 : 1.6}
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -56,7 +60,7 @@ export default function HireEmployeeHeroDesktop() {
                         width="104"
                         height="132"
                         rx="11"
-                        fill={c.verified ? 'rgba(227,195,90,.12)' : 'rgba(255,255,255,.03)'}
+                        fill={c.verified ? 'rgba(230,194,88,.14)' : 'rgba(255,255,255,.03)'}
                       />
                       <circle cx={c.x + 52} cy={c.y + 44} r={c.headR} />
                       <path d={`M${c.x + 25} ${c.y + 90}c2 -15 12 -22 27 -22s25 7 27 22`} />
@@ -64,11 +68,11 @@ export default function HireEmployeeHeroDesktop() {
                     </g>
                     {c.verified && (
                       <>
-                        <circle cx={c.x + 97} cy={c.y + 9} r="14" fill="#E3C35A" />
+                        <circle cx={c.x + 97} cy={c.y + 9} r="14" fill="#E6C258" />
                         <path
                           d={`M${c.x + 90.5} ${c.y + 9.5}l4.5 4.5 8.5 -9`}
                           fill="none"
-                          stroke="#0B3B36"
+                          stroke="#0A3D37"
                           strokeWidth="3"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -86,9 +90,11 @@ export default function HireEmployeeHeroDesktop() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
-            style={{ position: 'relative' }}
+            style={{ position: 'relative', zIndex: 2 }}
           >
-            <p style={{ margin: '0 0 18px', color: gold, fontSize: 18, lineHeight: 1.35, fontWeight: 600 }}>{heroContent.eyebrow}</p>
+            <p style={{ margin: '0 0 18px' }}>
+              <AnimatedShinyPill>{heroContent.eyebrow}</AnimatedShinyPill>
+            </p>
             <h1
               style={{
                 margin: 0,
@@ -101,10 +107,10 @@ export default function HireEmployeeHeroDesktop() {
             >
               <span className="hl">{heroContent.line1}</span>
               <span className="hl">{heroContent.line2}</span>
-              <span style={{ display: 'block', color: gold }}>
+              <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
                 {heroContent.highlightLead}
                 <span style={{ whiteSpace: 'nowrap' }}>{heroContent.highlightNoWrap}</span>
-              </span>
+              </BlurText>
             </h1>
             <p style={{ margin: '22px 0 28px', maxWidth: 500, fontSize: 21, lineHeight: 1.55, color: '#E6DCC4', textWrap: 'pretty' }}>
               {heroContent.intro}
@@ -127,7 +133,8 @@ export default function HireEmployeeHeroDesktop() {
           transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
           style={{ margin: 0, position: 'relative' }}
         >
-          <div style={{ background: '#FFFFFF', borderRadius: 12, overflow: 'hidden', boxShadow: `${ring(0.1)}, 0 18px 40px -24px rgba(11,59,54,0.28)` }}>
+          <div style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, overflow: 'hidden', boxShadow: hairlineShadow }}>
+            <BorderBeam duration={11} borderRadius={8} />
             <div className="cw">
               <img alt={heroContent.imageAlt} src={listDesktopImg} style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '2192 / 646' }} />
             </div>

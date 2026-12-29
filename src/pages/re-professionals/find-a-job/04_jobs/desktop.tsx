@@ -1,7 +1,7 @@
-import { Lock, MapPin, ShieldCheck } from 'lucide-react'
+import { LockKey, MapPin, ShieldCheck } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, EASE, green, grey, h2, lead, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, EASE, green, grey, h2, lead, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { IconBadge } from '../../../../shared/ui'
 import { departments, jobListings, jobsSection, type JobsProps } from './data'
 
@@ -33,7 +33,7 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
                     font: 'inherit',
                     cursor: 'pointer',
                     border: 0,
-                    borderRadius: 10,
+                    borderRadius: 8,
                     minHeight: 44,
                     padding: '9px 18px',
                     fontSize: 16.5,
@@ -49,7 +49,7 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
             })}
           </div>
 
-          <div style={{ marginTop: 14, background: '#FFFFFF', borderRadius: 18, boxShadow: ring(0.1), overflow: 'hidden' }}>
+          <div style={{ marginTop: 14, background: '#FFFFFF', borderRadius: 8, boxShadow: '0 14px 34px -22px rgba(6,38,34,0.14)', overflow: 'hidden' }}>
             <ul className="jls" style={{ margin: 0, padding: 0 }}>
               <AnimatePresence mode="popLayout">
                 {filtered.map((job) => (
@@ -61,7 +61,7 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.22, ease: EASE }}
                     className="jrw"
-                    style={{ listStyle: 'none', display: 'grid', alignItems: 'center', borderTop: '1px solid rgba(11,59,54,0.14)' }}
+                    style={{ listStyle: 'none', display: 'grid', alignItems: 'center', borderTop: '1px solid rgba(10,61,55,0.09)' }}
                   >
                     <div>
                       <h3 style={{ margin: 0, fontSize: 20, lineHeight: 1.28, fontWeight: 600, letterSpacing: tight, color: green }}>{job.role}</h3>
@@ -70,7 +70,7 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
                       </p>
                     </div>
                     <p style={{ margin: 0, fontSize: 17.5, lineHeight: 1.4, fontWeight: 600, color: green, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                      <MapPin aria-hidden="true" size={16} strokeWidth={2} style={{ color: darkGold, flex: 'none' }} />
+                      <MapPin aria-hidden="true" size={18} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
                       <span>{job.location}</span>
                     </p>
                     <p style={{ margin: 0, fontSize: 17.5, lineHeight: 1.4, color: grey }}>{job.experience}</p>
@@ -84,9 +84,9 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
                         alignItems: 'center',
                         justifyContent: 'center',
                         textDecoration: 'none',
-                        background: '#F6F2E9',
+                        background: '#F4F0E5',
                         color: green,
-                        borderRadius: 10,
+                        borderRadius: 8,
                         padding: '10px 16px',
                         fontSize: 16.5,
                         lineHeight: '24px',
@@ -94,7 +94,7 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
                         whiteSpace: 'nowrap',
                       }}
                     >
-                      <Lock aria-hidden="true" size={17} strokeWidth={2} style={{ color: darkGold, flex: 'none' }} />
+                      <LockKey aria-hidden="true" size={18} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
                       <span>{jobsSection.applyLabel}</span>
                     </a>
                   </motion.li>
@@ -106,8 +106,8 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
           <p style={{ margin: '14px 0 0', fontSize: 15, lineHeight: 1.5, color: grey }}>{jobsSection.note}</p>
 
           <div style={{ marginTop: 22, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-            <IconBadge size={38} radius={10} background="#FAF3DD" color={darkGold} borderColor="rgba(138,102,32,0.16)">
-              <ShieldCheck size={19} strokeWidth={1.9} />
+            <IconBadge size={38} radius={8} background="#FBF3DB" color={darkGold}>
+              <ShieldCheck size={20} weight="duotone" />
             </IconBadge>
             <p style={{ margin: '2px 0 0', fontSize: 17.5, lineHeight: 1.55, color: grey }}>
               <strong style={{ fontWeight: 600, color: green }}>{jobsSection.verifiedBold}</strong>

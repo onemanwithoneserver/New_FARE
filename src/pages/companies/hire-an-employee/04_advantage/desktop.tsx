@@ -1,5 +1,5 @@
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, green, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, green, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import knowImg from '../../../../assets/images/hire-an-employee/v3-know2.jpg'
 import qaImg from '../../../../assets/images/hire-an-employee/v2-qa-m.jpg'
 import seeImg from '../../../../assets/images/hire-an-employee/v3-see.jpg'
@@ -43,11 +43,11 @@ export default function HireEmployeeAdvantageDesktop() {
                 style={{
                   listStyle: 'none',
                   background: card.background,
-                  borderRadius: 16,
+                  borderRadius: 8,
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.1)',
+                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                 }}
               >
                 <div style={{ padding: '28px 26px 26px', flex: 1 }}>
@@ -57,10 +57,10 @@ export default function HireEmployeeAdvantageDesktop() {
                 <div
                   style={{
                     margin: '0 26px',
-                    borderRadius: '12px 12px 0 0',
+                    borderRadius: '8px 8px 0 0',
                     overflow: 'hidden',
                     background: '#FFFFFF',
-                    boxShadow: ring(0.1),
+                    boxShadow: '0 8px 22px -14px rgba(6,38,34,0.16)',
                   }}
                 >
                   <img

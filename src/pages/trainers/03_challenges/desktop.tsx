@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, EASE, gold, green, h2, lead, ring, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { darkGold, EASE, gold, green, h2, lead, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { Button } from '../../../shared/ui'
 import { challenges, challengesCopy, type ChallengeIconKind, type ChallengesProps } from './data'
 
@@ -63,8 +63,8 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
 
         <Reveal delay={0.05}>
           <div className="prob-wide">
-            <div style={{ background: '#FFFFFF', borderRadius: 18, boxShadow: ring(0.1), boxSizing: 'border-box', overflow: 'hidden' }}>
-              <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E3C35A 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
+            <div style={{ background: '#FFFFFF', borderRadius: 8, boxShadow: '0 14px 34px -22px rgba(6,38,34,0.14)', boxSizing: 'border-box', overflow: 'hidden' }}>
+              <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E6C258 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
               <div style={{ padding: 'clamp(20px, 2.6cqw, 34px)' }}>
                 <h3 style={{ margin: '0 0 18px', fontWeight: 600, letterSpacing: tight, fontSize: 19.5, lineHeight: 1.28, color: '#1D1D1F' }}>
                   {challengesCopy.tapHeading}
@@ -83,11 +83,11 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
                           font: 'inherit',
                           cursor: 'pointer',
                           border: 0,
-                          borderRadius: 14,
+                          borderRadius: 8,
                           padding: '20px 10px 16px',
-                          background: selected ? green : '#FFFFFF',
+                          background: selected ? green : '#F8F5EC',
                           color: selected ? '#FFFFFF' : green,
-                          boxShadow: ring(0.1),
+                          boxShadow: selected ? '0 12px 26px -14px rgba(6,38,34,0.34)' : 'none',
                           display: 'flex',
                           flexDirection: 'column',
                           alignItems: 'center',
@@ -105,8 +105,8 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
                   aria-live="polite"
                   style={{
                     marginTop: 16,
-                    background: '#F6F2E9',
-                    borderRadius: 14,
+                    background: '#F4F0E5',
+                    borderRadius: 8,
                     padding: 'clamp(22px, 2.6cqw, 34px)',
                     minHeight: 118,
                     boxSizing: 'border-box',
@@ -142,9 +142,9 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
           <div
             style={{
               margin: '22px 0 0',
-              background: '#F0F5F2',
-              boxShadow: `inset 0 4px 0 ${gold}, ${ring(0.09)}`,
-              borderRadius: 16,
+              background: '#EBF3F0',
+              boxShadow: `inset 0 4px 0 ${gold}, 0 14px 32px -20px rgba(6,38,34,0.14)`,
+              borderRadius: 8,
               padding: '24px clamp(22px, 3cqw, 40px) 22px',
               display: 'flex',
               flexWrap: 'wrap',

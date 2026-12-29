@@ -39,7 +39,7 @@ export const roleTiers: RoleTier[] = [
     className: 'lv3 lv30',
     title: 'Frontline',
     subtitle: 'Entry level and executive roles.',
-    background: '#F5F1E6',
+    background: '#F4F0E5',
     groups: [
       { label: 'Sales and CRM', roles: ['Telecaller', 'Pre-sales Executive', 'Sales Executive', 'CRM Executive'] },
       { label: 'Digital', roles: ['Digital Marketing Executive', 'Ad Executive', 'Social Media Executive', 'Content Creator'] },
@@ -59,7 +59,7 @@ export const roleTiers: RoleTier[] = [
     className: 'lv3 lv32',
     title: 'Leadership',
     subtitle: 'They lead the whole department.',
-    background: '#FAF3DD',
+    background: '#FBF3DB',
     groups: [
       { label: 'Sales and CRM', roles: ['Sales Head', 'Channel Sales Head', 'CRM Head', 'Business Head'] },
       { label: 'Digital', roles: ['Marketing Head', 'Digital Head', 'Performance Marketing Head', 'Brand Head'] },

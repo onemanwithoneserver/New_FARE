@@ -1,6 +1,6 @@
 import { Reveal } from '../../../../shared/motion'
 import { SmartLink } from '../../../../shared/SmartLink'
-import { darkGold, grey, h2, ring, wrap } from '../../../../shared/theme'
+import { darkGold, grey, h2, wrap } from '../../../../shared/theme'
 import { ArrowIcon, Button } from '../../../../shared/ui'
 import { book, nextNav } from './data'
 
@@ -14,12 +14,12 @@ export default function FreelanceBookDesktop() {
               className="pst"
               style={{
                 background: '#E3EFEC',
-                borderRadius: 18,
+                borderRadius: 8,
                 display: 'flex',
                 gap: '24px 40px',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                boxShadow: ring(0.09),
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
               }}
             >
               <div>

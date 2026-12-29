@@ -19,7 +19,7 @@ export const profilesContent = {
     {
       title: 'Existing Plot Agents',
       subtitle: 'Sales from day one.',
-      bg: '#FAF3DD',
+      bg: '#FBF3DB',
       mutedColor: '#3B3410',
       borderColor: 'rgba(11, 59, 54, 0.3)',
       bring: ['Buyers they already know', 'Site visit and closing experience'],
@@ -49,8 +49,8 @@ export const profilesContent = {
     {
       title: 'Digital Experts',
       subtitle: 'Leads and content.',
-      bg: '#F5F1E6',
-      mutedColor: '#4A4C55',
+      bg: '#F4F0E5',
+      mutedColor: '#3F484A',
       borderColor: 'rgba(11, 59, 54, 0.24)',
       bring: ['Ads, reels and site videos', 'Automated lead follow-up'],
       gain: 'Fresh enquiries for your team to call',

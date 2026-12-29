@@ -38,11 +38,11 @@ export default function HireChannelPartnerCoCreateDesktop() {
             style={{
               marginTop: 'clamp(40px, 4.2cqw, 60px)',
               background: '#EEF5F2',
-              borderRadius: 16,
+              borderRadius: 8,
               padding: 'clamp(26px, 3.2cqw, 46px) clamp(20px, 3.4cqw, 50px)',
               display: 'grid',
               alignItems: 'center',
-              boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
+              boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
             }}
           >
             <div>
@@ -78,7 +78,7 @@ export default function HireChannelPartnerCoCreateDesktop() {
                   key={outcome}
                   style={{
                     listStyle: 'none',
-                    borderTop: '1px solid rgba(11, 59, 54, 0.24)',
+                    borderTop: '1px solid rgba(10, 61, 55, 0.09)',
                     padding: '11px 0',
                     fontSize: 20,
                     lineHeight: 1.28,

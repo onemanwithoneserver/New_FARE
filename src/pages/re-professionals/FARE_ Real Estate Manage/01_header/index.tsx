@@ -1,5 +1,10 @@
-import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 import { useVariant } from '../../../../shared/device'
+import { EASE } from '../../../../shared/theme'
+import type { LanguageCode } from '../../../../shared/translations'
+import { useHeaderScroll } from '../../../../shared/useHeaderScroll'
+import { useLanguage } from '../../../../shared/useI18n'
 import type { HeaderProps } from './data'
 import Desktop from './desktop'
 import Mobile from './mobile'
@@ -7,24 +12,21 @@ import Tablet from './tablet'
 
 export default function Header({ currentPath = '/' }: { currentPath?: string }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null)
-  const [navOpen, setNavOpen] = useState(false)
-  const [language, setLanguage] = useState('en')
+  const { language, setLanguage } = useLanguage()
+  const headerWrapperRef = useRef<HTMLDivElement>(null)
+  const { isScrolled, isHidden } = useHeaderScroll(headerWrapperRef, Boolean(openMenu))
 
   useEffect(() => {
-    if (!openMenu && !navOpen) return
+    if (!openMenu) return
     const onPointerDown = (e: PointerEvent) => {
       const target = e.target instanceof Element ? e.target : null
       if (openMenu && !target?.closest('.hsub') && !target?.closest('.hlang')) {
         setOpenMenu(null)
       }
-      if (navOpen && !target?.closest('.hd')) {
-        setNavOpen(false)
-      }
     }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpenMenu(null)
-        setNavOpen(false)
       }
     }
     document.addEventListener('pointerdown', onPointerDown)
@@ -33,24 +35,49 @@ export default function Header({ currentPath = '/' }: { currentPath?: string }) 
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [openMenu, navOpen])
+  }, [openMenu])
 
-  return useVariant<HeaderProps>(
+  const content = useVariant<HeaderProps>(
     { desktop: Desktop, tablet: Tablet, mobile: Mobile },
     {
       openMenu,
       onToggleMenu: (id) => setOpenMenu((current) => (current === id ? null : id)),
-      navOpen,
-      onToggleNav: () => {
-        setOpenMenu(null)
-        setNavOpen((open) => !open)
-      },
       language,
       onLanguage: (code) => {
-        setLanguage(code)
+        setLanguage(code as LanguageCode)
         setOpenMenu(null)
       },
       currentPath,
+      isScrolled,
     },
+  )
+
+  return (
+    <div
+      ref={headerWrapperRef}
+      onClickCapture={(e) => {
+        if (openMenu && (e.target as Element).closest('a')) {
+          setOpenMenu(null)
+        }
+      }}
+      style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 95,
+        padding: '12px clamp(12px, 3.4cqw, 48px) 0',
+        pointerEvents: isHidden ? 'none' : 'auto',
+      }}
+    >
+      <motion.div
+        initial={false}
+        animate={{
+          y: isHidden ? '-125%' : '0%',
+          opacity: isHidden ? 0 : 1,
+        }}
+        transition={{ duration: 0.28, ease: EASE }}
+      >
+        {content}
+      </motion.div>
+    </div>
   )
 }

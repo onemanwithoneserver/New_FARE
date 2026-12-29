@@ -35,6 +35,6 @@ export const roles = [
     ],
     promise: 'Find work. Build a team. Grow your business.',
     link: { label: 'See the freelance path', href: `${SITE}/find-freelance-work`, color: darkGold },
-    background: '#F5F1E6',
+    background: '#F4F0E5',
   },
 ]

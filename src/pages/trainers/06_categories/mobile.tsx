@@ -1,4 +1,5 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { CaretLeft, CaretRight } from '@phosphor-icons/react'
+import { Reveal } from '../../../shared/motion'
 import { gold, green, panel, tight } from '../../../shared/theme'
 import { categoriesHeading, categoriesIntroSlider, trainerCategories, type CategoriesProps } from './data'
 import { CategoriesSection, SegmentsBar, TrainerFlipCard, TrainerRequestPanel } from './parts'
@@ -18,14 +19,15 @@ export default function TrainersCategoriesMobile({ flips, onFlip, areaRef, slide
   }
 
   const arrows = [
-    { label: 'Previous category', Icon: ChevronLeft, target: slide - 1, atEnd: slide === 0 },
-    { label: 'Next category', Icon: ChevronRight, target: slide + 1, atEnd: slide === trainerCategories.length - 1 },
+    { label: 'Previous category', Icon: CaretLeft, target: slide - 1, atEnd: slide === 0 },
+    { label: 'Next category', Icon: CaretRight, target: slide + 1, atEnd: slide === trainerCategories.length - 1 },
   ]
 
   return (
     <CategoriesSection>
-      <div className="xslim">
-        <div className="xhb" style={{ ...panel, borderRadius: 14, background: green }}>
+      <Reveal>
+        <div className="xslim">
+        <div className="xhb" style={{ ...panel, borderRadius: 8, background: green }}>
           <h2 style={{ margin: 0, color: '#FFFFFF', fontWeight: 600, letterSpacing: tight, fontSize: 31, lineHeight: 1.12, textWrap: 'balance' }}>
             {categoriesHeading.lead}
             <span style={{ color: gold }}>{categoriesHeading.highlight}</span>
@@ -63,7 +65,7 @@ export default function TrainersCategoriesMobile({ flips, onFlip, areaRef, slide
                   style={{
                     width: i === slide ? 24 : 8,
                     height: 8,
-                    borderRadius: 9,
+                    borderRadius: 8,
                     background: i === slide ? green : '#B9CECC',
                     transition: 'width 0.2s',
                   }}
@@ -85,14 +87,14 @@ export default function TrainersCategoriesMobile({ flips, onFlip, areaRef, slide
                     borderRadius: '50%',
                     background: '#FFFFFF',
                     color: green,
-                    boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.18)',
+                    boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     opacity: atEnd ? 0.35 : 1,
                   }}
                 >
-                  <Arrow size={20} strokeWidth={2.2} />
+                  <Arrow size={20} weight="bold" />
                 </button>
               ))}
             </div>
@@ -103,6 +105,7 @@ export default function TrainersCategoriesMobile({ flips, onFlip, areaRef, slide
         </div>
       </div>
       <SegmentsBar />
+      </Reveal>
     </CategoriesSection>
   )
 }

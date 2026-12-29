@@ -1,7 +1,7 @@
-import { Lock } from 'lucide-react'
+import { LockKey } from '@phosphor-icons/react'
 import { CardArt } from '../../../../shared/cardArt'
 import { Reveal } from '../../../../shared/motion'
-import { green, h2, hairlineShadow, lead, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { green, h2, hairlineShadow, lead, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { ArrowIcon } from '../../../../shared/ui'
 import { coursesCopy, previewCards } from './data'
 
@@ -20,22 +20,22 @@ export default function LearnCoursesDesktop() {
               position: 'relative',
               overflow: 'hidden',
               marginTop: 'clamp(24px, 2.4cqw, 34px)',
-              borderRadius: 18,
+              borderRadius: 8,
               background: '#EEF5F2',
-              boxShadow: ring(0.09),
+              boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
             }}
           >
             <div className="lkg" aria-hidden="true" style={{ display: 'grid', gap: 18, padding: 22, filter: 'blur(7px)', opacity: 0.75 }}>
               {previewCards.map((card) => (
-                <div key={card.art} className="lkc" style={{ background: '#FFFFFF', borderRadius: 14, overflow: 'hidden' }}>
+                <div key={card.art} className="lkc" style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden' }}>
                   <div style={{ position: 'relative', height: 170, overflow: 'hidden' }}>
                     <CardArt kind={card.art} />
                   </div>
                   <div style={{ padding: '20px 22px 26px', display: 'grid', gap: 13 }}>
-                    <span style={{ display: 'block', width: card.titleWidth, height: 18, borderRadius: 6, background: 'rgba(11,59,54,0.48)' }} />
-                    <span style={{ display: 'block', width: '92%', height: 11, borderRadius: 6, background: 'rgba(11,59,54,0.22)' }} />
-                    <span style={{ display: 'block', width: '66%', height: 11, borderRadius: 6, background: 'rgba(11,59,54,0.22)' }} />
-                    <span style={{ display: 'block', width: '100%', height: 42, borderRadius: 6, background: 'rgba(11,59,54,0.58)' }} />
+                    <span style={{ display: 'block', width: card.titleWidth, height: 18, borderRadius: 4, background: 'rgba(11,59,54,0.48)' }} />
+                    <span style={{ display: 'block', width: '92%', height: 11, borderRadius: 4, background: 'rgba(11,59,54,0.22)' }} />
+                    <span style={{ display: 'block', width: '66%', height: 11, borderRadius: 4, background: 'rgba(11,59,54,0.22)' }} />
+                    <span style={{ display: 'block', width: '100%', height: 42, borderRadius: 4, background: 'rgba(11,59,54,0.58)' }} />
                   </div>
                 </div>
               ))}
@@ -49,8 +49,8 @@ export default function LearnCoursesDesktop() {
                   background: 'rgba(255,255,255,0.96)',
                   backdropFilter: 'blur(12px)',
                   WebkitBackdropFilter: 'blur(12px)',
-                  borderRadius: 18,
-                  boxShadow: `${ring(0.1)}, ${hairlineShadow}`,
+                  borderRadius: 8,
+                  boxShadow: hairlineShadow,
                   padding: '30px 28px',
                   textAlign: 'center',
                 }}
@@ -68,7 +68,7 @@ export default function LearnCoursesDesktop() {
                     justifyContent: 'center',
                   }}
                 >
-                  <Lock size={24} strokeWidth={1.9} />
+                  <LockKey size={25} weight="duotone" />
                 </span>
                 <h3 style={{ margin: '14px 0 0', fontSize: 24, lineHeight: 1.24, fontWeight: 600, letterSpacing: tight, color: green }}>
                   {coursesCopy.launchTitle}
@@ -87,7 +87,7 @@ export default function LearnCoursesDesktop() {
                     textDecoration: 'none',
                     background: green,
                     color: '#FFFFFF',
-                    borderRadius: 11,
+                    borderRadius: 8,
                     padding: '13px 16px',
                     fontSize: 17.5,
                     lineHeight: '24px',

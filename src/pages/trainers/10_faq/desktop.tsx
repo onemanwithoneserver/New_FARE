@@ -1,7 +1,7 @@
-import { ArrowRight, MessageCircle } from 'lucide-react'
+import { ArrowRight, ChatCircleDots } from '@phosphor-icons/react'
 import { Reveal } from '../../../shared/motion'
 import { SmartLink } from '../../../shared/SmartLink'
-import { darkGold, gold, green, grey, ring, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { darkGold, gold, green, grey, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { faqBanner, faqHeading, faqNextNav, trainerFaqItems } from './data'
 
 export default function TrainersFaqDesktop() {
@@ -34,9 +34,9 @@ export default function TrainersFaqDesktop() {
                   key={item.question}
                   style={{
                     background: '#FFFFFF',
-                    borderRadius: 12,
+                    borderRadius: 8,
                     overflow: 'hidden',
-                    boxShadow: ring(0.1),
+                    boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                     display: 'flex',
                     flexWrap: 'wrap',
                     listStyle: 'none',
@@ -57,7 +57,7 @@ export default function TrainersFaqDesktop() {
                       color: green,
                     }}
                   >
-                    <MessageCircle aria-hidden="true" size={22} strokeWidth={1.9} style={{ color: darkGold, flex: 'none' }} />
+                    <ChatCircleDots aria-hidden="true" size={22} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
                     <span>{item.question}</span>
                   </p>
                   <p
@@ -84,9 +84,9 @@ export default function TrainersFaqDesktop() {
             <div
               style={{
                 margin: '24px 0 0',
-                background: '#F0F5F2',
+                background: '#EBF3F0',
                 boxShadow: `inset 0 4px 0 ${gold}`,
-                borderRadius: 12,
+                borderRadius: 8,
                 padding: '24px clamp(22px, 3cqw, 40px) 22px',
                 display: 'flex',
                 flexWrap: 'wrap',
@@ -119,7 +119,7 @@ export default function TrainersFaqDesktop() {
                     display: 'inline-block',
                     textDecoration: 'none',
                     boxSizing: 'border-box',
-                    borderRadius: 10,
+                    borderRadius: 8,
                     fontSize: 17,
                     lineHeight: '24px',
                     fontWeight: 600,
@@ -131,7 +131,7 @@ export default function TrainersFaqDesktop() {
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                     <span>{faqBanner.ctaLabel}</span>
-                    <ArrowRight aria-hidden="true" size={18} strokeWidth={2} />
+                    <ArrowRight aria-hidden="true" size={18} weight="bold" />
                   </span>
                 </a>
               </div>
@@ -169,7 +169,7 @@ export default function TrainersFaqDesktop() {
             }}
           >
             <span>{faqNextNav.linkLabel}</span>
-            <ArrowRight aria-hidden="true" size={19} strokeWidth={2.4} style={{ flex: 'none' }} />
+            <ArrowRight aria-hidden="true" size={19} weight="bold" style={{ flex: 'none' }} />
           </SmartLink>
         </div>
       </nav>

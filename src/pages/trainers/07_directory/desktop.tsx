@@ -1,6 +1,6 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, green, grey, ring, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { darkGold, green, grey, sectionStyle, tight, wrap } from '../../../shared/theme'
 import ddImage from '../../../assets/images/trainers/dd.jpg'
 import dpImage from '../../../assets/images/trainers/dp.jpg'
 import { directoryContent } from './data'
@@ -13,13 +13,13 @@ export default function TrainersDirectoryDesktop() {
           className="dirg"
           style={{
             ...wrap,
-            background: '#F0F5F2',
-            borderRadius: 16,
+            background: '#EBF3F0',
+            borderRadius: 8,
             padding: 'clamp(30px, 3.4cqw, 52px) clamp(20px, 4cqw, 56px)',
             display: 'grid',
             gap: '30px 56px',
             alignItems: 'center',
-            boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.12)',
+            boxShadow: '0 16px 38px -24px rgba(6,38,34,0.15)',
           }}
         >
           <div>
@@ -58,7 +58,7 @@ export default function TrainersDirectoryDesktop() {
                   }}
                 >
                   <span style={{ paddingTop: 3 }}>
-                    <Check aria-hidden="true" size={19} strokeWidth={2.6} style={{ color: '#B8912F', display: 'block' }} />
+                    <Check aria-hidden="true" size={19} weight="bold" style={{ color: '#B8912F', display: 'block' }} />
                   </span>
                   <span>{bullet}</span>
                 </li>
@@ -70,10 +70,10 @@ export default function TrainersDirectoryDesktop() {
             className="dgrab"
             style={{
               margin: 0,
-              borderRadius: 14,
+              borderRadius: 8,
               overflow: 'hidden',
-              background: '#FBFAF6',
-              boxShadow: ring(0.1),
+              background: '#FBF9F4',
+              boxShadow: '0 14px 32px -20px rgba(6,38,34,0.16)',
             }}
           >
             <div
@@ -97,7 +97,7 @@ export default function TrainersDirectoryDesktop() {
               <span
                 style={{
                   borderRadius: 999,
-                  background: '#F6F2E9',
+                  background: '#F4F0E5',
                   color: green,
                   fontSize: 15,
                   lineHeight: 1.3,

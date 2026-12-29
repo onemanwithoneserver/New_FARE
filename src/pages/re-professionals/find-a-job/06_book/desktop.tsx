@@ -1,6 +1,6 @@
 import { Reveal } from '../../../../shared/motion'
 import { SmartLink } from '../../../../shared/SmartLink'
-import { darkGold, gold, grey, h2, ring, sectionStyle, wrap } from '../../../../shared/theme'
+import { darkGold, gold, grey, h2, sectionStyle, wrap } from '../../../../shared/theme'
 import { ArrowIcon, Button } from '../../../../shared/ui'
 import { book, nextNav } from './data'
 
@@ -13,13 +13,14 @@ export default function FindAJobBookDesktop() {
             <div
               className="pst"
               style={{
-                background: '#FAF3DD',
-                borderRadius: 18,
+                background: '#FBF3DB',
+                borderRadius: 8,
                 display: 'flex',
                 gap: '24px 40px',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                boxShadow: `inset 4px 0 0 ${gold}, ${ring(0.09)}`,
+                borderLeft: `4px solid ${gold}`,
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
               }}
             >
               <div>

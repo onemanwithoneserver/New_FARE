@@ -1,6 +1,6 @@
-import { MessageCircle } from 'lucide-react'
+import { ChatCircleDots } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, green, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, green, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { employeeFaqItems, faqHeading } from './data'
 
 export default function HireEmployeeFaqDesktop() {
@@ -32,9 +32,9 @@ export default function HireEmployeeFaqDesktop() {
                 key={item.question}
                 style={{
                   background: '#FFFFFF',
-                  borderRadius: 12,
+                  borderRadius: 8,
                   overflow: 'hidden',
-                  boxShadow: ring(0.1),
+                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                   display: 'flex',
                   flexWrap: 'wrap',
                   listStyle: 'none',
@@ -55,7 +55,7 @@ export default function HireEmployeeFaqDesktop() {
                     color: green,
                   }}
                 >
-                  <MessageCircle aria-hidden="true" size={22} strokeWidth={1.9} style={{ color: darkGold, flex: 'none' }} />
+                  <ChatCircleDots aria-hidden="true" size={22} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
                   <span>{item.question}</span>
                 </p>
                 <p

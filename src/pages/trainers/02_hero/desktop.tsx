@@ -1,6 +1,8 @@
-import { Users } from 'lucide-react'
+import { UsersThree } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
-import { EASE, gold, green, grey, tight, wrap } from '../../../shared/theme'
+import { AnimatedShinyPill, BlurText, BorderBeam, DotPattern, NumberTicker } from '../../../shared/AnimatedUI'
+import { HeroScene3D } from '../../../shared/HeroScene3D'
+import { EASE, gold, green, grey, heroGradient, sandMist, tight, wrap } from '../../../shared/theme'
 import { Button } from '../../../shared/ui'
 import { batchCard, hero } from './data'
 
@@ -26,21 +28,26 @@ export default function TrainersHeroDesktop() {
       <div
         style={{
           ...wrap,
-          background: `linear-gradient(135deg, #08302C 0%, ${green} 56%, #0F4741 100%)`,
+          position: 'relative',
+          background: heroGradient,
           color: '#FFFFFF',
-          borderRadius: 20,
+          borderRadius: 8,
           overflow: 'hidden',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(440px, 100%), 1fr))',
-          boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+          boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
         }}
       >
+        <DotPattern opacity={0.44} />
+        <HeroScene3D opacity={0.36} />
         <motion.div
           className="herotx"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EASE }}
           style={{
+            position: 'relative',
+            zIndex: 2,
             padding: 'clamp(36px, 5cqw, 72px) clamp(22px, 4.4cqw, 62px)',
             display: 'flex',
             flexDirection: 'column',
@@ -49,25 +56,14 @@ export default function TrainersHeroDesktop() {
             justifyContent: 'center',
           }}
         >
-          <p
-            className="herony"
-            style={{
-              margin: 0,
-              color: gold,
-              fontSize: 17,
-              lineHeight: 1.35,
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 9,
-            }}
-          >
-            <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: '50%', background: gold, flex: 'none' }} />
-            <span>{hero.eyebrow}</span>
+          <p className="herony" style={{ margin: 0 }}>
+            <AnimatedShinyPill>{hero.eyebrow}</AnimatedShinyPill>
           </p>
           <h1 style={{ margin: 0, fontWeight: 600, letterSpacing: '-0.02em', fontSize: 'clamp(34px, 4.1cqw, 56px)', lineHeight: 1.09, textWrap: 'balance' }}>
             {hero.headlineLead}
-            <span style={{ color: gold }}>{hero.headlineHighlight}</span>
+            <BlurText delay={0.14} style={{ color: gold }}>
+              {hero.headlineHighlight}
+            </BlurText>
           </h1>
           <p style={{ margin: 0, fontSize: 'clamp(18px, 1.5cqw, 20px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty', maxWidth: 540 }}>
             {hero.intro}
@@ -112,13 +108,13 @@ export default function TrainersHeroDesktop() {
                         y={y}
                         width="62"
                         height="84"
-                        fill={isGold ? '#E3C35A' : '#FFFFFF'}
+                        fill={isGold ? '#E6C258' : '#FFFFFF'}
                         fillOpacity={isGold ? 1 : isHighlight ? 0.2 : 0.055}
                         stroke="#5BB7AD"
                         strokeOpacity=".6"
                         strokeWidth="1.3"
                       />
-                      <text x={x + 7} y={y + 18} fontSize="11.5" fill={isGold ? '#0B3B36' : '#96D3CC'}>
+                      <text x={x + 7} y={y + 18} fontSize="11.5" fill={isGold ? '#0A3D37' : '#96D3CC'}>
                         {num}
                       </text>
                     </g>
@@ -154,11 +150,12 @@ export default function TrainersHeroDesktop() {
               background: '#FFFFFF',
               color: green,
               border: '7px solid #072A26',
-              borderRadius: 34,
+              borderRadius: 8,
               overflow: 'hidden',
-              boxShadow: '0 20px 44px -20px rgba(7,42,38,0.55)',
+              boxShadow: '0 24px 48px -20px rgba(6,38,34,0.62)',
             }}
           >
+            <BorderBeam duration={10} borderRadius={8} />
             <div style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '15px 16px 13px', borderBottom: '1px solid #ECE5D3' }}>
               <span
                 aria-hidden="true"
@@ -166,43 +163,48 @@ export default function TrainersHeroDesktop() {
                   flex: 'none',
                   width: 40,
                   height: 40,
-                  borderRadius: 12,
+                  borderRadius: 8,
                   background: green,
-                  color: '#FFFFFF',
+                  color: gold,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Users size={19} strokeWidth={1.9} />
+                <UsersThree size={21} weight="duotone" />
               </span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ margin: 0, fontSize: 17, lineHeight: 1.25, fontWeight: 600, letterSpacing: tight }}>{batchCard.title}</p>
                 <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.35, color: grey }}>{batchCard.subtitle}</p>
               </div>
-              <span style={{ borderRadius: 999, background: '#F6F2E9', fontSize: 14, lineHeight: 1.3, fontWeight: 600, padding: '4px 10px' }}>
+              <span style={{ borderRadius: 999, background: sandMist, fontSize: 14, lineHeight: 1.3, fontWeight: 600, padding: '4px 10px' }}>
                 {batchCard.badge}
               </span>
             </div>
 
             <ul style={{ listStyle: 'none', margin: 0, padding: '18px 16px 0', display: 'grid', gap: 16 }}>
-              {batchCard.metrics.map((m) => (
-                <li key={m.label} style={{ display: 'block' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 15.5, lineHeight: 1.35, fontWeight: 600 }}>
-                    <span>{m.label}</span>
-                    <span>
-                      <strong style={{ fontWeight: 600 }}>{m.value}</strong>
-                      <span style={{ color: grey, fontWeight: 500 }}>{m.total}</span>
-                    </span>
-                  </div>
-                  <div aria-hidden="true" style={{ marginTop: 7, height: 8, borderRadius: 9, background: '#ECE5D3', overflow: 'hidden' }}>
-                    <span style={{ display: 'block', height: '100%', width: m.percent, background: m.goldBar ? gold : green, borderRadius: 9 }} />
-                  </div>
-                </li>
-              ))}
+              {batchCard.metrics.map((m) => {
+                const numericVal = /^\d+$/.test(String(m.value).trim()) ? Number(m.value) : null
+                return (
+                  <li key={m.label} style={{ display: 'block' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 15.5, lineHeight: 1.35, fontWeight: 600 }}>
+                      <span>{m.label}</span>
+                      <span>
+                        <strong style={{ fontWeight: 600 }}>
+                          {numericVal !== null ? <NumberTicker value={numericVal} /> : m.value}
+                        </strong>
+                        <span style={{ color: grey, fontWeight: 500 }}>{m.total}</span>
+                      </span>
+                    </div>
+                    <div aria-hidden="true" style={{ marginTop: 7, height: 8, borderRadius: 8, background: '#ECE5D3', overflow: 'hidden' }}>
+                      <span style={{ display: 'block', height: '100%', width: m.percent, background: m.goldBar ? gold : green, borderRadius: 8 }} />
+                    </div>
+                  </li>
+                )
+              })}
             </ul>
 
-            <div style={{ margin: '18px 16px 16px', background: green, color: '#FFFFFF', borderRadius: 12, padding: '13px 14px' }}>
+            <div style={{ margin: '18px 16px 16px', background: green, color: '#FFFFFF', borderRadius: 8, padding: '13px 14px' }}>
               <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.3, fontWeight: 600, color: gold }}>{batchCard.calloutLabel}</p>
               <p style={{ margin: '3px 0 0', fontSize: 16.5, lineHeight: 1.35, fontWeight: 600 }}>{batchCard.calloutText}</p>
             </div>

@@ -1,13 +1,13 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, green, ring, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { darkGold, green, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { independentCards, independentHeading, type IndependenceCard } from './data'
 
 function IndependenceGraphic({ id }: { id: IndependenceCard['id'] }) {
   if (id === 'independent') {
     return (
       <svg viewBox="0 0 190 130" aria-hidden="true" style={{ display: 'block', width: '100%', height: 'auto' }}>
-        <circle cx="95" cy="65" r="46" fill="#F6F2E9" />
+        <circle cx="95" cy="65" r="46" fill="#F4F0E5" />
         <circle cx="95" cy="65" r="46" fill="none" stroke="#C9A94A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         <g transform="translate(95 52) scale(1.25)">
           <circle r="9" fill="none" stroke="#5E817C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -19,8 +19,8 @@ function IndependenceGraphic({ id }: { id: IndependenceCard['id'] }) {
 
   return (
     <svg viewBox="0 0 190 130" aria-hidden="true" style={{ display: 'block', width: '100%', height: 'auto' }}>
-      <circle cx="70" cy="65" r="42" fill="#F6F2E9" />
-      <circle cx="122" cy="65" r="42" fill="#F6F2E9" />
+      <circle cx="70" cy="65" r="42" fill="#F4F0E5" />
+      <circle cx="122" cy="65" r="42" fill="#F4F0E5" />
       <circle cx="70" cy="65" r="42" fill="none" stroke="#5E817C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="122" cy="65" r="42" fill="none" stroke="#C9A94A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       <g transform="translate(56 54) scale(0.85)">
@@ -28,7 +28,7 @@ function IndependenceGraphic({ id }: { id: IndependenceCard['id'] }) {
         <path d="M-17 33c0-13 7-20 17-20s17 7 17 20" fill="none" stroke="#5E817C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </g>
       <path d="M96 58v14M89 65h14" fill="none" stroke="#5E817C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="137" y="70" textAnchor="middle" fontFamily="Figtree, sans-serif" fontSize="14" fontWeight="600" fill="#8A6620">
+      <text x="137" y="70" textAnchor="middle" fontFamily="Figtree, sans-serif" fontSize="14" fontWeight="600" fill="#966E1B">
         FARE
       </text>
     </svg>
@@ -65,8 +65,8 @@ export default function TrainersIndependentDesktop() {
                 className="mod"
                 style={{
                   background: '#FFFFFF',
-                  borderRadius: 14,
-                  boxShadow: ring(0.1),
+                  borderRadius: 8,
+                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                   boxSizing: 'border-box',
                   padding: 26,
                 }}
@@ -94,7 +94,7 @@ export default function TrainersIndependentDesktop() {
                         }}
                       >
                         <span style={{ paddingTop: 2 }}>
-                          <Check aria-hidden="true" size={19} strokeWidth={2.6} style={{ color: darkGold, display: 'block' }} />
+                          <Check aria-hidden="true" size={19} weight="bold" style={{ color: darkGold, display: 'block' }} />
                         </span>
                         <span>{bullet}</span>
                       </li>

@@ -1,5 +1,5 @@
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, gold, green, grey, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, gold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import jobDesktopImg from '../../../../assets/images/hire-an-employee/v2-j4-d.jpg'
 import jobMobileImg from '../../../../assets/images/hire-an-employee/v2-j4-m.jpg'
 import templatesDesktopImg from '../../../../assets/images/hire-an-employee/v2-t4-d.jpg'
@@ -54,7 +54,7 @@ export default function HireEmployeeQuickPostDesktop() {
             </div>
           </div>
 
-          <div className="pcp" style={{ background: '#F5F1E6', borderRadius: 16 }}>
+          <div className="pcp" style={{ background: '#F4F0E5', borderRadius: 8 }}>
             <div className="pc1" style={{ display: 'grid', alignItems: 'start' }}>
               <div>
                 <div style={{ display: 'flex', gap: 13, alignItems: 'flex-start', marginBottom: 16 }}>
@@ -66,7 +66,7 @@ export default function HireEmployeeQuickPostDesktop() {
                     <p style={{ margin: '3px 0 0', fontSize: 17, lineHeight: 1.45, color: grey }}>{quickPostHeader.step1.subtitle}</p>
                   </div>
                 </div>
-                <div style={{ background: '#FFFFFF', borderRadius: 12, overflow: 'hidden', boxShadow: ring(0.1) }}>
+                <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden', boxShadow: '0 12px 28px -18px rgba(6,38,34,0.14)' }}>
                   <div className="cw">
                     <img
                       alt={quickPostHeader.step1.desktopAlt}
@@ -96,7 +96,7 @@ export default function HireEmployeeQuickPostDesktop() {
                     <p style={{ margin: '3px 0 0', fontSize: 17, lineHeight: 1.45, color: grey }}>{quickPostHeader.step2.subtitle}</p>
                   </div>
                 </div>
-                <div style={{ background: '#FFFFFF', borderRadius: 12, overflow: 'hidden', boxShadow: ring(0.1) }}>
+                <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden', boxShadow: '0 12px 28px -18px rgba(6,38,34,0.14)' }}>
                   <div className="cw">
                     <img
                       alt={quickPostHeader.step2.alt}
@@ -130,7 +130,7 @@ export default function HireEmployeeQuickPostDesktop() {
             </p>
           </div>
 
-          <div className="pcp pf" style={{ background: '#EEF5F2', borderRadius: 16, boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)' }}>
+          <div className="pcp pf" style={{ background: '#EEF5F2', borderRadius: 8, boxShadow: '0 14px 32px -22px rgba(6,38,34,0.14)' }}>
             <div style={{ display: 'flex', gap: 13, alignItems: 'flex-start', marginBottom: 16 }}>
               <StepBadge num={quickPostHeader.step3.number} />
               <div style={{ paddingTop: 3 }}>
@@ -166,9 +166,9 @@ export default function HireEmployeeQuickPostDesktop() {
                         style={{
                           listStyle: 'none',
                           background: '#FFFFFF',
-                          borderRadius: 9,
+                          borderRadius: 8,
                           padding: '12px 15px',
-                          boxShadow: ring(0.1),
+                          boxShadow: '0 8px 20px -14px rgba(6,38,34,0.12)',
                         }}
                       >
                         <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.35, fontWeight: 600, color: green }}>{cand.name}</p>

@@ -9,11 +9,18 @@ import '@fontsource/noto-sans-devanagari/600.css'
 import './home.css'
 import './pages.css'
 import { DeviceContext, useContainerDevice } from './device'
-import { green } from './theme'
+import { useGsapPagePolish } from './gsapPolish'
+import { usePageNavigation } from './navigation'
+import { canvas, green } from './theme'
+import { useDomTranslator, useLanguage } from './useI18n'
 
 export function PageShell({ children }: { children: ReactNode }) {
   const pageRef = useRef<HTMLDivElement>(null)
   const device = useContainerDevice(pageRef)
+  const { language } = useLanguage()
+  const { activePage } = usePageNavigation()
+  useGsapPagePolish(pageRef)
+  useDomTranslator(pageRef, language, activePage)
 
   return (
     <div className="fare-site">
@@ -21,7 +28,7 @@ export function PageShell({ children }: { children: ReactNode }) {
         ref={pageRef}
         style={{
           fontFamily: "'Figtree', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
-          background: '#FBFAF6',
+          background: `radial-gradient(1200px 640px at 88% -6%, rgba(230, 194, 88, 0.08), transparent 62%), radial-gradient(900px 520px at 8% 18%, rgba(27, 118, 107, 0.055), transparent 60%), ${canvas}`,
           color: green,
           overflow: 'clip',
           container: 'pg / inline-size',

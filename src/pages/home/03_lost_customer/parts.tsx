@@ -29,7 +29,7 @@ export function LostSection({ children }: { children: ReactNode }) {
                     padding: '16px 8px',
                     fontSize: 'clamp(17.5px, 1.38cqw, 19.5px)',
                     lineHeight: 1.42,
-                    borderRadius: 6,
+                    borderRadius: 4,
                   }}
                 >
                   <span style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontWeight: 600, color: green }}>
@@ -49,8 +49,8 @@ export function LostSection({ children }: { children: ReactNode }) {
           <div
             style={{
               marginTop: 'clamp(32px, 3.4cqw, 48px)',
-              background: '#FAF3DD',
-              borderRadius: 18,
+              background: '#FBF3DB',
+              borderRadius: 8,
               padding: 'clamp(24px, 2.8cqw, 38px) clamp(20px, 3.4cqw, 46px)',
               display: 'flex',
               flexWrap: 'wrap',
@@ -61,7 +61,7 @@ export function LostSection({ children }: { children: ReactNode }) {
             }}
           >
             <div style={{ flex: '1 1 420px', display: 'flex', alignItems: 'center', gap: 18 }}>
-              <IconBadge size={44} radius={12} background="#FFFFFF" color={green} borderColor="rgba(11,59,54,0.1)">
+              <IconBadge size={44} radius={8} background="#FFFFFF" color={green} borderColor="rgba(11,59,54,0.1)">
                 <Target size={21} strokeWidth={1.9} />
               </IconBadge>
               <p

@@ -1,4 +1,4 @@
-import { CheckCircle2, Info } from 'lucide-react'
+import { CheckCircle, Info } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { darkGold, gold, green, grey, tight, wrap } from '../../../../shared/theme'
 import { quizContent, type QuizProps } from './data'
@@ -29,10 +29,10 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
           <div className="cqz" style={{ display: 'grid', marginTop: 'clamp(26px, 2.8cqw, 40px)' }}>
             <div
               style={{
-                background: '#F0F5F2',
-                borderRadius: 16,
+                background: '#EBF3F0',
+                borderRadius: 8,
                 padding: 'clamp(26px, 3.4cqw, 50px) clamp(20px, 3.4cqw, 50px)',
-                boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.12)',
+                boxShadow: '0 14px 34px -22px rgba(6,38,34,0.14)',
               }}
             >
               <p style={{ margin: '0 0 14px', color: darkGold, fontSize: 18, lineHeight: 1.35, fontWeight: 600 }}>{quizContent.buyerPrompt}</p>
@@ -40,10 +40,10 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
               <div
                 className="cch"
                 style={{
-                  background: '#F5F1E6',
-                  borderRadius: 16,
+                  background: '#F4F0E5',
+                  borderRadius: 8,
                   padding: 'clamp(18px, 2cqw, 26px)',
-                  boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
+                  boxShadow: '0 8px 20px -14px rgba(6,38,34,0.12)',
                 }}
               >
                 <p className="cbi" style={{ background: '#FFFFFF', color: green }}>
@@ -63,13 +63,13 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
                         fontSize: 18,
                         lineHeight: 1.38,
                         fontWeight: 600,
-                        boxShadow: chosen.strong ? 'none' : 'inset 0 0 0 1.5px rgba(11,59,54,0.18)',
+                        boxShadow: chosen.strong ? 'none' : '0 8px 18px -12px rgba(6,38,34,0.18)',
                       }}
                     >
                       {chosen.text}
                     </p>
                   ) : (
-                    <span className="cbo cdt" aria-hidden="true" style={{ background: '#F6F2E9' }}>
+                    <span className="cbo cdt" aria-hidden="true" style={{ background: '#F4F0E5' }}>
                       <i />
                       <i />
                       <i />
@@ -99,12 +99,12 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
                           width: '100%',
                           textAlign: 'left',
                           border: 0,
-                          borderRadius: 10,
+                          borderRadius: 8,
                           background: active ? green : '#FFFFFF',
                           color: active ? '#FFFFFF' : green,
                           padding: '15px 20px',
                           textWrap: 'pretty',
-                          boxShadow: active ? `inset 0 0 0 2px ${gold}` : 'inset 0 0 0 1px rgba(11,59,54,0.08)',
+                          boxShadow: active ? `inset 0 0 0 2px ${gold}` : '0 8px 20px -14px rgba(6,38,34,0.12)',
                         }}
                       >
                         {opt.text}
@@ -121,9 +121,9 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
                       display: 'flex',
                       gap: 10,
                       alignItems: 'flex-start',
-                      borderRadius: 10,
+                      borderRadius: 8,
                       padding: '13px 16px',
-                      background: chosen.strong ? '#E3EFEC' : '#FAF3DD',
+                      background: chosen.strong ? '#E3EFEC' : '#FBF3DB',
                       color: green,
                       fontSize: 16.5,
                       lineHeight: 1.45,
@@ -131,9 +131,9 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
                     }}
                   >
                     {chosen.strong ? (
-                      <CheckCircle2 aria-hidden="true" size={20} strokeWidth={2.2} style={{ color: green, flex: 'none', marginTop: 2 }} />
+                      <CheckCircle aria-hidden="true" size={21} weight="duotone" style={{ color: green, flex: 'none', marginTop: 2 }} />
                     ) : (
-                      <Info aria-hidden="true" size={20} strokeWidth={2.2} style={{ color: darkGold, flex: 'none', marginTop: 2 }} />
+                      <Info aria-hidden="true" size={21} weight="duotone" style={{ color: darkGold, flex: 'none', marginTop: 2 }} />
                     )}
                     <span>{chosen.feedback}</span>
                   </div>
@@ -147,12 +147,12 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
                   key={res.title}
                   style={{
                     background: res.bg,
-                    borderRadius: 16,
+                    borderRadius: 8,
                     padding: 'clamp(24px, 2.6cqw, 36px) clamp(20px, 2.6cqw, 36px)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'center',
-                    boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
+                    boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                   }}
                 >
                   <h3 style={{ margin: 0, color: green, fontSize: 29, lineHeight: 1.18, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>

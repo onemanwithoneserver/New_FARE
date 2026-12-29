@@ -1,4 +1,4 @@
-import { ArrowRight, MessageCircle, X } from 'lucide-react'
+import { ArrowRight, ChatCircleDots, X } from '@phosphor-icons/react'
 import { gold, green } from '../../../../shared/theme'
 import { employeePromoBar, type EmployeePromoBarProps } from './data'
 
@@ -11,11 +11,11 @@ export default function HireEmployeePromoBarDesktop({ barRef, visible, onClose }
       style={{
         position: 'sticky',
         zIndex: 20,
-        background: 'rgba(11, 59, 54, 0.96)',
+        background: 'rgba(6, 38, 34, 0.96)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
-        borderTop: `3px solid ${gold}`,
-        boxShadow: '0 -6px 24px -14px rgba(7,42,38,0.35)',
+        borderTop: `2px solid ${gold}`,
+        boxShadow: '0 -8px 26px -14px rgba(6,38,34,0.38)',
         containerType: 'inline-size',
       }}
     >
@@ -34,7 +34,7 @@ export default function HireEmployeePromoBarDesktop({ barRef, visible, onClose }
             color: gold,
           }}
         >
-          <MessageCircle aria-hidden="true" size={20} strokeWidth={1.9} />
+          <ChatCircleDots aria-hidden="true" size={21} weight="duotone" />
         </span>
         <div className="qtx">
           <p className="q1" style={{ color: '#FFFFFF', fontSize: 20 }}>
@@ -54,7 +54,7 @@ export default function HireEmployeePromoBarDesktop({ barRef, visible, onClose }
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
-              borderRadius: 10,
+              borderRadius: 8,
               background: gold,
               color: green,
               fontSize: 17,
@@ -65,7 +65,7 @@ export default function HireEmployeePromoBarDesktop({ barRef, visible, onClose }
             }}
           >
             <span>{employeePromoBar.action}</span>
-            <ArrowRight aria-hidden="true" size={17} strokeWidth={2.2} />
+            <ArrowRight aria-hidden="true" size={17} weight="bold" />
           </span>
         </a>
         <button
@@ -90,7 +90,7 @@ export default function HireEmployeePromoBarDesktop({ barRef, visible, onClose }
             justifyContent: 'center',
           }}
         >
-          <X aria-hidden="true" size={18} strokeWidth={2.1} />
+          <X aria-hidden="true" size={18} weight="bold" />
         </button>
       </div>
     </aside>

@@ -1,10 +1,10 @@
-import { Briefcase, GraduationCap, LayoutGrid, Network, TrendingUp } from 'lucide-react'
+import { Briefcase, GraduationCap, ShareNetwork, SquaresFour, TrendUp } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, green, grey, h2, lead, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, green, grey, h2, lead, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { ArrowIcon, IconBadge } from '../../../../shared/ui'
 import { webinarGroups, webinarsCopy } from './data'
 
-const categoryIcons = [LayoutGrid, Network, Briefcase, GraduationCap, TrendingUp]
+const categoryIcons = [SquaresFour, ShareNetwork, Briefcase, GraduationCap, TrendUp]
 
 export default function LearnWebinarsDesktop() {
   return (
@@ -16,7 +16,7 @@ export default function LearnWebinarsDesktop() {
         </Reveal>
         <ul className="wbg" style={{ margin: 'clamp(24px, 2.4cqw, 34px) 0 0', padding: 0, display: 'grid' }}>
           {webinarGroups.map((group, idx) => {
-            const CatIcon = categoryIcons[idx] ?? LayoutGrid
+            const CatIcon = categoryIcons[idx] ?? SquaresFour
             return (
               <li
                 key={group.category}
@@ -25,14 +25,14 @@ export default function LearnWebinarsDesktop() {
                   listStyle: 'none',
                   boxSizing: 'border-box',
                   background: '#FFFFFF',
-                  borderRadius: 18,
-                  boxShadow: ring(0.1),
+                  borderRadius: 8,
+                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                   padding: 'clamp(22px, 2.2cqw, 32px)',
                 }}
               >
                 <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                  <IconBadge size={36} radius={10} background="#FAF3DD" color={darkGold} borderColor="rgba(138,102,32,0.16)">
-                    <CatIcon size={18} strokeWidth={1.9} />
+                  <IconBadge size={38} radius={8} background="#FBF3DB" color={darkGold}>
+                    <CatIcon size={19} weight="duotone" />
                   </IconBadge>
                   <h3 style={{ margin: 0, fontSize: 18.5, lineHeight: 1.3, fontWeight: 600, letterSpacing: tight, color: darkGold }}>
                     {group.category}
@@ -58,7 +58,7 @@ export default function LearnWebinarsDesktop() {
                           textDecoration: 'none',
                           background: green,
                           color: '#FFFFFF',
-                          borderRadius: 10,
+                          borderRadius: 8,
                           padding: '10px 22px',
                           fontSize: 16.5,
                           lineHeight: '24px',

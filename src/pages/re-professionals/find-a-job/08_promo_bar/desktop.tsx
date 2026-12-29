@@ -1,4 +1,4 @@
-import { ArrowRight, User, X } from 'lucide-react'
+import { ArrowRight, UserCircle, X } from '@phosphor-icons/react'
 import { gold, green } from '../../../../shared/theme'
 import { promoBar, type PromoBarProps } from './data'
 
@@ -11,11 +11,11 @@ export default function FindAJobPromoBarDesktop({ barRef, visible, onClose }: Pr
       style={{
         position: 'sticky',
         zIndex: 20,
-        background: 'rgba(11, 59, 54, 0.96)',
+        background: 'rgba(6, 38, 34, 0.96)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
-        borderTop: `2.5px solid ${gold}`,
-        boxShadow: '0 -6px 24px -14px rgba(7,42,38,0.35)',
+        borderTop: `2px solid ${gold}`,
+        boxShadow: '0 -8px 26px -14px rgba(6,38,34,0.38)',
         containerType: 'inline-size',
       }}
     >
@@ -27,15 +27,14 @@ export default function FindAJobPromoBarDesktop({ barRef, visible, onClose }: Pr
             width: 38,
             height: 38,
             borderRadius: '50%',
-            background: 'rgba(227,195,90,0.16)',
-            boxShadow: 'inset 0 0 0 1px rgba(227,195,90,0.28)',
+            background: 'rgba(230,194,88,0.16)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             color: gold,
           }}
         >
-          <User aria-hidden="true" size={19} strokeWidth={2} />
+          <UserCircle aria-hidden="true" size={20} weight="duotone" />
         </span>
         <div className="qtx">
           <p className="q1" style={{ color: '#FFFFFF', fontSize: 19 }}>
@@ -52,7 +51,7 @@ export default function FindAJobPromoBarDesktop({ barRef, visible, onClose }: Pr
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
-              borderRadius: 10,
+              borderRadius: 8,
               background: gold,
               color: green,
               fontSize: 16,
@@ -63,7 +62,7 @@ export default function FindAJobPromoBarDesktop({ barRef, visible, onClose }: Pr
             }}
           >
             <span>{promoBar.action}</span>
-            <ArrowRight aria-hidden="true" size={16} strokeWidth={2.2} />
+            <ArrowRight aria-hidden="true" size={16} weight="bold" />
           </span>
         </a>
         <button
@@ -88,7 +87,7 @@ export default function FindAJobPromoBarDesktop({ barRef, visible, onClose }: Pr
             justifyContent: 'center',
           }}
         >
-          <X aria-hidden="true" size={18} strokeWidth={2.1} />
+          <X aria-hidden="true" size={18} weight="bold" />
         </button>
       </div>
     </aside>

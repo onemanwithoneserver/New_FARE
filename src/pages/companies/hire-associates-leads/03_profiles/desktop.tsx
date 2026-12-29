@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { green, grey, tight, wrap } from '../../../../shared/theme'
 import { profilesContent } from './data'
@@ -30,11 +30,11 @@ export default function HireAssociatesProfilesDesktop() {
                 style={{
                   listStyle: 'none',
                   background: card.bg,
-                  borderRadius: 16,
+                  borderRadius: 8,
                   padding: 'clamp(24px, 2.6cqw, 38px)',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
+                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                 }}
               >
                 <h3 style={{ margin: 0, color: green, fontSize: 29, lineHeight: 1.18, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
@@ -53,7 +53,7 @@ export default function HireAssociatesProfilesDesktop() {
                           key={item}
                           style={{
                             listStyle: 'none',
-                            borderTop: `1px solid ${card.borderColor}`,
+                            borderTop: '1px solid rgba(10, 61, 55, 0.09)',
                             padding: '8px 0',
                             fontSize: 18,
                             lineHeight: 1.35,
@@ -74,7 +74,7 @@ export default function HireAssociatesProfilesDesktop() {
                     <p
                       style={{
                         margin: 0,
-                        borderTop: `1px solid ${card.borderColor}`,
+                        borderTop: '1px solid rgba(10, 61, 55, 0.09)',
                         paddingTop: 9,
                         display: 'flex',
                         gap: 9,
@@ -85,7 +85,7 @@ export default function HireAssociatesProfilesDesktop() {
                         color: green,
                       }}
                     >
-                      <Check aria-hidden="true" size={22} strokeWidth={2.6} style={{ flex: 'none', marginTop: 2 }} />
+                      <Check aria-hidden="true" size={22} weight="bold" style={{ flex: 'none', marginTop: 2 }} />
                       <span>{card.gain}</span>
                     </p>
                   </div>

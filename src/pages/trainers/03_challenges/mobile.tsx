@@ -1,6 +1,7 @@
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { CaretLeft, CaretRight, Pause, Play } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
-import { darkGold, gold, green, h2, lead, ring, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { Reveal } from '../../../shared/motion'
+import { darkGold, gold, green, h2, lead, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { Button } from '../../../shared/ui'
 import { challenges, challengesCopy } from './data'
 import { ChallengeGraphic } from './desktop'
@@ -38,6 +39,7 @@ export default function TrainersChallengesMobile() {
   return (
     <section className="probwrap" style={{ ...sectionStyle, overflow: 'hidden' }}>
       <div style={wrap}>
+        <Reveal>
         <div style={{ marginBottom: 22 }}>
           <h2 style={h2}>{challengesCopy.title}</h2>
           <p style={lead}>{challengesCopy.intro}</p>
@@ -69,12 +71,12 @@ export default function TrainersChallengesMobile() {
                 boxSizing: 'border-box',
                 listStyle: 'none',
                 background: '#FFFFFF',
-                borderRadius: 16,
-                boxShadow: ring(0.1),
+                borderRadius: 8,
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                 overflow: 'hidden',
               }}
             >
-              <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E3C35A 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
+              <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E6C258 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
               <div style={{ padding: 22 }}>
                 <div style={{ color: green }}>
                   <ChallengeGraphic kind={item.icon} width={80} height={60} />
@@ -83,8 +85,8 @@ export default function TrainersChallengesMobile() {
                 <p
                   style={{
                     margin: 0,
-                    background: '#F6F2E9',
-                    borderRadius: 12,
+                    background: '#F4F0E5',
+                    borderRadius: 8,
                     padding: 18,
                     minHeight: 108,
                     boxSizing: 'border-box',
@@ -105,7 +107,7 @@ export default function TrainersChallengesMobile() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
           <div aria-hidden="true" style={{ display: 'flex', gap: 7 }}>
             {challenges.map((c, i) => (
-              <span key={c.title} style={{ width: i === slide ? 24 : 8, height: 8, borderRadius: 9, background: i === slide ? green : '#B9CECC', transition: 'width 0.22s' }} />
+              <span key={c.title} style={{ width: i === slide ? 24 : 8, height: 8, borderRadius: 8, background: i === slide ? green : '#B9CECC', transition: 'width 0.22s' }} />
             ))}
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
@@ -121,13 +123,13 @@ export default function TrainersChallengesMobile() {
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: ring(0.16),
+                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              {paused ? <Play size={18} strokeWidth={2.2} /> : <Pause size={18} strokeWidth={2.2} />}
+              {paused ? <Play size={18} weight="bold" /> : <Pause size={18} weight="bold" />}
             </button>
             <button
               type="button"
@@ -141,14 +143,14 @@ export default function TrainersChallengesMobile() {
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: ring(0.16),
+                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 opacity: slide === 0 ? 0.35 : 1,
               }}
             >
-              <ChevronLeft size={20} strokeWidth={2.2} />
+              <CaretLeft size={20} weight="bold" />
             </button>
             <button
               type="button"
@@ -162,14 +164,14 @@ export default function TrainersChallengesMobile() {
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: ring(0.16),
+                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 opacity: slide === challenges.length - 1 ? 0.35 : 1,
               }}
             >
-              <ChevronRight size={20} strokeWidth={2.2} />
+              <CaretRight size={20} weight="bold" />
             </button>
           </div>
         </div>
@@ -177,9 +179,9 @@ export default function TrainersChallengesMobile() {
         <div
           style={{
             margin: '22px 0 0',
-            background: '#F0F5F2',
-            boxShadow: `inset 0 4px 0 ${gold}, ${ring(0.09)}`,
-            borderRadius: 16,
+            background: '#EBF3F0',
+            boxShadow: `inset 0 4px 0 ${gold}, 0 14px 32px -20px rgba(6,38,34,0.14)`,
+            borderRadius: 8,
             padding: '22px 20px',
             display: 'flex',
             flexWrap: 'wrap',
@@ -194,6 +196,7 @@ export default function TrainersChallengesMobile() {
           </p>
           <Button href={challengesCopy.calloutHref}>{challengesCopy.calloutAction}</Button>
         </div>
+        </Reveal>
       </div>
     </section>
   )

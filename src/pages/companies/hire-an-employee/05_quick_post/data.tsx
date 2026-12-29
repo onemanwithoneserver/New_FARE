@@ -36,7 +36,7 @@ export const quickPostHeader = {
 export const funnelStages: FunnelStage[] = [
   {
     name: 'Applied',
-    headerBg: '#0B3B36',
+    headerBg: '#0A3D37',
     headerColor: '#FFFFFF',
     candidates: [
       { name: 'Naveen Kumar', role: 'Telecaller' },
@@ -56,7 +56,7 @@ export const funnelStages: FunnelStage[] = [
   {
     name: 'Interview',
     headerBg: '#5BB7AD',
-    headerColor: '#0B3B36',
+    headerColor: '#0A3D37',
     candidates: [
       { name: 'Rahul Varma', role: 'CRM Executive' },
       { name: 'Swathi N', role: 'Pre-sales Executive' },
@@ -65,13 +65,13 @@ export const funnelStages: FunnelStage[] = [
   {
     name: 'Offered',
     headerBg: '#B9DDD8',
-    headerColor: '#0B3B36',
+    headerColor: '#0A3D37',
     candidates: [{ name: 'Meghana S', role: 'Digital Marketing Executive' }],
   },
   {
     name: 'Hired',
     headerBg: '#F3E3B0',
-    headerColor: '#0B3B36',
+    headerColor: '#0A3D37',
     candidates: [{ name: 'Imran Khan', role: 'Sales Executive' }],
   },
 ]

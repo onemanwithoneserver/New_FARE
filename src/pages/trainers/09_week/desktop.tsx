@@ -1,13 +1,14 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from '@phosphor-icons/react'
 import { Fragment } from 'react'
+import { BorderBeam, DotPattern } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
-import { gold, green, grey, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { gold, green, grey, heroGradient, sandMist, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { getWeekStatusMessage, weekBands, weekContent, weekDays, weekRows, type BandKey, type WeekProps } from './data'
 
 const bandColors: Record<BandKey, string> = {
-  peak: '#F3E3B0',
+  peak: '#F4E5B5',
   nonPeak: '#5BB7AD',
-  off: '#0B3B36',
+  off: '#0A3D37',
 }
 
 export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
@@ -19,13 +20,16 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
         <div
           style={{
             ...wrap,
-            background: green,
+            position: 'relative',
+            overflow: 'hidden',
+            background: heroGradient,
             boxShadow: `inset 0 4px 0 ${gold}`,
-            borderRadius: 16,
+            borderRadius: 8,
             padding: 'clamp(32px, 3.6cqw, 54px) clamp(16px, 4cqw, 56px)',
           }}
         >
-          <div style={{ maxWidth: 860, marginBottom: 28 }}>
+          <DotPattern opacity={0.38} />
+          <div style={{ position: 'relative', zIndex: 1, maxWidth: 860, marginBottom: 28 }}>
             <p style={{ margin: '0 0 8px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: gold }}>{weekContent.eyebrow}</p>
             <h2
               style={{
@@ -63,14 +67,13 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
                           textAlign: 'left',
                           width: '100%',
                           border: 0,
-                          borderRadius: 12,
+                          borderRadius: 8,
                           padding: '16px 18px 17px',
-                          background: isSelected ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.05)',
-                          boxShadow: isSelected ? 'inset 0 0 0 1px rgba(227,195,90,0.45)' : 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+                          background: isSelected ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.06)',
                           color: '#FFFFFF',
                           display: 'flex',
                           gap: 14,
-                          transition: 'background 0.2s, box-shadow 0.2s',
+                          transition: 'background 0.2s, transform 0.2s',
                         }}
                       >
                         <span
@@ -80,9 +83,8 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
                             width: 18,
                             height: 18,
                             marginTop: 4,
-                            borderRadius: 5,
+                            borderRadius: 4,
                             background: band.swatch,
-                            boxShadow: band.key === 'off' ? 'inset 0 0 0 1.5px rgba(255,255,255,0.45)' : 'none',
                           }}
                         />
                         <span>
@@ -105,12 +107,15 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
 
             <div
               style={{
+                position: 'relative',
                 background: '#FFFFFF',
-                borderRadius: 16,
+                borderRadius: 8,
                 padding: '22px clamp(14px, 2cqw, 26px) 24px',
                 boxSizing: 'border-box',
+                boxShadow: '0 18px 36px -22px rgba(6,38,34,0.45)',
               }}
             >
+              <BorderBeam duration={11} borderRadius={8} />
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', marginBottom: 16 }}>
                 <h3 style={{ margin: 0, fontSize: 21, lineHeight: 1.3, fontWeight: 600, letterSpacing: tight, color: green }}>
                   {weekContent.cardTitle}
@@ -118,7 +123,7 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
                 <span
                   style={{
                     borderRadius: 999,
-                    background: '#F6F2E9',
+                    background: sandMist,
                     color: green,
                     fontSize: 15,
                     lineHeight: 1.3,
@@ -207,24 +212,26 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
                 href={weekContent.ctaHref}
                 target="_blank"
                 rel="noopener"
-                className="btn"
+                className="btn btn-gold fare-shimmer-btn"
                 style={{
+                  position: 'relative',
+                  overflow: 'hidden',
                   display: 'inline-block',
                   textDecoration: 'none',
                   boxSizing: 'border-box',
-                  borderRadius: 10,
+                  borderRadius: 8,
                   fontSize: 19,
                   lineHeight: '24px',
                   fontWeight: 600,
                   textAlign: 'center',
                   padding: '18px 32px',
-                  background: gold,
+                  background: `linear-gradient(135deg, ${gold} 0%, #F1D47C 100%)`,
                   color: green,
                 }}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                   <span>{weekContent.ctaLabel}</span>
-                  <ArrowRight aria-hidden="true" size={18} strokeWidth={2} />
+                  <ArrowRight aria-hidden="true" size={19} weight="bold" className="fare-arrow" />
                 </span>
               </a>
             </div>

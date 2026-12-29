@@ -1,69 +1,94 @@
 import {
-  BookOpen,
+  BookOpenText,
   Briefcase,
-  Check,
-  ChevronDown,
+  ChalkboardTeacher,
   Compass,
-  Globe,
-  GraduationCap,
   Handshake,
   Target,
-  TrendingUp,
+  TrendUp,
   UserCheck,
-  Users,
-} from 'lucide-react'
+  UsersThree,
+} from '@phosphor-icons/react'
+import { Check, ChevronDown, Globe } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
-import logo from '../../../assets/images/home/fare-logo.png'
-import { darkGold, EASE, green } from '../../../shared/theme'
+import { FareLogoMark } from '../../../components/FareLogoMark'
+import { darkGold, EASE, gold, green, sandMist } from '../../../shared/theme'
 import { SmartLink } from '../../../shared/SmartLink'
 import { languages, loginHref, navItems, type HeaderProps } from './data'
 
 const dropdownIcons: Record<string, ReactNode> = {
-  'Find a Job': <Briefcase size={15} strokeWidth={1.9} />,
-  'Find Freelance Work': <Compass size={15} strokeWidth={1.9} />,
-  Practice: <Target size={15} strokeWidth={1.9} />,
-  Learn: <BookOpen size={15} strokeWidth={1.9} />,
-  'Hire an Employee': <UserCheck size={15} strokeWidth={1.9} />,
-  'Hire a Channel Partner': <Handshake size={15} strokeWidth={1.9} />,
-  'Hire a Trainer': <GraduationCap size={15} strokeWidth={1.9} />,
-  'Improve Team Performance': <TrendingUp size={15} strokeWidth={1.9} />,
-  'Hire Associates & Leads': <Users size={15} strokeWidth={1.9} />,
+  'Find a Job': <Briefcase size={16} weight="duotone" />,
+  'Find Freelance Work': <Compass size={16} weight="duotone" />,
+  Practice: <Target size={16} weight="duotone" />,
+  Learn: <BookOpenText size={16} weight="duotone" />,
+  'Hire an Employee': <UserCheck size={16} weight="duotone" />,
+  'Hire a Channel Partner': <Handshake size={16} weight="duotone" />,
+  'Hire a Trainer': <ChalkboardTeacher size={16} weight="duotone" />,
+  'Improve Team Performance': <TrendUp size={16} weight="duotone" />,
+  'Hire Associates & Leads': <UsersThree size={16} weight="duotone" />,
 }
 
-export function HeaderShell({ children }: { children: ReactNode }) {
+export function HeaderShell({
+  isScrolled = false,
+  nav,
+  actions,
+}: {
+  isScrolled?: boolean
+  nav: ReactNode
+  actions: ReactNode
+}) {
   return (
-    <div style={{ padding: '16px clamp(20px, 3.4cqw, 48px) 0' }}>
-      <header
-        className="hd"
-        style={{
-          maxWidth: 1296,
-          margin: '0 auto',
-          boxSizing: 'border-box',
-          background: 'rgba(255,255,255,0.92)',
-          backdropFilter: 'blur(14px)',
-          WebkitBackdropFilter: 'blur(14px)',
-          borderRadius: 22,
-          boxShadow: '0 0 0 1px rgba(11,59,54,0.09), 0 4px 20px -12px rgba(11,59,54,0.12)',
-          padding: '10px 14px 10px 22px',
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '8px 20px',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
-        <SmartLink href="/" className="hlogo-link" style={{ display: 'block', borderRadius: 8 }}>
-          <img
-            src={logo}
-            alt="FARE, Finishing Academy for Real Estate"
-            className="hlogo"
-            style={{ width: 98, height: 'auto', aspectRatio: '1680 / 869', display: 'block' }}
-          />
-        </SmartLink>
-        {children}
-      </header>
-    </div>
+    <header
+      className={isScrolled ? 'hd is-scrolled' : 'hd'}
+      style={{
+        maxWidth: 1296,
+        margin: '0 auto',
+        boxSizing: 'border-box',
+        background: isScrolled ? 'rgba(255,255,255,0.97)' : 'transparent',
+        backdropFilter: isScrolled ? 'blur(18px)' : 'none',
+        WebkitBackdropFilter: isScrolled ? 'blur(18px)' : 'none',
+        borderRadius: 999,
+        boxShadow: isScrolled
+          ? '0 0 0 1.5px rgba(10,61,55,0.22), 0 18px 40px -14px rgba(6,38,34,0.26)'
+          : 'none',
+        padding: isScrolled ? '9px 14px 9px 18px' : '8px 4px',
+        transition: 'background-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease',
+      }}
+    >
+      <div className="hd-inner">
+        <motion.div
+          layout
+          transition={{ duration: 0.34, ease: EASE }}
+          className="hd-logo-slot"
+        >
+          <SmartLink
+            href="/"
+            className="hlogo-link"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: 999,
+              background: 'transparent',
+              padding: 0,
+              transition: 'opacity 0.2s ease, transform 0.22s ease',
+            }}
+          >
+            <motion.div
+              animate={{ scale: isScrolled ? 0.9 : 1 }}
+              transition={{ duration: 0.22, ease: EASE }}
+              style={{ display: 'inline-flex' }}
+            >
+              <FareLogoMark style={{ width: isScrolled ? 88 : 98 }} />
+            </motion.div>
+          </SmartLink>
+        </motion.div>
+
+        <div className="hd-nav-slot">{nav}</div>
+        <div className="hd-actions-slot">{actions}</div>
+      </div>
+    </header>
   )
 }
 
@@ -80,10 +105,11 @@ export function MainNav({
   openMenu,
   onToggleMenu,
   currentPath = '/',
-}: Pick<HeaderProps, 'openMenu' | 'onToggleMenu' | 'currentPath'> & { className: string }) {
+  navId = 'mainnav',
+}: Pick<HeaderProps, 'openMenu' | 'onToggleMenu' | 'currentPath'> & { className: string; navId?: string }) {
   return (
     <nav
-      id="mainnav"
+      id={navId}
       aria-label="Main"
       className={className}
       style={{ display: 'flex', flexWrap: 'wrap', gap: '0 4px', margin: '0 -10px', fontSize: 15.5, lineHeight: '24px', fontWeight: 600 }}
@@ -99,7 +125,7 @@ export function MainNav({
                 onClick={() => onToggleMenu(item.id)}
                 aria-expanded={openMenu === item.id}
                 aria-controls={item.id}
-                style={{ background: openMenu === item.id || hasActiveChild ? '#F2EDE1' : 'transparent' }}
+                style={{ background: openMenu === item.id || hasActiveChild ? sandMist : 'transparent' }}
               >
                 <span>{item.label}</span>
                 <ChevronDown
@@ -132,7 +158,7 @@ export function MainNav({
                           href={link.href}
                           aria-current={isCurrentLink ? 'page' : undefined}
                           className="hsp-item"
-                          style={isCurrentLink ? { background: '#E3C35A', color: green } : undefined}
+                          style={isCurrentLink ? { background: gold, color: green } : undefined}
                         >
                           <span className="hsp-icon" aria-hidden="true">
                             {dropdownIcons[link.label]}
@@ -154,7 +180,7 @@ export function MainNav({
             href={item.href}
             className="hlink"
             aria-current={isCurrent ? 'page' : undefined}
-            style={{ ...linkStyle, background: isCurrent ? '#F2EDE1' : 'transparent' }}
+            style={{ ...linkStyle, background: isCurrent ? sandMist : 'transparent' }}
           >
             {item.label}
           </SmartLink>
@@ -170,7 +196,8 @@ export function LanguageSwitch({
   openMenu,
   onToggleMenu,
   compact,
-}: Pick<HeaderProps, 'language' | 'onLanguage' | 'openMenu' | 'onToggleMenu'> & { compact?: boolean }) {
+  menuId = 'lang-menu',
+}: Pick<HeaderProps, 'language' | 'onLanguage' | 'openMenu' | 'onToggleMenu'> & { compact?: boolean; menuId?: string }) {
   const isOpen = openMenu === 'lang'
   const active = languages.find((l) => l.code === language) ?? languages[0]
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -218,7 +245,7 @@ export function LanguageSwitch({
         aria-label="Language"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        aria-controls="lang-menu"
+        aria-controls={menuId}
         onClick={() => onToggleMenu('lang')}
         onKeyDown={onTriggerKeyDown}
         style={{
@@ -229,19 +256,21 @@ export function LanguageSwitch({
           border: 0,
           cursor: 'pointer',
           fontFamily: 'inherit',
-          fontSize: compact ? 14.5 : 15,
+          fontSize: compact ? 14 : 15,
           fontWeight: 600,
           lineHeight: '22px',
-          padding: compact ? '9px 11px' : '9px 13px 9px 12px',
+          padding: compact ? '8px 10px' : '9px 13px 9px 12px',
           borderRadius: 999,
           color: green,
           background: isOpen ? '#ECE6D6' : '#F4F0E4',
-          boxShadow: isOpen ? 'inset 0 0 0 1px rgba(11,59,54,0.22)' : 'inset 0 0 0 1px rgba(11,59,54,0.09)',
+          boxShadow: isOpen ? 'inset 0 0 0 1px rgba(10,61,55,0.22)' : 'inset 0 0 0 1px rgba(10,61,55,0.09)',
           transition: 'background-color 0.2s ease, box-shadow 0.2s ease',
         }}
       >
         <Globe aria-hidden="true" size={16} strokeWidth={1.9} style={{ color: darkGold, flex: 'none', display: 'block' }} />
-        <span lang={active.code}>{compact ? active.short : active.name}</span>
+        <span lang={active.code} data-no-translate="true" className={compact ? 'hlang-code' : undefined}>
+          {compact ? active.short : active.name}
+        </span>
         <ChevronDown
           aria-hidden="true"
           size={14}
@@ -259,9 +288,10 @@ export function LanguageSwitch({
       <AnimatePresence>
         {isOpen && (
           <motion.ul
-            id="lang-menu"
+            id={menuId}
             role="listbox"
             aria-label="Language"
+            data-no-translate="true"
             className="hlang-menu"
             initial={{ opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -271,14 +301,14 @@ export function LanguageSwitch({
               position: 'absolute',
               right: 0,
               top: 'calc(100% + 10px)',
-              zIndex: 60,
+              zIndex: 9999,
               margin: 0,
               padding: 6,
               minWidth: 164,
               listStyle: 'none',
               background: '#FFFFFF',
-              borderRadius: 14,
-              boxShadow: '0 0 0 1px rgba(11,59,54,0.1), 0 14px 32px -14px rgba(11,59,54,0.2)',
+              borderRadius: 8,
+              boxShadow: '0 0 0 1px rgba(10,61,55,0.1), 0 14px 32px -14px rgba(10,61,55,0.2)',
               boxSizing: 'border-box',
             }}
           >
@@ -310,7 +340,7 @@ export function LanguageSwitch({
                       lineHeight: '22px',
                       fontWeight: 600,
                       padding: '9px 12px',
-                      borderRadius: 9,
+                      borderRadius: 4,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -348,16 +378,18 @@ export function LoginLink() {
   return (
     <a
       href={loginHref}
-      className="hlogin"
+      className="hlogin fare-shimmer-btn"
       style={{
         flex: 'none',
+        position: 'relative',
+        overflow: 'hidden',
         color: '#FFFFFF',
-        background: green,
+        background: `linear-gradient(135deg, ${green} 0%, #12544C 100%)`,
         textDecoration: 'none',
         fontSize: 15,
         fontWeight: 600,
         lineHeight: '22px',
-        padding: '10px 21px',
+        padding: '9px 20px',
         borderRadius: 999,
         whiteSpace: 'nowrap',
         transition: 'background-color 0.2s ease, transform 0.2s ease',

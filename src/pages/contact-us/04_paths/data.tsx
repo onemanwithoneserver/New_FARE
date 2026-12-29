@@ -8,7 +8,7 @@ export const pathsCopy = {
 export const pathGroups = [
   {
     title: 'For RE Professionals',
-    background: '#FAF3DD',
+    background: '#FBF3DB',
     links: [
       { label: 'Find a Job', href: `${SITE}/find-a-job` },
       { label: 'Find Freelance Work', href: `${SITE}/find-freelance-work` },
@@ -33,7 +33,7 @@ export const pathGroups = [
   },
   {
     title: 'For Trainers',
-    background: '#F5F1E6',
+    background: '#F4F0E5',
     links: [{ label: 'Train with FARE', href: `${SITE}/trainers` }],
   },
 ]

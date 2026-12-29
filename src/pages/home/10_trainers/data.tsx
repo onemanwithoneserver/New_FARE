@@ -22,7 +22,7 @@ export const powers = [
 
 export const modelsTitle = 'Two models. You choose.'
 export const models = [
-  { title: '100% Trainer Branded', points: ['Your brand', 'Your content', 'Your price', 'Your decisions'], note: 'For your own course or brand', background: '#FAF3DD' },
+  { title: '100% Trainer Branded', points: ['Your brand', 'Your content', 'Your price', 'Your decisions'], note: 'For your own course or brand', background: '#FBF3DB' },
   { title: 'Co-branded', points: ['Both names, side by side', 'Created and delivered together'], note: 'For building with FARE', background: '#E8F2EF' },
 ]
 

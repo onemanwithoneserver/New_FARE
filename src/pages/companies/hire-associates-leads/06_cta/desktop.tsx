@@ -1,4 +1,4 @@
-import { ArrowRight, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ShieldCheck } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { SmartLink } from '../../../../shared/SmartLink'
 import { darkGold, green, grey, tight, wrap } from '../../../../shared/theme'
@@ -11,7 +11,7 @@ export default function HireAssociatesCtaDesktop() {
         <div style={wrap}>
           <Reveal>
             <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', margin: '0 0 clamp(28px, 3cqw, 40px)' }}>
-              <ShieldCheck aria-hidden="true" size={28} strokeWidth={1.7} style={{ color: darkGold, flex: 'none', display: 'block' }} />
+              <ShieldCheck aria-hidden="true" size={28} weight="duotone" style={{ color: darkGold, flex: 'none', display: 'block' }} />
               <p style={{ margin: 0, fontSize: 18, lineHeight: 1.55, color: grey }}>
                 <strong style={{ fontWeight: 600, color: green }}>{associatesCtaContent.shieldStrong}</strong>
                 {associatesCtaContent.shieldRest}
@@ -21,13 +21,13 @@ export default function HireAssociatesCtaDesktop() {
             <div
               className="pst"
               style={{
-                background: '#F0F5F2',
-                borderRadius: 16,
+                background: '#EBF3F0',
+                borderRadius: 8,
                 display: 'flex',
                 gap: '24px 40px',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.12)',
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
               }}
             >
               <div>
@@ -56,7 +56,7 @@ export default function HireAssociatesCtaDesktop() {
                     display: 'inline-block',
                     textDecoration: 'none',
                     boxSizing: 'border-box',
-                    borderRadius: 10,
+                    borderRadius: 8,
                     fontSize: 17,
                     lineHeight: '24px',
                     fontWeight: 600,
@@ -68,7 +68,7 @@ export default function HireAssociatesCtaDesktop() {
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                     <span>{associatesCtaContent.primaryCta.label}</span>
-                    <ArrowRight aria-hidden="true" size={18} strokeWidth={2} />
+                    <ArrowRight aria-hidden="true" size={18} weight="bold" />
                   </span>
                 </a>
                 <a
@@ -80,15 +80,14 @@ export default function HireAssociatesCtaDesktop() {
                     display: 'inline-block',
                     textDecoration: 'none',
                     boxSizing: 'border-box',
-                    borderRadius: 10,
+                    borderRadius: 8,
                     fontSize: 17,
                     lineHeight: '24px',
                     fontWeight: 600,
                     textAlign: 'center',
                     padding: '14px 26px',
-                    background: 'transparent',
+                    background: 'rgba(255, 255, 255, 0.72)',
                     color: green,
-                    boxShadow: 'inset 0 0 0 1px rgba(11, 59, 54, 0.24)',
                   }}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
@@ -130,7 +129,7 @@ export default function HireAssociatesCtaDesktop() {
             }}
           >
             <span>{associatesCtaContent.nextLinkLabel}</span>
-            <ArrowRight aria-hidden="true" size={19} strokeWidth={2.4} style={{ flex: 'none' }} />
+            <ArrowRight aria-hidden="true" size={19} weight="bold" style={{ flex: 'none' }} />
           </SmartLink>
         </div>
       </nav>

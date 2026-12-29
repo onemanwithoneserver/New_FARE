@@ -1,6 +1,6 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, gold, green, grey, h2, h3Small, ring, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { darkGold, gold, green, grey, h2, h3Small, sectionStyle, tight, wrap } from '../../../shared/theme'
 import expImg from '../../../assets/images/trainers/exp.jpg'
 import { toolColumns, toolsCopy } from './data'
 
@@ -17,17 +17,16 @@ export function ToolPreview({ columnKey, darkBg = false }: { columnKey: 'practic
         className="scr"
         style={{
           aspectRatio: '800 / 560',
-          background: darkBg ? green : '#F0F5F2',
+          background: darkBg ? green : '#EBF3F0',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
           padding: '0 7%',
           boxSizing: 'border-box',
-          boxShadow: darkBg ? undefined : ring(0.1),
         }}
       >
-        <div style={{ background: '#FFFFFF', borderRadius: 12, padding: '14px 14px 15px', boxShadow: ring(0.09) }}>
+        <div style={{ background: '#FFFFFF', borderRadius: 8, padding: '14px 14px 15px', boxShadow: '0 8px 22px -14px rgba(6,38,34,0.16)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 14.5, lineHeight: 1.3, fontWeight: 600, color: green, marginBottom: 13 }}>
             <span>{col.plannerTitle}</span>
             <span style={{ color: darkGold }}>{col.plannerScore}</span>
@@ -49,7 +48,7 @@ export function ToolPreview({ columnKey, darkBg = false }: { columnKey: 'practic
                     color: '#FFFFFF',
                   }}
                 >
-                  {d.done && <Check size={15} strokeWidth={2.6} />}
+                  {d.done && <Check size={15} weight="bold" />}
                 </span>
                 {d.label}
               </span>
@@ -66,17 +65,16 @@ export function ToolPreview({ columnKey, darkBg = false }: { columnKey: 'practic
       className="scr"
       style={{
         aspectRatio: '800 / 560',
-        background: darkBg ? green : '#F0F5F2',
+        background: darkBg ? green : '#EBF3F0',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
         padding: '0 7%',
         boxSizing: 'border-box',
-        boxShadow: darkBg ? undefined : ring(0.1),
       }}
     >
-      <div style={{ background: '#FFFFFF', borderRadius: 12, padding: '14px 14px 15px', boxShadow: ring(0.09), display: 'grid', gap: 8 }}>
+      <div style={{ background: '#FFFFFF', borderRadius: 8, padding: '14px 14px 15px', boxShadow: '0 8px 22px -14px rgba(6,38,34,0.16)', display: 'grid', gap: 8 }}>
         <p style={{ margin: '0 0 3px', fontSize: 14.5, lineHeight: 1.3, fontWeight: 600, color: green }}>{col.batchTitle}</p>
         {col.rows?.map((r) => (
           <div
@@ -91,7 +89,7 @@ export function ToolPreview({ columnKey, darkBg = false }: { columnKey: 'practic
               lineHeight: 1.3,
               fontWeight: 600,
               color: green,
-              background: r.warn ? (darkBg ? gold : '#F3E3B0') : '#F6F2E9',
+              background: r.warn ? (darkBg ? gold : '#F3E3B0') : '#F4F0E5',
             }}
           >
             <span style={{ whiteSpace: 'nowrap' }}>{r.name}</span>
@@ -118,9 +116,9 @@ export default function TrainersToolsDesktop() {
               style={{
                 position: 'relative',
                 zIndex: 1,
-                background: '#FAF3DD',
+                background: '#FBF3DB',
                 color: green,
-                borderRadius: 14,
+                borderRadius: 8,
                 minHeight: 84,
                 boxSizing: 'border-box',
                 padding: '20px 30px',
@@ -128,7 +126,7 @@ export default function TrainersToolsDesktop() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 textAlign: 'center',
-                boxShadow: ring(0.1),
+                boxShadow: '0 10px 26px -18px rgba(6,38,34,0.14)',
               }}
             >
               <p style={{ margin: 0, fontWeight: 600, letterSpacing: tight, fontSize: 'clamp(23px, 2.2cqw, 29px)', lineHeight: 1.24 }}>
@@ -138,9 +136,9 @@ export default function TrainersToolsDesktop() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 24, padding: '0 24px' }}>
               {toolColumns.map((col) => (
                 <div key={col.key} style={{ display: 'flex', flexDirection: 'column', padding: '0 14px' }}>
-                  <div aria-hidden="true" style={{ flex: 'none', height: 16, background: green, borderRadius: '0 0 6px 6px', margin: '0 -14px' }} />
-                  <div style={{ flex: 1, background: '#F5F1E6', padding: '22px 28px 24px' }}>
-                    <div style={{ borderRadius: 12, overflow: 'hidden', boxShadow: ring(0.1) }}>
+                  <div aria-hidden="true" style={{ flex: 'none', height: 16, background: green, borderRadius: '0 0 4px 4px', margin: '0 -14px' }} />
+                  <div style={{ flex: 1, background: '#F4F0E5', padding: '22px 28px 24px' }}>
+                    <div style={{ borderRadius: 8, overflow: 'hidden', boxShadow: '0 10px 24px -16px rgba(6,38,34,0.16)' }}>
                       <ToolPreview columnKey={col.key} />
                     </div>
                     <h3 style={{ ...h3Small, margin: '18px 0 4px' }}>{col.title}</h3>
@@ -154,16 +152,16 @@ export default function TrainersToolsDesktop() {
                       ))}
                     </div>
                   </div>
-                  <div aria-hidden="true" style={{ flex: 'none', height: 18, background: green, borderRadius: '6px 6px 0 0', margin: '0 -14px' }} />
+                  <div aria-hidden="true" style={{ flex: 'none', height: 18, background: green, borderRadius: '4px 4px 0 0', margin: '0 -14px' }} />
                 </div>
               ))}
             </div>
-            <div aria-hidden="true" style={{ height: 14, background: green, borderRadius: '6px 6px 0 0' }} />
+            <div aria-hidden="true" style={{ height: 14, background: green, borderRadius: '4px 4px 0 0' }} />
             <div
               aria-hidden="true"
               style={{
                 height: 16,
-                borderRadius: '0 0 10px 10px',
+                borderRadius: '0 0 8px 8px',
                 background: 'repeating-linear-gradient(120deg, #AEC5C3 0px, #AEC5C3 2px, #EAE3CE 2px, #EAE3CE 11px)',
               }}
             />

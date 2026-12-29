@@ -1,4 +1,6 @@
 import { Monitor, Smartphone, Tablet, X } from "lucide-react";
+import { useRef } from "react";
+import { useDomTranslator, useLanguage } from "../shared/useI18n";
 import Dropdown from "./Dropdown";
 export type ViewMode = "desktop" | "tablet" | "mobile";
 const viewModes = [
@@ -13,20 +15,6 @@ interface HeaderProps {
   onViewChange: (view: string) => void;
   onClose?: () => void;
 }
-const enabledViews = new Set([
-  "home",
-  "fare-real-estate-manage",
-  "find-a-job",
-  "find-freelance-work",
-  "learn",
-  "practice",
-  "trainers",
-  "contact-us",
-  "hire-an-employee",
-  "hire-a-channel-partner",
-  "hire-associates-leads",
-  "improve-team-performance",
-]);
 export default function Header({
   viewMode,
   onViewModeChange,
@@ -34,6 +22,9 @@ export default function Header({
   onViewChange,
   onClose,
 }: HeaderProps) {
+  const { language } = useLanguage();
+  const barRef = useRef<HTMLElement>(null);
+  useDomTranslator(barRef, language);
   const dropdownOptions = [
     { value: "home", label: "Home" },
     { value: "fare-real-estate-manage", label: "FARE: Real Estate Manage" },
@@ -47,30 +38,17 @@ export default function Header({
     { value: "hire-a-channel-partner", label: "Hire a Channel Partner" },
     { value: "improve-team-performance", label: "Improve Team Performance" },
     { value: "hire-associates-leads", label: "Hire Associates & Leads" },
-    { value: "yardstack-registration-hire-re-advisors", label: "YardStack Registration" },
-    { value: "re-companies", label: "Residential & Commercial" },
-    { value: "open-plots", label: "Open Plots" },
-    { value: "fare-knowledge-bank", label: "Knowledge Bank" },
-    { value: "fare-mocks", label: "Mocks" },
-    { value: "fare-live-mocks", label: "Live Mocks" },
-    { value: "choose-your-expert", label: "Choose Your Expert" },
-    { value: "fare-for-students-freshers", label: "Students & Freshers" },
-    { value: "fare-for-employees", label: "Employees" },
-    { value: "fare-for-freelancers-open-plot", label: "Freelancers - Open Plot" },
-    { value: "fare-for-freelancers-residential", label: "Freelancers - Residential" },
-    { value: "fare-for-career-switchers", label: "Career Switchers" },
-    { value: "trainer-directory", label: "Trainer Directory" },
-    { value: "courses", label: "Courses" },
-  ].map((option) => ({ ...option, disabled: !enabledViews.has(option.value) }));
+  ];
   return (
-    <header className="h-[60px] bg-white border-b border-[#e2e8f0] px-3 sm:px-4 md:px-6 flex items-center justify-between shrink-0 shadow-sm relative z-[100] gap-2 sm:gap-4 pointer-events-auto">
-      <div className="flex items-center gap-3 md:gap-6 shrink-0">
-        <div className="text-[#1e293b] font-black text-lg md:text-xl tracking-wide">
-          FARE
+    <header ref={barRef} className="h-[60px] bg-[#FBF9F4]/95 backdrop-blur-md border-b border-[#0A3D37]/12 px-3 sm:px-4 md:px-6 flex items-center justify-between shrink-0 shadow-[0_1px_12px_-6px_rgba(6,38,34,0.16)] relative z-[200] gap-2 sm:gap-4 pointer-events-auto">
+      <div className="flex items-center gap-3 md:gap-6 shrink-0" data-no-translate="true">
+        <div className="flex items-center gap-2 text-[#0A3D37] font-black text-lg md:text-xl tracking-wide">
+          <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#E6C258] ring-2 ring-[#0A3D37]/15" />
+          <span>FARE</span>
         </div>
       </div>
       <div className="flex items-center justify-center">
-        <div role="group" aria-label="Preview device" className="flex bg-[#f8fafc] p-0.5 md:p-1 rounded-[4px] border border-[#e2e8f0] shadow-sm">
+        <div role="group" aria-label="Preview device" className="flex bg-[#F4F0E5] p-0.5 md:p-1 rounded-[8px] border border-[#0A3D37]/12 shadow-inner">
           {viewModes.map(({ mode, label, Icon }) => (
             <button
               key={mode}
@@ -81,8 +59,8 @@ export default function Header({
               aria-pressed={viewMode === mode}
               className={`flex items-center gap-1.5 px-2 sm:px-3 lg:px-5 py-1 md:py-1.5 rounded-[4px] text-xs md:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                 viewMode === mode
-                  ? "bg-[#1e293b] text-white shadow-md"
-                  : "text-[#64748b] hover:text-[#0f172a] hover:bg-[#f1f5f9]"
+                  ? "bg-[#0A3D37] text-[#FBF9F4] shadow-sm"
+                  : "text-[#3F484A] hover:text-[#0A3D37] hover:bg-white/75"
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
@@ -93,10 +71,10 @@ export default function Header({
       </div>
       <div className="flex items-center gap-2 sm:gap-3 md:gap-4 min-w-0">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-[10px] font-bold tracking-widest text-[#94a3b8] uppercase hidden md:block">
+          <span className="text-[10px] font-bold tracking-widest text-[#966E1B] uppercase hidden md:block">
             View
           </span>
-          <div className="w-[96px] min-[420px]:w-[150px] md:w-[200px] xl:w-[240px] min-w-0">
+          <div className="w-[136px] min-[420px]:w-[172px] md:w-[216px] xl:w-[250px] min-w-0">
             <Dropdown
               options={dropdownOptions}
               value={view}
@@ -110,7 +88,7 @@ export default function Header({
           onClick={onClose}
           title="Close header (Press Ctrl+M to reopen)"
           aria-label="Close header"
-          className="w-8 h-8 sm:w-9 sm:h-9 rounded-[8px] border border-[#e2e8f0] text-[#64748b] hover:text-[#0f172a] hover:bg-[#f8fafc] transition-all flex items-center justify-center shadow-sm cursor-pointer shrink-0 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 ease-out"
+          className="w-8 h-8 sm:w-9 sm:h-9 rounded-[8px] border border-[#0A3D37]/15 bg-white text-[#3F484A] hover:text-[#0A3D37] hover:border-[#E6C258] hover:bg-[#FAF6EC] flex items-center justify-center shadow-sm cursor-pointer shrink-0 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 ease-out"
         >
           <X className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>

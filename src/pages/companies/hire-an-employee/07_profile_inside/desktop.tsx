@@ -1,20 +1,20 @@
-import { Award, Building2, HeartHandshake, PhoneCall, ShieldCheck, Star, TrendingUp, Video } from 'lucide-react'
+import { Buildings, Heartbeat, Medal, PhoneCall, ShieldCheck, Star, TrendUp, VideoCamera } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, green, grey, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import profileDesktopImg from '../../../../assets/images/hire-an-employee/pd.jpg'
 import profileMobileImg from '../../../../assets/images/hire-an-employee/pm.jpg'
 import { profileInsideContent, profileInsideItems, type ProfileInsideIconId } from './data'
 
 const iconMap: Record<ProfileInsideIconId, ReactNode> = {
-  identity: <ShieldCheck size={23} strokeWidth={1.7} />,
-  homes: <Building2 size={23} strokeWidth={1.7} />,
-  skills: <Award size={23} strokeWidth={1.7} />,
-  scores: <PhoneCall size={23} strokeWidth={1.7} />,
-  sales: <TrendingUp size={23} strokeWidth={1.7} />,
-  wins: <Star size={23} strokeWidth={1.7} />,
-  advocacy: <HeartHandshake size={23} strokeWidth={1.7} />,
-  videos: <Video size={23} strokeWidth={1.7} />,
+  identity: <ShieldCheck size={24} weight="duotone" />,
+  homes: <Buildings size={24} weight="duotone" />,
+  skills: <Medal size={24} weight="duotone" />,
+  scores: <PhoneCall size={24} weight="duotone" />,
+  sales: <TrendUp size={24} weight="duotone" />,
+  wins: <Star size={24} weight="duotone" />,
+  advocacy: <Heartbeat size={24} weight="duotone" />,
+  videos: <VideoCamera size={24} weight="duotone" />,
 }
 
 export default function HireEmployeeProfileInsideDesktop() {
@@ -25,8 +25,8 @@ export default function HireEmployeeProfileInsideDesktop() {
           className="dirg"
           style={{
             ...wrap,
-            background: '#F5F1E6',
-            borderRadius: 16,
+            background: '#F4F0E5',
+            borderRadius: 8,
             padding: 'clamp(28px, 3.2cqw, 48px) clamp(18px, 3.4cqw, 48px)',
             display: 'grid',
             gap: '30px 50px',
@@ -68,10 +68,10 @@ export default function HireEmployeeProfileInsideDesktop() {
           <figure
             style={{
               margin: 0,
-              borderRadius: 14,
+              borderRadius: 8,
               overflow: 'hidden',
-              background: '#FBFAF6',
-              boxShadow: ring(0.1),
+              background: '#FBF9F4',
+              boxShadow: '0 14px 32px -20px rgba(6,38,34,0.16)',
             }}
           >
             <div style={{ background: '#FFFFFF', padding: '9px 14px', display: 'flex', gap: 12, alignItems: 'center' }}>
@@ -86,7 +86,7 @@ export default function HireEmployeeProfileInsideDesktop() {
               <span
                 style={{
                   borderRadius: 999,
-                  background: '#F6F2E9',
+                  background: '#F4F0E5',
                   color: green,
                   fontSize: 15,
                   lineHeight: 1.3,

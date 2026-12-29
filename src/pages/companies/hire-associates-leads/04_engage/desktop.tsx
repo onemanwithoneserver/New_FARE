@@ -31,7 +31,7 @@ export default function HireAssociatesEngageDesktop() {
                 </h3>
                 <ul style={{ margin: '14px 0 0', padding: 0 }}>
                   {col.items.map((item) => (
-                    <li key={item.title} style={{ listStyle: 'none', borderTop: '1px solid rgba(11, 59, 54, 0.2)', padding: '13px 0 14px' }}>
+                    <li key={item.title} style={{ listStyle: 'none', borderTop: '1px solid rgba(10, 61, 55, 0.09)', padding: '13px 0 14px' }}>
                       <h4 style={{ margin: 0, fontSize: 20, lineHeight: 1.28, fontWeight: 600, letterSpacing: tight, color: green }}>{item.title}</h4>
                       <p style={{ margin: '3px 0 0', fontSize: 17, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{item.body}</p>
                     </li>

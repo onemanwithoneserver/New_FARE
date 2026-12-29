@@ -1,9 +1,9 @@
-import { Home, Lock, MapPin, Search, ShieldCheck, SlidersHorizontal, Star } from 'lucide-react'
+import { Buildings, LockKey, MagnifyingGlass, MapPin, ShieldCheck, SlidersHorizontal, Star } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import type { CSSProperties } from 'react'
 import { CardArt } from '../../../../shared/cardArt'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, EASE, gold, green, grey, h2, hairlineShadow, h3Small, ring, wrap } from '../../../../shared/theme'
+import { darkGold, EASE, gold, green, grey, h2, hairlineShadow, h3Small, wrap } from '../../../../shared/theme'
 import { IconBadge } from '../../../../shared/ui'
 import { areaOptions, freelanceListings, listingsCopy, propOptions, searchCopy, workOptions, type ListingsProps } from './data'
 
@@ -56,13 +56,13 @@ export default function FreelanceListingsDesktop({
             className="tdb"
             role="search"
             aria-label={searchCopy.regionLabel}
-            style={{ background: '#FFFFFF', borderRadius: 18, boxShadow: `${ring(0.1)}, ${hairlineShadow}` }}
+            style={{ background: '#FFFFFF', borderRadius: 8, boxShadow: hairlineShadow }}
           >
             <div className="tdr">
               <label className="tdc" htmlFor="freelance-q">
                 <span className="tdl">{searchCopy.searchLabel}</span>
                 <span style={{ display: 'flex', gap: 9, alignItems: 'center' }}>
-                  <Search aria-hidden="true" size={18} strokeWidth={2} style={{ color: darkGold, flex: 'none' }} />
+                  <MagnifyingGlass aria-hidden="true" size={19} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
                   <input
                     id="freelance-q"
                     className="tdf"
@@ -86,14 +86,14 @@ export default function FreelanceListingsDesktop({
                   fontSize: 16,
                   lineHeight: '24px',
                   color: green,
-                  background: '#F6F2E9',
+                  background: '#F4F0E5',
                   border: 0,
-                  borderRadius: 10,
+                  borderRadius: 8,
                   padding: '9px 14px',
                   cursor: 'pointer',
                 }}
               >
-                <SlidersHorizontal aria-hidden="true" size={15} strokeWidth={2} />
+                <SlidersHorizontal aria-hidden="true" size={17} weight="duotone" />
                 <span>{searchCopy.filtersButton}</span>
               </button>
             </div>
@@ -163,9 +163,9 @@ export default function FreelanceListingsDesktop({
                   style={{
                     listStyle: 'none',
                     background: '#FFFFFF',
-                    borderRadius: 18,
+                    borderRadius: 8,
                     overflow: 'hidden',
-                    boxShadow: ring(0.1),
+                    boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                   }}
                 >
                   <div className="fca" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -181,14 +181,14 @@ export default function FreelanceListingsDesktop({
                           alignItems: 'center',
                           background: '#F3E3B0',
                           color: green,
-                          borderRadius: 10,
+                          borderRadius: 8,
                           padding: '5px 11px 5px 9px',
                           fontSize: 14.5,
                           lineHeight: 1.4,
                           fontWeight: 600,
                         }}
                       >
-                        <Star aria-hidden="true" size={14} fill={green} strokeWidth={2} />
+                        <Star aria-hidden="true" size={14} weight="fill" />
                         <span>{listingsCopy.featuredLabel}</span>
                       </span>
                     )}
@@ -206,14 +206,14 @@ export default function FreelanceListingsDesktop({
                           alignItems: 'center',
                           background: '#D3E6E1',
                           color: green,
-                          borderRadius: 10,
+                          borderRadius: 8,
                           padding: '6px 11px 6px 9px',
                           fontSize: 14.5,
                           lineHeight: 1.4,
                           fontWeight: 600,
                         }}
                       >
-                        <MapPin aria-hidden="true" size={15} strokeWidth={2} style={{ color: darkGold, flex: 'none' }} />
+                        <MapPin aria-hidden="true" size={16} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
                         <span>{item.area}</span>
                       </span>
                       <span
@@ -221,16 +221,16 @@ export default function FreelanceListingsDesktop({
                           display: 'inline-flex',
                           gap: 6,
                           alignItems: 'center',
-                          background: '#F6F2E9',
+                          background: '#F4F0E5',
                           color: green,
-                          borderRadius: 10,
+                          borderRadius: 8,
                           padding: '6px 11px 6px 9px',
                           fontSize: 14.5,
                           lineHeight: 1.4,
                           fontWeight: 600,
                         }}
                       >
-                        <Home aria-hidden="true" size={15} strokeWidth={2} style={{ color: darkGold, flex: 'none' }} />
+                        <Buildings aria-hidden="true" size={16} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
                         <span>{item.propertyType}</span>
                       </span>
                     </p>
@@ -247,14 +247,14 @@ export default function FreelanceListingsDesktop({
                         textDecoration: 'none',
                         background: green,
                         color: '#FFFFFF',
-                        borderRadius: 11,
+                        borderRadius: 8,
                         padding: '11px 16px',
                         fontSize: 16.5,
                         lineHeight: '24px',
                         fontWeight: 600,
                       }}
                     >
-                      <Lock aria-hidden="true" size={17} strokeWidth={2} style={{ color: gold, flex: 'none' }} />
+                      <LockKey aria-hidden="true" size={18} weight="duotone" style={{ color: gold, flex: 'none' }} />
                       <span>{listingsCopy.applyLabel}</span>
                     </a>
                   </div>
@@ -264,8 +264,8 @@ export default function FreelanceListingsDesktop({
           </ul>
 
           <div style={{ marginTop: 26, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-            <IconBadge size={38} radius={10} background="#FAF3DD" color={darkGold} borderColor="rgba(138,102,32,0.16)">
-              <ShieldCheck size={19} strokeWidth={1.9} />
+            <IconBadge size={38} radius={8} background="#FBF3DB" color={darkGold}>
+              <ShieldCheck size={20} weight="duotone" />
             </IconBadge>
             <p style={{ margin: '2px 0 0', fontSize: 17.5, lineHeight: 1.55, color: grey }}>
               <strong style={{ fontWeight: 600, color: green }}>{listingsCopy.verifiedBold}</strong>

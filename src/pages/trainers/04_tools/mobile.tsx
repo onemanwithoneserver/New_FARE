@@ -1,12 +1,13 @@
-import { CalendarCheck, ChevronLeft, ChevronRight, Pause, PhoneCall, Play, User } from 'lucide-react'
+import { CalendarCheck, CaretLeft, CaretRight, Pause, PhoneCall, Play, UserCircle } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
-import { darkGold, gold, green, grey, h2, ring, sectionStyle, tight, wrap } from '../../../shared/theme'
+import { Reveal } from '../../../shared/motion'
+import { darkGold, gold, green, grey, h2, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { toolColumns, toolsCopy } from './data'
 import { ToolPreview } from './desktop'
 
 const edge = 'clamp(20px, 3.4cqw, 48px)'
 const gap = 12
-const colIcons = [PhoneCall, CalendarCheck, User]
+const colIcons = [PhoneCall, CalendarCheck, UserCircle]
 
 export default function TrainersToolsMobile() {
   const listRef = useRef<HTMLUListElement>(null)
@@ -38,6 +39,7 @@ export default function TrainersToolsMobile() {
   return (
     <section id="tools" className="threewrap" style={{ ...sectionStyle, overflow: 'hidden', scrollMarginTop: 12 }}>
       <div style={wrap}>
+        <Reveal>
         <div style={{ marginBottom: 22 }}>
           <h2 style={h2}>{toolsCopy.title}</h2>
         </div>
@@ -70,12 +72,12 @@ export default function TrainersToolsMobile() {
                   boxSizing: 'border-box',
                   listStyle: 'none',
                   background: '#FFFFFF',
-                  borderRadius: 16,
-                  boxShadow: ring(0.1),
+                  borderRadius: 8,
+                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                   overflow: 'hidden',
                 }}
               >
-                <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E3C35A 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
+                <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E6C258 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
                 <ToolPreview columnKey={col.key} darkBg />
                 <div style={{ padding: '20px 22px 24px' }}>
                   <div style={{ display: 'flex', gap: 13, alignItems: 'center', marginBottom: 14 }}>
@@ -85,7 +87,7 @@ export default function TrainersToolsMobile() {
                         flex: 'none',
                         width: 46,
                         height: 46,
-                        borderRadius: 12,
+                        borderRadius: 8,
                         background: green,
                         color: gold,
                         display: 'flex',
@@ -93,7 +95,7 @@ export default function TrainersToolsMobile() {
                         justifyContent: 'center',
                       }}
                     >
-                      <ColIcon size={21} strokeWidth={1.9} />
+                      <ColIcon size={22} weight="duotone" />
                     </span>
                     <h3 style={{ margin: 0, fontWeight: 600, letterSpacing: tight, fontSize: 21, lineHeight: 1.25, color: green, textWrap: 'balance' }}>
                       {col.title}
@@ -107,13 +109,12 @@ export default function TrainersToolsMobile() {
                         key={tag}
                         style={{
                           borderRadius: 999,
-                          background: '#F5F1E6',
+                          background: '#F4F0E5',
                           color: green,
                           fontSize: 14.5,
                           lineHeight: 1.4,
                           fontWeight: 600,
                           padding: '5px 13px',
-                          boxShadow: ring(0.08),
                         }}
                       >
                         {tag}
@@ -129,7 +130,7 @@ export default function TrainersToolsMobile() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
           <div aria-hidden="true" style={{ display: 'flex', gap: 7 }}>
             {toolColumns.map((c, i) => (
-              <span key={c.key} style={{ width: i === slide ? 24 : 8, height: 8, borderRadius: 9, background: i === slide ? green : '#B9CECC', transition: 'width 0.22s' }} />
+              <span key={c.key} style={{ width: i === slide ? 24 : 8, height: 8, borderRadius: 8, background: i === slide ? green : '#B9CECC', transition: 'width 0.22s' }} />
             ))}
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
@@ -145,13 +146,13 @@ export default function TrainersToolsMobile() {
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: ring(0.16),
+                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              {paused ? <Play size={18} strokeWidth={2.2} /> : <Pause size={18} strokeWidth={2.2} />}
+              {paused ? <Play size={18} weight="bold" /> : <Pause size={18} weight="bold" />}
             </button>
             <button
               type="button"
@@ -165,14 +166,14 @@ export default function TrainersToolsMobile() {
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: ring(0.16),
+                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 opacity: slide === 0 ? 0.35 : 1,
               }}
             >
-              <ChevronLeft size={20} strokeWidth={2.2} />
+              <CaretLeft size={20} weight="bold" />
             </button>
             <button
               type="button"
@@ -186,18 +187,19 @@ export default function TrainersToolsMobile() {
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: ring(0.16),
+                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 opacity: slide === toolColumns.length - 1 ? 0.35 : 1,
               }}
             >
-              <ChevronRight size={20} strokeWidth={2.2} />
+              <CaretRight size={20} weight="bold" />
             </button>
           </div>
         </div>
         <p style={{ margin: '16px 0 0', textAlign: 'center', fontSize: 15, lineHeight: 1.5, color: grey }}>{toolsCopy.caption}</p>
+        </Reveal>
       </div>
     </section>
   )

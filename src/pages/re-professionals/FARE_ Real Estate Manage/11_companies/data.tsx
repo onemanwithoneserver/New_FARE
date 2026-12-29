@@ -10,7 +10,7 @@ export const offers = [
     title: 'I need the right people',
     text: 'Verified candidates. No fake profiles.',
     textColor: '#3B3410',
-    background: '#FAF3DD',
+    background: '#FBF3DB',
     links: [
       { label: 'Hire an Employee', text: 'Find people who practice.', href: `${SITE}/hire-an-employee` },
       { label: 'Hire a Channel Partner', text: 'Find CPs who know your project.', href: `${SITE}/hire-a-channel-partner` },

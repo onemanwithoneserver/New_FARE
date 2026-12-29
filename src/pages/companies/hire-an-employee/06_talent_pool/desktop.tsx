@@ -1,4 +1,4 @@
-import { IdCard, ShieldCheck } from 'lucide-react'
+import { IdentificationCard, ShieldCheck } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { darkGold, gold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { roleTiers, talentPoolContent } from './data'
@@ -10,10 +10,10 @@ export default function HireEmployeeTalentPoolDesktop() {
         <div
           style={{
             ...wrap,
-            background: '#F0F5F2',
-            borderRadius: 16,
+            background: '#EBF3F0',
+            borderRadius: 8,
             padding: 'clamp(30px, 3.4cqw, 52px) clamp(18px, 4cqw, 56px)',
-            boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.12)',
+            boxShadow: '0 16px 38px -24px rgba(6,38,34,0.15)',
           }}
         >
           <h2
@@ -41,7 +41,7 @@ export default function HireEmployeeTalentPoolDesktop() {
                     key={item}
                     style={{
                       listStyle: 'none',
-                      borderTop: '1px solid rgba(11, 59, 54, 0.18)',
+                      borderTop: '1px solid rgba(10, 61, 55, 0.09)',
                       padding: '8px 0',
                       fontSize: 17,
                       lineHeight: 1.35,
@@ -63,7 +63,7 @@ export default function HireEmployeeTalentPoolDesktop() {
                     key={item}
                     style={{
                       listStyle: 'none',
-                      borderTop: '1px solid rgba(11, 59, 54, 0.18)',
+                      borderTop: '1px solid rgba(10, 61, 55, 0.09)',
                       padding: '8px 0',
                       fontSize: 17,
                       lineHeight: 1.35,
@@ -79,15 +79,15 @@ export default function HireEmployeeTalentPoolDesktop() {
 
             <div
               style={{
-                background: '#FAF3DD',
+                background: '#FBF3DB',
                 color: green,
-                borderRadius: 12,
+                borderRadius: 8,
                 padding: '22px 22px 24px',
                 boxSizing: 'border-box',
-                boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
+                boxShadow: '0 10px 24px -18px rgba(6,38,34,0.12)',
               }}
             >
-              <IdCard aria-hidden="true" size={28} strokeWidth={1.7} style={{ display: 'block', color: green }} />
+              <IdentificationCard aria-hidden="true" size={30} weight="duotone" style={{ display: 'block', color: green }} />
               <h3 style={{ margin: '12px 0 0', fontSize: 23, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
                 {talentPoolContent.profileCard.title}
               </h3>
@@ -100,13 +100,13 @@ export default function HireEmployeeTalentPoolDesktop() {
               style={{
                 background: '#EEF5F2',
                 color: green,
-                borderRadius: 12,
+                borderRadius: 8,
                 padding: '22px 22px 24px',
                 boxSizing: 'border-box',
-                boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
+                boxShadow: '0 10px 24px -18px rgba(6,38,34,0.12)',
               }}
             >
-              <ShieldCheck aria-hidden="true" size={28} strokeWidth={1.7} style={{ display: 'block', color: green }} />
+              <ShieldCheck aria-hidden="true" size={30} weight="duotone" style={{ display: 'block', color: green }} />
               <h3 style={{ margin: '12px 0 0', fontSize: 23, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
                 {talentPoolContent.verifiedCard.title}
               </h3>
@@ -130,7 +130,6 @@ export default function HireEmployeeTalentPoolDesktop() {
                   color: green,
                   boxSizing: 'border-box',
                   padding: '22px 24px 26px',
-                  boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
                 }}
               >
                 <h3 style={{ margin: 0, fontSize: 27, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight }}>{tier.title}</h3>
@@ -145,7 +144,7 @@ export default function HireEmployeeTalentPoolDesktop() {
                             key={role}
                             style={{
                               listStyle: 'none',
-                              borderTop: '1px solid rgba(11, 59, 54, 0.22)',
+                              borderTop: '1px solid rgba(10, 61, 55, 0.1)',
                               padding: '8px 0',
                               fontSize: 16.5,
                               lineHeight: 1.32,
@@ -176,7 +175,7 @@ export default function HireEmployeeTalentPoolDesktop() {
                   style={{
                     listStyle: 'none',
                     border: '1.5px dashed rgba(227, 195, 90, 0.6)',
-                    borderRadius: 9,
+                    borderRadius: 8,
                     padding: '11px 14px',
                     color: grey,
                     fontSize: 16.5,

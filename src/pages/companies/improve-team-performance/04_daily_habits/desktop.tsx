@@ -29,9 +29,9 @@ export default function ImproveTeamDailyHabitsDesktop() {
                 style={{
                   listStyle: 'none',
                   background: card.bg,
-                  borderRadius: 16,
+                  borderRadius: 8,
                   padding: '26px 26px 30px',
-                  boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
+                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                 }}
               >
                 <p style={{ margin: '0 0 10px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: card.stageColor }}>{card.stage}</p>

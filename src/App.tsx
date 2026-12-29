@@ -11,6 +11,7 @@ import HireAnEmployeePage from './pages/companies/hire-an-employee'
 import HireAssociatesLeadsPage from './pages/companies/hire-associates-leads'
 import Home from './pages/home'
 import { deviceFor } from './shared/device'
+import { LanguageProvider } from './shared/LanguageProvider'
 import { NavigationContext, scrollToHash, type PageViewId } from './shared/navigation'
 import ImproveTeamPerformancePage from './pages/companies/improve-team-performance'
 import LearnPage from './pages/re-professionals/learn'
@@ -65,7 +66,8 @@ function App() {
       if (hash) {
         scrollToHash(hash)
       } else {
-        viewportRef.current?.scrollTo({ top: 0, behavior: 'auto' })
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        viewportRef.current?.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
       }
     })
   }, [])
@@ -82,37 +84,49 @@ function App() {
   }, [])
 
   return (
-    <MotionConfig reducedMotion="user">
-      <NavigationContext value={{ activePage: view, onNavigate: handleNavigate }}>
-        <div className="flex h-dvh flex-col overflow-hidden">
-          <AnimatePresence initial={false}>
-            {showToolbar && (
-              <motion.div
-                initial={{ height: 0, overflow: 'hidden' }}
-                animate={{ height: 'auto', transitionEnd: { overflow: 'visible' } }}
-                exit={{ height: 0, overflow: 'hidden' }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                className="relative z-[100] shrink-0"
-              >
-                <Header
-                  viewMode={viewMode ?? windowDevice}
-                  onViewModeChange={setViewMode}
-                  view={view}
-                  onViewChange={(next) => handleNavigate(next as PageViewId)}
-                  onClose={() => setShowToolbar(false)}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <NavigationContext value={{ activePage: view, onNavigate: handleNavigate }}>
+          <div className="flex h-dvh flex-col overflow-hidden">
+            <AnimatePresence initial={false}>
+              {showToolbar && (
+                <motion.div
+                  initial={{ height: 0, overflow: 'hidden' }}
+                  animate={{ height: 'auto', transitionEnd: { overflow: 'visible' } }}
+                  exit={{ height: 0, overflow: 'hidden' }}
+                  transition={{ duration: 0.3, ease: 'easeInOut' }}
+                  className="relative z-[100] shrink-0"
+                >
+                  <Header
+                    viewMode={viewMode ?? windowDevice}
+                    onViewModeChange={setViewMode}
+                    view={view}
+                    onViewChange={(next) => handleNavigate(next as PageViewId)}
+                    onClose={() => setShowToolbar(false)}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-          <div className="min-h-0 flex-1">
-            <MobileViewport ref={viewportRef} mode={viewMode}>
-              {renderActivePage(view)}
-            </MobileViewport>
+            <div className="min-h-0 flex-1">
+              <MobileViewport ref={viewportRef} mode={viewMode}>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={view}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {renderActivePage(view)}
+                  </motion.div>
+                </AnimatePresence>
+              </MobileViewport>
+            </div>
           </div>
-        </div>
-      </NavigationContext>
-    </MotionConfig>
+        </NavigationContext>
+      </MotionConfig>
+    </LanguageProvider>
   )
 }
 

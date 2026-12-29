@@ -43,7 +43,7 @@ export const quizContent = {
     {
       title: 'Your existing channel partners',
       body: 'They learn your project again, and you see who is ready.',
-      bg: '#FAF3DD',
+      bg: '#FBF3DB',
       textColor: '#3B3410',
     },
   ],

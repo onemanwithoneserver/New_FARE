@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { CaretLeft, CaretRight } from '@phosphor-icons/react'
 import { gold, green, panel, tight } from '../../../shared/theme'
 import { areas, heading, introSlider, type ExperienceProps } from './data'
 import { ExperienceSection, FlipCard, RequestPanel } from './parts'
@@ -15,8 +15,8 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
   }
 
   const arrows = [
-    { label: 'Previous area', Icon: ChevronLeft, target: slide - 1, atEnd: slide === 0 },
-    { label: 'Next area', Icon: ChevronRight, target: slide + 1, atEnd: slide === areas.length - 1 },
+    { label: 'Previous area', Icon: CaretLeft, target: slide - 1, atEnd: slide === 0 },
+    { label: 'Next area', Icon: CaretRight, target: slide + 1, atEnd: slide === areas.length - 1 },
   ]
 
   return (
@@ -55,7 +55,7 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
             <div aria-hidden="true" style={{ display: 'flex', gap: 5 }}>
               {areas.map((area, i) => (
-                <span key={area.title} style={{ width: i === slide ? 24 : 8, height: 8, borderRadius: 9, background: i === slide ? green : '#B9CECC', transition: 'width 0.24s cubic-bezier(0.22, 1, 0.36, 1)' }} />
+                <span key={area.title} style={{ width: i === slide ? 24 : 8, height: 8, borderRadius: 8, background: i === slide ? green : '#B9CECC', transition: 'width 0.24s cubic-bezier(0.22, 1, 0.36, 1)' }} />
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
@@ -73,14 +73,14 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
                     borderRadius: '50%',
                     background: '#FFFFFF',
                     color: green,
-                    boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.16)',
+                    boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     opacity: atEnd ? 0.35 : 1,
                   }}
                 >
-                  <Arrow size={20} strokeWidth={2.1} />
+                  <Arrow size={20} weight="bold" />
                 </button>
               ))}
             </div>

@@ -1,6 +1,8 @@
 import { motion } from 'motion/react'
+import { AnimatedShinyPill, BlurText, BorderBeam, DotPattern, SpotlightCard } from '../../../../shared/AnimatedUI'
+import { HeroScene3D } from '../../../../shared/HeroScene3D'
 import { SmartLink } from '../../../../shared/SmartLink'
-import { darkGold, EASE, gold, green, ring, tight, wrap } from '../../../../shared/theme'
+import { darkGold, EASE, gold, green, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import { heroContent, networkNodes } from './data'
 
@@ -11,14 +13,16 @@ export default function HireChannelPartnerHeroDesktop() {
         <div
           className="zh"
           style={{
-            background: `linear-gradient(135deg, #08302C 0%, ${green} 56%, #0F4741 100%)`,
+            background: heroGradient,
             position: 'relative',
             overflow: 'hidden',
             color: '#FFFFFF',
-            borderRadius: 18,
-            boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+            borderRadius: 8,
+            boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
           }}
         >
+          <DotPattern opacity={0.48} />
+          <HeroScene3D opacity={0.4} />
           <div
             aria-hidden="true"
             className="zw"
@@ -42,9 +46,9 @@ export default function HireChannelPartnerHeroDesktop() {
                 <path
                   key={`line-${n.x}-${n.y}`}
                   d={`M520 440L${n.x} ${n.y}`}
-                  stroke={n.active ? '#E3C35A' : '#8FC7BE'}
+                  stroke={n.active ? '#E6C258' : '#8FC7BE'}
                   strokeWidth={n.active ? 2 : 1.2}
-                  opacity={n.active ? 0.85 : 0.2}
+                  opacity={n.active ? 0.88 : 0.22}
                 />
               ))}
               {networkNodes.map((n) => {
@@ -57,12 +61,12 @@ export default function HireChannelPartnerHeroDesktop() {
                     <circle cx={n.x} cy={n.y} r={n.r} fill="#0D433D" />
                     <g
                       opacity={n.opacity}
-                      stroke={n.active ? '#E3C35A' : '#8FC7BE'}
+                      stroke={n.active ? '#E6C258' : '#8FC7BE'}
                       strokeWidth={n.active ? 2.2 : 1.6}
                       strokeLinecap="round"
                       fill="none"
                     >
-                      <circle cx={n.x} cy={n.y} r={n.r} fill={n.active ? 'rgba(227,195,90,.13)' : 'none'} />
+                      <circle cx={n.x} cy={n.y} r={n.r} fill={n.active ? 'rgba(230,194,88,.14)' : 'none'} />
                       <circle cx={n.x} cy={headY} r={headR} />
                       <path
                         d={`M${(n.x - shoulderX).toFixed(1)} ${shoulderY.toFixed(1)}c2 -13 10 -18 ${shoulderX.toFixed(1)} -18s${(shoulderX - 2).toFixed(1)} 5 ${shoulderX.toFixed(1)} 18`}
@@ -70,11 +74,11 @@ export default function HireChannelPartnerHeroDesktop() {
                     </g>
                     {n.active && (
                       <>
-                        <circle cx={n.x + 27} cy={n.y - 27} r="13" fill="#E3C35A" />
+                        <circle cx={n.x + 27} cy={n.y - 27} r="13" fill="#E6C258" />
                         <path
                           d={`M${n.x + 21} ${n.y - 26.5}l4.2 4.2 7.8 -8.3`}
                           fill="none"
-                          stroke="#0B3B36"
+                          stroke="#0A3D37"
                           strokeWidth="3"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -84,8 +88,8 @@ export default function HireChannelPartnerHeroDesktop() {
                   </g>
                 )
               })}
-              <circle cx="520" cy="440" r="62" fill="#E3C35A" />
-              <g fill="none" stroke="#0B3B36" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="520" cy="440" r="62" fill="#E6C258" />
+              <g fill="none" stroke="#0A3D37" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M494 468v-50l26 -13 26 13v50zM513 468v-15h14v15M508 430h.1M532 430h.1M508 443h.1M532 443h.1" />
               </g>
             </svg>
@@ -96,9 +100,11 @@ export default function HireChannelPartnerHeroDesktop() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
-            style={{ position: 'relative' }}
+            style={{ position: 'relative', zIndex: 2 }}
           >
-            <p style={{ margin: '0 0 18px', color: gold, fontSize: 18, lineHeight: 1.35, fontWeight: 600 }}>{heroContent.eyebrow}</p>
+            <p style={{ margin: '0 0 18px' }}>
+              <AnimatedShinyPill>{heroContent.eyebrow}</AnimatedShinyPill>
+            </p>
             <h1
               style={{
                 margin: 0,
@@ -111,7 +117,9 @@ export default function HireChannelPartnerHeroDesktop() {
               }}
             >
               {heroContent.titleLead}
-              <span style={{ display: 'block', color: gold }}>{heroContent.titleAccent}</span>
+              <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
+                {heroContent.titleAccent}
+              </BlurText>
             </h1>
             <p style={{ margin: '22px 0 28px', maxWidth: 480, fontSize: 21, lineHeight: 1.55, color: '#E6DCC4', textWrap: 'pretty' }}>
               {heroContent.intro}
@@ -128,61 +136,58 @@ export default function HireChannelPartnerHeroDesktop() {
         </div>
 
         <div className="zhf" style={{ position: 'relative' }}>
-          <ul
-            className="zau"
-            style={{
-              margin: 0,
-              background: '#FFFFFF',
-              borderRadius: 16,
-              boxShadow: `${ring(0.1)}, 0 16px 36px -24px rgba(11,59,54,0.2)`,
-              display: 'grid',
-            }}
-          >
-            {heroContent.jumpCards.map((card) => (
-              <li key={card.label} style={{ listStyle: 'none', display: 'grid' }}>
-                <SmartLink
-                  className="zal"
-                  href={card.href}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    textDecoration: 'none',
-                    color: green,
-                    borderTop: `4px solid ${gold}`,
-                    padding: '16px 0 0',
-                  }}
-                >
-                  <span style={{ fontSize: 17, lineHeight: 1.35, fontWeight: 600, color: darkGold }}>{card.label}</span>
-                  <span
-                    className="zqt"
-                    style={{
-                      margin: '9px 0 14px',
-                      fontSize: 'clamp(22px, 1.9cqw, 27px)',
-                      lineHeight: 1.2,
-                      fontWeight: 600,
-                      letterSpacing: tight,
-                      textWrap: 'balance',
-                    }}
-                  >
-                    {card.quote}
-                  </span>
-                  <span
-                    className="zak"
-                    style={{
-                      marginTop: 'auto',
-                      fontSize: 17,
-                      lineHeight: 1.4,
-                      fontWeight: 600,
-                      textDecoration: 'underline 2px',
-                      textUnderlineOffset: 5,
-                    }}
-                  >
-                    {card.action}
-                  </span>
-                </SmartLink>
-              </li>
-            ))}
-          </ul>
+          <div style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, boxShadow: hairlineShadow }}>
+            <BorderBeam duration={11} borderRadius={8} />
+            <ul className="zau" style={{ margin: 0, display: 'grid' }}>
+              {heroContent.jumpCards.map((card) => (
+                <li key={card.label} style={{ listStyle: 'none', display: 'grid' }}>
+                  <SpotlightCard spotlightColor="rgba(230,194,88,0.14)" style={{ borderRadius: 8, display: 'flex' }}>
+                    <SmartLink
+                      className="zal"
+                      href={card.href}
+                      style={{
+                        flex: 1,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        textDecoration: 'none',
+                        color: green,
+                        borderTop: `4px solid ${gold}`,
+                        padding: '16px 8px 6px',
+                      }}
+                    >
+                      <span style={{ fontSize: 17, lineHeight: 1.35, fontWeight: 600, color: darkGold }}>{card.label}</span>
+                      <span
+                        className="zqt"
+                        style={{
+                          margin: '9px 0 14px',
+                          fontSize: 'clamp(22px, 1.9cqw, 27px)',
+                          lineHeight: 1.2,
+                          fontWeight: 600,
+                          letterSpacing: tight,
+                          textWrap: 'balance',
+                        }}
+                      >
+                        {card.quote}
+                      </span>
+                      <span
+                        className="zak"
+                        style={{
+                          marginTop: 'auto',
+                          fontSize: 17,
+                          lineHeight: 1.4,
+                          fontWeight: 600,
+                          textDecoration: 'underline 2px',
+                          textUnderlineOffset: 5,
+                        }}
+                      >
+                        {card.action}
+                      </span>
+                    </SmartLink>
+                  </SpotlightCard>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

@@ -1,5 +1,7 @@
 import { motion } from 'motion/react'
-import { darkGold, EASE, gold, green, grey, ring, tight, wrap } from '../../../../shared/theme'
+import { AnimatedShinyPill, BlurText, BorderBeam, DotPattern, SpotlightCard } from '../../../../shared/AnimatedUI'
+import { HeroScene3D } from '../../../../shared/HeroScene3D'
+import { darkGold, EASE, gold, green, grey, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import { heroContent } from './data'
 
@@ -11,7 +13,7 @@ function FunnelAvatar() {
       width="38"
       height="38"
       fill="none"
-      stroke="#E3C35A"
+      stroke="#E6C258"
       strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -31,16 +33,21 @@ export default function ImproveTeamHeroDesktop() {
         <div
           className="zh tzh"
           style={{
-            background: `linear-gradient(135deg, #08302C 0%, ${green} 56%, #0F4741 100%)`,
+            background: heroGradient,
             position: 'relative',
+            overflow: 'hidden',
             color: '#FFFFFF',
-            borderRadius: 18,
-            boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+            borderRadius: 8,
+            boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
           }}
         >
-          <div className="thr" style={{ display: 'grid', alignItems: 'center' }}>
+          <DotPattern opacity={0.48} />
+          <HeroScene3D opacity={0.42} />
+          <div className="thr" style={{ position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
-              <p style={{ margin: '0 0 18px', color: gold, fontSize: 18, lineHeight: 1.35, fontWeight: 600 }}>{heroContent.eyebrow}</p>
+              <p style={{ margin: '0 0 18px' }}>
+                <AnimatedShinyPill>{heroContent.eyebrow}</AnimatedShinyPill>
+              </p>
               <h1
                 style={{
                   margin: 0,
@@ -53,7 +60,9 @@ export default function ImproveTeamHeroDesktop() {
                 }}
               >
                 {heroContent.titleLead}
-                <span style={{ color: gold }}>{heroContent.titleAccent}</span>
+                <BlurText delay={0.14} style={{ color: gold }}>
+                  {heroContent.titleAccent}
+                </BlurText>
               </h1>
               <p style={{ margin: '22px 0 28px', maxWidth: 460, fontSize: 21, lineHeight: 1.55, color: '#E6DCC4', textWrap: 'pretty' }}>
                 {heroContent.intro}
@@ -77,26 +86,25 @@ export default function ImproveTeamHeroDesktop() {
               style={{ margin: 0, padding: 0, display: 'grid', gap: 9, justifyItems: 'center' }}
             >
               {heroContent.funnelStages.map((item) => (
-                <li
-                  key={item.stage}
-                  className={item.className}
-                  style={{
-                    listStyle: 'none',
-                    boxSizing: 'border-box',
-                    border: '1.5px solid rgba(143, 199, 190, 0.6)',
-                    borderRadius: 10,
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    padding: '11px 18px',
-                    display: 'flex',
-                    gap: 14,
-                    alignItems: 'center',
-                  }}
-                >
-                  <FunnelAvatar />
-                  <span style={{ minWidth: 0 }}>
-                    <strong style={{ display: 'block', fontSize: 19, lineHeight: 1.3, fontWeight: 600, color: '#FFFFFF' }}>{item.stage}</strong>
-                    <span style={{ display: 'block', fontSize: 17, lineHeight: 1.4, color: '#E6DCC4' }}>{item.issue}</span>
-                  </span>
+                <li key={item.stage} className={item.className} style={{ listStyle: 'none' }}>
+                  <SpotlightCard
+                    spotlightColor="rgba(230,194,88,0.18)"
+                    style={{
+                      boxSizing: 'border-box',
+                      background: 'rgba(255, 255, 255, 0.08)',
+                      backdropFilter: 'blur(8px)',
+                      padding: '11px 18px',
+                      display: 'flex',
+                      gap: 14,
+                      alignItems: 'center',
+                    }}
+                  >
+                    <FunnelAvatar />
+                    <span style={{ minWidth: 0 }}>
+                      <strong style={{ display: 'block', fontSize: 19, lineHeight: 1.3, fontWeight: 600, color: '#FFFFFF' }}>{item.stage}</strong>
+                      <span style={{ display: 'block', fontSize: 17, lineHeight: 1.4, color: '#E6DCC4' }}>{item.issue}</span>
+                    </span>
+                  </SpotlightCard>
                 </li>
               ))}
             </motion.ol>
@@ -104,15 +112,21 @@ export default function ImproveTeamHeroDesktop() {
         </div>
 
         <div className="zhf" style={{ position: 'relative' }}>
-          <div className="tsc" style={{ background: '#FFFFFF', borderRadius: 16, boxShadow: `${ring(0.1)}, 0 16px 36px -24px rgba(11,59,54,0.2)` }}>
+          <div className="tsc" style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, boxShadow: hairlineShadow }}>
+            <BorderBeam duration={12} borderRadius={8} />
             <p style={{ margin: '0 0 18px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{heroContent.scanLabel}</p>
             <ol className="z3b" style={{ margin: 0, padding: 0, display: 'grid' }}>
               {heroContent.scanSteps.map((step) => (
-                <li key={step.title} style={{ listStyle: 'none', borderTop: `4px solid ${gold}`, padding: '16px 0 0' }}>
-                  <h3 style={{ margin: 0, color: green, fontSize: 23, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
-                    {step.title}
-                  </h3>
-                  <p style={{ margin: '5px 0 0', fontSize: 17, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{step.body}</p>
+                <li key={step.title} style={{ listStyle: 'none', display: 'flex' }}>
+                  <SpotlightCard
+                    spotlightColor="rgba(230,194,88,0.14)"
+                    style={{ flex: 1, borderTop: `4px solid ${gold}`, padding: '16px 8px 4px', borderRadius: '0 0 8px 8px' }}
+                  >
+                    <h3 style={{ margin: 0, color: green, fontSize: 23, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+                      {step.title}
+                    </h3>
+                    <p style={{ margin: '5px 0 0', fontSize: 17, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{step.body}</p>
+                  </SpotlightCard>
                 </li>
               ))}
             </ol>

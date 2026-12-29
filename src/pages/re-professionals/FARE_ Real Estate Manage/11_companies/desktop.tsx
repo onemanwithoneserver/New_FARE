@@ -1,10 +1,11 @@
-import { Check, TrendingUp, UserPlus } from 'lucide-react'
+import { Check, TrendUp, UserPlus } from '@phosphor-icons/react'
+import { SpotlightCard } from '../../../../shared/AnimatedUI'
 import { Reveal } from '../../../../shared/motion'
-import { body, darkGold, gold, green, h2, h3, lead, line, ring, sectionStyle, textLink, tight, wrap } from '../../../../shared/theme'
+import { body, darkGold, gold, green, h2, h3, lead, sectionStyle, textLink, tight, wrap } from '../../../../shared/theme'
 import { ArrowIcon, Button, IconBadge } from '../../../../shared/ui'
 import { closing, eyebrow, intro, offers, title } from './data'
 
-const offerIcons = [UserPlus, TrendingUp]
+const offerIcons = [UserPlus, TrendUp]
 
 export default function CompaniesDesktop() {
   return (
@@ -35,28 +36,28 @@ export default function CompaniesDesktop() {
             const OfferIcon = offerIcons[idx] ?? UserPlus
             return (
               <Reveal key={offer.title} delay={idx * 0.06} style={{ display: 'grid' }}>
-                <div
+                <SpotlightCard
                   className="fare-card"
+                  spotlightColor={idx === 0 ? 'rgba(230,194,88,0.18)' : 'rgba(27,118,107,0.14)'}
                   style={{
                     background: offer.background,
                     color: green,
-                    borderRadius: 18,
+                    borderRadius: 8,
                     overflow: 'hidden',
                     display: 'flex',
                     flexDirection: 'column',
-                    boxShadow: ring(0.09),
+                    boxShadow: '0 16px 36px -22px rgba(6,38,34,0.14)',
                   }}
                 >
                   <div style={{ padding: 'clamp(26px, 3cqw, 44px) clamp(20px, 3cqw, 42px)', flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
                       <IconBadge
-                        size={36}
-                        radius={10}
+                        size={38}
+                        radius={8}
                         background="#FFFFFF"
                         color={idx === 0 ? darkGold : green}
-                        borderColor="rgba(11,59,54,0.1)"
                       >
-                        <OfferIcon size={17} strokeWidth={1.9} />
+                        <OfferIcon size={19} weight="duotone" />
                       </IconBadge>
                       <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.35, fontWeight: 600, color: idx === 0 ? darkGold : green }}>{offer.label}</p>
                     </div>
@@ -64,7 +65,7 @@ export default function CompaniesDesktop() {
                     <p style={{ ...body, margin: '10px 0 0', color: offer.textColor }}>{offer.text}</p>
                     <ul style={{ margin: '22px 0 0', padding: 0 }}>
                       {offer.links.map((link) => (
-                        <li key={link.label} style={{ listStyle: 'none', borderTop: line(0.22), padding: '14px 0' }}>
+                        <li key={link.label} style={{ listStyle: 'none', borderTop: '1px solid rgba(10,61,55,0.09)', padding: '14px 0' }}>
                           <a href={link.href} className="co-link" style={{ display: 'block', color: green, textDecoration: 'none' }}>
                             <span
                               className="co-link-title"
@@ -93,7 +94,7 @@ export default function CompaniesDesktop() {
                           key={point}
                           style={{
                             listStyle: 'none',
-                            borderTop: line(0.22),
+                            borderTop: '1px solid rgba(10,61,55,0.09)',
                             padding: '12px 0',
                             fontSize: 18,
                             lineHeight: 1.42,
@@ -103,13 +104,13 @@ export default function CompaniesDesktop() {
                             gap: 10,
                           }}
                         >
-                          <Check aria-hidden="true" size={16} strokeWidth={2.4} style={{ color: '#1F7A70', flex: 'none' }} />
+                          <Check aria-hidden="true" size={16} weight="bold" style={{ color: '#1B766B', flex: 'none' }} />
                           <span>{point}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                </div>
+                </SpotlightCard>
               </Reveal>
             )
           })}

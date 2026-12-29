@@ -1,5 +1,7 @@
+import { LottieVerifiedPulse } from '../../../../shared/AnimatedIllustrations'
+import { BorderBeam, NumberTicker } from '../../../../shared/AnimatedUI'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, green, grey, tight, wrap } from '../../../../shared/theme'
+import { darkGold, green, grey, sageMist, tight, wrap } from '../../../../shared/theme'
 import { existingPartnersContent } from './data'
 
 export default function HireChannelPartnerExistingDesktop() {
@@ -33,9 +35,8 @@ export default function HireChannelPartnerExistingDesktop() {
                   boxSizing: 'border-box',
                   background: stage.bg,
                   color: green,
-                  borderRadius: '12px 12px 0 0',
+                  borderRadius: '8px 8px 0 0',
                   padding: '24px 24px 26px',
-                  boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.09)',
                 }}
               >
                 <h3 style={{ margin: 0, color: green, fontSize: 27, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
@@ -58,49 +59,57 @@ export default function HireChannelPartnerExistingDesktop() {
 
             <div
               style={{
-                background: '#F0F5F2',
-                borderRadius: 16,
+                position: 'relative',
+                background: sageMist,
+                borderRadius: 8,
                 padding: 'clamp(20px, 2.4cqw, 34px) clamp(18px, 2.6cqw, 38px)',
-                boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.12)',
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
               }}
             >
-              <p style={{ margin: '0 0 14px', color: darkGold, fontSize: 19, lineHeight: 1.3, fontWeight: 600 }}>
-                {existingPartnersContent.boardLabel}
+              <BorderBeam duration={11} borderRadius={8} />
+              <p style={{ margin: '0 0 14px', color: darkGold, fontSize: 19, lineHeight: 1.3, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>
+                <LottieVerifiedPulse size={28} />
+                <span>{existingPartnersContent.boardLabel}</span>
               </p>
               <ol style={{ margin: 0, padding: 0 }}>
-                {existingPartnersContent.rows.map((row, idx) => (
-                  <li
-                    key={row.rank}
-                    className="lbr"
-                    style={
-                      row.top
-                        ? {
-                            listStyle: 'none',
-                            display: 'grid',
-                            alignItems: 'center',
-                            background: '#F3E3B0',
-                            borderRadius: 10,
-                            color: green,
-                            padding: '13px 14px',
-                          }
-                        : {
-                            listStyle: 'none',
-                            display: 'grid',
-                            alignItems: 'center',
-                            borderTop: idx === 1 ? '1px solid transparent' : '1px solid rgba(11, 59, 54, 0.18)',
-                            color: green,
-                            padding: '13px 14px',
-                          }
-                    }
-                  >
-                    <span style={{ fontSize: 20, lineHeight: 1.2, fontWeight: 600 }}>{row.rank}</span>
-                    <span style={{ fontSize: 19, lineHeight: 1.3, fontWeight: 600 }}>{row.name}</span>
-                    <span className="lbl" style={{ fontSize: 16, lineHeight: 1.35, fontWeight: 400, color: row.top ? green : grey }}>
-                      {row.level}
-                    </span>
-                    <span style={{ fontSize: 20, lineHeight: 1.2, fontWeight: 600, textAlign: 'right' }}>{row.score}</span>
-                  </li>
-                ))}
+                {existingPartnersContent.rows.map((row, idx) => {
+                  const pctMatch = /^(\d+)(%?)$/.exec(row.score.trim())
+                  return (
+                    <li
+                      key={row.rank}
+                      className="lbr"
+                      style={
+                        row.top
+                          ? {
+                              listStyle: 'none',
+                              display: 'grid',
+                              alignItems: 'center',
+                              background: '#F5E7BA',
+                              borderRadius: 8,
+                              color: green,
+                              padding: '13px 14px',
+                            }
+                          : {
+                              listStyle: 'none',
+                              display: 'grid',
+                              alignItems: 'center',
+                              borderTop: idx === 1 ? '1px solid transparent' : '1px solid rgba(10, 61, 55, 0.16)',
+                              color: green,
+                              padding: '13px 14px',
+                            }
+                      }
+                    >
+                      <span style={{ fontSize: 20, lineHeight: 1.2, fontWeight: 600 }}>{row.rank}</span>
+                      <span style={{ fontSize: 19, lineHeight: 1.3, fontWeight: 600 }}>{row.name}</span>
+                      <span className="lbl" style={{ fontSize: 16, lineHeight: 1.35, fontWeight: 400, color: row.top ? green : grey }}>
+                        {row.level}
+                      </span>
+                      <span style={{ fontSize: 20, lineHeight: 1.2, fontWeight: 600, textAlign: 'right' }}>
+                        {pctMatch ? <NumberTicker value={Number(pctMatch[1])} suffix={pctMatch[2]} /> : row.score}
+                      </span>
+                    </li>
+                  )
+                })}
               </ol>
               <p style={{ margin: '12px 0 0', fontSize: 15, lineHeight: 1.5, color: grey }}>{existingPartnersContent.footnote}</p>
             </div>

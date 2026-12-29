@@ -1,8 +1,9 @@
-import { BadgeCheck, CheckCircle2, FileText, ShieldCheck } from 'lucide-react'
+import { CheckCircle, FileText, SealCheck } from '@phosphor-icons/react'
 import type { CSSProperties } from 'react'
+import { LottieVerifiedPulse } from '../../../shared/AnimatedIllustrations'
+import { DotPattern } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
-import { gold, green, h2, h3Small, tight, wrap } from '../../../shared/theme'
-import { IconBadge } from '../../../shared/ui'
+import { gold, green, h2, h3Small, heroGradient, tight, wrap } from '../../../shared/theme'
 import { columns, comparisons, highlight, intro, title, verified } from './data'
 
 const columnTitle: CSSProperties = {
@@ -29,12 +30,15 @@ export default function ProfileDesktop() {
   return (
     <section
       style={{
-        background: `linear-gradient(145deg, #08302C 0%, ${green} 58%, #104842 100%)`,
+        position: 'relative',
+        overflow: 'hidden',
+        background: heroGradient,
         marginTop: 'clamp(56px, 5.2cqw, 82px)',
         padding: 'clamp(52px, 5cqw, 76px) clamp(20px, 3.4cqw, 48px)',
       }}
     >
-      <div style={wrap}>
+      <DotPattern opacity={0.42} />
+      <div style={{ ...wrap, position: 'relative', zIndex: 1 }}>
         <Reveal>
           <div className="zpr" style={{ display: 'grid', alignItems: 'center' }}>
             <div>
@@ -47,11 +51,11 @@ export default function ProfileDesktop() {
             <div>
               <div className="zrv" style={{ display: 'grid', marginBottom: 12 }}>
                 <h3 style={{ ...columnTitle, color: '#D3E2DF' }}>
-                  <FileText aria-hidden="true" size={16} strokeWidth={2} style={{ opacity: 0.8, flex: 'none' }} />
+                  <FileText aria-hidden="true" size={18} weight="duotone" style={{ opacity: 0.85, flex: 'none' }} />
                   <span>{columns.resume}</span>
                 </h3>
                 <h3 style={{ ...columnTitle, color: gold }}>
-                  <BadgeCheck aria-hidden="true" size={17} strokeWidth={2.1} style={{ flex: 'none' }} />
+                  <SealCheck aria-hidden="true" size={19} weight="duotone" style={{ flex: 'none' }} />
                   <span>{columns.profile}</span>
                 </h3>
               </div>
@@ -62,9 +66,8 @@ export default function ProfileDesktop() {
                       style={{
                         ...cell,
                         background: 'rgba(255,255,255,0.1)',
-                        boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.1)',
                         color: '#E7EFED',
-                        borderRadius: '12px 0 0 12px',
+                        borderRadius: '8px 0 0 8px',
                         fontWeight: 400,
                       }}
                     >
@@ -73,14 +76,14 @@ export default function ProfileDesktop() {
                     <p
                       style={{
                         ...cell,
-                        background: gold,
+                        background: `linear-gradient(135deg, ${gold} 0%, #F0D278 100%)`,
                         color: green,
-                        borderRadius: '0 12px 12px 0',
+                        borderRadius: '0 8px 8px 0',
                         fontWeight: 600,
                         letterSpacing: tight,
                       }}
                     >
-                      <CheckCircle2 aria-hidden="true" size={18} strokeWidth={2.2} style={{ color: green, flex: 'none', opacity: 0.85 }} />
+                      <CheckCircle aria-hidden="true" size={19} weight="duotone" style={{ color: green, flex: 'none' }} />
                       <span>{profile}</span>
                     </p>
                   </li>
@@ -95,15 +98,13 @@ export default function ProfileDesktop() {
             style={{
               marginTop: 'clamp(34px, 3.4cqw, 50px)',
               paddingTop: 'clamp(24px, 2.5cqw, 34px)',
-              borderTop: '1px solid rgba(255,255,255,0.18)',
+              borderTop: '1px solid rgba(255,255,255,0.14)',
               display: 'flex',
               gap: 16,
               alignItems: 'center',
             }}
           >
-            <IconBadge size={44} radius={12} background="rgba(227,195,90,0.14)" color={gold} borderColor="rgba(227,195,90,0.28)">
-              <ShieldCheck size={22} strokeWidth={1.9} />
-            </IconBadge>
+            <LottieVerifiedPulse size={54} />
             <div>
               <h3 style={{ ...h3Small, color: '#FFFFFF' }}>{verified.title}</h3>
               <p style={{ margin: '4px 0 0', fontSize: 17.5, lineHeight: 1.52, color: '#D3E2DF', textWrap: 'pretty' }}>{verified.text}</p>

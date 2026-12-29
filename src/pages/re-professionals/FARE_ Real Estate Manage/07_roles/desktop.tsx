@@ -1,11 +1,12 @@
-import { Building2, Handshake } from 'lucide-react'
+import { Buildings, Handshake } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
+import { SpotlightCard } from '../../../../shared/AnimatedUI'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, EASE, green, h2, h3, ring, sectionStyle, textLink, wrap } from '../../../../shared/theme'
+import { darkGold, EASE, green, h2, h3, sectionStyle, textLink, wrap } from '../../../../shared/theme'
 import { ArrowIcon, IconBadge } from '../../../../shared/ui'
 import { roles, title } from './data'
 
-const roleIcons = [Building2, Handshake]
+const roleIcons = [Buildings, Handshake]
 
 export default function RolesDesktop() {
   return (
@@ -16,31 +17,31 @@ export default function RolesDesktop() {
         </Reveal>
         <div className="zrl" style={{ display: 'grid', marginTop: 'clamp(28px, 2.8cqw, 42px)' }}>
           {roles.map((role, rIdx) => {
-            const RoleIcon = roleIcons[rIdx] ?? Building2
+            const RoleIcon = roleIcons[rIdx] ?? Buildings
             return (
               <Reveal key={role.title} delay={rIdx * 0.06} style={{ display: 'grid' }}>
-                <div
+                <SpotlightCard
                   className="fare-card"
+                  spotlightColor={rIdx === 0 ? 'rgba(27,118,107,0.14)' : 'rgba(230,194,88,0.18)'}
                   style={{
                     background: role.background,
-                    borderRadius: 18,
+                    borderRadius: 8,
                     padding: 'clamp(26px, 3cqw, 44px) clamp(20px, 3cqw, 42px)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    boxShadow: ring(0.09),
+                    boxShadow: '0 16px 36px -22px rgba(6,38,34,0.14)',
                   }}
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                       <IconBadge
-                        size={42}
-                        radius={11}
+                        size={44}
+                        radius={8}
                         background="#FFFFFF"
                         color={rIdx === 0 ? green : darkGold}
-                        borderColor="rgba(11,59,54,0.1)"
                       >
-                        <RoleIcon size={20} strokeWidth={1.9} />
+                        <RoleIcon size={22} weight="duotone" />
                       </IconBadge>
                       <h3 style={h3}>{role.title}</h3>
                     </div>
@@ -58,7 +59,7 @@ export default function RolesDesktop() {
                         gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
                         gap: 7,
                         alignItems: 'end',
-                        borderBottom: `4px solid ${green}`,
+                        borderBottom: `3px solid ${green}`,
                       }}
                     >
                       {role.steps.map(([label, background, color], i) => (
@@ -74,7 +75,7 @@ export default function RolesDesktop() {
                             boxSizing: 'border-box',
                             background,
                             color,
-                            borderRadius: '10px 10px 0 0',
+                            borderRadius: '8px 8px 0 0',
                             padding: '13px 11px',
                             minHeight: 78 + i * 38,
                             fontSize: 'clamp(14px, 1.12cqw, 16px)',
@@ -92,7 +93,7 @@ export default function RolesDesktop() {
                       <ArrowIcon size={16} />
                     </a>
                   </div>
-                </div>
+                </SpotlightCard>
               </Reveal>
             )
           })}

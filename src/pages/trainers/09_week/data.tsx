@@ -29,7 +29,7 @@ export const weekBands: WeekBand[] = [
     title: 'Peak hours',
     subtitle: 'When you are training',
     description: 'Offline delivery for your existing accounts, new accounts and RE professionals through FARE',
-    swatch: '#E3C35A',
+    swatch: '#E6C258',
     cellColor: '#F3E3B0',
   },
   {
@@ -45,8 +45,8 @@ export const weekBands: WeekBand[] = [
     title: 'Off hours',
     subtitle: 'When you are away',
     description: 'Recorded courses, quizzes, mock templates',
-    swatch: '#0B3B36',
-    cellColor: '#0B3B36',
+    swatch: '#0A3D37',
+    cellColor: '#0A3D37',
   },
 ]
 

@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { green, grey, tight, wrap } from '../../../../shared/theme'
 import { ctaContent } from './data'
@@ -8,10 +8,9 @@ export default function HireChannelPartnerCtaDesktop() {
     <section
       id="book"
       style={{
-        background: '#F0F5F2',
+        background: '#EBF3F0',
         marginTop: 'clamp(50px, 4.9cqw, 72px)',
         padding: 'clamp(48px, 4.7cqw, 68px) clamp(20px, 3.4cqw, 48px)',
-        boxShadow: 'inset 0 0 0 1px rgba(11,59,54,0.12)',
       }}
     >
       <Reveal>
@@ -51,7 +50,7 @@ export default function HireChannelPartnerCtaDesktop() {
               display: 'inline-block',
               textDecoration: 'none',
               boxSizing: 'border-box',
-              borderRadius: 10,
+              borderRadius: 8,
               fontSize: 19,
               lineHeight: '24px',
               fontWeight: 600,
@@ -63,7 +62,7 @@ export default function HireChannelPartnerCtaDesktop() {
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
               <span>{ctaContent.buttonLabel}</span>
-              <ArrowRight aria-hidden="true" size={18} strokeWidth={2} />
+              <ArrowRight aria-hidden="true" size={18} weight="bold" />
             </span>
           </a>
         </div>

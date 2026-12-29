@@ -1,15 +1,16 @@
-import { BriefcaseBusiness, Building2, Map, PieChart } from 'lucide-react'
+import { Briefcase, Buildings, ChartPieSlice, MapTrifold } from '@phosphor-icons/react'
 import residentialPhoto from '../../../../assets/images/home/residential-showcase.jpg'
+import { SpotlightCard } from '../../../../shared/AnimatedUI'
 import { CommercialIllustration, PlottedIllustration, ReitsIllustration } from '../../../../shared/illustrations'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, gold, green, h2, h3, h3Small, lead, ring, sectionStyle, wrap } from '../../../../shared/theme'
+import { darkGold, gold, green, h2, h3, h3Small, lead, sectionStyle, wrap } from '../../../../shared/theme'
 import { IconBadge, LineList } from '../../../../shared/ui'
 import { residential, segments, subtitle, title } from './data'
 
 const segmentVisuals = [
-  { Icon: Map, Art: PlottedIllustration },
-  { Icon: BriefcaseBusiness, Art: CommercialIllustration },
-  { Icon: PieChart, Art: ReitsIllustration },
+  { Icon: MapTrifold, Art: PlottedIllustration },
+  { Icon: Briefcase, Art: CommercialIllustration },
+  { Icon: ChartPieSlice, Art: ReitsIllustration },
 ]
 
 export default function SegmentsDesktop() {
@@ -24,17 +25,17 @@ export default function SegmentsDesktop() {
           <div
             style={{
               marginTop: 'clamp(28px, 2.8cqw, 42px)',
-              background: '#F5F1E6',
-              borderRadius: 20,
+              background: '#F4F0E5',
+              borderRadius: 8,
               padding: 'clamp(24px, 3cqw, 44px) clamp(20px, 3.4cqw, 48px)',
-              boxShadow: ring(0.08),
+              boxShadow: '0 16px 38px -24px rgba(6,38,34,0.14)',
             }}
           >
             <div className="zr" style={{ display: 'grid', alignItems: 'center' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <IconBadge size={38} radius={10} background="#FFFFFF" color={green} borderColor="rgba(11,59,54,0.1)">
-                    <Building2 size={18} strokeWidth={1.9} />
+                  <IconBadge size={40} radius={8} background="#FFFFFF" color={green}>
+                    <Buildings size={20} weight="duotone" />
                   </IconBadge>
                   <h3 style={h3}>{residential.title}</h3>
                 </div>
@@ -42,10 +43,10 @@ export default function SegmentsDesktop() {
                   className="zart"
                   style={{
                     marginTop: 18,
-                    borderRadius: 14,
+                    borderRadius: 8,
                     overflow: 'hidden',
                     aspectRatio: '16 / 9',
-                    boxShadow: ring(0.1),
+                    boxShadow: '0 12px 28px -16px rgba(6,38,34,0.22)',
                     background: '#E8E2D2',
                   }}
                 >
@@ -56,7 +57,7 @@ export default function SegmentsDesktop() {
                 {residential.groups.map((group) => (
                   <div key={group.label}>
                     <p style={{ margin: '0 0 10px', fontSize: 16.5, lineHeight: 1.35, fontWeight: 600, color: darkGold }}>{group.label}</p>
-                    <LineList items={group.items} alpha={0.18} />
+                    <LineList items={group.items} alpha={0.1} />
                   </div>
                 ))}
               </div>
@@ -67,7 +68,7 @@ export default function SegmentsDesktop() {
                 display: 'grid',
                 marginTop: 'clamp(30px, 3.2cqw, 44px)',
                 paddingTop: 'clamp(26px, 2.8cqw, 38px)',
-                borderTop: `1.5px solid rgba(11,59,54,0.18)`,
+                borderTop: '1px solid rgba(10,61,55,0.09)',
               }}
             >
               {segments.map((segment, idx) => {
@@ -75,31 +76,32 @@ export default function SegmentsDesktop() {
                 const SegIcon = visual.Icon
                 const SegArt = visual.Art
                 return (
-                  <div
+                  <SpotlightCard
                     key={segment.title}
                     className="fare-card"
+                    spotlightColor={idx === 1 ? 'rgba(27,118,107,0.14)' : 'rgba(230,194,88,0.18)'}
                     style={{
                       background: '#FFFFFF',
-                      borderRadius: 16,
+                      borderRadius: 8,
                       padding: '18px 18px 16px',
-                      boxShadow: ring(0.08),
+                      boxShadow: '0 10px 26px -18px rgba(6,38,34,0.14)',
                       display: 'flex',
                       flexDirection: 'column',
                     }}
                   >
-                    <div style={{ borderRadius: 10, overflow: 'hidden', marginBottom: 16 }}>
+                    <div style={{ borderRadius: 8, overflow: 'hidden', marginBottom: 16 }}>
                       <SegArt />
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <IconBadge size={32} radius={9} background="#F5F1E6" color={idx === 1 ? green : darkGold} borderColor="rgba(11,59,54,0.08)">
-                        <SegIcon size={15} strokeWidth={2} />
+                      <IconBadge size={34} radius={8} background="#F4F0E5" color={idx === 1 ? green : darkGold}>
+                        <SegIcon size={17} weight="duotone" />
                       </IconBadge>
                       <h3 style={h3Small}>{segment.title}</h3>
                     </div>
                     <div style={{ marginTop: 14 }}>
-                      <LineList items={segment.items} alpha={0.14} dotColor={idx === 1 ? '#2F7F76' : gold} />
+                      <LineList items={segment.items} alpha={0.09} dotColor={idx === 1 ? '#1B766B' : gold} />
                     </div>
-                  </div>
+                  </SpotlightCard>
                 )
               })}
             </div>

@@ -1,6 +1,6 @@
 import { CardArt } from '../../../../shared/cardArt'
 import { Reveal } from '../../../../shared/motion'
-import { green, grey, h2, h3Small, lead, ring, sectionStyle, wrap } from '../../../../shared/theme'
+import { green, grey, h2, h3Small, lead, sectionStyle, wrap } from '../../../../shared/theme'
 import { ArrowIcon } from '../../../../shared/ui'
 import { games, gamesCopy } from './data'
 
@@ -24,9 +24,9 @@ export default function PracticeGamesDesktop() {
               style={{
                 listStyle: 'none',
                 background: '#FFFFFF',
-                borderRadius: 18,
+                borderRadius: 8,
                 overflow: 'hidden',
-                boxShadow: ring(0.1),
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
               }}
             >
               <div className="fca" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -40,9 +40,9 @@ export default function PracticeGamesDesktop() {
                     <span
                       key={tag}
                       style={{
-                        background: i === 0 ? '#D3E6E1' : '#F6F2E9',
+                        background: i === 0 ? '#D3E6E1' : '#F4F0E5',
                         color: green,
-                        borderRadius: 10,
+                        borderRadius: 8,
                         padding: '6px 11px',
                         fontSize: 14.5,
                         lineHeight: 1.4,
@@ -66,7 +66,7 @@ export default function PracticeGamesDesktop() {
                     textDecoration: 'none',
                     background: green,
                     color: '#FFFFFF',
-                    borderRadius: 11,
+                    borderRadius: 8,
                     padding: '11px 16px',
                     fontSize: 16.5,
                     lineHeight: '24px',

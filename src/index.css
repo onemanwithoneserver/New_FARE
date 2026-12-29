@@ -3,15 +3,15 @@
 
 @theme {
   --font-sans: "Outfit Variable", system-ui, sans-serif;
-  --color-fare-primary: #0d1b3d;
-  --color-fare-gold: #b8892e;
-  --color-fare-bg: #f8fafc;
-  --color-fare-surface: #ffffff;
-  --color-fare-surface-alt: #f1f5f9;
-  --color-fare-border: #e2e8f0;
-  --color-fare-text-primary: #16233f;
-  --color-fare-text-secondary: #475569;
-  --color-fare-text-muted: #94a3b8;
+  --color-fare-primary: #0A3D37;
+  --color-fare-gold: #E6C258;
+  --color-fare-bg: #FBF9F4;
+  --color-fare-surface: #FFFFFF;
+  --color-fare-surface-alt: #F4F0E5;
+  --color-fare-border: rgba(10, 61, 55, 0.14);
+  --color-fare-text-primary: #0A3D37;
+  --color-fare-text-secondary: #3F484A;
+  --color-fare-text-muted: #5E817C;
 }
 
 @utility scrollbar-hide {
@@ -23,11 +23,11 @@
 }
 
 @utility transition-base {
-  transition: all 0.3s ease;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @utility luxury-shadow-float {
-  box-shadow: 0 18px 40px -12px rgb(13 27 61 / 0.22);
+  box-shadow: 0 20px 48px -14px rgb(6 38 34 / 0.24);
 }
 
 :root {
@@ -35,8 +35,21 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
+html,
 body {
   margin: 0;
+  background: #FBF9F4;
+  color: #0A3D37;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  html,
+  body {
+    scroll-behavior: auto;
+  }
 }

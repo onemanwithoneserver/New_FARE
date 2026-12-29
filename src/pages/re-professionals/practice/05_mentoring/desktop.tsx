@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { gold, green, h2, tight, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
@@ -10,7 +10,7 @@ export default function PracticeMentoringDesktop() {
     <section
       id="mentoring"
       style={{
-        background: `linear-gradient(145deg, #08302C 0%, ${green} 58%, #104842 100%)`,
+        background: `linear-gradient(145deg, #062622 0%, ${green} 58%, #104842 100%)`,
         marginTop: 'clamp(56px, 5.6cqw, 82px)',
         padding: 'clamp(56px, 5.6cqw, 82px) clamp(20px, 3.4cqw, 48px)',
         scrollMarginTop: 0,
@@ -54,8 +54,8 @@ export default function PracticeMentoringDesktop() {
                   display: 'block',
                   width: '100%',
                   height: 'auto',
-                  borderRadius: 16,
-                  boxShadow: '0 0 0 1px rgba(255,255,255,0.12)',
+                  borderRadius: 8,
+                  boxShadow: '0 16px 34px -20px rgba(6,38,34,0.35)',
                 }}
               />
               <p style={{ margin: '26px 0 8px', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: gold }}>{mentoring.areasTitle}</p>
@@ -76,7 +76,7 @@ export default function PracticeMentoringDesktop() {
                       gap: 8,
                     }}
                   >
-                    <CheckCircle2 aria-hidden="true" size={15} strokeWidth={2.2} style={{ color: gold, flex: 'none', opacity: 0.9 }} />
+                    <CheckCircle aria-hidden="true" size={17} weight="duotone" style={{ color: gold, flex: 'none', opacity: 0.92 }} />
                     <span>{area}</span>
                   </p>
                 ))}

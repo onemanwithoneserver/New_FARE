@@ -1,6 +1,6 @@
-import { Award, BadgeCheck, BookOpen, CheckCircle2, Lock, Play, Sparkles, Trophy } from 'lucide-react'
+import { BookOpenText, CheckCircle, LockKey, Medal, Play, SealCheck, Sparkle, Trophy } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, gold, green, grey, h2, lead, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, gold, green, grey, h2, lead, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { IconBadge } from '../../../../shared/ui'
 import { achievementsCard, caseStudyCard, knowledgeCard, profileSection, skillsCard, testimonialsCard } from './data'
 
@@ -26,15 +26,15 @@ export default function FindAJobProfileDesktop() {
               style={{
                 listStyle: 'none',
                 background: '#E3EFEC',
-                borderRadius: 18,
+                borderRadius: 8,
                 padding: 'clamp(24px, 2.2cqw, 32px)',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: ring(0.09),
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
               }}
             >
-              <IconBadge size={38} radius={10} background="#FFFFFF" color={green} borderColor="rgba(11,59,54,0.1)" style={{ marginBottom: 14 }}>
-                <Sparkles size={18} strokeWidth={1.9} />
+              <IconBadge size={40} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 14 }}>
+                <Sparkle size={20} weight="duotone" />
               </IconBadge>
               <h3 style={cardTitle}>{skillsCard.title}</h3>
               <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: '#17423D', textWrap: 'pretty' }}>{skillsCard.subtitle}</p>
@@ -45,7 +45,7 @@ export default function FindAJobProfileDesktop() {
                       key={item}
                       style={{
                         listStyle: 'none',
-                        borderTop: '1px solid rgba(11,59,54,0.22)',
+                        borderTop: '1px solid rgba(10,61,55,0.09)',
                         padding: '9px 0',
                         fontSize: 17.5,
                         lineHeight: 1.35,
@@ -56,7 +56,7 @@ export default function FindAJobProfileDesktop() {
                         gap: 9,
                       }}
                     >
-                      <CheckCircle2 aria-hidden="true" size={16} strokeWidth={2.1} style={{ color: '#1F7A70', flex: 'none' }} />
+                      <CheckCircle aria-hidden="true" size={18} weight="duotone" style={{ color: '#1B766B', flex: 'none' }} />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -68,16 +68,16 @@ export default function FindAJobProfileDesktop() {
               className="w2 fare-card"
               style={{
                 listStyle: 'none',
-                background: '#FAF3DD',
-                borderRadius: 18,
+                background: '#FBF3DB',
+                borderRadius: 8,
                 padding: 'clamp(24px, 2.2cqw, 32px)',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: ring(0.09),
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
               }}
             >
-              <IconBadge size={38} radius={10} background="#FFFFFF" color={darkGold} borderColor="rgba(138,102,32,0.16)" style={{ marginBottom: 14 }}>
-                <Trophy size={18} strokeWidth={1.9} />
+              <IconBadge size={40} radius={8} background="#FFFFFF" color={darkGold} style={{ marginBottom: 14 }}>
+                <Trophy size={20} weight="duotone" />
               </IconBadge>
               <h3 style={cardTitle}>{achievementsCard.title}</h3>
               <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: '#3B3410', textWrap: 'pretty' }}>{achievementsCard.subtitle}</p>
@@ -93,16 +93,16 @@ export default function FindAJobProfileDesktop() {
               className="w2 fare-card"
               style={{
                 listStyle: 'none',
-                background: '#F0F5F2',
-                borderRadius: 18,
+                background: '#EBF3F0',
+                borderRadius: 8,
                 padding: 'clamp(24px, 2.2cqw, 32px)',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: ring(0.1),
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
               }}
             >
-              <IconBadge size={38} radius={10} background="#FFFFFF" color={green} borderColor="rgba(11,59,54,0.1)" style={{ marginBottom: 14 }}>
-                <Award size={18} strokeWidth={1.9} />
+              <IconBadge size={40} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 14 }}>
+                <Medal size={20} weight="duotone" />
               </IconBadge>
               <h3 style={cardTitle}>{testimonialsCard.title}</h3>
               <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{testimonialsCard.subtitle}</p>
@@ -122,7 +122,7 @@ export default function FindAJobProfileDesktop() {
                       justifyContent: 'center',
                     }}
                   >
-                    <Play size={22} fill={green} strokeWidth={1.8} style={{ marginLeft: 2 }} />
+                    <Play size={22} weight="fill" style={{ marginLeft: 2 }} />
                   </span>
                   <p style={{ margin: 0, fontSize: 19, lineHeight: 1.45, fontWeight: 600, color: green, textWrap: 'pretty' }}>{testimonialsCard.quote}</p>
                 </div>
@@ -133,16 +133,16 @@ export default function FindAJobProfileDesktop() {
               className="w3 fare-card"
               style={{
                 listStyle: 'none',
-                background: '#F5F1E6',
-                borderRadius: 18,
+                background: '#F4F0E5',
+                borderRadius: 8,
                 padding: 'clamp(24px, 2.2cqw, 32px)',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: ring(0.09),
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
               }}
             >
-              <IconBadge size={38} radius={10} background="#FFFFFF" color={darkGold} borderColor="rgba(138,102,32,0.16)" style={{ marginBottom: 14 }}>
-                <BookOpen size={18} strokeWidth={1.9} />
+              <IconBadge size={40} radius={8} background="#FFFFFF" color={darkGold} style={{ marginBottom: 14 }}>
+                <BookOpenText size={20} weight="duotone" />
               </IconBadge>
               <h3 style={cardTitle}>{caseStudyCard.title}</h3>
               <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{caseStudyCard.subtitle}</p>
@@ -156,15 +156,15 @@ export default function FindAJobProfileDesktop() {
               style={{
                 listStyle: 'none',
                 background: '#EEF5F2',
-                borderRadius: 18,
+                borderRadius: 8,
                 padding: 'clamp(24px, 2.2cqw, 32px)',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: ring(0.09),
+                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
               }}
             >
-              <IconBadge size={38} radius={10} background="#FFFFFF" color={green} borderColor="rgba(11,59,54,0.1)" style={{ marginBottom: 14 }}>
-                <BadgeCheck size={18} strokeWidth={1.9} />
+              <IconBadge size={40} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 14 }}>
+                <SealCheck size={20} weight="duotone" />
               </IconBadge>
               <h3 style={cardTitle}>{knowledgeCard.title}</h3>
               <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: '#17423D', textWrap: 'pretty' }}>{knowledgeCard.subtitle}</p>
@@ -175,7 +175,7 @@ export default function FindAJobProfileDesktop() {
                     style={{
                       margin: 0,
                       padding: '10px 0',
-                      borderTop: '1px solid rgba(11,59,54,0.18)',
+                      borderTop: '1px solid rgba(10,61,55,0.09)',
                       display: 'flex',
                       justifyContent: 'space-between',
                       gap: 16,
@@ -196,8 +196,8 @@ export default function FindAJobProfileDesktop() {
           <p style={{ margin: '14px 0 0', fontSize: 15, lineHeight: 1.5, color: grey }}>{profileSection.note}</p>
 
           <div style={{ marginTop: 22, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-            <IconBadge size={38} radius={10} background="#FAF3DD" color={darkGold} borderColor="rgba(138,102,32,0.16)">
-              <Lock size={18} strokeWidth={1.9} />
+            <IconBadge size={38} radius={8} background="#FBF3DB" color={darkGold}>
+              <LockKey size={19} weight="duotone" />
             </IconBadge>
             <p style={{ margin: '2px 0 0', fontSize: 17.5, lineHeight: 1.55, color: grey }}>
               <strong style={{ fontWeight: 600, color: green }}>{profileSection.privacyBold}</strong>

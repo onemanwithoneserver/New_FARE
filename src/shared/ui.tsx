@@ -40,23 +40,28 @@ interface IconBadgeProps {
 export function IconBadge({
   children,
   size = 40,
-  background = 'rgba(11,59,54,0.07)',
+  background = 'rgba(10,61,55,0.07)',
   color = green,
-  borderColor = 'rgba(11,59,54,0.09)',
-  radius = 11,
+  borderColor = 'transparent',
+  radius = 8,
   style,
 }: IconBadgeProps) {
+  const safeRadius = radius === 999 || radius === 8 || radius === 4 || radius === 2 ? radius : radius <= 4 ? 4 : 8
+  const hasBorder = borderColor !== 'transparent'
   return (
     <span
       aria-hidden="true"
+      className="fare-icon-badge"
       style={{
         flex: 'none',
         width: size,
         height: size,
-        borderRadius: radius,
+        borderRadius: safeRadius,
         background,
         color,
-        boxShadow: `inset 0 0 0 1px ${borderColor}`,
+        boxShadow: hasBorder
+          ? `inset 0 0 0 1px ${borderColor}, 0 4px 12px -6px rgba(6,38,34,0.18)`
+          : '0 6px 14px -8px rgba(6,38,34,0.16)',
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -69,9 +74,23 @@ export function IconBadge({
 }
 
 const buttonTones: Record<'gold' | 'ghost' | 'dark', CSSProperties> = {
-  gold: { background: gold, color: green },
-  ghost: { background: 'rgba(255,255,255,0.08)', color: '#FFFFFF', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.28)' },
-  dark: { background: green, color: '#FFFFFF' },
+  gold: {
+    background: `linear-gradient(135deg, ${gold} 0%, #DFB544 100%)`,
+    color: green,
+    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.42), 0 8px 20px -12px rgba(230,194,88,0.55)',
+  },
+  ghost: {
+    background: 'rgba(255,255,255,0.09)',
+    color: '#FFFFFF',
+    boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.3)',
+    backdropFilter: 'blur(8px)',
+    WebkitBackdropFilter: 'blur(8px)',
+  },
+  dark: {
+    background: `linear-gradient(135deg, ${green} 0%, #12544C 100%)`,
+    color: '#FFFFFF',
+    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 20px -12px rgba(6,38,34,0.45)',
+  },
 }
 
 interface ButtonProps {
@@ -85,23 +104,25 @@ interface ButtonProps {
 export function Button({ href, tone = 'dark', arrow = true, external, children }: ButtonProps) {
   return (
     <SmartLink
-      className={`btn btn-${tone}`}
+      className={`btn btn-${tone} fare-shimmer-btn`}
       href={href}
       {...(external && { target: '_blank', rel: 'noopener' })}
       style={{
+        position: 'relative',
+        overflow: 'hidden',
         display: 'inline-block',
         textDecoration: 'none',
         boxSizing: 'border-box',
-        borderRadius: 11,
+        borderRadius: 8,
         fontSize: 16.5,
         lineHeight: '24px',
         fontWeight: 600,
         textAlign: 'center',
-        padding: '13px 24px',
+        padding: '13px 25px',
         ...buttonTones[tone],
       }}
     >
-      <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 9 }}>
+      <span style={{ position: 'relative', zIndex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 9 }}>
         {children}
         {arrow && <ArrowIcon />}
       </span>

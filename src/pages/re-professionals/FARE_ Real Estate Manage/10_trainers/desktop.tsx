@@ -1,13 +1,14 @@
-import { Award, Handshake, Presentation, Repeat, Sparkles, TrendingUp, Users, Wrench } from 'lucide-react'
+import { ArrowsClockwise, ChalkboardTeacher, Handshake, Medal, Sparkle, TrendUp, UsersThree, Wrench } from '@phosphor-icons/react'
+import { SpotlightCard } from '../../../../shared/AnimatedUI'
 import { Reveal } from '../../../../shared/motion'
-import { body, darkGold, gold, green, h2, h3, h3Small, lead, ring, sectionStyle, textLink, tight, wrap } from '../../../../shared/theme'
+import { body, darkGold, gold, green, h2, h3, h3Small, lead, sectionStyle, textLink, tight, wrap } from '../../../../shared/theme'
 import { ArrowIcon, Button, IconBadge, LineList } from '../../../../shared/ui'
 import { eyebrow, intro, journey, journeyTitle, models, modelsTitle, path, powers, powerTitle, talk, title } from './data'
 
 const block = { marginTop: 'clamp(36px, 3.8cqw, 54px)' }
-const journeyIcons = [Presentation, Repeat, Handshake, TrendingUp]
-const powerIcons = [Users, Wrench, Sparkles]
-const modelIcons = [Award, Handshake]
+const journeyIcons = [ChalkboardTeacher, ArrowsClockwise, Handshake, TrendUp]
+const powerIcons = [UsersThree, Wrench, Sparkle]
+const modelIcons = [Medal, Handshake]
 
 export default function TrainersDesktop() {
   return (
@@ -16,10 +17,10 @@ export default function TrainersDesktop() {
         <Reveal>
           <div
             style={{
-              background: '#F0F5F2',
-              borderRadius: 20,
+              background: '#EBF3F0',
+              borderRadius: 8,
               padding: 'clamp(30px, 4cqw, 58px) clamp(20px, 4cqw, 58px)',
-              boxShadow: ring(0.1),
+              boxShadow: '0 16px 38px -24px rgba(6,38,34,0.15)',
             }}
           >
             <p
@@ -51,21 +52,20 @@ export default function TrainersDesktop() {
                 marginTop: 'clamp(28px, 3cqw, 44px)',
                 background: '#F4E6B8',
                 color: green,
-                borderRadius: '14px 14px 0 0',
+                borderRadius: '8px 8px 0 0',
                 padding: '16px 18px',
                 textAlign: 'center',
                 fontSize: 21,
                 lineHeight: 1.28,
                 fontWeight: 600,
                 letterSpacing: tight,
-                boxShadow: 'inset 0 0 0 1px rgba(138,102,32,0.16)',
               }}
             >
               {journeyTitle}
             </div>
             <ol className="zfl" style={{ margin: 0, padding: 0, display: 'grid' }}>
               {journey.map(({ label, background, color }, i) => {
-                const StepIcon = journeyIcons[i] ?? Presentation
+                const StepIcon = journeyIcons[i] ?? ChalkboardTeacher
                 return (
                   <li
                     key={label}
@@ -85,7 +85,7 @@ export default function TrainersDesktop() {
                       gap: 8,
                     }}
                   >
-                    <StepIcon aria-hidden="true" size={20} strokeWidth={1.9} style={{ opacity: 0.9 }} />
+                    <StepIcon aria-hidden="true" size={22} weight="duotone" style={{ opacity: 0.92 }} />
                     <span>{label}</span>
                   </li>
                 )
@@ -96,7 +96,7 @@ export default function TrainersDesktop() {
               <h3 style={h3}>{powerTitle}</h3>
               <ul className="z3o" style={{ margin: '22px 0 0', padding: 0, display: 'grid' }}>
                 {powers.map((power, i) => {
-                  const PowerIcon = powerIcons[i] ?? Users
+                  const PowerIcon = powerIcons[i] ?? UsersThree
                   return (
                     <li
                       key={power.title}
@@ -106,8 +106,8 @@ export default function TrainersDesktop() {
                         paddingTop: 18,
                       }}
                     >
-                      <IconBadge size={36} radius={10} background="#FFFFFF" color={green} borderColor="rgba(11,59,54,0.09)" style={{ marginBottom: 12 }}>
-                        <PowerIcon size={17} strokeWidth={1.9} />
+                      <IconBadge size={38} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 12 }}>
+                        <PowerIcon size={19} weight="duotone" />
                       </IconBadge>
                       <h3 style={h3Small}>{power.title}</h3>
                       <p style={{ ...body, margin: '8px 0 0' }}>{power.text}</p>
@@ -121,30 +121,31 @@ export default function TrainersDesktop() {
               <h3 style={h3}>{modelsTitle}</h3>
               <div className="zmd" style={{ display: 'grid', marginTop: 22 }}>
                 {models.map((model, i) => {
-                  const ModelIcon = modelIcons[i] ?? Award
+                  const ModelIcon = modelIcons[i] ?? Medal
                   return (
-                    <div
+                    <SpotlightCard
                       key={model.title}
                       className="fare-card"
+                      spotlightColor={i === 0 ? 'rgba(230,194,88,0.18)' : 'rgba(27,118,107,0.14)'}
                       style={{
                         background: model.background,
                         color: green,
-                        borderRadius: 16,
+                        borderRadius: 8,
                         padding: '26px 26px 26px',
-                        boxShadow: ring(0.09),
+                        boxShadow: '0 12px 28px -18px rgba(6,38,34,0.14)',
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                        <IconBadge size={38} radius={10} background="#FFFFFF" color={i === 0 ? darkGold : green} borderColor="rgba(11,59,54,0.1)">
-                          <ModelIcon size={18} strokeWidth={1.9} />
+                        <IconBadge size={40} radius={8} background="#FFFFFF" color={i === 0 ? darkGold : green}>
+                          <ModelIcon size={20} weight="duotone" />
                         </IconBadge>
                         <h3 style={{ ...h3Small, fontSize: 'clamp(22px, 1.85cqw, 26px)' }}>{model.title}</h3>
                       </div>
                       <div style={{ margin: '16px 0 0' }}>
-                        <LineList className="z2" items={model.points} alpha={0.2} fontSize={17} />
+                        <LineList className="z2" items={model.points} alpha={0.12} fontSize={17} />
                       </div>
                       <p style={{ margin: '16px 0 0', fontSize: 17.5, lineHeight: 1.4, fontWeight: 600, color: i === 0 ? darkGold : green }}>{model.note}</p>
-                    </div>
+                    </SpotlightCard>
                   )
                 })}
               </div>
