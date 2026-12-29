@@ -41,6 +41,16 @@ function translateDynamicPattern(norm: string, idx: 0 | 1): string | null {
     return idx === 0 ? `${ofTotalMatch[1]} లో` : `${ofTotalMatch[1]} में से`
   }
 
+  const areasCountMatch = /^(\d+)\s+areas$/i.exec(norm)
+  if (areasCountMatch) {
+    return idx === 0 ? `${areasCountMatch[1]} రంగాలు` : `${areasCountMatch[1]} क्षेत्र`
+  }
+
+  const moreCountMatch = /^\+(\d+)\s+more$/i.exec(norm)
+  if (moreCountMatch) {
+    return idx === 0 ? `+${moreCountMatch[1]} మరిన్ని` : `+${moreCountMatch[1]} और`
+  }
+
   const viewsMatch = /^(\d+)\s+views$/.exec(norm)
   if (viewsMatch) {
     return idx === 0 ? `${viewsMatch[1]} వ్యూలు` : `${viewsMatch[1]} व्यू`

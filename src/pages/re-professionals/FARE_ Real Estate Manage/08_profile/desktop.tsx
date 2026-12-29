@@ -2,6 +2,7 @@ import { CheckCircle, FileText, SealCheck } from '@phosphor-icons/react'
 import type { CSSProperties } from 'react'
 import { LottieVerifiedPulse } from '../../../../shared/AnimatedIllustrations'
 import { DotPattern } from '../../../../shared/AnimatedUI'
+import { InfoPopover } from '../../../../shared/DisclosureUI'
 import { Reveal } from '../../../../shared/motion'
 import { gold, green, h2, h3Small, heroGradient, tight, wrap } from '../../../../shared/theme'
 import { columns, comparisons, highlight, intro, title, verified } from './data'
@@ -105,9 +106,11 @@ export default function ProfileDesktop() {
             }}
           >
             <LottieVerifiedPulse size={54} />
-            <div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 16px' }}>
               <h3 style={{ ...h3Small, color: '#FFFFFF' }}>{verified.title}</h3>
-              <p style={{ margin: '4px 0 0', fontSize: 17.5, lineHeight: 1.52, color: '#D3E2DF', textWrap: 'pretty' }}>{verified.text}</p>
+              <InfoPopover label="How verification works" title={verified.title} tone="dark">
+                <p style={{ margin: 0 }}>{verified.text}</p>
+              </InfoPopover>
             </div>
           </div>
         </Reveal>

@@ -1,9 +1,7 @@
 import { Briefcase, Buildings, ChartPieSlice, MapTrifold } from '@phosphor-icons/react'
-import residentialPhoto from '../../../assets/images/home/residential-showcase.jpg'
 import { SpotlightCard } from '../../../shared/AnimatedUI'
-import { CommercialIllustration, PlottedIllustration, ReitsIllustration } from '../../../shared/illustrations'
+import { CommercialIllustration, PlottedIllustration, ReitsIllustration, ResidentialIllustration } from '../../../shared/illustrations'
 import { Reveal } from '../../../shared/motion'
-import { ProgressiveImage } from '../../../shared/ProgressiveMedia'
 import { darkGold, gold, green, h2, h3, h3Small, lead, sectionStyle, wrap } from '../../../shared/theme'
 import { IconBadge, LineList } from '../../../shared/ui'
 import { residential, segments, subtitle, title } from './data'
@@ -29,7 +27,7 @@ export default function SegmentsDesktop() {
               background: '#F4F0E5',
               borderRadius: 8,
               padding: 'clamp(24px, 3cqw, 44px) clamp(20px, 3.4cqw, 48px)',
-                          }}
+            }}
           >
             <div className="zr" style={{ display: 'grid', alignItems: 'center' }}>
               <div>
@@ -45,17 +43,12 @@ export default function SegmentsDesktop() {
                     marginTop: 18,
                     borderRadius: 8,
                     overflow: 'hidden',
-                    aspectRatio: '16 / 9',
-                    border: '1px solid rgba(10,61,55,0.08)',
+                    border: '1px solid rgba(10,61,55,0.1)',
                     boxShadow: '0 22px 44px -18px rgba(6,38,34,0.28), 0 4px 12px -4px rgba(6,38,34,0.1)',
-                    background: '#E8E2D2',
+                    background: '#08332E',
                   }}
                 >
-                  <ProgressiveImage
-                    src={residentialPhoto}
-                    alt=""
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
+                  <ResidentialIllustration />
                 </div>
               </div>
               <div className="z3l" style={{ display: 'grid' }}>
@@ -89,7 +82,7 @@ export default function SegmentsDesktop() {
                       background: '#FFFFFF',
                       borderRadius: 8,
                       padding: '18px 18px 16px',
-                                            display: 'flex',
+                      display: 'flex',
                       flexDirection: 'column',
                     }}
                   >

@@ -1,5 +1,6 @@
 import { LockKey, MapPin, ShieldCheck } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
+import { InfoPopover, InfoTooltip } from '../../../../shared/DisclosureUI'
 import { Reveal } from '../../../../shared/motion'
 import { JobSkeletonList } from '../../../../shared/ProgressiveMedia'
 import { useFilterSkeleton } from '../../../../shared/useFilterSkeleton'
@@ -125,16 +126,33 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
             )}
           </div>
 
-          <p style={{ margin: '14px 0 0', fontSize: 15, lineHeight: 1.5, color: grey }}>{jobsSection.note}</p>
-
-          <div style={{ marginTop: 22, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-            <IconBadge size={38} radius={8} background="#FBF3DB" color={darkGold}>
-              <ShieldCheck size={20} weight="duotone" />
-            </IconBadge>
-            <p style={{ margin: '2px 0 0', fontSize: 17.5, lineHeight: 1.55, color: grey }}>
-              <strong style={{ fontWeight: 600, color: green }}>{jobsSection.verifiedBold}</strong>
-              {jobsSection.verifiedText}
-            </p>
+          <div style={{ marginTop: 18, display: 'flex', flexWrap: 'wrap', gap: '12px 18px', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+              <IconBadge size={38} radius={8} background="#FBF3DB" color={darkGold}>
+                <ShieldCheck size={20} weight="duotone" />
+              </IconBadge>
+              <strong style={{ fontSize: 17.5, lineHeight: 1.4, fontWeight: 600, color: green }}>
+                {jobsSection.verifiedBold}
+              </strong>
+              <InfoPopover label="Verification details" title={jobsSection.verifiedBold}>
+                <p style={{ margin: 0 }}>{jobsSection.verifiedText.trim()}</p>
+              </InfoPopover>
+            </div>
+            <InfoTooltip content="Log in to unlock verified company names and apply directly.">
+              <span
+                style={{
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: grey,
+                  padding: '4px 10px',
+                  borderRadius: 999,
+                  background: '#F4F0E5',
+                  cursor: 'pointer',
+                }}
+              >
+                {jobsSection.note}
+              </span>
+            </InfoTooltip>
           </div>
         </Reveal>
       </div>

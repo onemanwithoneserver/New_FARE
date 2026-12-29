@@ -18,7 +18,7 @@ export function PillarsHeaderBridge() {
         alignItems: 'center',
         justifyContent: 'center',
         gap: 10,
-        marginBottom: 12,
+        marginBottom: 0,
         flexWrap: 'wrap',
       }}
     >

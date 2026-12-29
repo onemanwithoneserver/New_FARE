@@ -1,4 +1,5 @@
 import { SpotlightCard } from '../../../../shared/AnimatedUI'
+import { InfoPopover, InfoTooltip } from '../../../../shared/DisclosureUI'
 import { Reveal } from '../../../../shared/motion'
 import { SmartLink } from '../../../../shared/SmartLink'
 import { green, h2, h3, sectionStyle, textLink, wrap } from '../../../../shared/theme'
@@ -30,14 +31,17 @@ export default function RolesDesktop() {
               <div>
                 <h3 style={h3}>{role.title}</h3>
                 <p style={{ margin: '6px 0 0', fontSize: 18.5, lineHeight: 1.52, color: role.introColor, textWrap: 'pretty' }}>{role.intro}</p>
-                <p style={{ margin: '22px 0 0', fontSize: 16.5, lineHeight: 1.35, fontWeight: 600, color: role.listLabelColor }}>{role.listLabel}</p>
-                <p style={{ margin: '6px 0 0', fontSize: 18.5, lineHeight: 1.52, fontWeight: 600, color: green, textWrap: 'pretty' }}>{role.list}</p>
+                <div style={{ marginTop: 18 }}>
+                  <InfoPopover label={role.listLabel} title={role.listLabel}>
+                    <p style={{ margin: 0, fontWeight: 600, color: green, lineHeight: 1.55 }}>{role.list}</p>
+                  </InfoPopover>
+                </div>
               </div>
               <div>
                 <ol
                   className="zso"
                   style={{
-                    margin: '26px 0 0',
+                    margin: '24px 0 0',
                     padding: 0,
                     display: 'grid',
                     gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
@@ -63,7 +67,12 @@ export default function RolesDesktop() {
                         fontWeight: 600,
                       }}
                     >
-                      {label}
+                      <InfoTooltip
+                        content={`Stage ${i + 1} of ${role.steps.length}: ${label}`}
+                        style={{ display: 'block', width: '100%', cursor: 'pointer' }}
+                      >
+                        <span>{label}</span>
+                      </InfoTooltip>
                     </li>
                   ))}
                 </ol>

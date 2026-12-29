@@ -1,5 +1,6 @@
-import { ArrowsClockwise, ChalkboardTeacher, Handshake, Medal, Sparkle, TrendUp, UsersThree, Wrench } from '@phosphor-icons/react'
+import { ArrowsClockwise, ChalkboardTeacher, Handshake, Info, Medal, Sparkle, TrendUp, UsersThree, Wrench } from '@phosphor-icons/react'
 import { SpotlightCard } from '../../../shared/AnimatedUI'
+import { HoverCard, InfoTooltip } from '../../../shared/DisclosureUI'
 import { Reveal } from '../../../shared/motion'
 import { body, darkGold, gold, green, h2, h3, h3Small, lead, sectionStyle, textLink, tight, wrap } from '../../../shared/theme'
 import { ArrowIcon, Button, IconBadge, LineList } from '../../../shared/ui'
@@ -85,8 +86,12 @@ export default function TrainersDesktop() {
                       gap: 8,
                     }}
                   >
-                    <StepIcon aria-hidden="true" size={22} weight="duotone" style={{ opacity: 0.92 }} />
-                    <span>{label}</span>
+                    <InfoTooltip content={`Step ${i + 1}: ${label} — ${journeyTitle}`}>
+                      <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+                        <StepIcon aria-hidden="true" size={22} weight="duotone" style={{ opacity: 0.92 }} />
+                        <span>{label}</span>
+                      </span>
+                    </InfoTooltip>
                   </li>
                 )
               })}
@@ -134,16 +139,44 @@ export default function TrainersDesktop() {
                         padding: '26px 26px 26px',
                                               }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                        <IconBadge size={40} radius={8} background="#FFFFFF" color={i === 0 ? darkGold : green}>
-                          <ModelIcon size={20} weight="duotone" />
-                        </IconBadge>
-                        <h3 style={{ ...h3Small, fontSize: 'clamp(22px, 1.85cqw, 26px)' }}>{model.title}</h3>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                          <IconBadge size={40} radius={8} background="#FFFFFF" color={i === 0 ? darkGold : green}>
+                            <ModelIcon size={20} weight="duotone" />
+                          </IconBadge>
+                          <h3 style={{ ...h3Small, fontSize: 'clamp(22px, 1.85cqw, 26px)' }}>{model.title}</h3>
+                        </div>
+                        <HoverCard
+                          title={model.title}
+                          align="right"
+                          trigger={
+                            <span
+                              tabIndex={0}
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: 5,
+                                padding: '5px 10px',
+                                borderRadius: 999,
+                                background: 'rgba(255,255,255,0.86)',
+                                border: '1px solid rgba(10,61,55,0.12)',
+                                fontSize: 13,
+                                fontWeight: 600,
+                                color: i === 0 ? darkGold : green,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              <Info size={14} weight="duotone" />
+                              <span>Best fit</span>
+                            </span>
+                          }
+                        >
+                          <p style={{ margin: 0, fontWeight: 600, color: green }}>{model.note}</p>
+                        </HoverCard>
                       </div>
                       <div style={{ margin: '16px 0 0' }}>
                         <LineList className="z2" items={model.points} alpha={0.12} fontSize={17} />
                       </div>
-                      <p style={{ margin: '16px 0 0', fontSize: 17.5, lineHeight: 1.4, fontWeight: 600, color: i === 0 ? darkGold : green }}>{model.note}</p>
                     </SpotlightCard>
                   )
                 })}

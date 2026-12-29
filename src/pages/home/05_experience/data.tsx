@@ -37,7 +37,10 @@ export const areas: Area[] = [
 
 export interface ExperienceProps {
   flips: Record<number, boolean>
+  bulkFlip: boolean
+  allFlipped: boolean
   onFlip: (index: number) => void
+  onToggleAll: () => void
   areaRef: RefObject<HTMLUListElement | null>
   slide: number
   onSlide: (position: number) => void

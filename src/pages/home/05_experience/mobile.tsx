@@ -1,12 +1,12 @@
-import { CaretLeft, CaretRight } from '@phosphor-icons/react'
+import { ArrowsClockwise, CaretLeft, CaretRight } from '@phosphor-icons/react'
 import { gold, green, panel, tight } from '../../../shared/theme'
-import { areas, heading, introSlider, type ExperienceProps } from './data'
+import { areas, heading, introSlider, seeAreas, type ExperienceProps } from './data'
 import { ExperienceSection, FlipCard, RequestPanel } from './parts'
 
 const gap = 12
 const edge = 'clamp(20px, 3.4cqw, 48px)'
 
-export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlide }: ExperienceProps) {
+export default function ExperienceMobile({ flips, bulkFlip, allFlipped, onFlip, onToggleAll, areaRef, slide, onSlide }: ExperienceProps) {
   const cardStep = () => ((areaRef.current?.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0) + gap
 
   const goTo = (index: number) => {
@@ -21,13 +21,40 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
 
   return (
     <ExperienceSection>
-      <div className="xslim">
-        <div className="xhb" style={{ ...panel, background: green }}>
+      <div className="exp-slim">
+        <div className="xhb" style={{ ...panel, background: green, borderTop: `3px solid ${gold}` }}>
           <h2 style={{ margin: 0, color: '#FFFFFF', fontWeight: 600, letterSpacing: tight, fontSize: 30, lineHeight: 1.14 }}>
             {heading.lead}
             <span style={{ color: gold }}>{heading.highlight}</span>
           </h2>
           <p style={{ margin: 0, fontSize: 16, lineHeight: 1.48, color: '#E6DCC4', textWrap: 'pretty' }}>{introSlider}</p>
+          <div style={{ marginTop: 6, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+            <span style={{ fontSize: 13.5, fontWeight: 600, color: gold, fontVariantNumeric: 'tabular-nums' }}>
+              {String(slide + 1).padStart(2, '0')} / {String(areas.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={onToggleAll}
+              aria-pressed={allFlipped}
+              style={{
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '6px 12px',
+                borderRadius: 999,
+                border: '1px solid rgba(230,194,88,0.4)',
+                background: allFlipped ? gold : 'rgba(255,255,255,0.1)',
+                color: allFlipped ? green : '#FFFFFF',
+                fontFamily: 'inherit',
+                fontSize: 13.5,
+                fontWeight: 600,
+              }}
+            >
+              <ArrowsClockwise size={14} weight="duotone" />
+              <span>{allFlipped ? 'Show summaries' : seeAreas}</span>
+            </button>
+          </div>
         </div>
         <ul
           ref={areaRef}
@@ -46,8 +73,14 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
           }}
         >
           {areas.map((area, i) => (
-            <li key={area.title} className="xsl" style={{ listStyle: 'none', minHeight: 272, display: 'grid' }}>
-              <FlipCard area={area} flipped={!!flips[i]} onFlip={() => onFlip(i)} darkBack />
+            <li key={area.title} className="exp-sl" style={{ listStyle: 'none', minHeight: 274, display: 'grid' }}>
+              <FlipCard
+                area={area}
+                index={i}
+                flipped={!!flips[i]}
+                delayMs={bulkFlip ? Math.min(i * 25, 180) : 0}
+                onFlip={() => onFlip(i)}
+              />
             </li>
           ))}
         </ul>

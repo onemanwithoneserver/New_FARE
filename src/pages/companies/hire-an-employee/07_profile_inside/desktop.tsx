@@ -1,8 +1,9 @@
-import { Buildings, Heartbeat, Medal, PhoneCall, ShieldCheck, Star, TrendUp, VideoCamera } from '@phosphor-icons/react'
+import { Buildings, Heartbeat, Info, Medal, PhoneCall, ShieldCheck, Star, TrendUp, VideoCamera } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
+import { HoverCard } from '../../../../shared/DisclosureUI'
 import { Reveal } from '../../../../shared/motion'
 import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
-import { darkGold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, green, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import profileDesktopImg from '../../../../assets/images/hire-an-employee/pd.jpg'
 import profileMobileImg from '../../../../assets/images/hire-an-employee/pm.jpg'
 import { profileInsideContent, profileInsideItems, type ProfileInsideIconId } from './data'
@@ -48,19 +49,48 @@ export default function HireEmployeeProfileInsideDesktop() {
             >
               {profileInsideContent.title}
             </h2>
-            <p style={{ margin: '14px 0 26px', fontSize: 19, lineHeight: 1.5, fontWeight: 600, color: darkGold }}>
+            <p style={{ margin: '14px 0 24px', fontSize: 19, lineHeight: 1.5, fontWeight: 600, color: darkGold }}>
               {profileInsideContent.subtitle}
             </p>
-            <ul className="inng" style={{ margin: 0, padding: 0, display: 'grid', gap: '20px 22px' }}>
-              {profileInsideItems.map((item) => (
-                <li key={item.id} style={{ listStyle: 'none', display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                  <span aria-hidden="true" style={{ flex: 'none', color: '#5E817C', display: 'block' }}>
-                    {iconMap[item.id]}
-                  </span>
-                  <span>
-                    <strong style={{ display: 'block', fontSize: 18, lineHeight: 1.3, fontWeight: 600, color: green }}>{item.title}</strong>
-                    <span style={{ display: 'block', marginTop: 2, fontSize: 16, lineHeight: 1.4, color: grey }}>{item.description}</span>
-                  </span>
+            <ul className="inng" style={{ margin: 0, padding: 0, display: 'grid', gap: '12px 14px' }}>
+              {profileInsideItems.map((item, idx) => (
+                <li key={item.id} style={{ listStyle: 'none' }}>
+                  <HoverCard
+                    title={item.title}
+                    align={idx % 2 === 1 ? 'right' : 'left'}
+                    maxWidth={300}
+                    fullWidth
+                    trigger={
+                      <button
+                        type="button"
+                        style={{
+                          width: '100%',
+                          boxSizing: 'border-box',
+                          display: 'flex',
+                          gap: 11,
+                          alignItems: 'center',
+                          padding: '12px 14px',
+                          borderRadius: 8,
+                          border: '1px solid rgba(10,61,55,0.09)',
+                          background: 'rgba(255,255,255,0.72)',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          fontFamily: 'inherit',
+                          transition: 'background 0.2s ease, border-color 0.2s ease',
+                        }}
+                      >
+                        <span aria-hidden="true" style={{ flex: 'none', color: '#5E817C', display: 'flex', alignItems: 'center' }}>
+                          {iconMap[item.id]}
+                        </span>
+                        <strong style={{ flex: 1, fontSize: 17, lineHeight: 1.28, fontWeight: 600, color: green }}>
+                          {item.title}
+                        </strong>
+                        <Info aria-hidden="true" size={16} weight="duotone" style={{ color: darkGold, flex: 'none', opacity: 0.85 }} />
+                      </button>
+                    }
+                  >
+                    <p style={{ margin: 0 }}>{item.description}</p>
+                  </HoverCard>
                 </li>
               ))}
             </ul>
