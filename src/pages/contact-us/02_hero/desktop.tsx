@@ -2,7 +2,6 @@ import { PhoneCall, WhatsappLogo, X } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import type { CSSProperties } from 'react'
 import { AnimatedShinyPill, BlurText, DotPattern } from '../../../shared/AnimatedUI'
-import { HeroScene3D } from '../../../shared/HeroScene3D'
 import { SelectField } from '../../../shared/SelectField'
 import { EASE, gold, green, grey, heroGradient, tight, wrap } from '../../../shared/theme'
 import { formCopy, hero, intents, type ContactHeroProps } from './data'
@@ -45,8 +44,7 @@ export default function ContactHeroDesktop({ name, onName, intent, onIntent, mes
         }}
       >
         <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-          <DotPattern opacity={0.42} gap={26} color="rgba(230,194,88,0.19)" />
-          <HeroScene3D variant="compass" opacity={0.46} />
+          <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
         </div>
         <div style={wrap}>
           <div className="cth" style={{ position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>

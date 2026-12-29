@@ -1,9 +1,7 @@
 import { Clock } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import { AnimatedShinyPill, BlurText, DotPattern } from '../../../../shared/AnimatedUI'
-import { HeroScene3D } from '../../../../shared/HeroScene3D'
 import { HyderabadRingRouteVisual } from '../../../../shared/HyderabadRingRoute'
-import { GsapFloat } from '../../../../shared/motion'
 import { EASE, gold, heroGradient, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import { hero } from './data'
@@ -23,8 +21,7 @@ export default function FreelanceHeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.46} gap={28} color="rgba(91,183,173,0.2)" />
-        <HeroScene3D variant="radar" opacity={0.34} style={{ width: '58%' }} />
+        <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
         <div className="thb frh" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -65,14 +62,12 @@ export default function FreelanceHeroDesktop() {
 
             <motion.div
               className="fmp"
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
+              transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
               style={{ minWidth: 0, position: 'relative' }}
             >
-              <GsapFloat y={6} duration={5} style={{ position: 'relative' }}>
-                <HyderabadRingRouteVisual distances={hero.distances} />
-              </GsapFloat>
+              <HyderabadRingRouteVisual />
             </motion.div>
         </div>
       </div>

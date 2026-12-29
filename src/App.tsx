@@ -57,6 +57,7 @@ function renderActivePage(view: PageViewId) {
 function App() {
   const [showToolbar, setShowToolbar] = useState(true)
   const [viewMode, setViewMode] = useState<ViewMode | null>(null)
+  const [quizBarMinimized, setQuizBarMinimized] = useState(false)
   const windowDevice = useSyncExternalStore(onResize, () => deviceFor(window.innerWidth))
   const location = useLocation()
   const navigate = useNavigate()
@@ -99,7 +100,7 @@ function App() {
   return (
     <LanguageProvider>
       <MotionConfig reducedMotion="user">
-        <NavigationContext value={{ activePage: view, onNavigate: handleNavigate }}>
+        <NavigationContext value={{ activePage: view, onNavigate: handleNavigate, quizBarMinimized, setQuizBarMinimized }}>
           <div className="flex h-dvh flex-col overflow-hidden">
             <AnimatePresence initial={false}>
               {showToolbar && (

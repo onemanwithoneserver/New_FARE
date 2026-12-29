@@ -1,17 +1,85 @@
+import { CheckCircle, SealCheck, UserCircle } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
-import { AnimatedShinyPill, BlurText, BorderBeam, DotPattern } from '../../../../shared/AnimatedUI'
-import { HeroScene3D } from '../../../../shared/HeroScene3D'
-import { EASE, gold, grey, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
-import { Button } from '../../../../shared/ui'
 import listDesktopImg from '../../../../assets/images/hire-an-employee/v2-list-d.jpg'
 import listMobileImg from '../../../../assets/images/hire-an-employee/v2-list-m.jpg'
-import { heroContent, profileWallCards } from './data'
+import { AnimatedShinyPill, BlurText, DotPattern } from '../../../../shared/AnimatedUI'
+import { EASE, gold, green, grey, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
+import { Button } from '../../../../shared/ui'
+import { candidateLaneA, candidateLaneB, heroContent, type InfiniteCandidateCard } from './data'
+
+function ApplicantStreamCard({ card, accent }: { card: InfiniteCandidateCard; accent: boolean }) {
+  return (
+    <div
+      style={{
+        boxSizing: 'border-box',
+        background: accent ? 'rgba(255, 255, 255, 0.96)' : 'rgba(9, 54, 49, 0.88)',
+        color: accent ? green : '#FFFFFF',
+        border: accent ? '1px solid rgba(255,255,255,0.4)' : '1px solid rgba(143,199,190,0.28)',
+        borderRadius: 8,
+        padding: '13px 15px',
+        boxShadow: '0 14px 28px -18px rgba(4,24,22,0.55)',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+          <span
+            aria-hidden="true"
+            style={{
+              width: 32,
+              height: 32,
+              borderRadius: '50%',
+              background: accent ? '#DFF0EC' : 'rgba(230,194,88,0.16)',
+              color: accent ? green : gold,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flex: 'none',
+            }}
+          >
+            <UserCircle size={19} weight="duotone" />
+          </span>
+          <div style={{ minWidth: 0 }}>
+            <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.25, fontWeight: 600, letterSpacing: tight, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {card.name}
+            </p>
+            <p style={{ margin: '1px 0 0', fontSize: 12.5, lineHeight: 1.3, color: accent ? grey : '#B9DDD8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {card.role}
+            </p>
+          </div>
+        </div>
+        <span
+          style={{
+            borderRadius: 999,
+            background: accent ? '#FBF3DB' : 'rgba(230,194,88,0.2)',
+            color: accent ? green : gold,
+            fontSize: 12,
+            fontWeight: 700,
+            padding: '3px 8px',
+            flex: 'none',
+          }}
+        >
+          {card.match}
+        </span>
+      </div>
+      <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.35, color: accent ? '#3F484A' : '#E6DCC4' }}>
+        {card.exp} · {card.area}
+      </p>
+      <p style={{ margin: '8px 0 0', display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: accent ? '#1B766B' : gold }}>
+        {accent ? <SealCheck aria-hidden="true" size={14} weight="fill" /> : <CheckCircle aria-hidden="true" size={14} weight="fill" />}
+        <span>Identity checked</span>
+      </p>
+    </div>
+  )
+}
 
 export default function HireEmployeeHeroDesktop() {
+  const loopA = [...candidateLaneA, ...candidateLaneA]
+  const loopB = [...candidateLaneB, ...candidateLaneB]
+
   return (
     <section style={{ padding: 0 }}>
       <div
-        className="hcp"
+        className="zh tzh"
         style={{
           width: '100%',
           boxSizing: 'border-box',
@@ -22,72 +90,9 @@ export default function HireEmployeeHeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.46} gap={22} color="rgba(143,199,190,0.2)" />
-        <HeroScene3D variant="cards3d" opacity={0.46} />
-        <div
-          aria-hidden="true"
-          className="tw"
-          style={{
-            position: 'absolute',
-            right: 0,
-            top: 0,
-            bottom: 0,
-            width: '50%',
-            maskImage: 'linear-gradient(90deg, transparent, #000 34%)',
-            WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 34%)',
-          }}
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 900 900"
-            preserveAspectRatio="xMidYMid slice"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-          >
-            <g transform="rotate(-9 450 450) translate(-20 -40)">
-              {profileWallCards.map((c) => (
-                <g key={`${c.x}-${c.y}`}>
-                  <g
-                    opacity={c.opacity}
-                    fill="none"
-                    stroke={c.verified ? '#E6C258' : '#8FC7BE'}
-                    strokeWidth={c.verified ? 2 : 1.6}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect
-                      x={c.x}
-                      y={c.y}
-                      width="104"
-                      height="132"
-                      rx="11"
-                      fill={c.verified ? 'rgba(230,194,88,.14)' : 'rgba(255,255,255,.03)'}
-                    />
-                    <circle cx={c.x + 52} cy={c.y + 44} r={c.headR} />
-                    <path d={`M${c.x + 25} ${c.y + 90}c2 -15 12 -22 27 -22s25 7 27 22`} />
-                    <path d={`M${c.x + 20} ${c.y + 105}h${c.line1}M${c.x + 20} ${c.y + 117}h${c.line2}`} />
-                  </g>
-                  {c.verified && (
-                    <>
-                      <circle cx={c.x + 97} cy={c.y + 9} r="14" fill="#E6C258" />
-                      <path
-                        d={`M${c.x + 90.5} ${c.y + 9.5}l4.5 4.5 8.5 -9`}
-                        fill="none"
-                        stroke="#0A3D37"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </>
-                  )}
-                </g>
-              ))}
-            </g>
-          </svg>
-        </div>
-
-        <div style={{ ...wrap, position: 'relative', zIndex: 2 }}>
+        <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
+        <div className="thr" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
           <motion.div
-            className="hci"
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
@@ -113,7 +118,7 @@ export default function HireEmployeeHeroDesktop() {
                 <span style={{ whiteSpace: 'nowrap' }}>{heroContent.highlightNoWrap}</span>
               </BlurText>
             </h1>
-            <p style={{ margin: '22px 0 28px', maxWidth: 500, fontSize: 21, lineHeight: 1.55, color: '#E6DCC4', textWrap: 'pretty' }}>
+            <p style={{ margin: '22px 0 28px', maxWidth: 480, fontSize: 'clamp(18px, 1.55cqw, 20.5px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>
               {heroContent.intro}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
@@ -125,19 +130,59 @@ export default function HireEmployeeHeroDesktop() {
               </Button>
             </div>
           </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
+            aria-label={heroContent.imageAlt}
+            style={{
+              position: 'relative',
+              height: 368,
+              overflow: 'hidden',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+              gap: 12,
+              maskImage: 'linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent)',
+              WebkitMaskImage: 'linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent)',
+            }}
+          >
+            <div style={{ overflow: 'hidden', position: 'relative' }}>
+              <motion.div
+                animate={{ y: ['0%', '-50%'] }}
+                transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+                style={{ display: 'grid', gap: 12 }}
+              >
+                {loopA.map((card, i) => (
+                  <ApplicantStreamCard key={`a-${card.name}-${i}`} card={card} accent={i % 2 === 0} />
+                ))}
+              </motion.div>
+            </div>
+
+            <div style={{ overflow: 'hidden', position: 'relative' }}>
+              <motion.div
+                animate={{ y: ['-50%', '0%'] }}
+                transition={{ duration: 26, repeat: Infinity, ease: 'linear' }}
+                style={{ display: 'grid', gap: 12 }}
+              >
+                {loopB.map((card, i) => (
+                  <ApplicantStreamCard key={`b-${card.name}-${i}`} card={card} accent={i % 2 === 1} />
+                ))}
+              </motion.div>
+            </div>
+          </motion.div>
         </div>
       </div>
 
       <div style={{ ...wrap, position: 'relative', zIndex: 3, padding: '0 clamp(20px, 3.4cqw, 48px)' }}>
         <motion.figure
-          className="hcf"
+          className="sub-zhf"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
           style={{ margin: 0, position: 'relative' }}
         >
           <div style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, border: '1px solid rgba(10,61,55,0.1)', overflow: 'hidden', boxShadow: hairlineShadow }}>
-            <BorderBeam duration={11} borderRadius={8} />
             <div className="cw">
               <img alt={heroContent.imageAlt} src={listDesktopImg} style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '2192 / 646' }} />
             </div>

@@ -9,7 +9,6 @@ import HireEmployeeProfileInside from './07_profile_inside'
 import HireEmployeeInterviewTime from './08_interview_time'
 import HireEmployeeFaq from './09_faq'
 import HireEmployeeFooter from './10_footer'
-import HireEmployeePromoBar from './11_promo_bar'
 
 export default function HireAnEmployeePage() {
   return (
@@ -26,7 +25,6 @@ export default function HireAnEmployeePage() {
         <HireEmployeeFaq />
       </main>
       <HireEmployeeFooter />
-      <HireEmployeePromoBar />
     </PageShell>
   )
 }

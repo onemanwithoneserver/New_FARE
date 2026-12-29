@@ -10,7 +10,6 @@ import HireChannelPartnerCoCreate from './08_co_create'
 import HireChannelPartnerCta from './09_cta'
 import HireChannelPartnerFaq from './10_faq'
 import HireChannelPartnerFooter from './11_footer'
-import HireChannelPartnerPromoBar from './12_promo_bar'
 
 export default function HireAChannelPartnerPage() {
   return (
@@ -28,7 +27,6 @@ export default function HireAChannelPartnerPage() {
         <HireChannelPartnerFaq />
       </main>
       <HireChannelPartnerFooter />
-      <HireChannelPartnerPromoBar />
     </PageShell>
   )
 }

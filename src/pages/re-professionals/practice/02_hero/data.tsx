@@ -9,6 +9,15 @@ export const hero = {
   durationNote: '10 questions. 3 minutes.',
 }
 
+export interface ReplyOption {
+  id: string
+  agentText: string
+  buyerReply: string
+  feedbackTitle: string
+  feedbackNote: string
+  score: string
+}
+
 export const mockCall = {
   messages: [
     { side: 'buyer' as const, text: 'Your price is higher than the next project.' },
@@ -19,6 +28,24 @@ export const mockCall = {
   feedbackNote: 'Next time, ask about the family first.',
   score: '78',
   caption: 'Sample mock call',
+  replyChoices: [
+    {
+      id: 'value',
+      agentText: 'Yes. Shall I show you what you get for the difference?',
+      buyerReply: 'Okay. Show me.',
+      feedbackTitle: 'Good. You didn’t argue.',
+      feedbackNote: 'Next time, ask about the family first.',
+      score: '78',
+    },
+    {
+      id: 'question',
+      agentText: 'Fair point. Which corridor or home size are you comparing?',
+      buyerReply: 'A 3BHK facing east near Tellapur.',
+      feedbackTitle: 'Strong discovery.',
+      feedbackNote: 'You uncovered their exact criteria before quoting.',
+      score: '92',
+    },
+  ] as ReplyOption[],
 }
 
 export const jumpLinks = [

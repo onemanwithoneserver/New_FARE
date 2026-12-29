@@ -10,7 +10,6 @@ import TrainersIndependent from './08_independent'
 import TrainersWeek from './09_week'
 import TrainersFaq from './10_faq'
 import TrainersFooter from './11_footer'
-import TrainersPromoBar from './12_promo_bar'
 
 export default function TrainersPage() {
   return (
@@ -28,7 +27,6 @@ export default function TrainersPage() {
         <TrainersFaq />
       </main>
       <TrainersFooter />
-      <TrainersPromoBar />
     </PageShell>
   )
 }

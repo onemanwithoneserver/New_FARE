@@ -6,7 +6,6 @@ import HireAssociatesEngage from './04_engage'
 import HireAssociatesWays from './05_ways'
 import HireAssociatesCta from './06_cta'
 import HireAssociatesFooter from './07_footer'
-import HireAssociatesPromoBar from './08_promo_bar'
 
 export default function HireAssociatesLeadsPage() {
   return (
@@ -20,7 +19,6 @@ export default function HireAssociatesLeadsPage() {
         <HireAssociatesCta />
       </main>
       <HireAssociatesFooter />
-      <HireAssociatesPromoBar />
     </PageShell>
   )
 }

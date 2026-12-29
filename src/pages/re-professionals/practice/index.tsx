@@ -7,7 +7,6 @@ import Mentoring from './05_mentoring'
 import Reviews from './06_reviews'
 import Book from './07_book'
 import Footer from './08_footer'
-import PromoBar from './09_promo_bar'
 
 export default function PracticePage() {
   return (
@@ -20,7 +19,6 @@ export default function PracticePage() {
       <Reviews />
       <Book />
       <Footer />
-      <PromoBar />
     </PageShell>
   )
 }

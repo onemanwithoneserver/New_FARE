@@ -5,7 +5,6 @@ import Webinars from './03_webinars'
 import Courses from './04_courses'
 import Book from './05_book'
 import Footer from './06_footer'
-import PromoBar from './07_promo_bar'
 
 export default function LearnPage() {
   return (
@@ -16,7 +15,6 @@ export default function LearnPage() {
       <Courses />
       <Book />
       <Footer />
-      <PromoBar />
     </PageShell>
   )
 }

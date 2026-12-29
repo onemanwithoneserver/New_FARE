@@ -9,6 +9,7 @@ import '@fontsource/noto-sans-devanagari/600.css'
 import './home.css'
 import './pages.css'
 import { DeviceContext, useContainerDevice } from './device'
+import { FloatingRouteBar } from './FloatingRouteBar'
 import { useGsapPagePolish } from './gsapPolish'
 import { usePageNavigation } from './navigation'
 import { canvas, green } from './theme'
@@ -35,6 +36,7 @@ export function PageShell({ children }: { children: ReactNode }) {
         }}
       >
         <DeviceContext value={device}>{children}</DeviceContext>
+        <FloatingRouteBar />
       </div>
     </div>
   )

@@ -1,11 +1,11 @@
 import { motion } from 'motion/react'
-import { AnimatedShinyPill, BlurText, BorderBeam, DotPattern, SpotlightCard } from '../../../../shared/AnimatedUI'
-import { HeroScene3D } from '../../../../shared/HeroScene3D'
+import { useEffect, useState } from 'react'
+import { AnimatedShinyPill, BlurText, DotPattern, SpotlightCard } from '../../../../shared/AnimatedUI'
 import { darkGold, EASE, gold, green, grey, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import { heroContent } from './data'
 
-function FunnelAvatar() {
+function FunnelAvatar({ active }: { active?: boolean }) {
   return (
     <svg
       aria-hidden="true"
@@ -13,7 +13,7 @@ function FunnelAvatar() {
       width="38"
       height="38"
       fill="none"
-      stroke="#E6C258"
+      stroke={active ? '#FFF0B8' : '#E6C258'}
       strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -27,6 +27,19 @@ function FunnelAvatar() {
 }
 
 export default function ImproveTeamHeroDesktop() {
+  const [activeStage, setActiveStage] = useState(0)
+  const [hoveredStage, setHoveredStage] = useState<number | null>(null)
+
+  useEffect(() => {
+    if (hoveredStage !== null) return
+    const timer = window.setInterval(() => {
+      setActiveStage((prev) => (prev + 1) % heroContent.funnelStages.length)
+    }, 2200)
+    return () => window.clearInterval(timer)
+  }, [hoveredStage])
+
+  const currentStage = hoveredStage ?? activeStage
+
   return (
     <section style={{ padding: 0 }}>
       <div
@@ -41,8 +54,7 @@ export default function ImproveTeamHeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.46} gap={20} color="rgba(230,194,88,0.21)" />
-        <HeroScene3D variant="flywheel" opacity={0.5} />
+        <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
         <div className="thr" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
               <p style={{ margin: '0 0 18px' }}>
@@ -60,11 +72,11 @@ export default function ImproveTeamHeroDesktop() {
                 }}
               >
                 {heroContent.titleLead}
-                <BlurText delay={0.14} style={{ color: gold }}>
+                <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
                   {heroContent.titleAccent}
                 </BlurText>
               </h1>
-              <p style={{ margin: '22px 0 28px', maxWidth: 460, fontSize: 21, lineHeight: 1.55, color: '#E6DCC4', textWrap: 'pretty' }}>
+              <p style={{ margin: '22px 0 28px', maxWidth: 460, fontSize: 'clamp(18px, 1.55cqw, 20.5px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>
                 {heroContent.intro}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
@@ -80,33 +92,46 @@ export default function ImproveTeamHeroDesktop() {
             <motion.ol
               className="fnl"
               aria-label={heroContent.funnelAriaLabel}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
               style={{ margin: 0, padding: 0, display: 'grid', gap: 9, justifyItems: 'center' }}
             >
-              {heroContent.funnelStages.map((item) => (
-                <li key={item.stage} className={item.className} style={{ listStyle: 'none' }}>
-                  <SpotlightCard
-                    spotlightColor="rgba(230,194,88,0.18)"
-                    style={{
-                      boxSizing: 'border-box',
-                      background: 'rgba(255, 255, 255, 0.08)',
-                      backdropFilter: 'blur(8px)',
-                      padding: '11px 18px',
-                      display: 'flex',
-                      gap: 14,
-                      alignItems: 'center',
-                    }}
+              {heroContent.funnelStages.map((item, idx) => {
+                const isActive = currentStage === idx
+                return (
+                  <li
+                    key={item.stage}
+                    className={item.className}
+                    onMouseEnter={() => setHoveredStage(idx)}
+                    onMouseLeave={() => setHoveredStage(null)}
+                    onClick={() => setActiveStage(idx)}
+                    style={{ listStyle: 'none', cursor: 'pointer' }}
                   >
-                    <FunnelAvatar />
-                    <span style={{ minWidth: 0 }}>
-                      <strong style={{ display: 'block', fontSize: 19, lineHeight: 1.3, fontWeight: 600, color: '#FFFFFF' }}>{item.stage}</strong>
-                      <span style={{ display: 'block', fontSize: 17, lineHeight: 1.4, color: '#E6DCC4' }}>{item.issue}</span>
-                    </span>
-                  </SpotlightCard>
-                </li>
-              ))}
+                    <SpotlightCard
+                      spotlightColor="rgba(230,194,88,0.16)"
+                      style={{
+                        boxSizing: 'border-box',
+                        background: isActive ? 'rgba(230, 194, 88, 0.16)' : 'rgba(255, 255, 255, 0.06)',
+                        border: isActive ? `1px solid ${gold}` : '1px solid rgba(255,255,255,0.12)',
+                        borderRadius: 8,
+                        padding: '11px 18px',
+                        display: 'flex',
+                        gap: 14,
+                        alignItems: 'center',
+                        transition: 'background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease',
+                        transform: isActive ? 'scale(1.02)' : 'scale(1)',
+                      }}
+                    >
+                      <FunnelAvatar active={isActive} />
+                      <span style={{ minWidth: 0 }}>
+                        <strong style={{ display: 'block', fontSize: 19, lineHeight: 1.3, fontWeight: 600, color: isActive ? gold : '#FFFFFF' }}>{item.stage}</strong>
+                        <span style={{ display: 'block', fontSize: 17, lineHeight: 1.4, color: '#E6DCC4' }}>{item.issue}</span>
+                      </span>
+                    </SpotlightCard>
+                  </li>
+                )
+              })}
             </motion.ol>
           </div>
       </div>
@@ -114,7 +139,6 @@ export default function ImproveTeamHeroDesktop() {
       <div style={{ ...wrap, position: 'relative', zIndex: 3, padding: '0 clamp(20px, 3.4cqw, 48px)' }}>
         <div className="zhf" style={{ position: 'relative' }}>
           <div className="tsc" style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, border: '1px solid rgba(10,61,55,0.1)', boxShadow: hairlineShadow }}>
-            <BorderBeam duration={12} borderRadius={8} />
             <p style={{ margin: '0 0 18px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{heroContent.scanLabel}</p>
             <ol className="z3b" style={{ margin: 0, padding: 0, display: 'grid' }}>
               {heroContent.scanSteps.map((step) => (

@@ -17,10 +17,14 @@ export type PageViewId =
 interface NavigationContextValue {
   activePage: PageViewId
   onNavigate?: (page: PageViewId, hash?: string) => void
+  quizBarMinimized: boolean
+  setQuizBarMinimized: (minimized: boolean) => void
 }
 
 export const NavigationContext = createContext<NavigationContextValue>({
   activePage: 'home',
+  quizBarMinimized: false,
+  setQuizBarMinimized: () => {},
 })
 
 export const pagePaths: Record<PageViewId, string> = {

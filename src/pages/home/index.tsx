@@ -12,7 +12,6 @@ import Trainers from './10_trainers'
 import Companies from './11_companies'
 import Journey from './12_journey'
 import Footer from './13_footer'
-import QuizBar from './14_quiz_bar'
 
 export default function Home() {
   return (
@@ -30,7 +29,6 @@ export default function Home() {
       <Companies />
       <Journey />
       <Footer />
-      <QuizBar />
     </PageShell>
   )
 }

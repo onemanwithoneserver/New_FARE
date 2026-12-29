@@ -1,10 +1,8 @@
-import { Buildings, ChalkboardTeacher, Compass, SealCheck, UserCircleCheck } from '@phosphor-icons/react'
+import { Buildings, ChalkboardTeacher, SealCheck, UserCircleCheck } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import type { MouseEvent } from 'react'
 import heroPhoto from '../../../assets/images/home/hero-architecture.jpg'
-import { AnimatedShinyPill, BlurText, BorderBeam, DotPattern, SpotlightCard } from '../../../shared/AnimatedUI'
-import { HeroIcon3D, HeroScene3D } from '../../../shared/HeroScene3D'
-import { GsapFloat } from '../../../shared/motion'
+import { AnimatedShinyPill, BlurText, DotPattern, SpotlightCard } from '../../../shared/AnimatedUI'
 import { darkGold, EASE, gold, green, heroGradient, tight, wrap } from '../../../shared/theme'
 import { ArrowIcon, Button, IconBadge } from '../../../shared/ui'
 import { audiences, hero } from './data'
@@ -34,8 +32,7 @@ export default function HeroDesktop() {
           borderRadius: 0,
         }}
       >
-        <DotPattern opacity={0.45} gap={26} />
-        <HeroScene3D variant="skyline" opacity={0.5} />
+        <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
 
         <div
           className="zhero-grid"
@@ -45,7 +42,7 @@ export default function HeroDesktop() {
             className="zhi"
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: EASE }}
+            transition={{ duration: 0.5, ease: EASE }}
             style={{ position: 'relative', zIndex: 2, maxWidth: 'none' }}
           >
               <p style={{ margin: '0 0 18px' }}>
@@ -55,10 +52,11 @@ export default function HeroDesktop() {
                 style={{
                   margin: 0,
                   fontWeight: 600,
-                  letterSpacing: '-0.022em',
-                  fontSize: 'clamp(33px, 4.3cqw, 62px)',
+                  letterSpacing: '-0.02em',
+                  fontSize: 'clamp(34px, 4.1cqw, 58px)',
                   lineHeight: 1.07,
                   color: '#FFFFFF',
+                  textWrap: 'balance',
                 }}
               >
                 {hero.headline.map((text) => (
@@ -73,10 +71,10 @@ export default function HeroDesktop() {
               <p
                 style={{
                   margin: '22px 0 30px',
-                  maxWidth: 510,
-                  fontSize: 'clamp(18px, 1.5cqw, 20.5px)',
-                  lineHeight: 1.58,
-                  color: '#E8E0CC',
+                  maxWidth: 490,
+                  fontSize: 'clamp(18px, 1.55cqw, 20.5px)',
+                  lineHeight: 1.56,
+                  color: '#E6DCC4',
                   textWrap: 'pretty',
                 }}
               >
@@ -94,149 +92,78 @@ export default function HeroDesktop() {
 
             <motion.div
               className="zh-visual"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-              style={{ position: 'relative', justifySelf: 'end', width: '100%', maxWidth: 530, perspective: 1200 }}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
+              style={{ position: 'relative', justifySelf: 'end', width: '100%', maxWidth: 530 }}
             >
               <div
                 aria-hidden="true"
                 style={{
                   position: 'absolute',
-                  inset: '-20px -20px -20px -24px',
-                  background: 'radial-gradient(circle at 60% 45%, rgba(230,194,88,0.22) 0%, rgba(36,138,110,0.22) 48%, transparent 74%)',
-                  filter: 'blur(24px)',
+                  inset: '-16px -18px',
+                  background: 'radial-gradient(circle at 58% 48%, rgba(230,194,88,0.16) 0%, rgba(27,118,107,0.18) 52%, transparent 74%)',
+                  filter: 'blur(22px)',
                   pointerEvents: 'none',
                 }}
               />
-              <GsapFloat y={7} duration={4.8} style={{ position: 'relative' }}>
-                <motion.div
-                  initial={{ rotateY: -5, rotateX: 2 }}
-                  whileHover={{ rotateY: 0, rotateX: 0, scale: 1.015 }}
-                  transition={{ type: 'spring', stiffness: 180, damping: 20 }}
+              <div
+                style={{
+                  position: 'relative',
+                  borderRadius: 8,
+                  overflow: 'hidden',
+                  background: '#062622',
+                  boxShadow: '0 26px 56px -22px rgba(2,16,14,0.68)',
+                }}
+              >
+                <img
+                  src={heroPhoto}
+                  alt=""
+                  loading="eager"
+                  decoding="async"
                   style={{
-                    position: 'relative',
-                    transformStyle: 'preserve-3d',
-                    borderRadius: 8,
-                    padding: 10,
-                    background: 'linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(6,38,34,0.68) 100%)',
-                    backdropFilter: 'blur(12px)',
-                    WebkitBackdropFilter: 'blur(12px)',
-                    border: '1px solid rgba(255,255,255,0.18)',
-                    boxShadow: '0 34px 72px -22px rgba(2,16,14,0.78), 0 14px 32px -12px rgba(2,16,14,0.48)',
+                    display: 'block',
+                    width: '100%',
+                    height: 'auto',
+                    aspectRatio: '16 / 11',
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(180deg, rgba(6,38,34,0.04) 0%, rgba(6,38,34,0.12) 56%, rgba(6,38,34,0.52) 100%)',
+                    pointerEvents: 'none',
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    left: 16,
+                    bottom: 14,
+                    zIndex: 2,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    padding: '6px 12px',
+                    borderRadius: 999,
+                    background: 'rgba(6, 38, 34, 0.84)',
+                    backdropFilter: 'blur(10px)',
+                    WebkitBackdropFilter: 'blur(10px)',
+                    border: '1px solid rgba(230, 194, 88, 0.34)',
+                    color: '#FFFFFF',
+                    fontSize: 13.5,
+                    fontWeight: 600,
                   }}
                 >
-                  <BorderBeam duration={10} borderRadius={8} />
-                  <div
-                    style={{
-                      position: 'relative',
-                      borderRadius: 4,
-                      overflow: 'hidden',
-                      background: '#062622',
-                    }}
-                  >
-                    <img
-                      src={heroPhoto}
-                      alt=""
-                      loading="eager"
-                      decoding="async"
-                      style={{
-                        display: 'block',
-                        width: '100%',
-                        height: 'auto',
-                        aspectRatio: '16 / 11',
-                        objectFit: 'cover',
-                        objectPosition: 'center',
-                      }}
-                    />
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        background: 'linear-gradient(180deg, rgba(6,38,34,0.08) 0%, rgba(6,38,34,0.16) 58%, rgba(6,38,34,0.58) 100%)',
-                        pointerEvents: 'none',
-                      }}
-                    />
-
-                    <motion.div
-                      aria-hidden="true"
-                      animate={{ rotateY: [0, 360] }}
-                      transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
-                      style={{
-                        position: 'absolute',
-                        right: 14,
-                        top: 14,
-                        zIndex: 2,
-                        width: 42,
-                        height: 42,
-                        borderRadius: 8,
-                        background: 'rgba(6, 38, 34, 0.78)',
-                        backdropFilter: 'blur(10px)',
-                        WebkitBackdropFilter: 'blur(10px)',
-                        border: '1px solid rgba(230,194,88,0.36)',
-                        boxShadow: '0 10px 22px -8px rgba(2,16,14,0.55)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: gold,
-                      }}
-                    >
-                      <Compass size={21} weight="duotone" />
-                    </motion.div>
-
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        position: 'absolute',
-                        left: 14,
-                        bottom: 14,
-                        zIndex: 2,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 10,
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: 68,
-                          height: 68,
-                          borderRadius: 8,
-                          background: 'rgba(6, 38, 34, 0.84)',
-                          backdropFilter: 'blur(12px)',
-                          WebkitBackdropFilter: 'blur(12px)',
-                          border: '1px solid rgba(230, 194, 88, 0.42)',
-                          boxShadow: '0 14px 30px -12px rgba(2,16,14,0.7)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}
-                      >
-                        <HeroIcon3D size={64} />
-                      </div>
-                      <motion.span
-                        animate={{ y: [0, -4, 0] }}
-                        transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
-                        style={{
-                          width: 42,
-                          height: 42,
-                          borderRadius: 8,
-                          background: 'rgba(6, 38, 34, 0.8)',
-                          backdropFilter: 'blur(10px)',
-                          WebkitBackdropFilter: 'blur(10px)',
-                          border: '1px solid rgba(91,183,173,0.38)',
-                          color: '#5BB7AD',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}
-                      >
-                        <SealCheck size={20} weight="duotone" />
-                      </motion.span>
-                    </div>
-                  </div>
-                </motion.div>
-              </GsapFloat>
+                  <SealCheck size={16} weight="duotone" style={{ color: gold, flex: 'none' }} />
+                  <span>{hero.eyebrow}</span>
+                </div>
+              </div>
             </motion.div>
         </div>
       </div>
@@ -256,7 +183,6 @@ export default function HeroDesktop() {
             boxShadow: '0 18px 42px -24px rgba(6,38,34,0.18)',
           }}
         >
-          <BorderBeam duration={11} borderRadius={8} />
           <ul
             className="zau"
             style={{

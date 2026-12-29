@@ -174,9 +174,7 @@ export function MobileNavDrawer({
             borderRadius: 8,
             border: '1px solid rgba(10,61,55,0.14)',
             boxShadow: '0 16px 36px -18px rgba(6,38,34,0.22)',
-            padding: 10,
-            maxHeight: '72vh',
-            overflowY: 'auto',
+            padding: 8,
             boxSizing: 'border-box',
           }}
         >
@@ -196,11 +194,11 @@ export function MobileNavDrawer({
                         boxSizing: 'border-box',
                         border: 0,
                         borderRadius: 8,
-                        padding: '11px 14px',
+                        padding: '9px 12px',
                         background: hasActiveChild || isGroupOpen ? sandMist : 'transparent',
                         color: green,
                         fontFamily: 'inherit',
-                        fontSize: 15.5,
+                        fontSize: 15,
                         fontWeight: 600,
                         lineHeight: 1.35,
                         display: 'flex',
@@ -232,7 +230,7 @@ export function MobileNavDrawer({
                           transition={{ duration: 0.2, ease: EASE }}
                           style={{ overflow: 'hidden' }}
                         >
-                          <div style={{ padding: '4px 0 6px 8px', display: 'grid', gap: 2 }}>
+                          <div style={{ padding: '4px 0 4px 4px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 4 }}>
                             {item.links.map((link) => {
                               const isCurrentLink = currentPath !== '/' && link.href.endsWith(currentPath)
                               return (

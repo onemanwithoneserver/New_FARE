@@ -4,7 +4,6 @@ import Hero from './02_hero'
 import Listings from './03_listings'
 import Book from './04_book'
 import Footer from './05_footer'
-import PromoBar from './06_promo_bar'
 
 export default function FindFreelanceWorkPage() {
   return (
@@ -14,7 +13,6 @@ export default function FindFreelanceWorkPage() {
       <Listings />
       <Book />
       <Footer />
-      <PromoBar />
     </PageShell>
   )
 }

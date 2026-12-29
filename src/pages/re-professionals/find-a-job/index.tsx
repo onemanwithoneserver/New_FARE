@@ -6,7 +6,6 @@ import Jobs from './04_jobs'
 import Grow from './05_grow'
 import Book from './06_book'
 import Footer from './07_footer'
-import PromoBar from './08_promo_bar'
 
 export default function FindAJobPage() {
   return (
@@ -18,7 +17,6 @@ export default function FindAJobPage() {
       <Grow />
       <Book />
       <Footer />
-      <PromoBar />
     </PageShell>
   )
 }

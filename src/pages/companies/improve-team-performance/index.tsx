@@ -5,7 +5,6 @@ import ImproveTeamGap from './03_gap'
 import ImproveTeamDailyHabits from './04_daily_habits'
 import ImproveTeamCta from './05_cta'
 import ImproveTeamFooter from './06_footer'
-import ImproveTeamPromoBar from './07_promo_bar'
 
 export default function ImproveTeamPerformancePage() {
   return (
@@ -18,7 +17,6 @@ export default function ImproveTeamPerformancePage() {
         <ImproveTeamCta />
       </main>
       <ImproveTeamFooter />
-      <ImproveTeamPromoBar />
     </PageShell>
   )
 }

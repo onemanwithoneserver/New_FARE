@@ -29,6 +29,76 @@ export const profilePreview = {
   badge: 'Identity checked',
 }
 
+export interface RoleProfileCard {
+  id: string
+  roleType: string
+  name: string
+  subtitle: string
+  score: string
+  highlights: string[]
+  badge: string
+  tint: string
+}
+
+export const profileCards: RoleProfileCard[] = [
+  {
+    id: 'sales',
+    roleType: 'Sales Profile',
+    name: 'Sneha Reddy',
+    subtitle: 'Sales Executive, 5 years',
+    score: '94% fit',
+    highlights: [
+      'Saved a booking on the last day',
+      'Won a buyer from another project',
+      'A thank-you video from a buyer',
+    ],
+    badge: 'Identity checked',
+    tint: '#DFF0EC',
+  },
+  {
+    id: 'presales',
+    roleType: 'Pre-Sales Card',
+    name: 'Karthik Varma',
+    subtitle: 'Pre-Sales Lead, 4 years',
+    score: '91% fit',
+    highlights: [
+      'Converted 38% of cold callbacks',
+      'Scheduled 24 verified site visits / mo',
+      'Clean daily follow-up tracker',
+    ],
+    badge: 'Identity checked',
+    tint: '#FBF3DB',
+  },
+  {
+    id: 'marketing',
+    roleType: 'Digital & Reels',
+    name: 'Ananya Rao',
+    subtitle: 'Performance & Content, 3 years',
+    score: '92% fit',
+    highlights: [
+      'Cut cost per site visit by 31%',
+      '18 project walkthrough reels shipped',
+      'Targeted West Hyderabad buyer campaigns',
+    ],
+    badge: 'Identity checked',
+    tint: '#E6F0EC',
+  },
+  {
+    id: 'crm',
+    roleType: 'CRM & Handover',
+    name: 'Rohan Kulkarni',
+    subtitle: 'CRM Manager, 6 years',
+    score: '96% fit',
+    highlights: [
+      '94% on-time milestone collections',
+      'Clean agreement & EC documentation log',
+      '6 direct family referral bookings',
+    ],
+    badge: 'Identity checked',
+    tint: '#F4F0E5',
+  },
+]
+
 export const highlightsStrip = [
   {
     title: 'Shape your experience',
