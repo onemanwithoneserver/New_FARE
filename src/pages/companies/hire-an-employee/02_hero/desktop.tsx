@@ -1,10 +1,9 @@
 import { CheckCircle, SealCheck, UserCircle } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
-import listDesktopImg from '../../../../assets/images/hire-an-employee/v2-list-d.jpg'
-import listMobileImg from '../../../../assets/images/hire-an-employee/v2-list-m.jpg'
 import { AnimatedShinyPill, BlurText, DotPattern } from '../../../../shared/AnimatedUI'
 import { EASE, gold, green, grey, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
+import { ApplicantListShowcase } from './ApplicantListShowcase'
 import { candidateLaneA, candidateLaneB, heroContent, type InfiniteCandidateCard } from './data'
 
 function ApplicantStreamCard({ card, accent }: { card: InfiniteCandidateCard; accent: boolean }) {
@@ -183,12 +182,7 @@ export default function HireEmployeeHeroDesktop() {
           style={{ margin: 0, position: 'relative' }}
         >
           <div style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, border: '1px solid rgba(10,61,55,0.1)', overflow: 'hidden', boxShadow: hairlineShadow }}>
-            <div className="cw">
-              <img alt={heroContent.imageAlt} src={listDesktopImg} style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '2192 / 646' }} />
-            </div>
-            <div className="cs">
-              <img alt={heroContent.imageAlt} src={listMobileImg} style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '716 / 856' }} />
-            </div>
+            <ApplicantListShowcase />
           </div>
           <figcaption style={{ marginTop: 13, fontSize: 15, lineHeight: 1.5, color: grey }}>{heroContent.caption}</figcaption>
         </motion.figure>

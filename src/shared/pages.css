@@ -5,6 +5,35 @@ html .fare-site .z3b { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16
 html .fare-site .tzh { padding-bottom: clamp(118px, 10.4cqw, 152px) !important; }
 html .fare-site .thr { grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 34px clamp(30px, 4.4cqw, 64px); }
 html .fare-site .sub-zhf { margin: -92px 0 0 !important; }
+html .fare-site .fare-app-desk { display: block; }
+html .fare-site .fare-app-mob { display: none; }
+html .fare-site .fare-app-mob-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+html .fare-site .fare-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: 28px clamp(28px, 3.6cqw, 52px);
+  align-items: start;
+}
+html .fare-site .fare-faq-aside {
+  position: sticky;
+  top: 76px;
+}
+@container pg (max-width: 980px) {
+  html .fare-site .fare-app-desk { display: none; }
+  html .fare-site .fare-app-mob { display: block; }
+}
+@container pg (max-width: 960px) {
+  html .fare-site .fare-faq-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  html .fare-site .fare-faq-aside {
+    position: static;
+  }
+}
+@container pg (max-width: 680px) {
+  html .fare-site .fare-app-mob-grid { grid-template-columns: minmax(0, 1fr); }
+}
 html .fare-site .tsc { padding: clamp(22px, 2.2cqw, 30px) clamp(20px, 3cqw, 44px) clamp(24px, 2.6cqw, 36px); }
 html .fare-site .tsc .z3b { gap: 22px clamp(22px, 2.8cqw, 40px); }
 html .fare-site .pst { padding: clamp(28px, 3.2cqw, 46px) clamp(22px, 3.2cqw, 46px); }
