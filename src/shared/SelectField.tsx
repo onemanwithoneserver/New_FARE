@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { darkGold, EASE, green, grey } from './theme'
+import { useAnchoredPortal } from './useAnchoredPortal'
 import { useDomTranslator, useLanguage } from './useI18n'
 
 export interface SelectOption {
@@ -20,30 +21,6 @@ interface SelectFieldProps {
   ariaLabel?: string
 }
 
-interface AnchorBox {
-  top: number
-  bottom: number
-  left: number
-  width: number
-  viewportWidth: number
-  viewportHeight: number
-}
-
-function measureTrigger(el: HTMLElement | null): AnchorBox {
-  if (!el || typeof window === 'undefined') {
-    return { top: 0, bottom: 0, left: 12, width: 240, viewportWidth: 1280, viewportHeight: 800 }
-  }
-  const rect = el.getBoundingClientRect()
-  return {
-    top: rect.top,
-    bottom: rect.bottom,
-    left: rect.left,
-    width: rect.width,
-    viewportWidth: window.innerWidth,
-    viewportHeight: window.innerHeight,
-  }
-}
-
 export function SelectField({
   id,
   value,
@@ -56,18 +33,11 @@ export function SelectField({
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
-  const [anchor, setAnchor] = useState<AnchorBox>({
-    top: 0,
-    bottom: 0,
-    left: 12,
-    width: 240,
-    viewportWidth: 1280,
-    viewportHeight: 800,
-  })
   const { language } = useLanguage()
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
+  const posRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([])
   const autoId = useId()
@@ -122,22 +92,15 @@ export function SelectField({
         triggerRef.current?.focus()
       }
     }
-    const handleReposition = () => {
-      setAnchor(measureTrigger(triggerRef.current))
-    }
     document.addEventListener('mousedown', handleOutside)
     document.addEventListener('touchstart', handleOutside, { passive: true })
     document.addEventListener('keydown', handleEsc)
     window.addEventListener('fare-select-open', handleOther)
-    window.addEventListener('resize', handleReposition)
-    window.addEventListener('scroll', handleReposition, { passive: true })
     return () => {
       document.removeEventListener('mousedown', handleOutside)
       document.removeEventListener('touchstart', handleOutside)
       document.removeEventListener('keydown', handleEsc)
       window.removeEventListener('fare-select-open', handleOther)
-      window.removeEventListener('resize', handleReposition)
-      window.removeEventListener('scroll', handleReposition)
     }
   }, [open, menuId])
 
@@ -146,7 +109,6 @@ export function SelectField({
     setQuery('')
     setActiveIndex(0)
     if (next) {
-      setAnchor(measureTrigger(triggerRef.current))
       window.dispatchEvent(new CustomEvent('fare-select-open', { detail: { id: menuId } }))
     }
     setOpen(next)
@@ -158,7 +120,6 @@ export function SelectField({
       if (!open) {
         setQuery('')
         setActiveIndex(0)
-        setAnchor(measureTrigger(triggerRef.current))
         window.dispatchEvent(new CustomEvent('fare-select-open', { detail: { id: menuId } }))
         setOpen(true)
         if (!isCombobox) {
@@ -257,19 +218,22 @@ export function SelectField({
         }
 
   const cols = 1
-  const desiredWidth = Math.max(anchor.width, variant === 'inline' ? 228 : anchor.width)
-  const menuWidth = Math.min(desiredWidth, anchor.viewportWidth - 24)
-  const leftPos = Math.max(12, Math.min(anchor.left, anchor.viewportWidth - menuWidth - 12))
-
   const rows = Math.max(1, filteredOptions.length)
   const estHeight = (isCombobox ? 50 : 0) + rows * 36 + 16
-  const spaceBelow = anchor.viewportHeight - anchor.bottom - 12
-  const spaceAbove = anchor.top - 12
-  const openUp = spaceBelow < estHeight && spaceAbove > spaceBelow
   const gapY = variant === 'inline' ? 10 : 6
-  const topPos = openUp
-    ? Math.max(12, anchor.top - estHeight - gapY)
-    : Math.min(anchor.bottom + gapY, Math.max(12, anchor.viewportHeight - estHeight - 12))
+
+  useAnchoredPortal({
+    open,
+    anchorRef: triggerRef,
+    posRef,
+    clipRef: menuRef,
+    minWidth: variant === 'inline' ? 228 : 0,
+    align: 'left',
+    gapY,
+    estHeight,
+    clipToScroller: true,
+    layoutKey: `${filteredOptions.length}-${isCombobox ? 1 : 0}`,
+  })
 
   const portalMenu =
     typeof document !== 'undefined'
@@ -285,31 +249,36 @@ export function SelectField({
                   pointerEvents: 'none',
                 }}
               >
-                <motion.div
-                  id={menuId}
-                  role="listbox"
-                  className="fare-portal-menu"
-                  initial={{ opacity: 0, y: openUp ? 6 : -6, scale: 0.985 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: openUp ? 6 : -6, scale: 0.985 }}
-                  transition={{ duration: 0.16, ease: EASE }}
+                <div
+                  ref={posRef}
                   style={{
                     position: 'fixed',
-                    left: leftPos,
-                    top: topPos,
-                    width: menuWidth,
+                    left: 12,
+                    top: 0,
                     zIndex: 99999,
-                    background: 'rgba(255, 255, 255, 0.98)',
-                    backdropFilter: 'blur(16px)',
-                    WebkitBackdropFilter: 'blur(16px)',
-                    borderRadius: 8,
-                    border: '1px solid rgba(10,61,55,0.14)',
-                    boxShadow: '0 14px 32px -16px rgba(6,38,34,0.22)',
-                    boxSizing: 'border-box',
                     pointerEvents: 'auto',
-                    fontFamily: "'Figtree', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
                   }}
                 >
+                  <motion.div
+                    id={menuId}
+                    role="listbox"
+                    className="fare-portal-menu"
+                    initial={{ opacity: 0, y: -4, scale: 0.985 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -4, scale: 0.985 }}
+                    transition={{ duration: 0.16, ease: EASE }}
+                    style={{
+                      width: '100%',
+                      background: 'rgba(255, 255, 255, 0.98)',
+                      backdropFilter: 'blur(16px)',
+                      WebkitBackdropFilter: 'blur(16px)',
+                      borderRadius: 8,
+                      border: '1px solid rgba(10,61,55,0.14)',
+                      boxShadow: '0 14px 32px -16px rgba(6,38,34,0.22)',
+                      boxSizing: 'border-box',
+                      fontFamily: "'Figtree', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
+                    }}
+                  >
                   {isCombobox && (
                     <div
                       style={{
@@ -468,7 +437,8 @@ export function SelectField({
                       })
                     )}
                   </ul>
-                </motion.div>
+                  </motion.div>
+                </div>
               </div>
             )}
           </AnimatePresence>,

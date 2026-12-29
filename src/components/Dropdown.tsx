@@ -11,6 +11,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { createPortal } from "react-dom";
+import { useAnchoredPortal } from "../shared/useAnchoredPortal";
 import { useDomTranslator, useLanguage } from "../shared/useI18n";
 
 export interface DropdownOption {
@@ -38,40 +39,6 @@ const sizeClasses = {
   lg: "px-4 py-2.5 text-base",
 };
 
-interface AnchorRect {
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-  width: number;
-  viewportWidth: number;
-  viewportHeight: number;
-}
-
-function measureAnchor(el: HTMLElement | null): AnchorRect {
-  if (!el || typeof window === "undefined") {
-    return {
-      top: 0,
-      bottom: 0,
-      left: 12,
-      right: 252,
-      width: 240,
-      viewportWidth: 1280,
-      viewportHeight: 800,
-    };
-  }
-  const rect = el.getBoundingClientRect();
-  return {
-    top: rect.top,
-    bottom: rect.bottom,
-    left: rect.left,
-    right: rect.right,
-    width: rect.width,
-    viewportWidth: window.innerWidth,
-    viewportHeight: window.innerHeight,
-  };
-}
-
 const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
   (
     {
@@ -90,17 +57,12 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
     const [query, setQuery] = useState("");
     const [activeIndex, setActiveIndex] = useState(0);
     const { language } = useLanguage();
-    const [anchor, setAnchor] = useState<AnchorRect>(() => ({
-      top: 0,
-      bottom: 0,
-      left: 12,
-      right: 252,
-      width: 240,
-      viewportWidth: 1280,
-      viewportHeight: 800,
-    }));
+    const [viewportWidth, setViewportWidth] = useState(() =>
+      typeof window !== "undefined" ? window.innerWidth : 1280,
+    );
     const containerRef = useRef<HTMLDivElement>(null);
     const menuRef = useRef<HTMLDivElement>(null);
+    const posRef = useRef<HTMLDivElement>(null);
     const searchRef = useRef<HTMLInputElement>(null);
     useDomTranslator(containerRef, language, value);
     useDomTranslator(menuRef, language, isOpen ? `open-${query}` : "closed");
@@ -157,8 +119,8 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
         }
       };
 
-      const handleReposition = () => {
-        setAnchor(measureAnchor(containerRef.current));
+      const handleResize = () => {
+        setViewportWidth(window.innerWidth);
       };
 
       if (isOpen) {
@@ -168,8 +130,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
         });
         document.addEventListener("keydown", handleKeyDown);
         window.addEventListener("fare-dropdown-open", handleCloseOthers);
-        window.addEventListener("resize", handleReposition);
-        window.addEventListener("scroll", handleReposition, { passive: true });
+        window.addEventListener("resize", handleResize);
       }
 
       return () => {
@@ -177,8 +138,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
         document.removeEventListener("touchstart", handleClickOutside);
         document.removeEventListener("keydown", handleKeyDown);
         window.removeEventListener("fare-dropdown-open", handleCloseOthers);
-        window.removeEventListener("resize", handleReposition);
-        window.removeEventListener("scroll", handleReposition);
+        window.removeEventListener("resize", handleResize);
       };
     }, [isOpen, dropdownId]);
 
@@ -189,7 +149,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
       setQuery("");
       setActiveIndex(0);
       if (nextState) {
-        setAnchor(measureAnchor(containerRef.current));
+        setViewportWidth(window.innerWidth);
         window.dispatchEvent(
           new CustomEvent("fare-dropdown-open", {
             detail: { id: dropdownId },
@@ -222,23 +182,9 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
       }
     };
 
-    const isMobile = anchor.viewportWidth < 640;
-    const isTablet = anchor.viewportWidth >= 640 && anchor.viewportWidth < 960;
+    const isMobile = viewportWidth < 640;
+    const isTablet = viewportWidth >= 640 && viewportWidth < 960;
     const cols = 1;
-
-    const preferredWidth = isMobile
-      ? Math.min(300, anchor.viewportWidth - 24)
-      : Math.max(anchor.width, 264);
-    const menuWidth = Math.min(preferredWidth, anchor.viewportWidth - 24);
-    const rightOffset = isMobile
-      ? 12
-      : Math.max(
-          12,
-          Math.min(
-            anchor.viewportWidth - anchor.right,
-            anchor.viewportWidth - menuWidth - 12,
-          ),
-        );
 
     const rows = Math.max(1, filteredOptions.length);
     const estHeight =
@@ -246,15 +192,20 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
       (isMobile ? 40 : isTablet ? 36 : 8) +
       rows * 34 +
       16;
-    const spaceBelow = anchor.viewportHeight - anchor.bottom - 12;
-    const spaceAbove = anchor.top - 12;
-    const openUp = spaceBelow < estHeight && spaceAbove > spaceBelow;
-    const topPos = openUp
-      ? Math.max(12, anchor.top - estHeight - 8)
-      : Math.min(
-          anchor.bottom + 8,
-          Math.max(12, anchor.viewportHeight - estHeight - 12),
-        );
+
+    useAnchoredPortal({
+      open: isOpen,
+      anchorRef: containerRef,
+      posRef,
+      clipRef: menuRef,
+      minWidth: isMobile ? 280 : 264,
+      maxWidth: isMobile ? 300 : undefined,
+      align: "right",
+      gapY: 8,
+      estHeight,
+      clipToScroller: false,
+      layoutKey: `${filteredOptions.length}-${viewportWidth}-${isCombobox ? 1 : 0}`,
+    });
 
     const portalMenu =
       typeof document !== "undefined"
@@ -270,30 +221,36 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
                     pointerEvents: "none",
                   }}
                 >
-                  <motion.div
-                    role="listbox"
-                    aria-label="Select Page View"
-                    initial={{ opacity: 0, y: openUp ? 6 : -6, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: openUp ? 6 : -6, scale: 0.98 }}
-                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  <div
+                    ref={posRef}
                     style={{
                       position: "fixed",
-                      top: topPos,
-                      right: rightOffset,
-                      width: menuWidth,
-                      background: "rgba(255, 255, 255, 0.98)",
-                      backdropFilter: "blur(18px)",
-                      WebkitBackdropFilter: "blur(18px)",
-                      borderRadius: 8,
-                      border: "1px solid rgba(10, 61, 55, 0.14)",
-                      boxShadow: "0 14px 32px -16px rgba(6, 38, 34, 0.22)",
+                      top: 0,
+                      left: 12,
+                      zIndex: 99999,
                       pointerEvents: "auto",
-                      overflow: "visible",
-                      fontFamily:
-                        "'Figtree', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
                     }}
                   >
+                    <motion.div
+                      role="listbox"
+                      aria-label="Select Page View"
+                      initial={{ opacity: 0, y: -4, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      style={{
+                        width: "100%",
+                        background: "rgba(255, 255, 255, 0.98)",
+                        backdropFilter: "blur(18px)",
+                        WebkitBackdropFilter: "blur(18px)",
+                        borderRadius: 8,
+                        border: "1px solid rgba(10, 61, 55, 0.14)",
+                        boxShadow: "0 14px 32px -16px rgba(6, 38, 34, 0.22)",
+                        overflow: "visible",
+                        fontFamily:
+                          "'Figtree', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
+                      }}
+                    >
                     {(isMobile || isTablet) && (
                       <div className="px-3.5 py-2 border-b border-[#0A3D37]/10 bg-[#FBF9F4] rounded-t-[8px] flex items-center justify-between">
                         <span className="text-[11px] font-bold uppercase tracking-widest text-[#966E1B]">
@@ -425,7 +382,8 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
                         })
                       )}
                     </ul>
-                  </motion.div>
+                    </motion.div>
+                  </div>
                 </div>
               )}
             </AnimatePresence>,
