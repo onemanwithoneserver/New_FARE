@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
+
+@theme {
+  --font-sans: "Outfit Variable", system-ui, sans-serif;
+  --color-fare-primary: #0d1b3d;
+  --color-fare-gold: #b8892e;
+  --color-fare-bg: #f8fafc;
+  --color-fare-surface: #ffffff;
+  --color-fare-surface-alt: #f1f5f9;
+  --color-fare-border: #e2e8f0;
+  --color-fare-text-primary: #16233f;
+  --color-fare-text-secondary: #475569;
+  --color-fare-text-muted: #94a3b8;
+}
+
+@utility scrollbar-hide {
+  scrollbar-width: none;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+@utility transition-base {
+  transition: all 0.3s ease;
+}
+
+@utility luxury-shadow-float {
+  box-shadow: 0 18px 40px -12px rgb(13 27 61 / 0.22);
+}
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
