@@ -1,6 +1,6 @@
 import { BookOpenText, Briefcase, ChalkboardTeacher, GraduationCap, Wrench } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
-import { EASE, gold, green, greenDeep } from './theme'
+import { EASE, gold, greenDeep } from './theme'
 
 export type PillarKind = 0 | 1 | 2
 
@@ -13,44 +13,21 @@ export function PillarsHeaderBridge() {
   return (
     <div
       aria-hidden="true"
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 10,
-        marginBottom: 0,
-        flexWrap: 'wrap',
-      }}
+      className="flex items-center justify-center gap-[10px] mb-0 flex-wrap"
     >
       {nodes.map((node, idx) => {
         const Icon = node.Icon
         return (
-          <div key={node.label} style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+          <div key={node.label} className="inline-flex items-center gap-[10px]">
             <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                padding: '4px 10px',
-                borderRadius: 999,
-                background: 'rgba(255,255,255,0.82)',
-                border: '1px solid rgba(150,110,27,0.2)',
-                fontSize: 12.5,
-                fontWeight: 700,
-                color: green,
-              }}
+              className="inline-flex items-center gap-[6px] py-[4px] px-[10px] rounded-full bg-[rgba(255,255,255,0.82)] [border:1px_solid_rgba(150,110,27,0.2)] text-[12.5px] font-bold text-[#0A3D37]"
             >
-              <Icon size={14} weight="duotone" style={{ color: '#966E1B' }} />
+              <Icon size={14} weight="duotone" className="text-[#966E1B]" />
               <span>{node.label}</span>
             </span>
             {idx < nodes.length - 1 && (
               <span
-                style={{
-                  width: 18,
-                  height: 2,
-                  borderRadius: 2,
-                  background: 'rgba(150,110,27,0.35)',
-                }}
+                className="w-[18px] h-[2px] rounded-[2px] bg-[rgba(150,110,27,0.35)]"
               />
             )}
           </div>
@@ -66,18 +43,7 @@ export function PillarIconChip({ index }: { index: PillarKind }) {
   return (
     <span
       aria-hidden="true"
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: 34,
-        height: 34,
-        borderRadius: 8,
-        background: index === 1 ? '#0A3D37' : '#FFFFFF',
-        color: index === 1 ? gold : '#966E1B',
-        border: index === 1 ? '1px solid rgba(230,194,88,0.35)' : '1px solid rgba(10,61,55,0.12)',
-        flex: 'none',
-      }}
+      className={`inline-flex items-center justify-center w-[34px] h-[34px] rounded-[8px] flex-none ${(index === 1) ? "bg-[#0A3D37]" : "bg-[#FFFFFF]"} ${(index === 1) ? "text-[#E6C258]" : "text-[#966E1B]"} ${(index === 1) ? "[border:1px_solid_rgba(230,194,88,0.35)]" : "[border:1px_solid_rgba(10,61,55,0.12)]"}`}
     >
       <Icon size={18} weight="duotone" />
     </span>
@@ -89,15 +55,9 @@ export function PillarIllustration({ index }: { index: PillarKind }) {
     return (
       <div
         aria-hidden="true"
-        style={{
-          marginBottom: 18,
-          borderRadius: 8,
-          overflow: 'hidden',
-          background: '#083731',
-          border: '1px solid rgba(10,61,55,0.12)',
-        }}
+        className="mb-[18px] rounded-[8px] overflow-hidden bg-[#083731] [border:1px_solid_rgba(10,61,55,0.12)]"
       >
-        <svg viewBox="0 0 360 156" style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <svg viewBox="0 0 360 156" className="block w-full h-auto">
           <defs>
             <linearGradient id="pl-exp-bg" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#0B4740" />
@@ -116,7 +76,7 @@ export function PillarIllustration({ index }: { index: PillarKind }) {
             strokeDasharray="4 6"
             animate={{ rotate: [0, 360] }}
             transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
-            style={{ transformOrigin: '180px 78px' }}
+            className="[transform-origin:180px_78px]"
           />
           <circle cx="180" cy="78" r="36" fill="none" stroke="rgba(91,183,173,0.18)" strokeWidth="1" />
 
@@ -166,15 +126,9 @@ export function PillarIllustration({ index }: { index: PillarKind }) {
     return (
       <div
         aria-hidden="true"
-        style={{
-          marginBottom: 18,
-          borderRadius: 8,
-          overflow: 'hidden',
-          background: '#07322D',
-          border: '1px solid rgba(10,61,55,0.14)',
-        }}
+        className="mb-[18px] rounded-[8px] overflow-hidden bg-[#07322D] [border:1px_solid_rgba(10,61,55,0.14)]"
       >
-        <svg viewBox="0 0 360 156" style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <svg viewBox="0 0 360 156" className="block w-full h-auto">
           <defs>
             <linearGradient id="pl-tool-bg" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#0A3F39" />
@@ -260,15 +214,9 @@ export function PillarIllustration({ index }: { index: PillarKind }) {
   return (
     <div
       aria-hidden="true"
-      style={{
-        marginBottom: 18,
-        borderRadius: 8,
-        overflow: 'hidden',
-        background: '#0A3D37',
-        border: '1px solid rgba(10,61,55,0.12)',
-      }}
+      className="mb-[18px] rounded-[8px] overflow-hidden bg-[#0A3D37] [border:1px_solid_rgba(10,61,55,0.12)]"
     >
-      <svg viewBox="0 0 360 156" style={{ display: 'block', width: '100%', height: 'auto' }}>
+      <svg viewBox="0 0 360 156" className="block w-full h-auto">
         <defs>
           <linearGradient id="pl-cnt-bg" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#104F48" />

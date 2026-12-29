@@ -1,6 +1,5 @@
 import { SITE, WHATSAPP_CALL } from '../../../../shared/theme'
 
-export const eyebrow = 'For companies'
 export const title = 'Where is your team stuck?'
 export const intro = 'Hiring or performance. FARE works on both.'
 

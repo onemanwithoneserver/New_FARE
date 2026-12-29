@@ -17,11 +17,11 @@ export const webinarGroups: WebinarGroup[] = [
     category: 'Plotted development agents',
     items: [
       {
-        title: 'Traditional Plot Agents ఎక్కడ stuck అవుతున్నారు? ఎలా transform అవ్వాలి?',
+        title: 'Where traditional plot agents get stuck, and how to transform',
         description: 'Why many traditional plot agents stop growing, and the changes that help them move forward.',
       },
       {
-        title: 'Freelance Agent గా ఒంటరిగా struggle అవుతున్నారా? Digital-first approach తో మీ productivity ఎలా పెంచుకోవాలి?',
+        title: 'Struggling alone as a freelance agent? Boost productivity with a digital-first approach',
         description: 'How a freelance agent working alone can get more done with digital tools.',
       },
     ],

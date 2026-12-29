@@ -1,8 +1,6 @@
 import { motion } from 'motion/react'
-import type { CSSProperties } from 'react'
 import { EASE, gold, greenDeep } from './theme'
 
-const svgBase: CSSProperties = { display: 'block', width: '100%', height: 'auto' }
 
 export function ResidentialIllustration() {
   const towerWindows = [
@@ -34,7 +32,7 @@ export function ResidentialIllustration() {
     { x: 202, y: 114, glow: false },
   ]
   return (
-    <svg aria-hidden="true" viewBox="0 0 480 270" style={svgBase}>
+    <svg aria-hidden="true" viewBox="0 0 480 270" className="block w-full h-auto">
       <defs>
         <linearGradient id="res-sky" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#0C4B44" />
@@ -75,7 +73,7 @@ export function ResidentialIllustration() {
         strokeDasharray="4 6"
         animate={{ rotate: [0, 360] }}
         transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
-        style={{ transformOrigin: '388px 66px' }}
+        className="[transform-origin:388px_66px]"
       />
       <circle cx="388" cy="66" r="18" fill="rgba(230,194,88,0.22)" stroke={gold} strokeWidth="1.2" />
       <circle cx="388" cy="66" r="9" fill={gold} />
@@ -201,7 +199,7 @@ export function ResidentialIllustration() {
         strokeWidth="1.4"
         animate={{ rotate: [0, 90, 0] }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ transformOrigin: '29px 29px' }}
+        className="[transform-origin:29px_29px]"
       />
     </svg>
   )
@@ -214,7 +212,7 @@ export function PlottedIllustration() {
     { x: 212, y: 20, w: 84, h: 50, fill: '#FBF9F4', stroke: gold, label: 'GATED' },
   ]
   return (
-    <svg aria-hidden="true" viewBox="0 0 320 120" style={svgBase}>
+    <svg aria-hidden="true" viewBox="0 0 320 120" className="block w-full h-auto">
       <defs>
         <linearGradient id="ill-bg-plot" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#0B4740" />
@@ -284,7 +282,7 @@ export function PlottedIllustration() {
 
 export function CommercialIllustration() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 320 120" style={svgBase}>
+    <svg aria-hidden="true" viewBox="0 0 320 120" className="block w-full h-auto">
       <defs>
         <linearGradient id="ill-bg-comm" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#0A3F39" />
@@ -348,7 +346,7 @@ export function ReitsIllustration() {
     { x: 136, h: 72, fill: '#FBF9F4' },
   ]
   return (
-    <svg aria-hidden="true" viewBox="0 0 320 120" style={svgBase}>
+    <svg aria-hidden="true" viewBox="0 0 320 120" className="block w-full h-auto">
       <defs>
         <linearGradient id="ill-bg-reits" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#104F48" />
@@ -387,7 +385,7 @@ export function ReitsIllustration() {
         fill={gold}
         animate={{ scale: [1, 1.35, 1] }}
         transition={{ duration: 2, repeat: Infinity, ease: EASE }}
-        style={{ transformOrigin: '148px 18px' }}
+        className="[transform-origin:148px_18px]"
       />
 
       <g transform="translate(248 60)">
@@ -401,7 +399,7 @@ export function ReitsIllustration() {
           strokeDasharray="4 5"
           animate={{ rotate: [0, 360] }}
           transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '0px 0px' }}
+          className="[transform-origin:0px_0px]"
         />
         <path d="M0 0V-30A30 30 0 1 0 30 0H0Z" fill="#0B423B" stroke="#5BB7AD" strokeWidth="1.2" />
         <path d="M0 0L-26 15A30 30 0 0 0 30 0H0Z" fill="#1F7A70" />

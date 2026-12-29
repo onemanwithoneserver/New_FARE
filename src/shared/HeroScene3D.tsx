@@ -417,18 +417,11 @@ function HeroMotionBackdrop({ variant }: { variant: HeroAnimationVariant }) {
 
   if (variant === 'skyline') {
     return (
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
           animate={{ x: ['-15%', '110%'] }}
           transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-          style={{
-            position: 'absolute',
-            top: '-25%',
-            bottom: '-25%',
-            width: '32%',
-            background: 'linear-gradient(105deg, transparent 0%, rgba(230,194,88,0.12) 48%, rgba(91,183,173,0.1) 60%, transparent 100%)',
-            filter: 'blur(26px)',
-          }}
+          className="absolute top-[-25%] bottom-[-25%] w-[32%] [background:linear-gradient(105deg,transparent_0%,rgba(230,194,88,0.12)_48%,rgba(91,183,173,0.1)_60%,transparent_100%)] [filter:blur(26px)]"
         />
       </div>
     )
@@ -436,23 +429,13 @@ function HeroMotionBackdrop({ variant }: { variant: HeroAnimationVariant }) {
 
   if (variant === 'radar' || variant === 'compass') {
     return (
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
             animate={{ scale: [0.6, 2.2], opacity: [0.35, 0] }}
             transition={{ duration: 5.2, repeat: Infinity, delay: i * 1.7, ease: 'easeOut' }}
-            style={{
-              position: 'absolute',
-              right: '16%',
-              top: '44%',
-              width: 240,
-              height: 240,
-              marginTop: -120,
-              marginRight: -120,
-              borderRadius: '50%',
-              border: `1.5px solid ${variant === 'radar' ? 'rgba(230,194,88,0.42)' : 'rgba(91,183,173,0.42)'}`,
-            }}
+            className={`absolute right-[16%] top-[44%] w-[240px] h-[240px] mt-[-120px] mr-[-120px] rounded-full ${variant === 'radar' ? '[border:1.5px_solid_rgba(230,194,88,0.42)]' : '[border:1.5px_solid_rgba(91,183,173,0.42)]'}`}
           />
         ))}
       </div>
@@ -461,19 +444,13 @@ function HeroMotionBackdrop({ variant }: { variant: HeroAnimationVariant }) {
 
   if (variant === 'steps' || variant === 'pyramid' || variant === 'flywheel') {
     return (
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
         {[0, 1, 2, 3].map((i) => (
           <motion.span
             key={i}
             animate={{ y: ['110%', '-30%'], opacity: [0, 0.35, 0] }}
             transition={{ duration: 6 + i * 1.2, repeat: Infinity, delay: i * 1.3, ease: 'linear' }}
-            style={{
-              position: 'absolute',
-              left: `${18 + i * 21}%`,
-              width: 2,
-              height: 180,
-              background: 'linear-gradient(180deg, transparent, rgba(230,194,88,0.5), rgba(62,177,164,0.35), transparent)',
-            }}
+            className="absolute w-[2px] h-[180px] [background:linear-gradient(180deg,transparent,rgba(230,194,88,0.5),rgba(62,177,164,0.35),transparent)]" style={{ left: `${18 + i * 21}%` }}
           />
         ))}
       </div>
@@ -482,37 +459,22 @@ function HeroMotionBackdrop({ variant }: { variant: HeroAnimationVariant }) {
 
   if (variant === 'wave' || variant === 'helix') {
     return (
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
           animate={{ scale: [1, 1.12, 1], rotate: [0, 8, -6, 0] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          style={{
-            position: 'absolute',
-            right: '-6%',
-            top: '8%',
-            width: 520,
-            height: 520,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(230,194,88,0.16) 0%, rgba(36,138,110,0.16) 44%, transparent 72%)',
-            filter: 'blur(28px)',
-          }}
+          className="absolute right-[-6%] top-[8%] w-[520px] h-[520px] rounded-full [background:radial-gradient(circle,rgba(230,194,88,0.16)_0%,rgba(36,138,110,0.16)_44%,transparent_72%)] [filter:blur(28px)]"
         />
       </div>
     )
   }
 
   return (
-    <div aria-hidden="true" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+    <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
       <motion.div
         animate={{ y: ['-20%', '120%'] }}
         transition={{ duration: 8.5, repeat: Infinity, ease: 'easeInOut' }}
-        style={{
-          position: 'absolute',
-          left: 0,
-          right: 0,
-          height: 110,
-          background: 'linear-gradient(180deg, transparent 0%, rgba(230,194,88,0.09) 50%, transparent 100%)',
-        }}
+        className="absolute left-0 right-0 h-[110px] [background:linear-gradient(180deg,transparent_0%,rgba(230,194,88,0.09)_50%,transparent_100%)]"
       />
     </div>
   )
@@ -562,20 +524,14 @@ export function HeroScene3D({
         <WebGLErrorBoundary>
           <div
             aria-hidden="true"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              pointerEvents: 'none',
-              opacity,
-              ...style,
-            }}
+            className="absolute inset-0 pointer-events-none" style={{ opacity, ...style }}
           >
             <Suspense fallback={null}>
               <Canvas
                 dpr={[1, 1.5]}
                 camera={{ position: [0, 0, 5.2], fov: 42 }}
                 gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
-                style={{ width: '100%', height: '100%' }}
+                className="w-full h-full"
               >
                 <SceneByVariant variant={variant} accent={accent} />
               </Canvas>
@@ -639,13 +595,13 @@ export function HeroIcon3D({ size = 64, accent = '#E6C258' }: { size?: number; a
 
   return (
     <WebGLErrorBoundary>
-      <div aria-hidden="true" style={{ width: size, height: size, pointerEvents: 'none' }}>
+      <div aria-hidden="true" className="pointer-events-none" style={{ width: size, height: size }}>
         <Suspense fallback={null}>
           <Canvas
             dpr={[1, 2]}
             camera={{ position: [0, 0.2, 3.2], fov: 38 }}
             gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
-            style={{ width: '100%', height: '100%' }}
+            className="w-full h-full"
           >
             <EmblemMesh accent={accent} />
           </Canvas>

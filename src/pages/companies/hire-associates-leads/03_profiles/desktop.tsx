@@ -1,64 +1,40 @@
 import { Check } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
-import { green, grey, tight, wrap } from '../../../../shared/theme'
 import { profilesContent } from './data'
 
 export default function HireAssociatesProfilesDesktop() {
   return (
-    <section id="profiles" style={{ padding: 'clamp(48px, 4.6cqw, 66px) clamp(20px, 3.4cqw, 48px) 0' }}>
-      <div style={wrap}>
+    <section id="profiles" className="pt-[clamp(48px,4.6cqw,66px)] px-[clamp(20px,3.4cqw,48px)] pb-0">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
           <h2
-            style={{
-              margin: 0,
-              color: green,
-              fontWeight: 600,
-              letterSpacing: tight,
-              fontSize: 'clamp(28px, 2.9cqw, 42px)',
-              lineHeight: 1.08,
-              textWrap: 'balance',
-            }}
+            className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
           >
             {profilesContent.title}
           </h2>
-          <p style={{ margin: '12px 0 0', fontSize: 20, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{profilesContent.subtitle}</p>
+          <p className="mt-[12px] mx-0 mb-0 text-[20px] leading-[1.55] text-[#3F484A] text-pretty">{profilesContent.subtitle}</p>
 
-          <ul className="pbk" style={{ margin: 'clamp(26px, 2.8cqw, 40px) 0 0', padding: 0, display: 'grid' }}>
+          <ul className="pbk mt-[clamp(26px,2.8cqw,40px)] mx-0 mb-0 p-0 grid">
             {profilesContent.cards.map((card) => (
               <li
                 key={card.title}
-                style={{
-                  listStyle: 'none',
-                  background: card.bg,
-                  borderRadius: 8,
-                  padding: 'clamp(24px, 2.6cqw, 38px)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                                  }}
+                className="list-none rounded-[8px] p-[clamp(24px,2.6cqw,38px)] flex flex-col" style={{ background: card.bg }}
               >
-                <h3 style={{ margin: 0, color: green, fontSize: 29, lineHeight: 1.18, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+                <h3 className="m-0 text-[#0A3D37] text-[29px] leading-[1.18] font-semibold tracking-[-0.018em] text-balance">
                   {card.title}
                 </h3>
-                <p style={{ margin: '6px 0 0', fontSize: 20, lineHeight: 1.55, color: card.mutedColor, textWrap: 'pretty' }}>{card.subtitle}</p>
+                <p className="mt-[6px] mx-0 mb-0 text-[20px] leading-[1.55] text-pretty" style={{ color: card.mutedColor }}>{card.subtitle}</p>
 
-                <div className="pf2" style={{ display: 'grid', marginBottom: 24 }}>
+                <div className="pf2 grid mb-[24px]">
                   <div>
-                    <p style={{ margin: '22px 0 6px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: card.mutedColor }}>
+                    <p className="mt-[22px] mx-0 mb-[6px] text-[17px] leading-[1.4] font-semibold" style={{ color: card.mutedColor }}>
                       {profilesContent.bringLabel}
                     </p>
-                    <ul style={{ margin: 0, padding: 0 }}>
+                    <ul className="m-0 p-0">
                       {card.bring.map((item) => (
                         <li
                           key={item}
-                          style={{
-                            listStyle: 'none',
-                            borderTop: '1px solid rgba(10, 61, 55, 0.09)',
-                            padding: '8px 0',
-                            fontSize: 18,
-                            lineHeight: 1.35,
-                            fontWeight: 600,
-                            color: green,
-                          }}
+                          className="list-none [border-top:1px_solid_rgba(10,61,55,0.09)] py-[8px] px-0 text-[18px] leading-[1.35] font-semibold text-[#0A3D37]"
                         >
                           {item}
                         </li>
@@ -67,32 +43,21 @@ export default function HireAssociatesProfilesDesktop() {
                   </div>
 
                   <div>
-                    <p style={{ margin: '22px 0 6px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: card.mutedColor }}>
+                    <p className="mt-[22px] mx-0 mb-[6px] text-[17px] leading-[1.4] font-semibold" style={{ color: card.mutedColor }}>
                       {profilesContent.gainLabel}
                     </p>
                     <p
-                      style={{
-                        margin: 0,
-                        borderTop: '1px solid rgba(10, 61, 55, 0.09)',
-                        paddingTop: 9,
-                        display: 'flex',
-                        gap: 9,
-                        fontSize: 20,
-                        lineHeight: 1.28,
-                        fontWeight: 600,
-                        letterSpacing: tight,
-                        color: green,
-                      }}
+                      className="m-0 [border-top:1px_solid_rgba(10,61,55,0.09)] pt-[9px] flex gap-[9px] text-[20px] leading-[1.28] font-semibold tracking-[-0.018em] text-[#0A3D37]"
                     >
-                      <Check aria-hidden="true" size={22} weight="bold" style={{ flex: 'none', marginTop: 2 }} />
+                      <Check aria-hidden="true" size={22} weight="bold" className="flex-none mt-[2px]" />
                       <span>{card.gain}</span>
                     </p>
                   </div>
                 </div>
 
-                <p style={{ margin: 'auto 0 0', fontSize: 17, lineHeight: 1.4, color: card.mutedColor }}>
+                <p className="mt-auto mx-0 mb-0 text-[17px] leading-[1.4]" style={{ color: card.mutedColor }}>
                   {profilesContent.trainedPrefix}
-                  <strong style={{ fontWeight: 600, color: green }}>{card.trainedIn}</strong>
+                  <strong className="font-semibold text-[#0A3D37]">{card.trainedIn}</strong>
                 </p>
               </li>
             ))}

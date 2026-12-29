@@ -123,32 +123,14 @@ export function LottieVerifiedPulse({ size = 48, style }: { size?: number; style
   return (
     <span
       aria-hidden="true"
-      style={{
-        position: 'relative',
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: size,
-        height: size,
-        borderRadius: '50%',
-        background: 'rgba(230, 194, 88, 0.16)',
-        color: '#E6C258',
-        flex: 'none',
-        ...style,
-      }}
+      className="relative inline-flex items-center justify-center rounded-full bg-[rgba(230,194,88,0.16)] text-[#E6C258] flex-none" style={{ width: size, height: size, ...style }}
     >
       <motion.span
         animate={{ scale: [1, 1.24, 1], opacity: [0.55, 0, 0.55] }}
         transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          borderRadius: '50%',
-          border: '1.5px solid rgba(230, 194, 88, 0.55)',
-          pointerEvents: 'none',
-        }}
+        className="absolute inset-0 rounded-full [border:1.5px_solid_rgba(230,194,88,0.55)] pointer-events-none"
       />
-      <ShieldCheck size={iconSize} weight="duotone" style={{ position: 'relative', zIndex: 1 }} />
+      <ShieldCheck size={iconSize} weight="duotone" className="relative z-[1]" />
     </span>
   )
 }
@@ -156,8 +138,8 @@ export function LottieVerifiedPulse({ size = 48, style }: { size?: number; style
 export function LottieOrbitCompass({ size = 54, style }: { size?: number; style?: CSSProperties }) {
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   return (
-    <span aria-hidden="true" style={{ display: 'inline-block', width: size, height: size, flex: 'none', ...style }}>
-      <LottieLight src={orbitalCompassLottie} loop={!reduced} autoplay={!reduced} style={{ width: '100%', height: '100%' }} />
+    <span aria-hidden="true" className="inline-block flex-none" style={{ width: size, height: size, ...style }}>
+      <LottieLight src={orbitalCompassLottie} loop={!reduced} autoplay={!reduced} className="w-full h-full" />
     </span>
   )
 }
@@ -183,21 +165,10 @@ export function RiveInteractiveAccent({
   return (
     <span
       aria-hidden="true"
-      style={{
-        position: 'relative',
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: size,
-        height: size,
-        borderRadius: 8,
-        overflow: 'hidden',
-        flex: 'none',
-        ...style,
-      }}
+      className="relative inline-flex items-center justify-center rounded-[8px] overflow-hidden flex-none" style={{ width: size, height: size, ...style }}
     >
       {src ? (
-        <RiveComponent style={{ width: '100%', height: '100%' }} />
+        <RiveComponent className="w-full h-full" />
       ) : (
         <LottieOrbitCompass size={size} />
       )}

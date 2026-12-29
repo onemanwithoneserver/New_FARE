@@ -12,9 +12,9 @@ import {
   TrendUp,
   UserFocus,
 } from '@phosphor-icons/react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { DotPattern } from '../../../../shared/AnimatedUI'
-import { darkGold, gold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, gold, green } from '../../../../shared/theme'
 import { ArrowIcon, IconBadge } from '../../../../shared/ui'
 import { request, seeAreas, type Area } from './data'
 
@@ -33,23 +33,12 @@ const areaIcons: Record<string, ReactNode> = {
 
 export function ExperienceSection({ children }: { children: ReactNode }) {
   return (
-    <section id="experience" style={{ ...sectionStyle, overflow: 'hidden' }}>
-      <div style={wrap}>{children}</div>
+    <section id="experience" className="pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0 overflow-hidden">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">{children}</div>
     </section>
   )
 }
 
-const face: CSSProperties = {
-  gridArea: '1 / 1',
-  boxSizing: 'border-box',
-  borderRadius: 8,
-  padding: '20px 20px 18px',
-  display: 'flex',
-  flexDirection: 'column',
-  backfaceVisibility: 'hidden',
-  WebkitBackfaceVisibility: 'hidden',
-  textAlign: 'left',
-}
 
 interface FlipCardProps {
   area: Area
@@ -68,39 +57,18 @@ export function FlipCard({ area, index, flipped, delayMs = 0, onFlip }: FlipCard
   return (
     <button
       type="button"
-      className="exp-card"
+      className="exp-card [font:inherit] text-[inherit] cursor-pointer border-0 bg-transparent p-0 w-full h-full grid [perspective:1200px]"
       onClick={onFlip}
       aria-expanded={flipped}
-      style={{
-        font: 'inherit',
-        color: 'inherit',
-        cursor: 'pointer',
-        border: 0,
-        background: 'transparent',
-        padding: 0,
-        width: '100%',
-        height: '100%',
-        display: 'grid',
-        perspective: '1200px',
-      }}
     >
       <span
-        className="fin"
-        style={{
-          display: 'grid',
-          transformStyle: 'preserve-3d',
-          transform: `rotateY(${flipped ? 180 : 0}deg)`,
-          transitionDelay: `${delayMs}ms`,
-        }}
+        className="fin grid [transform-style:preserve-3d]"
+        style={{ transform: `rotateY(${flipped ? 180 : 0}deg)`, transitionDelay: `${delayMs}ms` }}
       >
         <span
-          style={{
-            ...face,
-            background: area.background,
-            borderTop: `3px solid ${accent}`,
-          }}
+          className="[grid-area:1_/_1] box-border rounded-[8px] pt-[20px] px-[20px] pb-[18px] flex flex-col [backface-visibility:hidden] [-webkit-backface-visibility:hidden] text-left" style={{ background: area.background, borderTop: `3px solid ${accent}` }}
         >
-          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+          <span className="flex items-center justify-between gap-[10px]">
             <IconBadge
               size={40}
               radius={8}
@@ -110,61 +78,29 @@ export function FlipCard({ area, index, flipped, delayMs = 0, onFlip }: FlipCard
               {areaIcons[area.title] ?? <TrendUp size={20} weight="duotone" />}
             </IconBadge>
             <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                padding: '4px 10px',
-                borderRadius: 999,
-                background: 'rgba(255,255,255,0.84)',
-                border: '1px solid rgba(10,61,55,0.09)',
-                fontSize: 12.5,
-                lineHeight: 1.2,
-                fontWeight: 700,
-                fontVariantNumeric: 'tabular-nums',
-                color: labelColor,
-              }}
+              className="inline-flex items-center gap-[6px] py-[4px] px-[10px] rounded-full bg-[rgba(255,255,255,0.84)] [border:1px_solid_rgba(10,61,55,0.09)] text-[12.5px] leading-[1.2] font-bold tabular-nums" style={{ color: labelColor }}
             >
               <span>{numLabel}</span>
             </span>
           </span>
 
-          <strong style={{ marginTop: 15, fontSize: 19.5, lineHeight: 1.24, fontWeight: 600, letterSpacing: tight, color: green, textWrap: 'balance' }}>
+          <strong className="mt-[15px] text-[19.5px] leading-[1.24] font-semibold tracking-[-0.018em] text-[#0A3D37] text-balance">
             {area.title}
           </strong>
-          <span style={{ margin: '7px 0 14px', fontSize: 15.5, lineHeight: 1.46, color: grey, textWrap: 'pretty' }}>
+          <span className="mt-[7px] mx-0 mb-[14px] text-[15.5px] leading-[1.46] text-[#3F484A] text-pretty">
             {area.summary}
           </span>
 
           <span
-            style={{
-              marginTop: 'auto',
-              paddingTop: 12,
-              borderTop: '1px dashed rgba(10,61,55,0.12)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 10,
-            }}
+            className="mt-auto pt-[12px] [border-top:1px_dashed_rgba(10,61,55,0.12)] flex items-center justify-between gap-[10px]"
           >
-            <span style={{ fontSize: 14, lineHeight: 1.3, fontWeight: 600, color: labelColor }}>
+            <span className="text-[14px] leading-[1.3] font-semibold" style={{ color: labelColor }}>
               {seeAreas}
             </span>
             <span
-              className="flip-cue-btn"
+              className="flip-cue-btn w-[28px] h-[28px] rounded-full bg-[#FFFFFF] [border:1px_solid_rgba(10,61,55,0.1)] inline-flex items-center justify-center flex-none"
               aria-hidden="true"
-              style={{
-                width: 28,
-                height: 28,
-                borderRadius: '50%',
-                background: '#FFFFFF',
-                border: '1px solid rgba(10,61,55,0.1)',
-                color: labelColor,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flex: 'none',
-              }}
+              style={{ color: labelColor }}
             >
               <ArrowsClockwise size={14} weight="duotone" />
             </span>
@@ -173,90 +109,44 @@ export function FlipCard({ area, index, flipped, delayMs = 0, onFlip }: FlipCard
 
         <span
           aria-hidden={!flipped}
-          style={{
-            ...face,
-            transform: 'rotateY(180deg)',
-            background: 'linear-gradient(155deg, #0A3D37 0%, #062622 100%)',
-            borderTop: `3px solid ${gold}`,
-            color: '#FFFFFF',
-          }}
+          className="[grid-area:1_/_1] box-border rounded-[8px] pt-[20px] px-[20px] pb-[18px] flex flex-col [backface-visibility:hidden] [-webkit-backface-visibility:hidden] text-left [transform:rotateY(180deg)] [background:linear-gradient(155deg,#0A3D37_0%,#062622_100%)] [border-top:3px_solid_#E6C258] text-[#FFFFFF]"
         >
-          <span style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
+          <span className="flex items-start justify-between gap-[10px]">
             <span>
               <span
-                style={{
-                  display: 'block',
-                  fontSize: 12,
-                  fontWeight: 700,
-                  letterSpacing: '0.06em',
-                  color: gold,
-                  fontVariantNumeric: 'tabular-nums',
-                }}
+                className="block text-[12px] font-bold tracking-[0.06em] text-[#E6C258] tabular-nums"
               >
                 {numLabel}
               </span>
-              <strong style={{ display: 'block', marginTop: 2, fontSize: 17, lineHeight: 1.24, fontWeight: 600, letterSpacing: tight, color: '#FFFFFF' }}>
+              <strong className="block mt-[2px] text-[17px] leading-[1.24] font-semibold tracking-[-0.018em] text-[#FFFFFF]">
                 {area.title}
               </strong>
             </span>
             <span
               aria-hidden="true"
-              style={{
-                width: 28,
-                height: 28,
-                borderRadius: '50%',
-                background: 'rgba(255,255,255,0.1)',
-                border: '1px solid rgba(230,194,88,0.28)',
-                color: gold,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flex: 'none',
-              }}
+              className="w-[28px] h-[28px] rounded-full bg-[rgba(255,255,255,0.1)] [border:1px_solid_rgba(230,194,88,0.28)] text-[#E6C258] inline-flex items-center justify-center flex-none"
             >
               <ArrowsClockwise size={14} weight="duotone" />
             </span>
           </span>
 
-          <span style={{ marginTop: 14, display: 'flex', flexWrap: 'wrap', gap: 7, alignContent: 'flex-start' }}>
+          <span className="mt-[14px] flex flex-wrap gap-[7px] [align-content:flex-start]">
             {area.topics.map((topic) => (
               <span
                 key={topic}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  padding: '5px 10px',
-                  borderRadius: 999,
-                  background: 'rgba(255,255,255,0.1)',
-                  border: '1px solid rgba(230,194,88,0.28)',
-                  fontSize: 13.5,
-                  lineHeight: 1.3,
-                  fontWeight: 600,
-                  color: '#FBF9F4',
-                }}
+                className="inline-flex items-center gap-[6px] py-[5px] px-[10px] rounded-full bg-[rgba(255,255,255,0.1)] [border:1px_solid_rgba(230,194,88,0.28)] text-[13.5px] leading-[1.3] font-semibold text-[#FBF9F4]"
               >
-                <span aria-hidden="true" style={{ flex: 'none', width: 5, height: 5, borderRadius: '50%', background: gold }} />
+                <span aria-hidden="true" className="flex-none w-[5px] h-[5px] rounded-full bg-[#E6C258]" />
                 <span>{topic}</span>
               </span>
             ))}
           </span>
 
           <span
-            style={{
-              marginTop: 'auto',
-              paddingTop: 11,
-              borderTop: '1px dashed rgba(255,255,255,0.14)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              fontSize: 13,
-              fontWeight: 600,
-              color: '#E6DCC4',
-            }}
+            className="mt-auto pt-[11px] [border-top:1px_dashed_rgba(255,255,255,0.14)] flex items-center justify-between text-[13px] font-semibold text-[#E6DCC4]"
           >
             <span>{area.topics.length} areas</span>
-            <span style={{ color: gold }}>Flip back</span>
+            <span className="text-[#E6C258]">Flip back</span>
           </span>
         </span>
       </span>
@@ -267,34 +157,18 @@ export function FlipCard({ area, index, flipped, delayMs = 0, onFlip }: FlipCard
 export function RequestPanel({ wide = false }: { wide?: boolean }) {
   return (
     <div
-      className="exp-req-card"
-      style={{
-        position: 'relative',
-        overflow: 'hidden',
-        boxSizing: 'border-box',
-        borderRadius: 8,
-        padding: wide ? '24px 28px' : '22px 20px',
-        background: 'linear-gradient(135deg, #FAF6EC 0%, #F4E9CB 100%)',
-        border: '1px solid rgba(150,110,27,0.2)',
-        borderTop: `3px solid ${gold}`,
-        display: 'flex',
-        flexDirection: wide ? 'row' : 'column',
-        flexWrap: wide ? 'wrap' : undefined,
-        alignItems: wide ? 'center' : 'stretch',
-        justifyContent: 'space-between',
-        gap: wide ? '18px 24px' : 18,
-      }}
+      className={`exp-req-card relative overflow-hidden box-border rounded-[8px] [background:linear-gradient(135deg,#FAF6EC_0%,#F4E9CB_100%)] [border:1px_solid_rgba(150,110,27,0.2)] [border-top:3px_solid_#E6C258] flex justify-between ${(wide) ? "py-[24px] px-[28px]" : "py-[22px] px-[20px]"} ${(wide) ? "flex-row" : "flex-col"} ${(wide) ? "flex-wrap" : ""} ${(wide) ? "items-center" : "items-stretch"} ${(wide) ? "gap-y-[18px] gap-x-[24px]" : "gap-[18px]"}`}
     >
       <DotPattern color="rgba(150,110,27,0.14)" gap={20} opacity={0.5} />
-      <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'flex-start', gap: 14, flex: wide ? '1 1 220px' : undefined }}>
+      <div className={`relative z-[1] flex items-start gap-[14px] ${(wide) ? "flex-[1_1_220px]" : ""}`}>
         <IconBadge size={44} radius={8} background="#FFFFFF" color={darkGold}>
           <ChatCircleDots size={22} weight="duotone" />
         </IconBadge>
         <div>
-          <h3 style={{ margin: 0, color: green, fontWeight: 600, letterSpacing: tight, fontSize: 22, lineHeight: 1.2 }}>
+          <h3 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[22px] leading-[1.2]">
             {request.title}
           </h3>
-          <p style={{ margin: '6px 0 0', fontSize: 16, lineHeight: 1.48, color: grey }}>
+          <p className="mt-[6px] mx-0 mb-0 text-[16px] leading-[1.48] text-[#3F484A]">
             {request.text}
           </p>
         </div>
@@ -303,26 +177,9 @@ export function RequestPanel({ wide = false }: { wide?: boolean }) {
         href={request.href}
         target="_blank"
         rel="noopener"
-        className="exp-req-cta"
-        style={{
-          position: 'relative',
-          zIndex: 1,
-          display: 'inline-flex',
-          gap: 8,
-          alignItems: 'center',
-          justifyContent: 'center',
-          textDecoration: 'none',
-          borderRadius: 8,
-          background: green,
-          color: '#FFFFFF',
-          fontSize: 16,
-          lineHeight: '24px',
-          fontWeight: 600,
-          padding: wide ? '12px 22px' : '12px 16px',
-          flex: 'none',
-        }}
+        className={`exp-req-cta relative z-[1] inline-flex gap-[8px] items-center justify-center no-underline rounded-[8px] bg-[#0A3D37] text-[#FFFFFF] text-[16px] leading-[24px] font-semibold flex-none ${(wide) ? "py-[12px] px-[22px]" : "py-[12px] px-[16px]"}`}
       >
-        <ChatCircleDots aria-hidden="true" size={18} weight="duotone" style={{ color: gold, flex: 'none' }} />
+        <ChatCircleDots aria-hidden="true" size={18} weight="duotone" className="text-[#E6C258] flex-none" />
         <span>{request.action}</span>
         <ArrowIcon size={15} />
       </a>

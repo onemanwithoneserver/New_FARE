@@ -1,12 +1,11 @@
 import { Check } from '@phosphor-icons/react'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, green, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { independentCards, independentHeading, type IndependenceCard } from './data'
 
 function IndependenceGraphic({ id }: { id: IndependenceCard['id'] }) {
   if (id === 'independent') {
     return (
-      <svg viewBox="0 0 190 130" aria-hidden="true" style={{ display: 'block', width: '100%', height: 'auto' }}>
+      <svg viewBox="0 0 190 130" aria-hidden="true" className="block w-full h-auto">
         <circle cx="95" cy="65" r="46" fill="#F4F0E5" />
         <circle cx="95" cy="65" r="46" fill="none" stroke="#C9A94A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         <g transform="translate(95 52) scale(1.25)">
@@ -18,7 +17,7 @@ function IndependenceGraphic({ id }: { id: IndependenceCard['id'] }) {
   }
 
   return (
-    <svg viewBox="0 0 190 130" aria-hidden="true" style={{ display: 'block', width: '100%', height: 'auto' }}>
+    <svg viewBox="0 0 190 130" aria-hidden="true" className="block w-full h-auto">
       <circle cx="70" cy="65" r="42" fill="#F4F0E5" />
       <circle cx="122" cy="65" r="42" fill="#F4F0E5" />
       <circle cx="70" cy="65" r="42" fill="none" stroke="#5E817C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -37,21 +36,13 @@ function IndependenceGraphic({ id }: { id: IndependenceCard['id'] }) {
 
 export default function TrainersIndependentDesktop() {
   return (
-    <section className="tq" style={{ ...sectionStyle, paddingTop: 40, overflow: 'hidden' }}>
-      <div style={wrap}>
+    <section className="tq pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0 pt-[40px] overflow-hidden">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 64px', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 26 }}>
-            <div style={{ flex: '1 1 460px', maxWidth: 820 }}>
+          <div className="flex flex-wrap gap-y-[12px] gap-x-[64px] items-end justify-between mb-[26px]">
+            <div className="flex-[1_1_460px] max-w-[820px]">
               <h2
-                style={{
-                  margin: 0,
-                  color: green,
-                  fontWeight: 600,
-                  letterSpacing: tight,
-                  fontSize: 'clamp(28px, 2.9cqw, 42px)',
-                  lineHeight: 1.08,
-                  textWrap: 'balance',
-                }}
+                className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
               >
                 {independentHeading}
               </h2>
@@ -62,44 +53,29 @@ export default function TrainersIndependentDesktop() {
             {independentCards.map((card) => (
               <article
                 key={card.id}
-                className="mod"
-                style={{
-                  background: '#FFFFFF',
-                  borderRadius: 8,
-                                    boxSizing: 'border-box',
-                  padding: 26,
-                }}
+                className="mod bg-[#FFFFFF] rounded-[8px] box-border p-[26px]"
               >
                 <div className="modpic">
                   <IndependenceGraphic id={card.id} />
                 </div>
                 <div>
-                  <h3 style={{ margin: '0 0 12px', fontWeight: 600, letterSpacing: tight, fontSize: 27, lineHeight: 1.28, color: green }}>
+                  <h3 className="mt-0 mx-0 mb-[12px] font-semibold tracking-[-0.018em] text-[27px] leading-[1.28] text-[#0A3D37]">
                     {card.title}
                   </h3>
-                  <ul style={{ margin: 0, padding: 0, display: 'grid', gap: 9 }}>
+                  <ul className="m-0 p-0 grid gap-[9px]">
                     {card.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        style={{
-                          listStyle: 'none',
-                          display: 'flex',
-                          gap: 9,
-                          alignItems: 'flex-start',
-                          fontSize: 17,
-                          lineHeight: 1.45,
-                          fontWeight: 600,
-                          color: green,
-                        }}
+                        className="list-none flex gap-[9px] items-start text-[17px] leading-[1.45] font-semibold text-[#0A3D37]"
                       >
-                        <span style={{ paddingTop: 2 }}>
-                          <Check aria-hidden="true" size={19} weight="bold" style={{ color: darkGold, display: 'block' }} />
+                        <span className="pt-[2px]">
+                          <Check aria-hidden="true" size={19} weight="bold" className="text-[#966E1B] block" />
                         </span>
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
-                  <p style={{ margin: '16px 0 0', fontSize: 16.5, lineHeight: 1.45, fontWeight: 600, color: darkGold }}>{card.footer}</p>
+                  <p className="mt-[16px] mx-0 mb-0 text-[16.5px] leading-[1.45] font-semibold text-[#966E1B]">{card.footer}</p>
                 </div>
               </article>
             ))}

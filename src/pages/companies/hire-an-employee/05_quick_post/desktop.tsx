@@ -1,6 +1,5 @@
 import { Reveal } from '../../../../shared/motion'
 import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
-import { darkGold, gold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import jobDesktopImg from '../../../../assets/images/hire-an-employee/v2-j4-d.jpg'
 import jobMobileImg from '../../../../assets/images/hire-an-employee/v2-j4-m.jpg'
 import templatesDesktopImg from '../../../../assets/images/hire-an-employee/v2-t4-d.jpg'
@@ -11,19 +10,7 @@ function StepBadge({ num }: { num: string }) {
   return (
     <span
       aria-hidden="true"
-      style={{
-        flex: 'none',
-        width: 34,
-        height: 34,
-        borderRadius: '50%',
-        background: green,
-        color: gold,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontSize: 17,
-        fontWeight: 600,
-      }}
+      className="flex-none w-[34px] h-[34px] rounded-full bg-[#0A3D37] text-[#E6C258] flex items-center justify-center text-[17px] font-semibold"
     >
       {num}
     </span>
@@ -32,144 +19,121 @@ function StepBadge({ num }: { num: string }) {
 
 export default function HireEmployeeQuickPostDesktop() {
   return (
-    <section id="post" style={{ ...sectionStyle, paddingTop: 40, overflow: 'hidden' }}>
-      <div style={wrap}>
+    <section id="post" className="pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0 pt-[40px] overflow-hidden">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <p style={{ margin: '0 0 8px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{quickPostHeader.eyebrow}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 64px', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 26 }}>
-            <div style={{ flex: '1 1 460px', maxWidth: 820 }}>
+          <p className="mt-0 mx-0 mb-[8px] text-[17px] leading-[1.4] font-semibold text-[#966E1B]">{quickPostHeader.eyebrow}</p>
+          <div className="flex flex-wrap gap-y-[12px] gap-x-[64px] items-end justify-between mb-[26px]">
+            <div className="flex-[1_1_460px] max-w-[820px]">
               <h2
-                style={{
-                  margin: 0,
-                  color: green,
-                  fontWeight: 600,
-                  letterSpacing: tight,
-                  fontSize: 'clamp(28px, 2.9cqw, 42px)',
-                  lineHeight: 1.08,
-                  textWrap: 'balance',
-                }}
+                className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
               >
                 {quickPostHeader.title}
               </h2>
-              <p style={{ margin: '12px 0 0', fontSize: 20, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{quickPostHeader.subtitle}</p>
+              <p className="mt-[12px] mx-0 mb-0 text-[20px] leading-[1.55] text-[#3F484A] text-pretty">{quickPostHeader.subtitle}</p>
             </div>
           </div>
 
-          <div className="pcp" style={{ background: '#F4F0E5', borderRadius: 8 }}>
-            <div className="pc1" style={{ display: 'grid', alignItems: 'start' }}>
+          <div className="pcp bg-[#F4F0E5] rounded-[8px]">
+            <div className="pc1 grid items-start">
               <div>
-                <div style={{ display: 'flex', gap: 13, alignItems: 'flex-start', marginBottom: 16 }}>
+                <div className="flex gap-[13px] items-start mb-[16px]">
                   <StepBadge num={quickPostHeader.step1.number} />
-                  <div style={{ paddingTop: 3 }}>
-                    <h3 style={{ margin: 0, fontWeight: 600, letterSpacing: tight, fontSize: 22, lineHeight: 1.28, color: green, textWrap: 'balance' }}>
+                  <div className="pt-[3px]">
+                    <h3 className="m-0 font-semibold tracking-[-0.018em] text-[22px] leading-[1.28] text-[#0A3D37] text-balance">
                       {quickPostHeader.step1.title}
                     </h3>
-                    <p style={{ margin: '3px 0 0', fontSize: 17, lineHeight: 1.45, color: grey }}>{quickPostHeader.step1.subtitle}</p>
+                    <p className="mt-[3px] mx-0 mb-0 text-[17px] leading-[1.45] text-[#3F484A]">{quickPostHeader.step1.subtitle}</p>
                   </div>
                 </div>
-                <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden' }}>
+                <div className="bg-[#FFFFFF] rounded-[8px] overflow-hidden">
                   <div className="cw">
                     <ProgressiveImage
                       alt={quickPostHeader.step1.desktopAlt}
                       src={templatesDesktopImg}
-                      style={{ width: '100%', height: 'auto', aspectRatio: '1296 / 1440' }}
+                      className="w-full h-auto aspect-[1296_/_1440]"
                     />
                   </div>
                   <div className="cs">
                     <ProgressiveImage
                       alt={quickPostHeader.step1.mobileAlt}
                       src={templatesMobileImg}
-                      style={{ width: '100%', height: 'auto', aspectRatio: '816 / 1610', objectFit: 'cover', objectPosition: 'center top' }}
+                      className="w-full h-auto aspect-[816_/_1610] object-cover [object-position:center_top]"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <div style={{ display: 'flex', gap: 13, alignItems: 'flex-start', marginBottom: 16 }}>
+                <div className="flex gap-[13px] items-start mb-[16px]">
                   <StepBadge num={quickPostHeader.step2.number} />
-                  <div style={{ paddingTop: 3 }}>
-                    <h3 style={{ margin: 0, fontWeight: 600, letterSpacing: tight, fontSize: 22, lineHeight: 1.28, color: green, textWrap: 'balance' }}>
+                  <div className="pt-[3px]">
+                    <h3 className="m-0 font-semibold tracking-[-0.018em] text-[22px] leading-[1.28] text-[#0A3D37] text-balance">
                       {quickPostHeader.step2.title}
                     </h3>
-                    <p style={{ margin: '3px 0 0', fontSize: 17, lineHeight: 1.45, color: grey }}>{quickPostHeader.step2.subtitle}</p>
+                    <p className="mt-[3px] mx-0 mb-0 text-[17px] leading-[1.45] text-[#3F484A]">{quickPostHeader.step2.subtitle}</p>
                   </div>
                 </div>
-                <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden' }}>
+                <div className="bg-[#FFFFFF] rounded-[8px] overflow-hidden">
                   <div className="cw">
                     <ProgressiveImage
                       alt={quickPostHeader.step2.alt}
                       src={jobDesktopImg}
-                      style={{ width: '100%', height: 'auto', aspectRatio: '1120 / 1111' }}
+                      className="w-full h-auto aspect-[1120_/_1111]"
                     />
                   </div>
                   <div className="cs">
                     <ProgressiveImage
                       alt={quickPostHeader.step2.alt}
                       src={jobMobileImg}
-                      style={{ width: '100%', height: 'auto', aspectRatio: '808 / 1312' }}
+                      className="w-full h-auto aspect-[808_/_1312]"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            <p style={{ margin: '24px 0 0', fontSize: 17, lineHeight: 1.5, color: grey }}>
+            <p className="mt-[24px] mx-0 mb-0 text-[17px] leading-[1.5] text-[#3F484A]">
               {quickPostHeader.otherRolePrompt}
               <a
                 href={quickPostHeader.otherRoleHref}
                 target="_blank"
                 rel="noopener"
-                style={{ color: green, fontWeight: 600, textUnderlineOffset: 4, display: 'inline-block', padding: '4px 0' }}
+                className="text-[#0A3D37] font-semibold underline-offset-[4px] inline-block py-[4px] px-0"
               >
                 {quickPostHeader.otherRoleLink}
               </a>
             </p>
           </div>
 
-          <div className="pcp pf" style={{ background: '#EEF5F2', borderRadius: 8 }}>
-            <div style={{ display: 'flex', gap: 13, alignItems: 'flex-start', marginBottom: 16 }}>
+          <div className="pcp pf bg-[#EEF5F2] rounded-[8px]">
+            <div className="flex gap-[13px] items-start mb-[16px]">
               <StepBadge num={quickPostHeader.step3.number} />
-              <div style={{ paddingTop: 3 }}>
-                <h3 style={{ margin: 0, fontWeight: 600, letterSpacing: tight, fontSize: 22, lineHeight: 1.28, color: green, textWrap: 'balance' }}>
+              <div className="pt-[3px]">
+                <h3 className="m-0 font-semibold tracking-[-0.018em] text-[22px] leading-[1.28] text-[#0A3D37] text-balance">
                   {quickPostHeader.step3.title}
                 </h3>
-                <p style={{ margin: '3px 0 0', fontSize: 17, lineHeight: 1.45, color: grey }}>{quickPostHeader.step3.subtitle}</p>
+                <p className="mt-[3px] mx-0 mb-0 text-[17px] leading-[1.45] text-[#3F484A]">{quickPostHeader.step3.subtitle}</p>
               </div>
             </div>
 
-            <ol className="emp-fg" style={{ margin: '24px 0 0', padding: 0, display: 'grid' }}>
+            <ol className="emp-fg mt-[24px] mx-0 mb-0 p-0 grid">
               {funnelStages.map((stage) => (
-                <li key={stage.name} className="emp-fs" style={{ listStyle: 'none', minWidth: 0 }}>
+                <li key={stage.name} className="emp-fs list-none min-w-0">
                   <h4
-                    className="emp-fh"
-                    style={{
-                      margin: 0,
-                      boxSizing: 'border-box',
-                      background: stage.headerBg,
-                      color: stage.headerColor,
-                      fontSize: 18,
-                      lineHeight: 1.3,
-                      fontWeight: 600,
-                      padding: '15px 16px',
-                    }}
+                    className="emp-fh m-0 box-border text-[18px] leading-[1.3] font-semibold py-[15px] px-[16px]"
+                    style={{ background: stage.headerBg, color: stage.headerColor }}
                   >
                     {stage.name}
                   </h4>
-                  <ul className="emp-fc" style={{ margin: 0, padding: 0, display: 'grid', gap: 9 }}>
+                  <ul className="emp-fc m-0 p-0 grid gap-[9px]">
                     {stage.candidates.map((cand) => (
                       <li
                         key={cand.name}
-                        style={{
-                          listStyle: 'none',
-                          background: '#FFFFFF',
-                          border: '1px solid rgba(10,61,55,0.09)',
-                          borderRadius: 8,
-                          padding: '12px 15px',
-                        }}
+                        className="list-none bg-[#FFFFFF] [border:1px_solid_rgba(10,61,55,0.09)] rounded-[8px] py-[12px] px-[15px]"
                       >
-                        <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.35, fontWeight: 600, color: green }}>{cand.name}</p>
-                        <p style={{ margin: '1px 0 0', fontSize: 15, lineHeight: 1.4, color: grey }}>{cand.role}</p>
+                        <p className="m-0 text-[16.5px] leading-[1.35] font-semibold text-[#0A3D37]">{cand.name}</p>
+                        <p className="mt-[1px] mx-0 mb-0 text-[15px] leading-[1.4] text-[#3F484A]">{cand.role}</p>
                       </li>
                     ))}
                   </ul>

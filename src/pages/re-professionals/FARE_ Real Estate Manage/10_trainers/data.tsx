@@ -1,7 +1,5 @@
 import { green, SITE, WHATSAPP_CALL } from '../../../../shared/theme'
 
-export const eyebrow = 'For trainers'
-export const title = 'Lead the change in Real Estate'
 export const intro = 'Handhold professionals from the session to their next role.'
 export const path = { label: 'See the trainer path', href: `${SITE}/trainers` }
 export const journeyTitle = 'You, the trainer, at every step'

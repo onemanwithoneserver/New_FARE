@@ -1,12 +1,11 @@
 import { LockKey, MagnifyingGlass, ShieldCheck, SlidersHorizontal, X } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
-import type { CSSProperties } from 'react'
 import { Reveal } from '../../../../shared/motion'
 import { CardSkeletonGrid } from '../../../../shared/ProgressiveMedia'
 import { useFilterSkeleton } from '../../../../shared/useFilterSkeleton'
 import { SelectField } from '../../../../shared/SelectField'
 import { SmartLink } from '../../../../shared/SmartLink'
-import { darkGold, EASE, gold, green, grey, h2, h3, h3Small, sageMist, tight, wrap } from '../../../../shared/theme'
+import { EASE } from '../../../../shared/theme'
 import { ArrowIcon, Button } from '../../../../shared/ui'
 import {
   directoryCopy,
@@ -19,25 +18,11 @@ import {
   type TrainerProfileCard,
 } from './data'
 
-const fieldStyle: CSSProperties = {
-  display: 'block',
-  width: '100%',
-  boxSizing: 'border-box',
-  fontFamily: 'inherit',
-  fontWeight: 600,
-  fontSize: 16.5,
-  lineHeight: 1.4,
-  color: green,
-  background: 'none',
-  border: 0,
-  padding: '2px 0',
-  minHeight: 28,
-}
 
 function TrainerPortraitSvg({ index }: { index: TrainerProfileCard['portraitIndex'] }) {
   if (index === 0) {
     return (
-      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" style={{ display: 'block', width: '100%', height: '100%' }}>
+      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" className="block w-full h-full">
         <defs>
           <linearGradient id="tg0" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#E1ECE6" />
@@ -65,7 +50,7 @@ function TrainerPortraitSvg({ index }: { index: TrainerProfileCard['portraitInde
   }
   if (index === 1) {
     return (
-      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" style={{ display: 'block', width: '100%', height: '100%' }}>
+      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" className="block w-full h-full">
         <defs>
           <linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#F3EDDC" />
@@ -98,7 +83,7 @@ function TrainerPortraitSvg({ index }: { index: TrainerProfileCard['portraitInde
   }
   if (index === 2) {
     return (
-      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" style={{ display: 'block', width: '100%', height: '100%' }}>
+      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" className="block w-full h-full">
         <defs>
           <linearGradient id="tg2" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#E1ECE6" />
@@ -126,7 +111,7 @@ function TrainerPortraitSvg({ index }: { index: TrainerProfileCard['portraitInde
   }
   if (index === 3) {
     return (
-      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" style={{ display: 'block', width: '100%', height: '100%' }}>
+      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" className="block w-full h-full">
         <defs>
           <linearGradient id="tg3" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#F3EDDC" />
@@ -153,7 +138,7 @@ function TrainerPortraitSvg({ index }: { index: TrainerProfileCard['portraitInde
   }
   if (index === 4) {
     return (
-      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" style={{ display: 'block', width: '100%', height: '100%' }}>
+      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" className="block w-full h-full">
         <defs>
           <linearGradient id="tg4" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#E1ECE6" />
@@ -185,7 +170,7 @@ function TrainerPortraitSvg({ index }: { index: TrainerProfileCard['portraitInde
   }
   if (index === 5) {
     return (
-      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" style={{ display: 'block', width: '100%', height: '100%' }}>
+      <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" className="block w-full h-full">
         <defs>
           <linearGradient id="tg5" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#F3EDDC" />
@@ -211,7 +196,7 @@ function TrainerPortraitSvg({ index }: { index: TrainerProfileCard['portraitInde
     )
   }
   return (
-    <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" style={{ display: 'block', width: '100%', height: '100%' }}>
+    <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="-100 60 600 330" className="block w-full h-full">
       <defs>
         <linearGradient id="tg6" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#E1ECE6" />
@@ -279,51 +264,31 @@ export default function HireTrainerDirectoryDesktop({
   return (
     <>
       <div className="tds tds-tr">
-        <div style={wrap}>
+        <div className="max-w-[1296px] my-0 mx-auto box-border">
           <div
-            className="tdb trb"
+            className="tdb trb bg-[#FFFFFF] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.12)] shadow-[0_8px_24px_-18px_rgba(6,38,34,0.14)]"
             role="search"
             aria-label={directoryCopy.searchRegionLabel}
-            style={{
-              background: '#FFFFFF',
-              borderRadius: 8,
-              border: '1px solid rgba(10,61,55,0.12)',
-              boxShadow: '0 8px 24px -18px rgba(6,38,34,0.14)',
-            }}
           >
             <div className="tdr">
               <label className="tdc" htmlFor="trainer-q">
                 <span className="tdl">{directoryCopy.searchLabel}</span>
-                <span style={{ display: 'flex', gap: 9, alignItems: 'center' }}>
-                  <MagnifyingGlass aria-hidden="true" size={19} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
+                <span className="flex gap-[9px] items-center">
+                  <MagnifyingGlass aria-hidden="true" size={19} weight="duotone" className="text-[#966E1B] flex-none" />
                   <input
                     id="trainer-q"
-                    className="tdf"
+                    className="tdf block w-full box-border [font-family:inherit] font-semibold text-[16.5px] leading-[1.4] text-[#0A3D37] bg-none border-0 py-[2px] px-0 min-h-[28px]"
                     placeholder={directoryCopy.searchPlaceholder}
                     type="text"
                     value={query}
                     onChange={(e) => onQuery(e.target.value)}
-                    style={fieldStyle}
                   />
                   {query && (
                     <button
                       type="button"
                       aria-label="Clear search"
                       onClick={() => onQuery('')}
-                      className="fare-clear-btn"
-                      style={{
-                        flex: 'none',
-                        width: 22,
-                        height: 22,
-                        borderRadius: '50%',
-                        border: 0,
-                        background: '#F4F0E5',
-                        color: green,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                      }}
+                      className="fare-clear-btn flex-none w-[22px] h-[22px] rounded-full border-0 bg-[#F4F0E5] text-[#0A3D37] inline-flex items-center justify-center cursor-pointer"
                     >
                       <X size={12} weight="bold" />
                     </button>
@@ -332,22 +297,10 @@ export default function HireTrainerDirectoryDesktop({
               </label>
               <button
                 type="button"
-                className="tdt"
+                className="tdt [font-family:inherit] font-semibold text-[16px] leading-[24px] text-[#0A3D37] bg-[#F4F0E5] [border:1px_solid_rgba(10,61,55,0.08)] rounded-[8px] py-[9px] px-[14px] cursor-pointer"
                 aria-controls="tdpanel"
                 aria-expanded={filtersOpen}
                 onClick={onToggleFilters}
-                style={{
-                  fontFamily: 'inherit',
-                  fontWeight: 600,
-                  fontSize: 16,
-                  lineHeight: '24px',
-                  color: green,
-                  background: '#F4F0E5',
-                  border: '1px solid rgba(10,61,55,0.08)',
-                  borderRadius: 8,
-                  padding: '9px 14px',
-                  cursor: 'pointer',
-                }}
               >
                 <SlidersHorizontal aria-hidden="true" size={17} weight="duotone" />
                 <span>{directoryCopy.filtersButton}</span>
@@ -375,65 +328,43 @@ export default function HireTrainerDirectoryDesktop({
         </div>
       </div>
 
-      <section id="trainers" style={{ padding: 'clamp(48px, 4.6cqw, 66px) clamp(20px, 3.4cqw, 48px) clamp(56px, 5.6cqw, 80px)' }}>
-        <div style={wrap}>
+      <section id="trainers" className="pt-[clamp(48px,4.6cqw,66px)] px-[clamp(20px,3.4cqw,48px)] pb-[clamp(56px,5.6cqw,80px)]">
+        <div className="max-w-[1296px] my-0 mx-auto box-border">
           <Reveal>
-            <p style={{ margin: '0 0 12px', color: darkGold, fontSize: 17, lineHeight: 1.4, fontWeight: 600 }}>
+            <p className="mt-0 mx-0 mb-[12px] text-[#966E1B] text-[17px] leading-[1.4] font-semibold">
               {directoryCopy.eyebrow}
             </p>
-            <h2 style={h2}>{directoryCopy.title}</h2>
-            <p style={{ margin: '12px 0 0', fontSize: 19.5, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>
+            <h2 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.022em] text-balance text-[clamp(28px,2.95cqw,42px)] leading-[1.1]">{directoryCopy.title}</h2>
+            <p className="mt-[12px] mx-0 mb-0 text-[19.5px] leading-[1.55] text-[#3F484A] text-pretty">
               {directoryCopy.intro}
             </p>
           </Reveal>
 
           <div
             id="tdres"
-            style={{
-              marginTop: 22,
-              minHeight: 44,
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '4px 20px',
-              alignItems: 'center',
-            }}
+            className="mt-[22px] min-h-[44px] flex flex-wrap gap-y-[4px] gap-x-[20px] items-center"
           >
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 14 }}>
-              <p aria-live="polite" style={{ margin: 0, fontSize: 18, lineHeight: 1.4, fontWeight: 600, color: green }}>
+            <div className="inline-flex items-center gap-[14px]">
+              <p aria-live="polite" className="m-0 text-[18px] leading-[1.4] font-semibold text-[#0A3D37]">
                 {statusLabel}
               </p>
               {hasFilters && (
                 <button
                   type="button"
                   onClick={onReset}
-                  style={{
-                    border: '1px solid rgba(10,61,55,0.16)',
-                    background: '#F4F0E5',
-                    color: green,
-                    borderRadius: 999,
-                    padding: '4px 12px',
-                    fontSize: 13.5,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
+                  className="[border:1px_solid_rgba(10,61,55,0.16)] bg-[#F4F0E5] text-[#0A3D37] rounded-full py-[4px] px-[12px] text-[13.5px] font-semibold cursor-pointer"
                 >
                   Clear filters
                 </button>
               )}
             </div>
-            <p className="tnw" style={{ margin: '0 0 0 auto', fontSize: 17.5, lineHeight: 1.4, color: grey }}>
+            <p className="tnw mt-0 mr-0 mb-0 ml-auto text-[17.5px] leading-[1.4] text-[#3F484A]">
               {directoryCopy.schedulePrompt}
               <a
                 href={directoryCopy.scheduleHref}
                 target="_blank"
                 rel="noopener"
-                style={{
-                  display: 'inline-block',
-                  padding: '9px 0',
-                  fontWeight: 600,
-                  color: darkGold,
-                  textUnderlineOffset: 5,
-                }}
+                className="inline-block py-[9px] px-0 font-semibold text-[#966E1B] underline-offset-[5px]"
               >
                 {directoryCopy.scheduleLabel}
               </a>
@@ -443,7 +374,7 @@ export default function HireTrainerDirectoryDesktop({
           {isFiltering ? (
             <CardSkeletonGrid gridClassName="tdg" count={Math.min(6, Math.max(2, filtered.length || 3))} mediaHeight={210} />
           ) : (
-            <ul className="tdg" style={{ margin: '14px 0 0', padding: 0, display: 'grid' }}>
+            <ul className="tdg mt-[14px] mx-0 mb-0 p-0 grid">
               <AnimatePresence mode="popLayout">
                 {filtered.map((item, idx) => (
                   <motion.li
@@ -453,59 +384,21 @@ export default function HireTrainerDirectoryDesktop({
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.26, delay: Math.min(idx * 0.04, 0.18), ease: EASE }}
-                    className="fare-card"
-                  style={{
-                    listStyle: 'none',
-                    background: '#FFFFFF',
-                    borderRadius: 8,
-                    overflow: 'hidden',
-                    border: '1px solid rgba(10,61,55,0.1)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                  }}
+                    className="fare-card list-none bg-[#FFFFFF] rounded-[8px] overflow-hidden [border:1px_solid_rgba(10,61,55,0.1)] flex flex-col"
                 >
-                  <div className="tav" style={{ position: 'relative', overflow: 'hidden' }}>
-                    <div className="tbl" aria-hidden="true" style={{ height: '100%', filter: 'blur(15px)', transform: 'scale(1.12)' }}>
+                  <div className="tav relative overflow-hidden">
+                    <div className="tbl h-full [filter:blur(15px)] [transform:scale(1.12)]" aria-hidden="true">
                       <TrainerPortraitSvg index={item.portraitIndex} />
                     </div>
                     <span
                       aria-hidden="true"
-                      style={{
-                        position: 'absolute',
-                        left: '50%',
-                        top: '50%',
-                        width: 56,
-                        height: 56,
-                        margin: '-28px 0 0 -28px',
-                        borderRadius: '50%',
-                        background: green,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: gold,
-                      }}
+                      className="absolute left-[50%] top-[50%] w-[56px] h-[56px] mt-[-28px] mr-0 mb-0 ml-[-28px] rounded-full bg-[#0A3D37] flex items-center justify-center text-[#E6C258]"
                     >
                       <LockKey size={26} weight="duotone" />
                     </span>
                     {item.verified && (
                       <p
-                        style={{
-                          position: 'absolute',
-                          left: 14,
-                          bottom: 14,
-                          margin: 0,
-                          borderRadius: 999,
-                          background: '#FFFFFF',
-                          color: darkGold,
-                          fontSize: 14.5,
-                          lineHeight: 1.35,
-                          fontWeight: 600,
-                          padding: '5px 12px 5px 10px',
-                          display: 'flex',
-                          gap: 6,
-                          alignItems: 'center',
-                          boxShadow: '0 4px 12px -4px rgba(6,38,34,0.18)',
-                        }}
+                        className="absolute left-[14px] bottom-[14px] m-0 rounded-full bg-[#FFFFFF] text-[#966E1B] text-[14.5px] leading-[1.35] font-semibold pt-[5px] pr-[12px] pb-[5px] pl-[10px] flex gap-[6px] items-center shadow-[0_4px_12px_-4px_rgba(6,38,34,0.18)]"
                       >
                         <ShieldCheck aria-hidden="true" size={18} weight="duotone" />
                         <span>{directoryCopy.verifiedBadge}</span>
@@ -513,43 +406,25 @@ export default function HireTrainerDirectoryDesktop({
                     )}
                   </div>
 
-                  <div style={{ padding: '22px 24px 24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                  <div className="pt-[22px] px-[24px] pb-[24px] flex-1 flex flex-col">
                     <p
                       aria-hidden="true"
-                      className="tbl"
-                      style={{
-                        margin: '0 0 8px',
-                        fontSize: 24,
-                        lineHeight: 1.2,
-                        fontWeight: 600,
-                        letterSpacing: tight,
-                        color: green,
-                        filter: 'blur(8px)',
-                        userSelect: 'none',
-                      }}
+                      className="tbl mt-0 mx-0 mb-[8px] text-[24px] leading-[1.2] font-semibold tracking-[-0.018em] text-[#0A3D37] [filter:blur(8px)] select-none"
                     >
                       {item.blurredName}
                     </p>
-                    <h3 style={h3Small}>{item.role}</h3>
-                    <p style={{ margin: '6px 0 14px', fontSize: 16.5, lineHeight: 1.45, color: grey }}>
+                    <h3 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-balance text-[clamp(20px,1.65cqw,23px)] leading-[1.22]">{item.role}</h3>
+                    <p className="mt-[6px] mx-0 mb-[14px] text-[16.5px] leading-[1.45] text-[#3F484A]">
                       {item.cityAndExp}
                       <br />
                       {item.languagesText}
                     </p>
-                    <div aria-hidden="true" className="tbl" style={{ filter: 'blur(6px)', userSelect: 'none', marginBottom: 18 }}>
-                      <ul style={{ margin: 0, padding: 0 }}>
+                    <div aria-hidden="true" className="tbl [filter:blur(6px)] select-none mb-[18px]">
+                      <ul className="m-0 p-0">
                         {item.blurredSkills.map((sk) => (
                           <li
                             key={sk}
-                            style={{
-                              listStyle: 'none',
-                              borderTop: '1px solid rgba(11, 59, 54, 0.16)',
-                              padding: '8px 0',
-                              fontSize: 16.5,
-                              lineHeight: 1.35,
-                              fontWeight: 600,
-                              color: green,
-                            }}
+                            className="list-none [border-top:1px_solid_rgba(11,59,54,0.16)] py-[8px] px-0 text-[16.5px] leading-[1.35] font-semibold text-[#0A3D37]"
                           >
                             {sk}
                           </li>
@@ -559,24 +434,7 @@ export default function HireTrainerDirectoryDesktop({
                     <SmartLink
                       aria-label={item.ctaAriaLabel}
                       href={directoryCopy.ctaHref}
-                      className="fcl"
-                      style={{
-                        marginTop: 'auto',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: 8,
-                        textAlign: 'center',
-                        textDecoration: 'none',
-                        borderRadius: 8,
-                        fontSize: 16.5,
-                        lineHeight: '24px',
-                        fontWeight: 600,
-                        padding: '12px 10px',
-                        background: green,
-                        color: '#FFFFFF',
-                        transition: 'background-color 0.2s ease, transform 0.2s ease',
-                      }}
+                      className="fcl mt-auto inline-flex items-center justify-center gap-[8px] text-center no-underline rounded-[8px] text-[16.5px] leading-[24px] font-semibold py-[12px] px-[10px] bg-[#0A3D37] text-[#FFFFFF] [transition:background-color_0.2s_ease,transform_0.2s_ease]"
                     >
                       <span>{directoryCopy.ctaLabel}</span>
                       <ArrowIcon size={15} />
@@ -588,23 +446,13 @@ export default function HireTrainerDirectoryDesktop({
 
             <li
               id="need"
-              className="trq"
-              style={{
-                listStyle: 'none',
-                background: sageMist,
-                borderRadius: 8,
-                padding: 'clamp(28px, 3.4cqw, 50px)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                border: '1px solid rgba(10,61,55,0.12)',
-              }}
+              className="trq list-none bg-[#EBF3F0] rounded-[8px] p-[clamp(28px,3.4cqw,50px)] flex flex-col justify-center [border:1px_solid_rgba(10,61,55,0.12)]"
             >
-              <h3 style={h3}>{directoryCopy.missingCardTitle}</h3>
-              <p style={{ margin: '10px 0 22px', fontSize: 18, lineHeight: 1.55, color: grey, maxWidth: 460 }}>
+              <h3 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-balance text-[clamp(24px,2cqw,29px)] leading-[1.18]">{directoryCopy.missingCardTitle}</h3>
+              <p className="mt-[10px] mx-0 mb-[22px] text-[18px] leading-[1.55] text-[#3F484A] max-w-[460px]">
                 {directoryCopy.missingCardBody}
               </p>
-              <div style={{ alignSelf: 'flex-start' }}>
+              <div className="self-start">
                 <Button href={directoryCopy.missingCardHref} tone="dark" external>
                   {directoryCopy.missingCardCta}
                 </Button>
@@ -613,7 +461,7 @@ export default function HireTrainerDirectoryDesktop({
             </ul>
           )}
 
-          <p style={{ margin: '18px 0 0', fontSize: 15, lineHeight: 1.5, color: grey }}>
+          <p className="mt-[18px] mx-0 mb-0 text-[15px] leading-[1.5] text-[#3F484A]">
             {directoryCopy.footnote}
           </p>
         </div>

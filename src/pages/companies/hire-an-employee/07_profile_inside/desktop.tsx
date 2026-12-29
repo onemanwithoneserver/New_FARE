@@ -3,7 +3,6 @@ import type { ReactNode } from 'react'
 import { HoverCard } from '../../../../shared/DisclosureUI'
 import { Reveal } from '../../../../shared/motion'
 import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
-import { darkGold, green, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import profileDesktopImg from '../../../../assets/images/hire-an-employee/pd.jpg'
 import profileMobileImg from '../../../../assets/images/hire-an-employee/pm.jpg'
 import { profileInsideContent, profileInsideItems, type ProfileInsideIconId } from './data'
@@ -21,40 +20,23 @@ const iconMap: Record<ProfileInsideIconId, ReactNode> = {
 
 export default function HireEmployeeProfileInsideDesktop() {
   return (
-    <section style={{ ...sectionStyle, paddingTop: 40, overflow: 'hidden' }}>
+    <section className="pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0 pt-[40px] overflow-hidden">
       <Reveal>
         <div
-          className="dirg"
-          style={{
-            ...wrap,
-            background: '#F4F0E5',
-            borderRadius: 8,
-            padding: 'clamp(28px, 3.2cqw, 48px) clamp(18px, 3.4cqw, 48px)',
-            display: 'grid',
-            gap: '30px 50px',
-            alignItems: 'center',
-          }}
+          className="dirg max-w-[1296px] my-0 mx-auto box-border bg-[#F4F0E5] rounded-[8px] py-[clamp(28px,3.2cqw,48px)] px-[clamp(18px,3.4cqw,48px)] grid gap-y-[30px] gap-x-[50px] items-center"
         >
           <div>
             <h2
-              style={{
-                margin: 0,
-                color: green,
-                fontWeight: 600,
-                letterSpacing: tight,
-                fontSize: 'clamp(28px, 2.9cqw, 42px)',
-                lineHeight: 1.08,
-                textWrap: 'balance',
-              }}
+              className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
             >
               {profileInsideContent.title}
             </h2>
-            <p style={{ margin: '14px 0 24px', fontSize: 19, lineHeight: 1.5, fontWeight: 600, color: darkGold }}>
+            <p className="mt-[14px] mx-0 mb-[24px] text-[19px] leading-[1.5] font-semibold text-[#966E1B]">
               {profileInsideContent.subtitle}
             </p>
-            <ul className="inng" style={{ margin: 0, padding: 0, display: 'grid', gap: '12px 14px' }}>
+            <ul className="inng m-0 p-0 grid gap-y-[12px] gap-x-[14px]">
               {profileInsideItems.map((item, idx) => (
-                <li key={item.id} style={{ listStyle: 'none' }}>
+                <li key={item.id} className="list-none">
                   <HoverCard
                     title={item.title}
                     align={idx % 2 === 1 ? 'right' : 'left'}
@@ -63,33 +45,19 @@ export default function HireEmployeeProfileInsideDesktop() {
                     trigger={
                       <button
                         type="button"
-                        style={{
-                          width: '100%',
-                          boxSizing: 'border-box',
-                          display: 'flex',
-                          gap: 11,
-                          alignItems: 'center',
-                          padding: '12px 14px',
-                          borderRadius: 8,
-                          border: '1px solid rgba(10,61,55,0.09)',
-                          background: 'rgba(255,255,255,0.72)',
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          fontFamily: 'inherit',
-                          transition: 'background 0.2s ease, border-color 0.2s ease',
-                        }}
+                        className="w-full box-border flex gap-[11px] items-center py-[12px] px-[14px] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.09)] bg-[rgba(255,255,255,0.72)] cursor-pointer text-left [font-family:inherit] [transition:background_0.2s_ease,border-color_0.2s_ease]"
                       >
-                        <span aria-hidden="true" style={{ flex: 'none', color: '#5E817C', display: 'flex', alignItems: 'center' }}>
+                        <span aria-hidden="true" className="flex-none text-[#5E817C] flex items-center">
                           {iconMap[item.id]}
                         </span>
-                        <strong style={{ flex: 1, fontSize: 17, lineHeight: 1.28, fontWeight: 600, color: green }}>
+                        <strong className="flex-1 text-[17px] leading-[1.28] font-semibold text-[#0A3D37]">
                           {item.title}
                         </strong>
-                        <Info aria-hidden="true" size={16} weight="duotone" style={{ color: darkGold, flex: 'none', opacity: 0.85 }} />
+                        <Info aria-hidden="true" size={16} weight="duotone" className="text-[#966E1B] flex-none opacity-[0.85]" />
                       </button>
                     }
                   >
-                    <p style={{ margin: 0 }}>{item.description}</p>
+                    <p className="m-0">{item.description}</p>
                   </HoverCard>
                 </li>
               ))}
@@ -97,49 +65,32 @@ export default function HireEmployeeProfileInsideDesktop() {
           </div>
 
           <figure
-            style={{
-              margin: 0,
-              borderRadius: 8,
-              overflow: 'hidden',
-              background: '#FBF9F4',
-              border: '1px solid rgba(10,61,55,0.1)',
-              boxShadow: '0 4px 12px -4px rgba(6,38,34,0.06), 0 20px 40px -18px rgba(6,38,34,0.16)',
-            }}
+            className="m-0 rounded-[8px] overflow-hidden bg-[#FBF9F4] [border:1px_solid_rgba(10,61,55,0.1)] shadow-[0_4px_12px_-4px_rgba(6,38,34,0.06),0_20px_40px_-18px_rgba(6,38,34,0.16)]"
           >
-            <div style={{ background: '#FFFFFF', padding: '9px 14px', display: 'flex', gap: 12, alignItems: 'center' }}>
-              <span aria-hidden="true" style={{ display: 'flex', gap: 6 }}>
-                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#E6DEC5' }} />
-                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#E6DEC5' }} />
-                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#E6DEC5' }} />
+            <div className="bg-[#FFFFFF] py-[9px] px-[14px] flex gap-[12px] items-center">
+              <span aria-hidden="true" className="flex gap-[6px]">
+                <span className="w-[10px] h-[10px] rounded-full bg-[#E6DEC5]" />
+                <span className="w-[10px] h-[10px] rounded-full bg-[#E6DEC5]" />
+                <span className="w-[10px] h-[10px] rounded-full bg-[#E6DEC5]" />
               </span>
-              <span style={{ flex: 1, minWidth: 0, fontSize: 15, lineHeight: 1.3, fontWeight: 600, color: green }}>
+              <span className="flex-1 min-w-0 text-[15px] leading-[1.3] font-semibold text-[#0A3D37]">
                 {profileInsideContent.windowTitle}
               </span>
               <span
-                style={{
-                  borderRadius: 999,
-                  background: '#F4F0E5',
-                  color: green,
-                  fontSize: 15,
-                  lineHeight: 1.3,
-                  fontWeight: 600,
-                  padding: '4px 11px',
-                }}
+                className="rounded-full bg-[#F4F0E5] text-[#0A3D37] text-[15px] leading-[1.3] font-semibold py-[4px] px-[11px]"
               >
                 {profileInsideContent.badge}
               </span>
             </div>
             <ProgressiveImage
-              className="dwide"
+              className="dwide w-full h-auto aspect-[1480_/_1226]"
               alt={profileInsideContent.imageAlt}
               src={profileDesktopImg}
-              style={{ width: '100%', height: 'auto', aspectRatio: '1480 / 1226' }}
             />
             <ProgressiveImage
-              className="dslim"
+              className="dslim w-full h-auto aspect-[780_/_1546]"
               alt={profileInsideContent.imageAlt}
               src={profileMobileImg}
-              style={{ width: '100%', height: 'auto', aspectRatio: '780 / 1546' }}
             />
           </figure>
         </div>

@@ -1,61 +1,39 @@
 import { Reveal } from '../../../../shared/motion'
-import { gold, green, grey, tight, wrap } from '../../../../shared/theme'
 import { dailyHabitsContent } from './data'
 
 export default function ImproveTeamDailyHabitsDesktop() {
   return (
-    <section id="one" style={{ padding: 'clamp(48px, 4.6cqw, 66px) clamp(20px, 3.4cqw, 48px) 0' }}>
-      <div style={wrap}>
+    <section id="one" className="pt-[clamp(48px,4.6cqw,66px)] px-[clamp(20px,3.4cqw,48px)] pb-0">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
           <h2
-            style={{
-              margin: 0,
-              color: green,
-              fontWeight: 600,
-              letterSpacing: tight,
-              fontSize: 'clamp(28px, 2.9cqw, 42px)',
-              lineHeight: 1.08,
-              textWrap: 'balance',
-            }}
+            className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
           >
             {dailyHabitsContent.title}
           </h2>
-          <p style={{ margin: '12px 0 0', fontSize: 20, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{dailyHabitsContent.subtitle}</p>
+          <p className="mt-[12px] mx-0 mb-0 text-[20px] leading-[1.55] text-[#3F484A] text-pretty">{dailyHabitsContent.subtitle}</p>
 
-          <ul className="twk" style={{ margin: 'clamp(26px, 2.8cqw, 40px) 0 0', padding: 0, display: 'grid' }}>
+          <ul className="twk mt-[clamp(26px,2.8cqw,40px)] mx-0 mb-0 p-0 grid">
             {dailyHabitsContent.cards.map((card) => (
               <li
                 key={card.stage}
-                style={{
-                  listStyle: 'none',
-                  background: card.bg,
-                  borderRadius: 8,
-                  padding: '26px 26px 30px',
-                                  }}
+                className="list-none rounded-[8px] pt-[26px] px-[26px] pb-[30px]" style={{ background: card.bg }}
               >
-                <p style={{ margin: '0 0 10px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: card.stageColor }}>{card.stage}</p>
-                <h3 style={{ margin: 0, color: green, fontSize: 27, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+                <p className="mt-0 mx-0 mb-[10px] text-[17px] leading-[1.4] font-semibold" style={{ color: card.stageColor }}>{card.stage}</p>
+                <h3 className="m-0 text-[#0A3D37] text-[27px] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">
                   {card.task}
                 </h3>
               </li>
             ))}
           </ul>
 
-          <figure style={{ margin: 'clamp(36px, 4cqw, 56px) 0 0', borderLeft: `4px solid ${gold}`, padding: '4px 0 4px clamp(18px, 2cqw, 28px)' }}>
+          <figure className="mt-[clamp(36px,4cqw,56px)] mx-0 mb-0 [border-left:4px_solid_#E6C258] pt-[4px] pr-0 pb-[4px] pl-[clamp(18px,2cqw,28px)]">
             <blockquote
-              style={{
-                margin: 0,
-                fontSize: 'clamp(25px, 2.4cqw, 34px)',
-                lineHeight: 1.2,
-                fontWeight: 600,
-                letterSpacing: tight,
-                color: green,
-                textWrap: 'balance',
-              }}
+              className="m-0 text-[clamp(25px,2.4cqw,34px)] leading-[1.2] font-semibold tracking-[-0.018em] text-[#0A3D37] text-balance"
             >
               {dailyHabitsContent.quote}
             </blockquote>
-            <figcaption style={{ marginTop: 10, fontSize: 17, lineHeight: 1.45, color: grey }}>{dailyHabitsContent.author}</figcaption>
+            <figcaption className="mt-[10px] text-[17px] leading-[1.45] text-[#3F484A]">{dailyHabitsContent.author}</figcaption>
           </figure>
         </Reveal>
       </div>

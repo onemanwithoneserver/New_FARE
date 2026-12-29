@@ -1,52 +1,30 @@
 import { IdentificationCard, ShieldCheck } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, gold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { roleTiers, talentPoolContent } from './data'
 
 export default function HireEmployeeTalentPoolDesktop() {
   return (
-    <section className="cq poolw" style={{ ...sectionStyle, paddingTop: 40, overflow: 'hidden' }}>
+    <section className="cq poolw pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0 pt-[40px] overflow-hidden">
       <Reveal>
         <div
-          style={{
-            ...wrap,
-            background: '#EBF3F0',
-            borderRadius: 8,
-            padding: 'clamp(30px, 3.4cqw, 52px) clamp(18px, 4cqw, 56px)',
-                      }}
+          className="max-w-[1296px] my-0 mx-auto box-border bg-[#EBF3F0] rounded-[8px] py-[clamp(30px,3.4cqw,52px)] px-[clamp(18px,4cqw,56px)]"
         >
           <h2
-            style={{
-              margin: 0,
-              color: green,
-              fontWeight: 600,
-              letterSpacing: tight,
-              fontSize: 'clamp(28px, 2.9cqw, 42px)',
-              lineHeight: 1.08,
-              textWrap: 'balance',
-            }}
+            className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
           >
             {talentPoolContent.titleLead}
-            <span style={{ color: '#1F7A70' }}>{talentPoolContent.titleAccent}</span>
+            <span className="text-[#1F7A70]">{talentPoolContent.titleAccent}</span>
           </h2>
-          <p style={{ margin: '12px 0 24px', fontSize: 19, lineHeight: 1.55, color: grey }}>{talentPoolContent.intro}</p>
+          <p className="mt-[12px] mx-0 mb-[24px] text-[19px] leading-[1.55] text-[#3F484A]">{talentPoolContent.intro}</p>
 
-          <div className="wg" style={{ display: 'grid' }}>
+          <div className="wg grid">
             <div className="wl">
-              <p style={{ margin: '0 0 9px', fontSize: 19, lineHeight: 1.3, fontWeight: 600, color: darkGold }}>{talentPoolContent.bringsTitle}</p>
-              <ul style={{ margin: 0, padding: 0 }}>
+              <p className="mt-0 mx-0 mb-[9px] text-[19px] leading-[1.3] font-semibold text-[#966E1B]">{talentPoolContent.bringsTitle}</p>
+              <ul className="m-0 p-0">
                 {talentPoolContent.bringsItems.map((item) => (
                   <li
                     key={item}
-                    style={{
-                      listStyle: 'none',
-                      borderTop: '1px solid rgba(10, 61, 55, 0.09)',
-                      padding: '8px 0',
-                      fontSize: 17,
-                      lineHeight: 1.35,
-                      fontWeight: 600,
-                      color: green,
-                    }}
+                    className="list-none [border-top:1px_solid_rgba(10,61,55,0.09)] py-[8px] px-0 text-[17px] leading-[1.35] font-semibold text-[#0A3D37]"
                   >
                     {item}
                   </li>
@@ -55,20 +33,12 @@ export default function HireEmployeeTalentPoolDesktop() {
             </div>
 
             <div className="wl">
-              <p style={{ margin: '0 0 9px', fontSize: 19, lineHeight: 1.3, fontWeight: 600, color: darkGold }}>{talentPoolContent.keepsTitle}</p>
-              <ul style={{ margin: 0, padding: 0 }}>
+              <p className="mt-0 mx-0 mb-[9px] text-[19px] leading-[1.3] font-semibold text-[#966E1B]">{talentPoolContent.keepsTitle}</p>
+              <ul className="m-0 p-0">
                 {talentPoolContent.keepsItems.map((item) => (
                   <li
                     key={item}
-                    style={{
-                      listStyle: 'none',
-                      borderTop: '1px solid rgba(10, 61, 55, 0.09)',
-                      padding: '8px 0',
-                      fontSize: 17,
-                      lineHeight: 1.35,
-                      fontWeight: 600,
-                      color: green,
-                    }}
+                    className="list-none [border-top:1px_solid_rgba(10,61,55,0.09)] py-[8px] px-0 text-[17px] leading-[1.35] font-semibold text-[#0A3D37]"
                   >
                     {item}
                   </li>
@@ -77,76 +47,50 @@ export default function HireEmployeeTalentPoolDesktop() {
             </div>
 
             <div
-              style={{
-                background: '#FBF3DB',
-                color: green,
-                borderRadius: 8,
-                padding: '22px 22px 24px',
-                boxSizing: 'border-box',
-                              }}
+              className="bg-[#FBF3DB] text-[#0A3D37] rounded-[8px] pt-[22px] px-[22px] pb-[24px] box-border"
             >
-              <IdentificationCard aria-hidden="true" size={30} weight="duotone" style={{ display: 'block', color: green }} />
-              <h3 style={{ margin: '12px 0 0', fontSize: 23, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+              <IdentificationCard aria-hidden="true" size={30} weight="duotone" className="block text-[#0A3D37]" />
+              <h3 className="mt-[12px] mx-0 mb-0 text-[23px] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">
                 {talentPoolContent.profileCard.title}
               </h3>
-              <p style={{ margin: '8px 0 0', fontSize: 17, lineHeight: 1.45, fontWeight: 500, textWrap: 'pretty' }}>
+              <p className="mt-[8px] mx-0 mb-0 text-[17px] leading-[1.45] font-medium text-pretty">
                 {talentPoolContent.profileCard.text}
               </p>
             </div>
 
             <div
-              style={{
-                background: '#EEF5F2',
-                color: green,
-                borderRadius: 8,
-                padding: '22px 22px 24px',
-                boxSizing: 'border-box',
-                              }}
+              className="bg-[#EEF5F2] text-[#0A3D37] rounded-[8px] pt-[22px] px-[22px] pb-[24px] box-border"
             >
-              <ShieldCheck aria-hidden="true" size={30} weight="duotone" style={{ display: 'block', color: green }} />
-              <h3 style={{ margin: '12px 0 0', fontSize: 23, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+              <ShieldCheck aria-hidden="true" size={30} weight="duotone" className="block text-[#0A3D37]" />
+              <h3 className="mt-[12px] mx-0 mb-0 text-[23px] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">
                 {talentPoolContent.verifiedCard.title}
               </h3>
-              <p style={{ margin: '8px 0 0', fontSize: 17, lineHeight: 1.45, fontWeight: 500, textWrap: 'pretty' }}>
+              <p className="mt-[8px] mx-0 mb-0 text-[17px] leading-[1.45] font-medium text-pretty">
                 {talentPoolContent.verifiedCard.text}
               </p>
             </div>
           </div>
 
-          <p style={{ margin: '28px 0 11px', fontSize: 16, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{talentPoolContent.whoLabel}</p>
+          <p className="mt-[28px] mx-0 mb-[11px] text-[16px] leading-[1.4] font-semibold text-[#966E1B]">{talentPoolContent.whoLabel}</p>
 
-          <ol className="l3g" style={{ margin: 0, padding: 0, display: 'grid', borderBottom: `5px solid ${gold}` }}>
+          <ol className="l3g m-0 p-0 grid [border-bottom:5px_solid_#E6C258]">
             {roleTiers.map((tier) => (
               <li
                 key={tier.title}
-                className={tier.className}
-                style={{
-                  position: 'relative',
-                  listStyle: 'none',
-                  background: tier.background,
-                  color: green,
-                  boxSizing: 'border-box',
-                  padding: '22px 24px 26px',
-                }}
+                className={`${tier.className} relative list-none text-[#0A3D37] box-border pt-[22px] px-[24px] pb-[26px]`}
+                style={{ background: tier.background }}
               >
-                <h3 style={{ margin: 0, fontSize: 27, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight }}>{tier.title}</h3>
-                <p style={{ margin: '5px 0 18px', fontSize: 16, lineHeight: 1.45, fontWeight: 500 }}>{tier.subtitle}</p>
-                <div className="l3c" style={{ display: 'grid', gap: '18px 22px' }}>
+                <h3 className="m-0 text-[27px] leading-[1.2] font-semibold tracking-[-0.018em]">{tier.title}</h3>
+                <p className="mt-[5px] mx-0 mb-[18px] text-[16px] leading-[1.45] font-medium">{tier.subtitle}</p>
+                <div className="l3c grid gap-y-[18px] gap-x-[22px]">
                   {tier.groups.map((grp) => (
                     <div key={grp.label}>
-                      <p style={{ margin: '0 0 7px', fontSize: 15, lineHeight: 1.35, fontWeight: 600, color: '#234842' }}>{grp.label}</p>
-                      <ul style={{ margin: 0, padding: 0 }}>
+                      <p className="mt-0 mx-0 mb-[7px] text-[15px] leading-[1.35] font-semibold text-[#234842]">{grp.label}</p>
+                      <ul className="m-0 p-0">
                         {grp.roles.map((role) => (
                           <li
                             key={role}
-                            style={{
-                              listStyle: 'none',
-                              borderTop: '1px solid rgba(10, 61, 55, 0.1)',
-                              padding: '8px 0',
-                              fontSize: 16.5,
-                              lineHeight: 1.32,
-                              fontWeight: 600,
-                            }}
+                            className="list-none [border-top:1px_solid_rgba(10,61,55,0.1)] py-[8px] px-0 text-[16.5px] leading-[1.32] font-semibold"
                           >
                             {role}
                           </li>
@@ -159,26 +103,17 @@ export default function HireEmployeeTalentPoolDesktop() {
             ))}
           </ol>
 
-          <div className="mrd" style={{ marginTop: 26, display: 'grid', gap: '16px 34px', alignItems: 'center' }}>
+          <div className="mrd mt-[26px] grid gap-y-[16px] gap-x-[34px] items-center">
             <div>
-              <p style={{ margin: 0, color: green, fontSize: 21, lineHeight: 1.3, fontWeight: 600, letterSpacing: tight }}>
+              <p className="m-0 text-[#0A3D37] text-[21px] leading-[1.3] font-semibold tracking-[-0.018em]">
                 {talentPoolContent.moreLabel}
               </p>
             </div>
-            <ul className="mrl" style={{ margin: 0, padding: 0, display: 'grid', gap: 9 }}>
+            <ul className="mrl m-0 p-0 grid gap-[9px]">
               {talentPoolContent.moreDepartments.map((dept) => (
                 <li
                   key={dept}
-                  style={{
-                    listStyle: 'none',
-                    border: '1.5px dashed rgba(227, 195, 90, 0.6)',
-                    borderRadius: 8,
-                    padding: '11px 14px',
-                    color: grey,
-                    fontSize: 16.5,
-                    lineHeight: 1.35,
-                    fontWeight: 600,
-                  }}
+                  className="list-none [border:1.5px_dashed_rgba(227,195,90,0.6)] rounded-[8px] py-[11px] px-[14px] text-[#3F484A] text-[16.5px] leading-[1.35] font-semibold"
                 >
                   {dept}
                 </li>

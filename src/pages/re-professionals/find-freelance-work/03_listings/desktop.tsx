@@ -1,12 +1,11 @@
 import { Buildings, LockKey, MagnifyingGlass, MapPin, ShieldCheck, SlidersHorizontal, Star, X } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
-import type { CSSProperties } from 'react'
 import { CardArt } from '../../../../shared/cardArt'
 import { Reveal } from '../../../../shared/motion'
 import { CardSkeletonGrid } from '../../../../shared/ProgressiveMedia'
 import { useFilterSkeleton } from '../../../../shared/useFilterSkeleton'
 import { SelectField } from '../../../../shared/SelectField'
-import { darkGold, EASE, gold, green, grey, h2, h3Small, wrap } from '../../../../shared/theme'
+import { darkGold, EASE } from '../../../../shared/theme'
 import { IconBadge } from '../../../../shared/ui'
 import { areaOptions, freelanceListings, listingsCopy, propOptions, searchCopy, workOptions, type ListingsProps } from './data'
 
@@ -14,20 +13,6 @@ const workSelectOptions = [{ value: '', label: searchCopy.workAll }, ...workOpti
 const areaSelectOptions = [{ value: '', label: searchCopy.areaAll }, ...areaOptions.map((opt) => ({ value: opt, label: opt }))]
 const propSelectOptions = [{ value: '', label: searchCopy.propAll }, ...propOptions.map((opt) => ({ value: opt, label: opt }))]
 
-const fieldStyle: CSSProperties = {
-  display: 'block',
-  width: '100%',
-  boxSizing: 'border-box',
-  fontFamily: 'inherit',
-  fontWeight: 600,
-  fontSize: 16.5,
-  lineHeight: 1.4,
-  color: green,
-  background: 'none',
-  border: 0,
-  padding: '2px 0',
-  minHeight: 28,
-}
 
 export default function FreelanceListingsDesktop({
   query,
@@ -59,51 +44,31 @@ export default function FreelanceListingsDesktop({
   return (
     <>
       <div className="tds">
-        <div style={wrap}>
+        <div className="max-w-[1296px] my-0 mx-auto box-border">
           <div
-            className="tdb"
+            className="tdb bg-[#FFFFFF] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.12)] shadow-[0_8px_24px_-18px_rgba(6,38,34,0.14)]"
             role="search"
             aria-label={searchCopy.regionLabel}
-            style={{
-              background: '#FFFFFF',
-              borderRadius: 8,
-              border: '1px solid rgba(10,61,55,0.12)',
-              boxShadow: '0 8px 24px -18px rgba(6,38,34,0.14)',
-            }}
           >
             <div className="tdr">
               <label className="tdc" htmlFor="freelance-q">
                 <span className="tdl">{searchCopy.searchLabel}</span>
-                <span style={{ display: 'flex', gap: 9, alignItems: 'center' }}>
-                  <MagnifyingGlass aria-hidden="true" size={19} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
+                <span className="flex gap-[9px] items-center">
+                  <MagnifyingGlass aria-hidden="true" size={19} weight="duotone" className="text-[#966E1B] flex-none" />
                   <input
                     id="freelance-q"
-                    className="tdf"
+                    className="tdf block w-full box-border [font-family:inherit] font-semibold text-[16.5px] leading-[1.4] text-[#0A3D37] bg-none border-0 py-[2px] px-0 min-h-[28px]"
                     placeholder={searchCopy.searchPlaceholder}
                     type="text"
                     value={query}
                     onChange={(e) => onQuery(e.target.value)}
-                    style={fieldStyle}
                   />
                   {query && (
                     <button
                       type="button"
                       aria-label="Clear search"
                       onClick={() => onQuery('')}
-                      className="fare-clear-btn"
-                      style={{
-                        flex: 'none',
-                        width: 22,
-                        height: 22,
-                        borderRadius: '50%',
-                        border: 0,
-                        background: '#F4F0E5',
-                        color: green,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                      }}
+                      className="fare-clear-btn flex-none w-[22px] h-[22px] rounded-full border-0 bg-[#F4F0E5] text-[#0A3D37] inline-flex items-center justify-center cursor-pointer"
                     >
                       <X size={12} weight="bold" />
                     </button>
@@ -112,22 +77,10 @@ export default function FreelanceListingsDesktop({
               </label>
               <button
                 type="button"
-                className="tdt"
+                className="tdt [font-family:inherit] font-semibold text-[16px] leading-[24px] text-[#0A3D37] bg-[#F4F0E5] [border:1px_solid_rgba(10,61,55,0.08)] rounded-[8px] py-[9px] px-[14px] cursor-pointer"
                 aria-controls="tdpanel"
                 aria-expanded={filtersOpen}
                 onClick={onToggleFilters}
-                style={{
-                  fontFamily: 'inherit',
-                  fontWeight: 600,
-                  fontSize: 16,
-                  lineHeight: '24px',
-                  color: green,
-                  background: '#F4F0E5',
-                  border: '1px solid rgba(10,61,55,0.08)',
-                  borderRadius: 8,
-                  padding: '9px 14px',
-                  cursor: 'pointer',
-                }}
               >
                 <SlidersHorizontal aria-hidden="true" size={17} weight="duotone" />
                 <span>{searchCopy.filtersButton}</span>
@@ -151,13 +104,13 @@ export default function FreelanceListingsDesktop({
         </div>
       </div>
 
-      <section id="tdres" style={{ padding: 'clamp(34px, 3.6cqw, 52px) clamp(20px, 3.4cqw, 48px) 0' }}>
-        <div style={wrap}>
+      <section id="tdres" className="pt-[clamp(34px,3.6cqw,52px)] px-[clamp(20px,3.4cqw,48px)] pb-0">
+        <div className="max-w-[1296px] my-0 mx-auto box-border">
           <Reveal>
-            <div className="jhd" style={{ display: 'grid', alignItems: 'end' }}>
+            <div className="jhd grid items-end">
               <div>
-                <h2 style={h2}>{listingsCopy.title}</h2>
-                <p role="status" style={{ margin: '8px 0 0', fontSize: 19.5, lineHeight: 1.55, color: grey }}>
+                <h2 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.022em] text-balance text-[clamp(28px,2.95cqw,42px)] leading-[1.1]">{listingsCopy.title}</h2>
+                <p role="status" className="mt-[8px] mx-0 mb-0 text-[19.5px] leading-[1.55] text-[#3F484A]">
                   {listingsCopy.status}
                 </p>
               </div>
@@ -171,7 +124,7 @@ export default function FreelanceListingsDesktop({
               mediaHeight={174}
             />
           ) : (
-            <ul className={isUnfiltered ? 'fg a' : 'fg'} style={{ margin: 'clamp(22px, 2.4cqw, 32px) 0 0', padding: 0, display: 'grid' }}>
+            <ul className={`${isUnfiltered ? 'fg a' : 'fg'} mt-[clamp(22px,2.4cqw,32px)] mx-0 mb-0 p-0 grid`}>
               <AnimatePresence mode="popLayout">
                 {filtered.map((item, idx) => (
                   <motion.li
@@ -181,101 +134,44 @@ export default function FreelanceListingsDesktop({
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.28, delay: Math.min(idx * 0.04, 0.18), ease: EASE }}
-                    className={item.featured && isUnfiltered ? 'fc f2 fare-card' : 'fc fare-card'}
-                  style={{
-                    listStyle: 'none',
-                    background: '#FFFFFF',
-                    borderRadius: 8,
-                    overflow: 'hidden',
-                                      }}
+                    className={`${item.featured && isUnfiltered ? 'fc f2 fare-card' : 'fc fare-card'} list-none bg-[#FFFFFF] rounded-[8px] overflow-hidden`}
                 >
-                  <div className="fca" style={{ position: 'relative', overflow: 'hidden' }}>
+                  <div className="fca relative overflow-hidden">
                     <CardArt kind={item.art} />
                     {item.featured && (
                       <span
-                        style={{
-                          position: 'absolute',
-                          left: 14,
-                          top: 14,
-                          display: 'inline-flex',
-                          gap: 6,
-                          alignItems: 'center',
-                          background: '#F3E3B0',
-                          color: green,
-                          borderRadius: 8,
-                          padding: '5px 11px 5px 9px',
-                          fontSize: 14.5,
-                          lineHeight: 1.4,
-                          fontWeight: 600,
-                        }}
+                        className="absolute left-[14px] top-[14px] inline-flex gap-[6px] items-center bg-[#F3E3B0] text-[#0A3D37] rounded-[8px] pt-[5px] pr-[11px] pb-[5px] pl-[9px] text-[14.5px] leading-[1.4] font-semibold"
                       >
                         <Star aria-hidden="true" size={14} weight="fill" />
                         <span>{listingsCopy.featuredLabel}</span>
                       </span>
                     )}
                   </div>
-                  <div className="fcb" style={{ display: 'flex', flexDirection: 'column' }}>
-                    <p aria-hidden="true" style={{ margin: 0, fontSize: 16.5, lineHeight: 1.4, color: grey, filter: 'blur(5px)', userSelect: 'none', width: 'fit-content' }}>
+                  <div className="fcb flex flex-col">
+                    <p aria-hidden="true" className="m-0 text-[16.5px] leading-[1.4] text-[#3F484A] [filter:blur(5px)] select-none w-fit">
                       {item.companyPlaceholder}
                     </p>
-                    <h3 style={{ ...h3Small, marginTop: 4 }}>{item.title}</h3>
-                    <p style={{ margin: '12px 0 18px', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                    <h3 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-balance text-[clamp(20px,1.65cqw,23px)] leading-[1.22] mt-[4px]">{item.title}</h3>
+                    <p className="mt-[12px] mx-0 mb-[18px] flex flex-wrap gap-[8px]">
                       <span
-                        style={{
-                          display: 'inline-flex',
-                          gap: 6,
-                          alignItems: 'center',
-                          background: '#D3E6E1',
-                          color: green,
-                          borderRadius: 8,
-                          padding: '6px 11px 6px 9px',
-                          fontSize: 14.5,
-                          lineHeight: 1.4,
-                          fontWeight: 600,
-                        }}
+                        className="inline-flex gap-[6px] items-center bg-[#D3E6E1] text-[#0A3D37] rounded-[8px] pt-[6px] pr-[11px] pb-[6px] pl-[9px] text-[14.5px] leading-[1.4] font-semibold"
                       >
-                        <MapPin aria-hidden="true" size={16} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
+                        <MapPin aria-hidden="true" size={16} weight="duotone" className="text-[#966E1B] flex-none" />
                         <span>{item.area}</span>
                       </span>
                       <span
-                        style={{
-                          display: 'inline-flex',
-                          gap: 6,
-                          alignItems: 'center',
-                          background: '#F4F0E5',
-                          color: green,
-                          borderRadius: 8,
-                          padding: '6px 11px 6px 9px',
-                          fontSize: 14.5,
-                          lineHeight: 1.4,
-                          fontWeight: 600,
-                        }}
+                        className="inline-flex gap-[6px] items-center bg-[#F4F0E5] text-[#0A3D37] rounded-[8px] pt-[6px] pr-[11px] pb-[6px] pl-[9px] text-[14.5px] leading-[1.4] font-semibold"
                       >
-                        <Buildings aria-hidden="true" size={16} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
+                        <Buildings aria-hidden="true" size={16} weight="duotone" className="text-[#966E1B] flex-none" />
                         <span>{item.propertyType}</span>
                       </span>
                     </p>
                     <a
-                      className="fcl"
+                      className="fcl mt-auto flex gap-[8px] items-center justify-center no-underline bg-[#0A3D37] text-[#FFFFFF] rounded-[8px] py-[11px] px-[16px] text-[16.5px] leading-[24px] font-semibold"
                       aria-label={`${listingsCopy.applyLabel} for ${item.title}, ${item.area}`}
                       href={listingsCopy.loginHref}
-                      style={{
-                        marginTop: 'auto',
-                        display: 'flex',
-                        gap: 8,
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        textDecoration: 'none',
-                        background: green,
-                        color: '#FFFFFF',
-                        borderRadius: 8,
-                        padding: '11px 16px',
-                        fontSize: 16.5,
-                        lineHeight: '24px',
-                        fontWeight: 600,
-                      }}
                     >
-                      <LockKey aria-hidden="true" size={18} weight="duotone" style={{ color: gold, flex: 'none' }} />
+                      <LockKey aria-hidden="true" size={18} weight="duotone" className="text-[#E6C258] flex-none" />
                       <span>{listingsCopy.applyLabel}</span>
                     </a>
                   </div>
@@ -285,12 +181,12 @@ export default function FreelanceListingsDesktop({
             </ul>
           )}
 
-          <div style={{ marginTop: 26, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+          <div className="mt-[26px] flex gap-[14px] items-start">
             <IconBadge size={38} radius={8} background="#FBF3DB" color={darkGold}>
               <ShieldCheck size={20} weight="duotone" />
             </IconBadge>
-            <p style={{ margin: '2px 0 0', fontSize: 17.5, lineHeight: 1.55, color: grey }}>
-              <strong style={{ fontWeight: 600, color: green }}>{listingsCopy.verifiedBold}</strong>
+            <p className="mt-[2px] mx-0 mb-0 text-[17.5px] leading-[1.55] text-[#3F484A]">
+              <strong className="font-semibold text-[#0A3D37]">{listingsCopy.verifiedBold}</strong>
               {listingsCopy.verifiedText}
             </p>
           </div>

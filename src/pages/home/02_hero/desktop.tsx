@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import type { MouseEvent } from 'react'
 import { AnimatedShinyPill, BlurText, SpotlightCard } from '../../../shared/AnimatedUI'
 import { FareLearningHeroExperience, HomeSpeechBubbleBackdrop } from '../../../shared/HomeLearningHeroVisual'
-import { darkGold, EASE, gold, green, heroGradient, tight, wrap } from '../../../shared/theme'
+import { darkGold, EASE } from '../../../shared/theme'
 import { ArrowIcon, Button, IconBadge } from '../../../shared/ui'
 import { audiences, hero } from './data'
 
@@ -21,68 +21,42 @@ export default function HeroDesktop() {
   const { selectedIds, allAnswered, illustration } = FareLearningHeroExperience()
 
   return (
-    <section style={{ padding: 0 }}>
+    <section className="p-0">
       <div
-        className="zh zh-full"
-        style={{
-          width: '100%',
-          boxSizing: 'border-box',
-          background: heroGradient,
-          position: 'relative',
-          overflow: 'hidden',
-          color: '#FFFFFF',
-          borderRadius: 0,
-        }}
+        className="zh zh-full w-full box-border [background:linear-gradient(135deg,#062622_0%,#0A3D37_52%,#11524A_100%)] relative overflow-hidden text-[#FFFFFF] rounded-none"
       >
         <HomeSpeechBubbleBackdrop selectedIds={selectedIds} allAnswered={allAnswered} />
 
         <div
-          className="zhero-grid"
-          style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}
+          className="zhero-grid max-w-[1296px] my-0 mx-auto box-border relative z-[2] grid items-center"
         >
           <motion.div
-            className="zhi"
+            className="zhi relative z-[2] max-w-none"
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
-            style={{ position: 'relative', zIndex: 2, maxWidth: 'none' }}
           >
-            <p style={{ margin: '0 0 18px' }}>
+            <p className="mt-0 mx-0 mb-[18px]">
               <AnimatedShinyPill>{hero.eyebrow}</AnimatedShinyPill>
             </p>
             <h1
-              style={{
-                margin: 0,
-                fontWeight: 600,
-                letterSpacing: '-0.02em',
-                fontSize: 'clamp(34px, 4.1cqw, 58px)',
-                lineHeight: 1.07,
-                color: '#FFFFFF',
-                textWrap: 'balance',
-              }}
+              className="m-0 font-semibold tracking-[-0.02em] text-[clamp(34px,4.1cqw,58px)] leading-[1.07] text-[#FFFFFF] text-balance"
             >
               {hero.headline.map((text) => (
-                <span key={text} style={{ display: 'block' }}>
+                <span key={text} className="block">
                   {text}
                 </span>
               ))}
-              <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
+              <BlurText delay={0.14} className="block text-[#E6C258]">
                 {hero.highlight}
               </BlurText>
             </h1>
             <p
-              style={{
-                margin: '22px 0 30px',
-                maxWidth: 490,
-                fontSize: 'clamp(18px, 1.55cqw, 20.5px)',
-                lineHeight: 1.56,
-                color: '#E6DCC4',
-                textWrap: 'pretty',
-              }}
+              className="mt-[22px] mx-0 mb-[30px] max-w-[490px] text-[clamp(18px,1.55cqw,20.5px)] leading-[1.56] text-[#E6DCC4] text-pretty"
             >
               {hero.intro}
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <div className="flex flex-wrap gap-[12px]">
               <Button href={hero.register.href} tone="gold">
                 {hero.register.label}
               </Button>
@@ -93,92 +67,49 @@ export default function HeroDesktop() {
           </motion.div>
 
           <motion.div
-            className="zh-visual"
+            className="zh-visual relative justify-self-end w-full max-w-[640px]"
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
-            style={{ position: 'relative', justifySelf: 'end', width: '100%', maxWidth: 640 }}
           >
             {illustration}
           </motion.div>
         </div>
       </div>
 
-      <div style={{ ...wrap, position: 'relative', zIndex: 3, padding: '0 clamp(20px, 3.4cqw, 48px)' }}>
+      <div className="max-w-[1296px] my-0 mx-auto box-border relative z-[3] py-0 px-[clamp(20px,3.4cqw,48px)]">
         <motion.div
-          className="zhf"
+          className="zhf relative mt-[-116px] mx-0 mb-0 bg-[rgba(255,255,255,0.98)] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.1)] shadow-[0_18px_42px_-24px_rgba(6,38,34,0.18)]"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
-          style={{
-            position: 'relative',
-            margin: '-116px 0 0',
-            background: 'rgba(255,255,255,0.98)',
-            borderRadius: 8,
-            border: '1px solid rgba(10,61,55,0.1)',
-            boxShadow: '0 18px 42px -24px rgba(6,38,34,0.18)',
-          }}
         >
           <ul
-            className="zau"
-            style={{
-              margin: 0,
-              display: 'grid',
-            }}
+            className="zau m-0 grid"
           >
             {audiences.map((audience, idx) => {
               const IconComp = audienceIcons[idx] ?? UserCircleCheck
               return (
-                <li key={audience.label} style={{ listStyle: 'none', display: 'grid' }}>
-                  <SpotlightCard spotlightColor="rgba(230, 194, 88, 0.14)" style={{ borderRadius: 8, display: 'flex' }}>
+                <li key={audience.label} className="list-none grid">
+                  <SpotlightCard spotlightColor="rgba(230, 194, 88, 0.14)" className="rounded-[8px] flex">
                     <a
-                      className="zal"
+                      className="zal flex-1 flex flex-col no-underline text-[#0A3D37] [border-top:3px_solid_#E6C258] pt-[16px] px-[8px] pb-[6px] rounded-t-none rounded-b-[8px]"
                       href={audience.href}
                       onClick={scrollToAnchor}
-                      style={{
-                        flex: 1,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        textDecoration: 'none',
-                        color: green,
-                        borderTop: `3px solid ${gold}`,
-                        padding: '16px 8px 6px',
-                        borderRadius: '0 0 8px 8px',
-                      }}
                     >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+                      <span className="inline-flex items-center gap-[9px]">
                         <IconBadge size={34} radius={8} background="#FBF3DB" color={darkGold}>
                           <IconComp size={18} weight="duotone" />
                         </IconBadge>
-                        <span style={{ fontSize: 16.5, lineHeight: 1.35, fontWeight: 600, color: darkGold }}>{audience.label}</span>
+                        <span className="text-[16.5px] leading-[1.35] font-semibold text-[#966E1B]">{audience.label}</span>
                       </span>
                       <span
-                        style={{
-                          margin: '12px 0 16px',
-                          fontSize: 'clamp(21px, 1.85cqw, 26px)',
-                          lineHeight: 1.22,
-                          fontWeight: 600,
-                          letterSpacing: tight,
-                          textWrap: 'balance',
-                        }}
+                        className="mt-[12px] mx-0 mb-[16px] text-[clamp(21px,1.85cqw,26px)] leading-[1.22] font-semibold tracking-[-0.018em] text-balance"
                       >
                         {audience.quote}
                       </span>
                       <span
-                        className="zak"
-                        style={{
-                          marginTop: 'auto',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 7,
-                          fontSize: 16.5,
-                          lineHeight: 1.4,
-                          fontWeight: 600,
-                          color: green,
-                          textDecoration: 'underline',
-                          textDecorationThickness: 1.75,
-                          textUnderlineOffset: 5,
-                        }}
+                        className="zak mt-auto inline-flex items-center gap-[7px] text-[16.5px] leading-[1.4] font-semibold text-[#0A3D37] underline decoration-[1.75px] underline-offset-[5px]"
                       >
                         <span>{audience.action}</span>
                         <ArrowIcon size={15} />

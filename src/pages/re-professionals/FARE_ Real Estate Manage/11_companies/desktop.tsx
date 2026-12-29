@@ -1,16 +1,14 @@
 import { CheckCircle } from '@phosphor-icons/react'
-import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { SpotlightCard } from '../../../../shared/AnimatedUI'
 import { CompanyLinkBadge, CompanyOfferIconChip, CompanyOfferIllustration } from '../../../../shared/CompanyOfferIllustrations'
 import { Reveal } from '../../../../shared/motion'
 import { SmartLink } from '../../../../shared/SmartLink'
-import { body, darkGold, gold, green, h2, h3, lead, sectionStyle, textLink, tight, wrap } from '../../../../shared/theme'
+import { green } from '../../../../shared/theme'
 import { ArrowIcon, Button } from '../../../../shared/ui'
-import { closing, eyebrow, intro, offers, title } from './data'
+import { closing, intro, offers, title } from './data'
 
 export default function CompaniesDesktop() {
-  const [focusTrack, setFocusTrack] = useState<'all' | 0 | 1>('all')
   const [activePoint, setActivePoint] = useState(0)
 
   useEffect(() => {
@@ -21,138 +19,33 @@ export default function CompaniesDesktop() {
     return () => window.clearInterval(timer)
   }, [])
 
-  const trackTabs: Array<{ key: 'all' | 0 | 1; label: string }> = [
-    { key: 'all', label: 'All' },
-    { key: 0, label: offers[0].label },
-    { key: 1, label: offers[1].label },
-  ]
-
   return (
-    <section style={sectionStyle}>
-      <div style={wrap}>
+    <section className="pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'flex-end',
-              justifyContent: 'space-between',
-              gap: '18px 28px',
-            }}
-          >
-            <div>
-              <p
-                style={{
-                  margin: '0 0 10px',
-                  color: darkGold,
-                  fontSize: 16,
-                  lineHeight: 1.35,
-                  fontWeight: 600,
-                }}
-              >
-                {eyebrow}
-              </p>
-              <h2 style={h2}>{title}</h2>
-              <p style={lead}>{intro}</p>
-            </div>
-
-            <div
-              role="group"
-              aria-label={eyebrow}
-              style={{
-                display: 'inline-flex',
-                flexWrap: 'wrap',
-                gap: 6,
-                padding: 4,
-                borderRadius: 999,
-                border: '1px solid rgba(10,61,55,0.12)',
-              }}
-            >
-              {trackTabs.map((tab) => {
-                const selected = focusTrack === tab.key
-                return (
-                  <button
-                    key={String(tab.key)}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setFocusTrack(tab.key)}
-                    style={{
-                      position: 'relative',
-                      border: 0,
-                      background: 'transparent',
-                      cursor: 'pointer',
-                      borderRadius: 999,
-                      padding: '7px 15px',
-                      fontFamily: 'inherit',
-                      fontSize: 14,
-                      lineHeight: 1.3,
-                      fontWeight: 600,
-                      color: selected ? '#FFFFFF' : green,
-                    }}
-                  >
-                    {selected && (
-                      <motion.span
-                        layoutId="company-track-tab"
-                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        style={{
-                          position: 'absolute',
-                          inset: 0,
-                          borderRadius: 999,
-                          background: green,
-                          zIndex: 0,
-                        }}
-                      />
-                    )}
-                    <span style={{ position: 'relative', zIndex: 1 }}>{tab.label}</span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
+          <h2 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.022em] text-balance text-[clamp(28px,2.95cqw,42px)] leading-[1.1]">{title}</h2>
+          <p className="mt-[12px] mx-0 mb-0 text-[clamp(18px,1.45cqw,20px)] leading-[1.56] text-[#3F484A] text-pretty">{intro}</p>
         </Reveal>
 
-        <div className="zrl" style={{ display: 'grid', marginTop: 'clamp(28px, 2.8cqw, 40px)', alignItems: 'stretch' }}>
+        <div className="zrl grid mt-[clamp(28px,2.8cqw,40px)] items-stretch">
           {offers.map((offer, idx) => {
             const isRight = idx === 1
-            const dimmed = focusTrack !== 'all' && focusTrack !== idx
-            const highlighted = focusTrack === idx
             return (
-              <Reveal key={offer.title} delay={idx * 0.06} style={{ display: 'flex' }}>
+              <Reveal key={offer.title} delay={idx * 0.06} className="flex">
                 <SpotlightCard
-                  className="fare-card"
+                  className={`fare-card flex-1 bg-[#FFFFFF] text-[#0A3D37] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.1)] overflow-hidden flex flex-col ${(idx === 0) ? "[border-top:3px_solid_#E6C258]" : "[border-top:3px_solid_#1B766B]"}`}
                   spotlightColor={idx === 0 ? 'rgba(230,194,88,0.16)' : 'rgba(27,118,107,0.14)'}
-                  style={{
-                    flex: 1,
-                    background: '#FFFFFF',
-                    color: green,
-                    borderRadius: 8,
-                    border: highlighted
-                      ? `1.5px solid ${idx === 0 ? gold : '#1B766B'}`
-                      : '1px solid rgba(10,61,55,0.1)',
-                    borderTop: idx === 0 ? '3px solid #E6C258' : '3px solid #1B766B',
-                    overflow: 'hidden',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    opacity: dimmed ? 0.58 : 1,
-                    transition: 'opacity 0.28s ease, border-color 0.28s ease',
-                  }}
                 >
-                  <div style={{ padding: 'clamp(22px, 2.8cqw, 34px) clamp(20px, 2.8cqw, 34px)', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 16 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div className="py-[clamp(22px,2.8cqw,34px)] px-[clamp(20px,2.8cqw,34px)] flex-1 flex flex-col">
+                    <div className="flex items-center justify-between gap-[10px] mb-[16px]">
+                      <div className="flex items-center gap-[10px]">
                         <CompanyOfferIconChip index={idx} />
-                        <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.35, fontWeight: 600, color: idx === 0 ? darkGold : green }}>
+                        <p className={`m-0 text-[16.5px] leading-[1.35] font-semibold ${(idx === 0) ? "text-[#966E1B]" : "text-[#0A3D37]"}`}>
                           {offer.label}
                         </p>
                       </div>
                       <span
-                        style={{
-                          fontSize: 13,
-                          fontWeight: 700,
-                          fontVariantNumeric: 'tabular-nums',
-                          color: idx === 0 ? darkGold : green,
-                          opacity: 0.72,
-                        }}
+                        className={`text-[13px] font-bold tabular-nums opacity-[0.72] ${(idx === 0) ? "text-[#966E1B]" : "text-[#0A3D37]"}`}
                       >
                         0{idx + 1}
                       </span>
@@ -160,41 +53,25 @@ export default function CompaniesDesktop() {
 
                     <CompanyOfferIllustration index={idx} />
 
-                    <h3 style={h3}>{offer.title}</h3>
-                    <p style={{ ...body, margin: '8px 0 0', color: offer.textColor }}>{offer.text}</p>
+                    <h3 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-balance text-[clamp(24px,2cqw,29px)] leading-[1.18]">{offer.title}</h3>
+                    <p className="text-[17.5px] leading-[1.58] text-[#3F484A] text-pretty mt-[8px] mx-0 mb-0" style={{ color: offer.textColor }}>{offer.text}</p>
 
-                    <ul style={{ margin: '20px 0 0', padding: 0 }}>
+                    <ul className="mt-[20px] mx-0 mb-0 p-0">
                       {offer.links.map((link) => (
-                        <li key={link.label} style={{ listStyle: 'none', borderTop: '1px solid rgba(10,61,55,0.12)', padding: '14px 0' }}>
+                        <li key={link.label} className="list-none [border-top:1px_solid_rgba(10,61,55,0.12)] py-[14px] px-0">
                           <SmartLink
                             href={link.href}
-                            className="co-link"
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'space-between',
-                              gap: 14,
-                              color: green,
-                              textDecoration: 'none',
-                            }}
+                            className="co-link flex items-center justify-between gap-[14px] text-[#0A3D37] no-underline"
                           >
-                            <span style={{ display: 'flex', alignItems: 'flex-start', gap: 12, minWidth: 0 }}>
+                            <span className="flex items-start gap-[12px] min-w-0">
                               <CompanyLinkBadge label={link.label} />
-                              <span style={{ minWidth: 0 }}>
+                              <span className="min-w-0">
                                 <strong
-                                  className="co-link-title"
-                                  style={{
-                                    display: 'block',
-                                    fontSize: 18.5,
-                                    lineHeight: 1.28,
-                                    fontWeight: 600,
-                                    letterSpacing: tight,
-                                    color: green,
-                                  }}
+                                  className="co-link-title block text-[18.5px] leading-[1.28] font-semibold tracking-[-0.018em] text-[#0A3D37]"
                                 >
                                   {link.label}
                                 </strong>
-                                <span style={{ display: 'block', marginTop: 3, fontSize: 15.5, lineHeight: 1.4, color: offer.textColor }}>
+                                <span className="block mt-[3px] text-[15.5px] leading-[1.4]" style={{ color: offer.textColor }}>
                                   {link.text}
                                 </span>
                               </span>
@@ -206,31 +83,20 @@ export default function CompaniesDesktop() {
                     </ul>
 
                     {isRight && offer.points.length > 0 && (
-                      <ul style={{ margin: '6px 0 0', padding: '12px 0 0', borderTop: '1px solid rgba(10,61,55,0.12)', display: 'grid', gap: 10 }}>
+                      <ul className="mt-[6px] mx-0 mb-0 pt-[12px] px-0 pb-0 [border-top:1px_solid_rgba(10,61,55,0.12)] grid gap-[10px]">
                         {offer.points.map((point, pIdx) => {
                           const active = activePoint === pIdx
                           return (
                             <li
                               key={point}
                               onMouseEnter={() => setActivePoint(pIdx)}
-                              style={{
-                                listStyle: 'none',
-                                padding: '6px 0',
-                                fontSize: 16,
-                                lineHeight: 1.4,
-                                fontWeight: 600,
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: 10,
-                                color: active ? green : offer.textColor,
-                                transition: 'color 0.25s ease',
-                              }}
+                              className="list-none py-[6px] px-0 text-[16px] leading-[1.4] font-semibold flex items-center gap-[10px] [transition:color_0.25s_ease]" style={{ color: active ? green : offer.textColor }}
                             >
                               <CheckCircle
                                 aria-hidden="true"
                                 size={18}
                                 weight="duotone"
-                                style={{ color: active ? darkGold : '#1B766B', flex: 'none' }}
+                                className={`flex-none ${(active) ? "text-[#966E1B]" : "text-[#1B766B]"}`}
                               />
                               <span>{point}</span>
                             </li>
@@ -247,25 +113,16 @@ export default function CompaniesDesktop() {
 
         <Reveal delay={0.08}>
           <div
-            style={{
-              marginTop: 28,
-              paddingTop: 22,
-              borderTop: '1px solid rgba(10,61,55,0.1)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '14px 28px',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
+            className="mt-[28px] pt-[22px] [border-top:1px_solid_rgba(10,61,55,0.1)] flex flex-wrap gap-y-[14px] gap-x-[28px] items-center justify-between"
           >
-            <p style={{ margin: 0, fontSize: 'clamp(22px, 2cqw, 28px)', lineHeight: 1.22, fontWeight: 600, letterSpacing: tight, color: green }}>
+            <p className="m-0 text-[clamp(22px,2cqw,28px)] leading-[1.22] font-semibold tracking-[-0.018em] text-[#0A3D37]">
               {closing.text}
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 24px', alignItems: 'center' }}>
+            <div className="flex flex-wrap gap-y-[10px] gap-x-[24px] items-center">
               <Button href={closing.call.href} external>
                 {closing.call.label}
               </Button>
-              <SmartLink href={closing.path.href} className="fare-link" style={textLink(green)}>
+              <SmartLink href={closing.path.href} className="fare-link inline-flex items-center gap-[8px] min-h-[44px] text-[#0A3D37] text-[18px] leading-[1.35] font-semibold underline-offset-[5px] decoration-[1.75px]">
                 <span>{closing.path.label}</span>
                 <ArrowIcon size={16} />
               </SmartLink>

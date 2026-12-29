@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { AnimatedShinyPill, BlurText, DotPattern, SpotlightCard } from '../../../../shared/AnimatedUI'
 import { pickConnectedTreeSubset } from '../../../../shared/randomSelection'
-import { darkGold, EASE, gold, green, grey, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
+import { EASE } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import { heroContent, treeBranches, treeNodes } from './data'
 
@@ -65,48 +65,31 @@ export default function HireAssociatesHeroDesktop() {
   }, [])
 
   return (
-    <section style={{ padding: 0 }}>
+    <section className="p-0">
       <div
-        className="zh tzh"
-        style={{
-          width: '100%',
-          boxSizing: 'border-box',
-          background: heroGradient,
-          position: 'relative',
-          overflow: 'hidden',
-          color: '#FFFFFF',
-          borderRadius: 0,
-        }}
+        className="zh tzh w-full box-border [background:linear-gradient(135deg,#062622_0%,#0A3D37_52%,#11524A_100%)] relative overflow-hidden text-[#FFFFFF] rounded-none"
       >
         <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
-        <div className="thr" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
+        <div className="thr max-w-[1296px] my-0 mx-auto box-border relative z-[2] grid items-center">
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
-              <div style={{ margin: '0 0 18px' }}>
+              <div className="mt-0 mx-0 mb-[18px]">
                 <AnimatedShinyPill>{heroContent.eyebrow}</AnimatedShinyPill>
-                <span style={{ display: 'block', marginTop: 8, fontSize: 17, lineHeight: 1.4, fontWeight: 400, color: '#E6DCC4' }}>
+                <span className="block mt-[8px] text-[17px] leading-[1.4] font-normal text-[#E6DCC4]">
                   {heroContent.eyebrowSub}
                 </span>
               </div>
               <h1
-                style={{
-                  margin: 0,
-                  fontWeight: 600,
-                  letterSpacing: tight,
-                  fontSize: 'clamp(34px, 4.1cqw, 58px)',
-                  lineHeight: 1.06,
-                  color: '#FFFFFF',
-                  textWrap: 'balance',
-                }}
+                className="m-0 font-semibold tracking-[-0.018em] text-[clamp(34px,4.1cqw,58px)] leading-[1.06] text-[#FFFFFF] text-balance"
               >
                 {heroContent.titleLead}
-                <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
+                <BlurText delay={0.14} className="block text-[#E6C258]">
                   {heroContent.titleAccent}
                 </BlurText>
               </h1>
-              <p style={{ margin: '22px 0 28px', maxWidth: 480, fontSize: 'clamp(18px, 1.55cqw, 20.5px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>
+              <p className="mt-[22px] mx-0 mb-[28px] max-w-[480px] text-[clamp(18px,1.55cqw,20.5px)] leading-[1.56] text-[#E6DCC4] text-pretty">
                 {heroContent.intro}
               </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+              <div className="flex flex-wrap gap-[12px]">
                 <Button href={heroContent.primaryCta.href} tone="gold" external>
                   {heroContent.primaryCta.label}
                 </Button>
@@ -122,7 +105,7 @@ export default function HireAssociatesHeroDesktop() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
             >
-              <svg aria-hidden="true" viewBox="0 0 620 446" style={{ display: 'block', width: '100%', height: 'auto' }}>
+              <svg aria-hidden="true" viewBox="0 0 620 446" className="block w-full h-auto">
                 {treeBranches.map((b) => (
                   <path
                     key={b.d}
@@ -199,15 +182,15 @@ export default function HireAssociatesHeroDesktop() {
                   )
                 })}
               </svg>
-              <p style={{ margin: '18px 0 0', display: 'flex', flexWrap: 'wrap', gap: '6px 26px', justifyContent: 'center' }}>
-                <span style={{ display: 'inline-flex', gap: 9, alignItems: 'center', fontSize: 16, lineHeight: 1.4, color: '#E6DCC4' }}>
-                  <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" style={{ flex: 'none' }}>
+              <p className="mt-[18px] mx-0 mb-0 flex flex-wrap gap-y-[6px] gap-x-[26px] justify-center">
+                <span className="inline-flex gap-[9px] items-center text-[16px] leading-[1.4] text-[#E6DCC4]">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" className="flex-none">
                     <circle cx="10" cy="10" r="8" fill="none" stroke="#E6C258" strokeWidth="2.2" />
                   </svg>
                   {heroContent.legendActive}
                 </span>
-                <span style={{ display: 'inline-flex', gap: 9, alignItems: 'center', fontSize: 16, lineHeight: 1.4, color: '#E6DCC4' }}>
-                  <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" style={{ flex: 'none' }}>
+                <span className="inline-flex gap-[9px] items-center text-[16px] leading-[1.4] text-[#E6DCC4]">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" className="flex-none">
                     <circle cx="10" cy="10" r="8" fill="none" stroke="#8FC7BE" strokeWidth="2.2" strokeDasharray="3 3.2" />
                   </svg>
                   {heroContent.legendLeft}
@@ -217,21 +200,21 @@ export default function HireAssociatesHeroDesktop() {
           </div>
       </div>
 
-      <div style={{ ...wrap, position: 'relative', zIndex: 3, padding: '0 clamp(20px, 3.4cqw, 48px)' }}>
-        <div className="zhf" style={{ position: 'relative' }}>
-          <div className="tsc" style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, border: '1px solid rgba(10,61,55,0.1)', boxShadow: hairlineShadow }}>
-            <p style={{ margin: '0 0 18px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{heroContent.familiarLabel}</p>
-            <ul className="z3b" style={{ margin: 0, padding: 0, display: 'grid' }}>
+      <div className="max-w-[1296px] my-0 mx-auto box-border relative z-[3] py-0 px-[clamp(20px,3.4cqw,48px)]">
+        <div className="zhf relative">
+          <div className="tsc relative bg-[#FFFFFF] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.1)] shadow-[0_4px_12px_-4px_rgba(6,38,34,0.06),0_22px_42px_-20px_rgba(6,38,34,0.18)]">
+            <p className="mt-0 mx-0 mb-[18px] text-[17px] leading-[1.4] font-semibold text-[#966E1B]">{heroContent.familiarLabel}</p>
+            <ul className="z3b m-0 p-0 grid">
               {heroContent.familiarItems.map((item) => (
-                <li key={item.title} style={{ listStyle: 'none', display: 'flex' }}>
+                <li key={item.title} className="list-none flex">
                   <SpotlightCard
                     spotlightColor="rgba(230,194,88,0.14)"
-                    style={{ flex: 1, borderTop: `4px solid ${gold}`, padding: '16px 8px 4px', borderRadius: '0 0 8px 8px' }}
+                    className="flex-1 [border-top:4px_solid_#E6C258] pt-[16px] px-[8px] pb-[4px] rounded-t-none rounded-b-[8px]"
                   >
-                    <h3 style={{ margin: 0, color: green, fontSize: 23, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+                    <h3 className="m-0 text-[#0A3D37] text-[23px] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">
                       {item.title}
                     </h3>
-                    <p style={{ margin: '5px 0 0', fontSize: 17, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{item.body}</p>
+                    <p className="mt-[5px] mx-0 mb-0 text-[17px] leading-[1.55] text-[#3F484A] text-pretty">{item.body}</p>
                   </SpotlightCard>
                 </li>
               ))}

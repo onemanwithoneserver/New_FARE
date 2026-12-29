@@ -1,61 +1,41 @@
 import { BookOpenText, CheckCircle, LockKey, Medal, Play, SealCheck, Sparkle, Trophy } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, gold, green, grey, h2, lead, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, green } from '../../../../shared/theme'
 import { IconBadge } from '../../../../shared/ui'
 import { achievementsCard, caseStudyCard, knowledgeCard, profileSection, skillsCard, testimonialsCard } from './data'
 
-const cardTitle = { margin: 0, color: green, fontSize: 'clamp(22px, 1.9cqw, 26px)', lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' as const }
 
 export default function FindAJobProfileDesktop() {
   return (
-    <section id="profile" style={sectionStyle}>
-      <div style={wrap}>
+    <section id="profile" className="pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <p style={{ margin: '0 0 12px', color: darkGold, fontSize: 17, lineHeight: 1.4, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-            <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: '50%', background: gold, flex: 'none' }} />
+          <p className="mt-0 mx-0 mb-[12px] text-[#966E1B] text-[17px] leading-[1.4] font-semibold inline-flex items-center gap-[8px]">
+            <span aria-hidden="true" className="w-[7px] h-[7px] rounded-full bg-[#E6C258] flex-none" />
             <span>{profileSection.eyebrow}</span>
           </p>
-          <h2 style={h2}>{profileSection.title}</h2>
-          <p style={lead}>{profileSection.intro}</p>
+          <h2 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.022em] text-balance text-[clamp(28px,2.95cqw,42px)] leading-[1.1]">{profileSection.title}</h2>
+          <p className="mt-[12px] mx-0 mb-0 text-[clamp(18px,1.45cqw,20px)] leading-[1.56] text-[#3F484A] text-pretty">{profileSection.intro}</p>
         </Reveal>
 
         <Reveal delay={0.05}>
-          <ul className="pfv" style={{ margin: 'clamp(26px, 2.8cqw, 40px) 0 0', padding: 0, display: 'grid', gap: 14 }}>
+          <ul className="pfv mt-[clamp(26px,2.8cqw,40px)] mx-0 mb-0 p-0 grid gap-[14px]">
             <li
-              className="w2 fare-card"
-              style={{
-                listStyle: 'none',
-                background: '#E3EFEC',
-                borderRadius: 8,
-                padding: 'clamp(24px, 2.2cqw, 32px)',
-                display: 'flex',
-                flexDirection: 'column',
-                              }}
+              className="w2 fare-card list-none bg-[#E3EFEC] rounded-[8px] p-[clamp(24px,2.2cqw,32px)] flex flex-col"
             >
-              <IconBadge size={40} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 14 }}>
+              <IconBadge size={40} radius={8} background="#FFFFFF" color={green} className="mb-[14px]">
                 <Sparkle size={20} weight="duotone" />
               </IconBadge>
-              <h3 style={cardTitle}>{skillsCard.title}</h3>
-              <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: '#17423D', textWrap: 'pretty' }}>{skillsCard.subtitle}</p>
-              <div style={{ marginTop: 'auto', paddingTop: 22 }}>
-                <ul style={{ margin: 0, padding: 0 }}>
+              <h3 className="m-0 text-[#0A3D37] text-[clamp(22px,1.9cqw,26px)] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">{skillsCard.title}</h3>
+              <p className="mt-[7px] mx-0 mb-0 text-[17.5px] leading-[1.55] text-[#17423D] text-pretty">{skillsCard.subtitle}</p>
+              <div className="mt-auto pt-[22px]">
+                <ul className="m-0 p-0">
                   {skillsCard.items.map((item) => (
                     <li
                       key={item}
-                      style={{
-                        listStyle: 'none',
-                        borderTop: '1px solid rgba(10,61,55,0.09)',
-                        padding: '9px 0',
-                        fontSize: 17.5,
-                        lineHeight: 1.35,
-                        fontWeight: 600,
-                        color: green,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 9,
-                      }}
+                      className="list-none [border-top:1px_solid_rgba(10,61,55,0.09)] py-[9px] px-0 text-[17.5px] leading-[1.35] font-semibold text-[#0A3D37] flex items-center gap-[9px]"
                     >
-                      <CheckCircle aria-hidden="true" size={18} weight="duotone" style={{ color: '#1B766B', flex: 'none' }} />
+                      <CheckCircle aria-hidden="true" size={18} weight="duotone" className="text-[#1B766B] flex-none" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -64,138 +44,85 @@ export default function FindAJobProfileDesktop() {
             </li>
 
             <li
-              className="w2 fare-card"
-              style={{
-                listStyle: 'none',
-                background: '#FBF3DB',
-                borderRadius: 8,
-                padding: 'clamp(24px, 2.2cqw, 32px)',
-                display: 'flex',
-                flexDirection: 'column',
-                              }}
+              className="w2 fare-card list-none bg-[#FBF3DB] rounded-[8px] p-[clamp(24px,2.2cqw,32px)] flex flex-col"
             >
-              <IconBadge size={40} radius={8} background="#FFFFFF" color={darkGold} style={{ marginBottom: 14 }}>
+              <IconBadge size={40} radius={8} background="#FFFFFF" color={darkGold} className="mb-[14px]">
                 <Trophy size={20} weight="duotone" />
               </IconBadge>
-              <h3 style={cardTitle}>{achievementsCard.title}</h3>
-              <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: '#3B3410', textWrap: 'pretty' }}>{achievementsCard.subtitle}</p>
-              <div style={{ marginTop: 'auto', paddingTop: 24 }}>
-                <p style={{ margin: 0, fontSize: 'clamp(40px, 3.6cqw, 48px)', lineHeight: 1.08, fontWeight: 600, letterSpacing: '-0.02em', color: green }}>
+              <h3 className="m-0 text-[#0A3D37] text-[clamp(22px,1.9cqw,26px)] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">{achievementsCard.title}</h3>
+              <p className="mt-[7px] mx-0 mb-0 text-[17.5px] leading-[1.55] text-[#3B3410] text-pretty">{achievementsCard.subtitle}</p>
+              <div className="mt-auto pt-[24px]">
+                <p className="m-0 text-[clamp(40px,3.6cqw,48px)] leading-[1.08] font-semibold tracking-[-0.02em] text-[#0A3D37]">
                   {achievementsCard.stat}
                 </p>
-                <p style={{ margin: '6px 0 0', fontSize: 17.5, lineHeight: 1.55, color: '#3B3410', textWrap: 'pretty' }}>{achievementsCard.detail}</p>
+                <p className="mt-[6px] mx-0 mb-0 text-[17.5px] leading-[1.55] text-[#3B3410] text-pretty">{achievementsCard.detail}</p>
               </div>
             </li>
 
             <li
-              className="w2 fare-card"
-              style={{
-                listStyle: 'none',
-                background: '#EBF3F0',
-                borderRadius: 8,
-                padding: 'clamp(24px, 2.2cqw, 32px)',
-                display: 'flex',
-                flexDirection: 'column',
-                              }}
+              className="w2 fare-card list-none bg-[#EBF3F0] rounded-[8px] p-[clamp(24px,2.2cqw,32px)] flex flex-col"
             >
-              <IconBadge size={40} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 14 }}>
+              <IconBadge size={40} radius={8} background="#FFFFFF" color={green} className="mb-[14px]">
                 <Medal size={20} weight="duotone" />
               </IconBadge>
-              <h3 style={cardTitle}>{testimonialsCard.title}</h3>
-              <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{testimonialsCard.subtitle}</p>
-              <div style={{ marginTop: 'auto', paddingTop: 24 }}>
-                <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+              <h3 className="m-0 text-[#0A3D37] text-[clamp(22px,1.9cqw,26px)] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">{testimonialsCard.title}</h3>
+              <p className="mt-[7px] mx-0 mb-0 text-[17.5px] leading-[1.55] text-[#3F484A] text-pretty">{testimonialsCard.subtitle}</p>
+              <div className="mt-auto pt-[24px]">
+                <div className="flex gap-[16px] items-center">
                   <span
                     aria-hidden="true"
-                    style={{
-                      flex: 'none',
-                      width: 56,
-                      height: 56,
-                      borderRadius: '50%',
-                      background: '#F3E3B0',
-                      color: green,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
+                    className="flex-none w-[56px] h-[56px] rounded-full bg-[#F3E3B0] text-[#0A3D37] flex items-center justify-center"
                   >
-                    <Play size={22} weight="fill" style={{ marginLeft: 2 }} />
+                    <Play size={22} weight="fill" className="ml-[2px]" />
                   </span>
-                  <p style={{ margin: 0, fontSize: 19, lineHeight: 1.45, fontWeight: 600, color: green, textWrap: 'pretty' }}>{testimonialsCard.quote}</p>
+                  <p className="m-0 text-[19px] leading-[1.45] font-semibold text-[#0A3D37] text-pretty">{testimonialsCard.quote}</p>
                 </div>
               </div>
             </li>
 
             <li
-              className="w3 fare-card"
-              style={{
-                listStyle: 'none',
-                background: '#F4F0E5',
-                borderRadius: 8,
-                padding: 'clamp(24px, 2.2cqw, 32px)',
-                display: 'flex',
-                flexDirection: 'column',
-                              }}
+              className="w3 fare-card list-none bg-[#F4F0E5] rounded-[8px] p-[clamp(24px,2.2cqw,32px)] flex flex-col"
             >
-              <IconBadge size={40} radius={8} background="#FFFFFF" color={darkGold} style={{ marginBottom: 14 }}>
+              <IconBadge size={40} radius={8} background="#FFFFFF" color={darkGold} className="mb-[14px]">
                 <BookOpenText size={20} weight="duotone" />
               </IconBadge>
-              <h3 style={cardTitle}>{caseStudyCard.title}</h3>
-              <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{caseStudyCard.subtitle}</p>
-              <div style={{ marginTop: 'auto', paddingTop: 22 }}>
-                <p style={{ margin: 0, fontSize: 19.5, lineHeight: 1.48, fontWeight: 600, color: green, textWrap: 'pretty' }}>{caseStudyCard.quote}</p>
+              <h3 className="m-0 text-[#0A3D37] text-[clamp(22px,1.9cqw,26px)] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">{caseStudyCard.title}</h3>
+              <p className="mt-[7px] mx-0 mb-0 text-[17.5px] leading-[1.55] text-[#3F484A] text-pretty">{caseStudyCard.subtitle}</p>
+              <div className="mt-auto pt-[22px]">
+                <p className="m-0 text-[19.5px] leading-[1.48] font-semibold text-[#0A3D37] text-pretty">{caseStudyCard.quote}</p>
               </div>
             </li>
 
             <li
-              className="w3 fare-card"
-              style={{
-                listStyle: 'none',
-                background: '#EEF5F2',
-                borderRadius: 8,
-                padding: 'clamp(24px, 2.2cqw, 32px)',
-                display: 'flex',
-                flexDirection: 'column',
-                              }}
+              className="w3 fare-card list-none bg-[#EEF5F2] rounded-[8px] p-[clamp(24px,2.2cqw,32px)] flex flex-col"
             >
-              <IconBadge size={40} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 14 }}>
+              <IconBadge size={40} radius={8} background="#FFFFFF" color={green} className="mb-[14px]">
                 <SealCheck size={20} weight="duotone" />
               </IconBadge>
-              <h3 style={cardTitle}>{knowledgeCard.title}</h3>
-              <p style={{ margin: '7px 0 0', fontSize: 17.5, lineHeight: 1.55, color: '#17423D', textWrap: 'pretty' }}>{knowledgeCard.subtitle}</p>
-              <div style={{ marginTop: 'auto', paddingTop: 22 }}>
+              <h3 className="m-0 text-[#0A3D37] text-[clamp(22px,1.9cqw,26px)] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">{knowledgeCard.title}</h3>
+              <p className="mt-[7px] mx-0 mb-0 text-[17.5px] leading-[1.55] text-[#17423D] text-pretty">{knowledgeCard.subtitle}</p>
+              <div className="mt-auto pt-[22px]">
                 {knowledgeCard.scores.map(([label, score]) => (
                   <p
                     key={label}
-                    style={{
-                      margin: 0,
-                      padding: '10px 0',
-                      borderTop: '1px solid rgba(10,61,55,0.09)',
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      gap: 16,
-                      fontSize: 17.5,
-                      lineHeight: 1.4,
-                      fontWeight: 600,
-                      color: green,
-                    }}
+                    className="m-0 py-[10px] px-0 [border-top:1px_solid_rgba(10,61,55,0.09)] flex justify-between gap-[16px] text-[17.5px] leading-[1.4] font-semibold text-[#0A3D37]"
                   >
                     <span>{label}</span>
-                    <strong style={{ fontWeight: 600, color: darkGold }}>{score}</strong>
+                    <strong className="font-semibold text-[#966E1B]">{score}</strong>
                   </p>
                 ))}
               </div>
             </li>
           </ul>
 
-          <p style={{ margin: '14px 0 0', fontSize: 15, lineHeight: 1.5, color: grey }}>{profileSection.note}</p>
+          <p className="mt-[14px] mx-0 mb-0 text-[15px] leading-[1.5] text-[#3F484A]">{profileSection.note}</p>
 
-          <div style={{ marginTop: 22, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+          <div className="mt-[22px] flex gap-[14px] items-start">
             <IconBadge size={38} radius={8} background="#FBF3DB" color={darkGold}>
               <LockKey size={19} weight="duotone" />
             </IconBadge>
-            <p style={{ margin: '2px 0 0', fontSize: 17.5, lineHeight: 1.55, color: grey }}>
-              <strong style={{ fontWeight: 600, color: green }}>{profileSection.privacyBold}</strong>
+            <p className="mt-[2px] mx-0 mb-0 text-[17.5px] leading-[1.55] text-[#3F484A]">
+              <strong className="font-semibold text-[#0A3D37]">{profileSection.privacyBold}</strong>
               {profileSection.privacyText}
             </p>
           </div>

@@ -39,35 +39,21 @@ export function ProgressiveImage({
 
   return (
     <span
-      className={[
+      className={`${[
         'fare-media-frame',
         zoomOnHover ? 'fare-media-zoom' : '',
         wrapperClassName ?? '',
         className ?? '',
       ]
         .filter(Boolean)
-        .join(' ')}
-      style={{
-        position: 'relative',
-        width: style?.width ?? '100%',
-        height: style?.height === '100%' ? '100%' : 'auto',
-        aspectRatio,
-        borderRadius: radius,
-        overflow: 'hidden',
-        background: skeletonBg,
-        ...wrapperStyle,
-      }}
+        .join(' ')} relative overflow-hidden ${(style?.height === '100%') ? "h-full" : "h-auto"}`}
+      style={{ width: style?.width ?? '100%', aspectRatio, borderRadius: radius, background: skeletonBg, ...wrapperStyle }}
     >
       {!loaded && (
         <span
           aria-hidden="true"
-          className="fare-skeleton"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            zIndex: 1,
-            borderRadius: radius,
-          }}
+          className="fare-skeleton absolute inset-0 z-[1]"
+          style={{ borderRadius: radius }}
         />
       )}
       <img
@@ -84,17 +70,7 @@ export function ProgressiveImage({
           if (src) setLoadedSrc(src)
           onError?.(e)
         }}
-        style={{
-          ...style,
-          display: 'block',
-          width: '100%',
-          height: style?.height === '100%' ? '100%' : 'auto',
-          opacity: loaded ? 1 : 0,
-          transform: loaded ? 'scale(1)' : 'scale(1.018)',
-          filter: loaded ? 'blur(0px)' : 'blur(4px)',
-          transition:
-            'opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), filter 0.44s cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
+        className={`block w-full [transition:opacity_0.44s_cubic-bezier(0.22,1,0.36,1),transform_0.56s_cubic-bezier(0.22,1,0.36,1),filter_0.44s_cubic-bezier(0.22,1,0.36,1)] ${(style?.height === '100%') ? "h-full" : "h-auto"} ${(loaded) ? "opacity-[1]" : "opacity-[0]"} ${(loaded) ? "[transform:scale(1)]" : "[transform:scale(1.018)]"} ${(loaded) ? "[filter:blur(0px)]" : "[filter:blur(4px)]"}`} style={{ ...style }}
         {...rest}
       />
     </span>
@@ -113,22 +89,15 @@ export function JobSkeletonList({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }, (_, idx) => (
         <div
           key={idx}
-          className="jrw"
-          style={{
-            display: 'grid',
-            alignItems: 'center',
-            gap: 16,
-            borderTop: '1px solid rgba(10,61,55,0.09)',
-            padding: '18px 24px',
-          }}
+          className="jrw grid items-center gap-[16px] [border-top:1px_solid_rgba(10,61,55,0.09)] py-[18px] px-[24px]"
         >
-          <div style={{ display: 'grid', gap: 8 }}>
-            <span className="fare-skeleton" style={{ height: 20, width: '68%', borderRadius: 4 }} />
-            <span className="fare-skeleton" style={{ height: 14, width: '42%', borderRadius: 4 }} />
+          <div className="grid gap-[8px]">
+            <span className="fare-skeleton h-[20px] w-[68%] rounded-[4px]" />
+            <span className="fare-skeleton h-[14px] w-[42%] rounded-[4px]" />
           </div>
-          <span className="fare-skeleton" style={{ height: 18, width: '74%', borderRadius: 4 }} />
-          <span className="fare-skeleton" style={{ height: 18, width: '62%', borderRadius: 4 }} />
-          <span className="fare-skeleton" style={{ height: 42, width: 112, borderRadius: 8, justifySelf: 'end' }} />
+          <span className="fare-skeleton h-[18px] w-[74%] rounded-[4px]" />
+          <span className="fare-skeleton h-[18px] w-[62%] rounded-[4px]" />
+          <span className="fare-skeleton h-[42px] w-[112px] rounded-[8px] justify-self-end" />
         </div>
       ))}
     </motion.div>
@@ -146,35 +115,27 @@ export function CardSkeletonGrid({
 }) {
   return (
     <motion.ul
-      className={gridClassName}
+      className={`${gridClassName} mt-[14px] mx-0 mb-0 p-0 grid`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.16, ease: EASE }}
       aria-hidden="true"
-      style={{ margin: '14px 0 0', padding: 0, display: 'grid' }}
     >
       {Array.from({ length: count }, (_, idx) => (
         <li
           key={idx}
-          className={gridClassName.includes('fg') ? 'fc' : undefined}
-          style={{
-            listStyle: 'none',
-            background: '#FFFFFF',
-            borderRadius: 8,
-            overflow: 'hidden',
-            border: '1px solid rgba(10,61,55,0.08)',
-          }}
+          className={`${gridClassName.includes('fg') ? 'fc' : undefined} list-none bg-[#FFFFFF] rounded-[8px] overflow-hidden [border:1px_solid_rgba(10,61,55,0.08)]`}
         >
-          <div className="fare-skeleton" style={{ height: mediaHeight, width: '100%' }} />
-          <div style={{ padding: '20px 22px 24px', display: 'grid', gap: 12 }}>
-            <span className="fare-skeleton" style={{ height: 14, width: '42%', borderRadius: 4 }} />
-            <span className="fare-skeleton" style={{ height: 22, width: '84%', borderRadius: 4 }} />
-            <div style={{ display: 'flex', gap: 8 }}>
-              <span className="fare-skeleton" style={{ height: 28, width: 92, borderRadius: 8 }} />
-              <span className="fare-skeleton" style={{ height: 28, width: 84, borderRadius: 8 }} />
+          <div className="fare-skeleton w-full" style={{ height: mediaHeight }} />
+          <div className="pt-[20px] px-[22px] pb-[24px] grid gap-[12px]">
+            <span className="fare-skeleton h-[14px] w-[42%] rounded-[4px]" />
+            <span className="fare-skeleton h-[22px] w-[84%] rounded-[4px]" />
+            <div className="flex gap-[8px]">
+              <span className="fare-skeleton h-[28px] w-[92px] rounded-[8px]" />
+              <span className="fare-skeleton h-[28px] w-[84px] rounded-[8px]" />
             </div>
-            <span className="fare-skeleton" style={{ height: 42, width: '100%', borderRadius: 8, marginTop: 6 }} />
+            <span className="fare-skeleton h-[42px] w-full rounded-[8px] mt-[6px]" />
           </div>
         </li>
       ))}

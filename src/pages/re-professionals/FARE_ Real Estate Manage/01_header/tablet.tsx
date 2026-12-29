@@ -12,7 +12,7 @@ export default function HeaderTablet(props: HeaderProps) {
       isScrolled={props.isScrolled}
       nav={props.isScrolled ? <HamburgerButton openMenu={props.openMenu} onToggleMenu={props.onToggleMenu} /> : undefined}
       actions={
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flex: 'none' }}>
+        <div className="flex items-center gap-[6px] flex-none">
           <LanguageSwitch {...props} compact />
           <LoginLink isScrolled={props.isScrolled} />
           {!props.isScrolled && <HamburgerButton openMenu={props.openMenu} onToggleMenu={props.onToggleMenu} />}

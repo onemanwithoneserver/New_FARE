@@ -11,9 +11,9 @@ export function FareLogoMark({
     <svg
       role="img"
       aria-label="FARE, Finishing Academy for Real Estate"
-      className={className}
+      className={`${className} w-[98px] h-auto aspect-[840_/_444] block`}
       viewBox="120 318 840 444"
-      style={{ width: 98, height: 'auto', aspectRatio: '840 / 444', display: 'block', ...style }}
+      style={{ ...style }}
     >
       <path
         fill="#0A3D37"

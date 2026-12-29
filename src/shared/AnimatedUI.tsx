@@ -53,16 +53,7 @@ export function DotPattern({
   return (
     <svg
       aria-hidden="true"
-      style={{
-        position: 'absolute',
-        inset: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        opacity,
-        maskImage: 'radial-gradient(ellipse 80% 75% at 72% 42%, #000 18%, transparent 82%)',
-        WebkitMaskImage: 'radial-gradient(ellipse 80% 75% at 72% 42%, #000 18%, transparent 82%)',
-      }}
+      className="absolute inset-0 w-full h-full pointer-events-none [mask-image:radial-gradient(ellipse_80%_75%_at_72%_42%,#000_18%,transparent_82%)] [-webkit-mask-image:radial-gradient(ellipse_80%_75%_at_72%_42%,#000_18%,transparent_82%)]" style={{ opacity }}
     >
       <defs>
         <pattern id="fare-dot-grid" width={gap} height={gap} patternUnits="userSpaceOnUse">
@@ -85,23 +76,8 @@ export function AnimatedShinyPill({
 }) {
   return (
     <span
-      className="fare-shiny-pill"
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 9,
-        padding: '6px 14px',
-        borderRadius: 999,
-        background: 'rgba(230, 194, 88, 0.12)',
-        border: '1px solid rgba(230, 194, 88, 0.24)',
-        color: gold,
-        fontSize: 15.5,
-        lineHeight: 1.3,
-        fontWeight: 600,
-        position: 'relative',
-        overflow: 'hidden',
-        ...style,
-      }}
+      className="fare-shiny-pill inline-flex items-center gap-[9px] py-[6px] px-[14px] rounded-full bg-[rgba(230,194,88,0.12)] [border:1px_solid_rgba(230,194,88,0.24)] text-[#E6C258] text-[15.5px] leading-[1.3] font-semibold relative overflow-hidden"
+      style={{ ...style }}
     >
       {icon ?? <span aria-hidden="true" className="fare-live-dot" />}
       <span>{children}</span>
@@ -229,8 +205,8 @@ export function BlurText({
       initial={{ opacity: 0, filter: 'blur(6px)', y: 10 }}
       animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
       transition={{ duration: 0.56, delay, ease: EASE }}
-      className={className}
-      style={{ display: 'inline-block', ...style }}
+      className={`${className} inline-block`}
+      style={{ ...style }}
     >
       {children}
     </motion.span>

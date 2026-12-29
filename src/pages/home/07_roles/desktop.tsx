@@ -2,81 +2,54 @@ import { SpotlightCard } from '../../../shared/AnimatedUI'
 import { InfoPopover, InfoTooltip } from '../../../shared/DisclosureUI'
 import { Reveal } from '../../../shared/motion'
 import { SmartLink } from '../../../shared/SmartLink'
-import { green, h2, h3, sectionStyle, textLink, wrap } from '../../../shared/theme'
+import { textLink } from '../../../shared/theme'
 import { ArrowIcon } from '../../../shared/ui'
 import { roles, title } from './data'
 
 export default function RolesDesktop() {
   return (
-    <section style={sectionStyle}>
-      <div style={wrap}>
+    <section className="pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <h2 style={h2}>{title}</h2>
+          <h2 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.022em] text-balance text-[clamp(28px,2.95cqw,42px)] leading-[1.1]">{title}</h2>
         </Reveal>
-        <div className="zrl" style={{ display: 'grid', marginTop: 'clamp(28px, 2.8cqw, 42px)' }}>
+        <div className="zrl grid mt-[clamp(28px,2.8cqw,42px)]">
           {roles.map((role, rIdx) => (
             <SpotlightCard
               key={role.title}
-              className="fare-card"
+              className="fare-card box-border w-full min-w-0 rounded-[8px] py-[clamp(24px,2.8cqw,40px)] px-[clamp(20px,2.5cqw,38px)] flex flex-col justify-between"
               spotlightColor={rIdx === 0 ? 'rgba(27,118,107,0.12)' : 'rgba(230,194,88,0.16)'}
-              style={{
-                background: role.background,
-                borderRadius: 8,
-                padding: 'clamp(26px, 3cqw, 44px) clamp(22px, 3cqw, 42px)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-              }}
+              style={{ background: role.background }}
             >
               <div>
-                <h3 style={h3}>{role.title}</h3>
-                <p style={{ margin: '6px 0 0', fontSize: 18.5, lineHeight: 1.52, color: role.introColor, textWrap: 'pretty' }}>{role.intro}</p>
-                <div style={{ marginTop: 18 }}>
+                <h3 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-balance text-[clamp(24px,2cqw,29px)] leading-[1.18]">{role.title}</h3>
+                <p className="mt-[6px] mx-0 mb-0 text-[18.5px] leading-[1.52] text-pretty" style={{ color: role.introColor }}>{role.intro}</p>
+                <div className="mt-[18px]">
                   <InfoPopover label={role.listLabel} title={role.listLabel}>
-                    <p style={{ margin: 0, fontWeight: 600, color: green, lineHeight: 1.55 }}>{role.list}</p>
+                    <p className="m-0 font-semibold text-[#0A3D37] leading-[1.55]">{role.list}</p>
                   </InfoPopover>
                 </div>
               </div>
               <div>
                 <ol
-                  className="zso"
-                  style={{
-                    margin: '24px 0 0',
-                    padding: 0,
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-                    gap: 6,
-                    alignItems: 'end',
-                    borderBottom: `4px solid ${green}`,
-                  }}
+                  className="zso mt-[24px] mx-0 mb-0 p-0 grid grid-cols-[repeat(4,minmax(0,1fr))] gap-[8px] items-end [border-bottom:4px_solid_#0A3D37]"
                 >
                   {role.steps.map(([label, background, color], i) => (
                     <li
                       key={label}
-                      className="zst"
-                      style={{
-                        listStyle: 'none',
-                        boxSizing: 'border-box',
-                        background,
-                        color,
-                        borderRadius: '8px 8px 0 0',
-                        padding: '13px 11px',
-                        minHeight: 80 + i * 40,
-                        fontSize: 'clamp(14px, 1.12cqw, 16px)',
-                        lineHeight: 1.26,
-                        fontWeight: 600,
-                      }}
+                      className="zst min-w-0 max-w-full overflow-hidden break-words [overflow-wrap:anywhere] list-none box-border rounded-t-[8px] rounded-b-none py-[12px] px-[10px] text-[clamp(13px,1.02cqw,15px)] leading-[1.28] font-semibold"
+                      style={{ background, color, minHeight: 80 + i * 40 }}
                     >
                       <InfoTooltip
                         content={`Stage ${i + 1} of ${role.steps.length}: ${label}`}
-                        style={{ display: 'block', width: '100%', cursor: 'pointer' }}
+                        className="block w-full min-w-0 cursor-pointer"
                       >
-                        <span>{label}</span>
+                        <span className="block break-words [overflow-wrap:anywhere]">{label}</span>
                       </InfoTooltip>
                     </li>
                   ))}
                 </ol>
-                <p style={{ margin: '20px 0 4px', fontSize: 19, lineHeight: 1.4, fontWeight: 600, color: green }}>{role.promise}</p>
+                <p className="mt-[20px] mx-0 mb-[4px] text-[19px] leading-[1.4] font-semibold text-[#0A3D37]">{role.promise}</p>
                 <SmartLink href={role.link.href} className="fare-link" style={textLink(role.link.color)}>
                   <span>{role.link.label}</span>
                   <ArrowIcon size={16} />

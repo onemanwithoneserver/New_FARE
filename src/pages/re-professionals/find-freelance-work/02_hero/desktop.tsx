@@ -2,70 +2,52 @@ import { Clock } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import { AnimatedShinyPill, BlurText, DotPattern } from '../../../../shared/AnimatedUI'
 import { HyderabadRingRouteVisual } from '../../../../shared/HyderabadRingRoute'
-import { EASE, gold, heroGradient, wrap } from '../../../../shared/theme'
+import { EASE } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import { hero } from './data'
 
 export default function FreelanceHeroDesktop() {
   return (
-    <section style={{ padding: 0 }}>
+    <section className="p-0">
       <div
-        className="zh thz"
-        style={{
-          width: '100%',
-          boxSizing: 'border-box',
-          background: heroGradient,
-          position: 'relative',
-          overflow: 'hidden',
-          color: '#FFFFFF',
-          borderRadius: 0,
-        }}
+        className="zh thz w-full box-border [background:linear-gradient(135deg,#062622_0%,#0A3D37_52%,#11524A_100%)] relative overflow-hidden text-[#FFFFFF] rounded-none"
       >
         <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
-        <div className="thb frh" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
+        <div className="thb frh max-w-[1296px] my-0 mx-auto box-border relative z-[2] grid items-center">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE }}
-              style={{ minWidth: 0 }}
+              className="min-w-0"
             >
-              <p style={{ margin: '0 0 18px' }}>
+              <p className="mt-0 mx-0 mb-[18px]">
                 <AnimatedShinyPill>{hero.eyebrow}</AnimatedShinyPill>
               </p>
               <h1
-                style={{
-                  margin: 0,
-                  fontWeight: 600,
-                  letterSpacing: '-0.02em',
-                  fontSize: 'clamp(34px, 4.1cqw, 58px)',
-                  lineHeight: 1.07,
-                  color: '#FFFFFF',
-                  textWrap: 'balance',
-                }}
+                className="m-0 font-semibold tracking-[-0.02em] text-[clamp(34px,4.1cqw,58px)] leading-[1.07] text-[#FFFFFF] text-balance"
               >
                 {hero.headlineLead}
-                <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
+                <BlurText delay={0.14} className="block text-[#E6C258]">
                   {hero.headlineHighlight}
                 </BlurText>
               </h1>
-              <p style={{ margin: '22px 0 28px', maxWidth: 480, fontSize: 'clamp(18px, 1.55cqw, 20.5px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>
+              <p className="mt-[22px] mx-0 mb-[28px] max-w-[480px] text-[clamp(18px,1.55cqw,20.5px)] leading-[1.56] text-[#E6DCC4] text-pretty">
                 {hero.intro}
               </p>
               <Button href={hero.cta.href} tone="gold">
                 {hero.cta.label}
               </Button>
-              <p style={{ margin: '18px 0 0', display: 'flex', gap: 9, alignItems: 'center', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: gold }}>
-                <Clock aria-hidden="true" size={20} weight="duotone" style={{ color: gold, flex: 'none' }} />
+              <p className="mt-[18px] mx-0 mb-0 flex gap-[9px] items-center text-[16.5px] leading-[1.4] font-semibold text-[#E6C258]">
+                <Clock aria-hidden="true" size={20} weight="duotone" className="text-[#E6C258] flex-none" />
                 <span>{hero.earlyNote}</span>
               </p>
             </motion.div>
 
             <motion.div
-              className="fmp"
+              className="fmp min-w-0 relative"
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
-              style={{ minWidth: 0, position: 'relative' }}
             >
               <HyderabadRingRouteVisual />
             </motion.div>

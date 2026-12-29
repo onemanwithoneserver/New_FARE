@@ -1,6 +1,5 @@
 import { ArrowsClockwise } from '@phosphor-icons/react'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, gold, green, h2, lead } from '../../../shared/theme'
 import { areas, heading, introGrid, seeAreas, type ExperienceProps } from './data'
 import { ExperienceSection, FlipCard, RequestPanel } from './parts'
 
@@ -9,52 +8,27 @@ export default function ExperienceDesktop({ flips, bulkFlip, allFlipped, onFlip,
     <ExperienceSection>
       <Reveal>
         <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            gap: '16px 28px',
-          }}
+          className="flex flex-wrap items-end justify-between gap-y-[16px] gap-x-[28px]"
         >
-          <div style={{ maxWidth: 660 }}>
-            <h2 style={h2}>
+          <div className="max-w-[660px]">
+            <h2 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.022em] text-balance text-[clamp(28px,2.95cqw,42px)] leading-[1.1]">
               {heading.lead}
-              <span style={{ color: '#1F7A70' }}>{heading.highlight}</span>
+              <span className="text-[#1F7A70]">{heading.highlight}</span>
             </h2>
-            <p style={lead}>{introGrid}</p>
+            <p className="mt-[12px] mx-0 mb-0 text-[clamp(18px,1.45cqw,20px)] leading-[1.56] text-[#3F484A] text-pretty">{introGrid}</p>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <div className="flex items-center gap-[10px] flex-wrap">
             <button
               type="button"
-              className="exp-toggle-all"
+              className={`exp-toggle-all cursor-pointer inline-flex items-center gap-[8px] py-[8px] px-[16px] rounded-full [font-family:inherit] text-[14.5px] leading-[1.3] font-semibold ${(allFlipped) ? "[border:1px_solid_#0A3D37]" : "[border:1px_solid_rgba(10,61,55,0.16)]"} ${(allFlipped) ? "bg-[#0A3D37]" : "bg-[#FFFFFF]"} ${(allFlipped) ? "text-[#FFFFFF]" : "text-[#0A3D37]"}`}
               onClick={onToggleAll}
               aria-pressed={allFlipped}
-              style={{
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '8px 16px',
-                borderRadius: 999,
-                border: allFlipped ? `1px solid ${green}` : '1px solid rgba(10,61,55,0.16)',
-                background: allFlipped ? green : '#FFFFFF',
-                color: allFlipped ? '#FFFFFF' : green,
-                fontFamily: 'inherit',
-                fontSize: 14.5,
-                lineHeight: 1.3,
-                fontWeight: 600,
-              }}
             >
               <ArrowsClockwise
                 aria-hidden="true"
                 size={15}
                 weight="duotone"
-                style={{
-                  color: allFlipped ? gold : darkGold,
-                  transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
-                  transform: allFlipped ? 'rotate(180deg)' : 'rotate(0deg)',
-                }}
+                className={`[transition:transform_0.35s_cubic-bezier(0.22,1,0.36,1)] ${(allFlipped) ? "text-[#E6C258]" : "text-[#966E1B]"} ${(allFlipped) ? "[transform:rotate(180deg)]" : "[transform:rotate(0deg)]"}`}
               />
               <span>{allFlipped ? 'Show summaries' : seeAreas}</span>
             </button>
@@ -62,10 +36,13 @@ export default function ExperienceDesktop({ flips, bulkFlip, allFlipped, onFlip,
         </div>
       </Reveal>
 
-      <ul ref={areaRef} className="exp-grid" style={{ margin: 'clamp(28px, 2.8cqw, 40px) 0 0', padding: 0 }}>
+      <ul
+        ref={areaRef}
+        className="grid grid-cols-4 gap-4 @max-[1121px]/pg:grid-cols-3 @max-[1121px]/pg:gap-[14px] @max-[861px]/pg:grid-cols-2 @max-[540px]/pg:grid-cols-1 mt-[clamp(28px,2.8cqw,40px)] mx-0 mb-0 p-0"
+      >
         {areas.map((area, i) => (
-          <li key={area.title} style={{ listStyle: 'none', display: 'grid', minHeight: 248 }}>
-            <Reveal delay={Math.min(i * 0.03, 0.24)} y={14} style={{ display: 'grid', height: '100%' }}>
+          <li key={area.title} className="list-none grid min-h-[248px]">
+            <Reveal delay={Math.min(i * 0.03, 0.24)} y={14} className="grid h-full">
               <FlipCard
                 area={area}
                 index={i}
@@ -76,8 +53,8 @@ export default function ExperienceDesktop({ flips, bulkFlip, allFlipped, onFlip,
             </Reveal>
           </li>
         ))}
-        <li className="exp-req-item" style={{ listStyle: 'none', minHeight: 248 }}>
-          <Reveal delay={0.22} y={14} style={{ display: 'grid', height: '100%' }}>
+        <li className="col-span-1 @[541px]/pg:col-span-2 grid list-none min-h-[248px]">
+          <Reveal delay={0.22} y={14} className="grid h-full">
             <RequestPanel wide />
           </Reveal>
         </li>

@@ -1,7 +1,7 @@
 import { EnvelopeSimple, PhoneCall, WhatsappLogo } from '@phosphor-icons/react'
 import { SpotlightCard } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, green, grey, tight, wrap } from '../../../shared/theme'
+import { darkGold } from '../../../shared/theme'
 import { IconBadge } from '../../../shared/ui'
 import { channels } from './data'
 
@@ -13,42 +13,29 @@ const iconMap = {
 
 export default function ContactChannelsDesktop() {
   return (
-    <section style={{ padding: 'clamp(28px, 3cqw, 40px) clamp(20px, 3.4cqw, 48px) 0' }}>
-      <div style={wrap}>
+    <section className="pt-[clamp(28px,3cqw,40px)] px-[clamp(20px,3.4cqw,48px)] pb-0">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <ul className="cg3" style={{ margin: 0, padding: 0, display: 'grid' }}>
+          <ul className="cg3 m-0 p-0 grid">
             {channels.map((item) => {
               const ChannelIcon = iconMap[item.kind]
               return (
-                <li key={item.title} style={{ listStyle: 'none', display: 'flex' }}>
+                <li key={item.title} className="list-none flex">
                   <SpotlightCard
                     spotlightColor="rgba(230,194,88,0.16)"
-                    style={{ flex: 1, borderRadius: 8, display: 'flex' }}
+                    className="flex-1 rounded-[8px] flex"
                   >
                     <a
-                      className="cct"
+                      className="cct flex-1 flex gap-[16px] items-center h-full box-border no-underline bg-[#FFFFFF] text-[#0A3D37] rounded-[8px] py-[22px] px-[clamp(20px,2cqw,28px)]"
                       href={item.href}
                       {...(item.external && { target: '_blank', rel: 'noopener' })}
-                      style={{
-                        flex: 1,
-                        display: 'flex',
-                        gap: 16,
-                        alignItems: 'center',
-                        height: '100%',
-                        boxSizing: 'border-box',
-                        textDecoration: 'none',
-                        background: '#FFFFFF',
-                        color: green,
-                        borderRadius: 8,
-                        padding: '22px clamp(20px, 2cqw, 28px)',
-                                              }}
                     >
                       <IconBadge size={48} radius={8} background="#FBF3DB" color={darkGold}>
                         <ChannelIcon size={23} weight="duotone" />
                       </IconBadge>
                       <span>
-                        <strong style={{ display: 'block', fontSize: 22, lineHeight: 1.22, fontWeight: 600, letterSpacing: tight }}>{item.title}</strong>
-                        <span style={{ display: 'block', marginTop: 4, fontSize: 17.5, lineHeight: 1.4, color: grey }}>{item.value}</span>
+                        <strong className="block text-[22px] leading-[1.22] font-semibold tracking-[-0.018em]">{item.title}</strong>
+                        <span className="block mt-[4px] text-[17.5px] leading-[1.4] text-[#3F484A]">{item.value}</span>
                       </span>
                     </a>
                   </SpotlightCard>

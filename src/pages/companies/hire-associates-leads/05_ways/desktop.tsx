@@ -1,6 +1,5 @@
 import { Reveal } from '../../../../shared/motion'
 import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
-import { gold, green, tight, wrap } from '../../../../shared/theme'
 import menMeetImg from '../../../../assets/images/hire-associates-leads/v5-men-meet.jpg'
 import menScoreImg from '../../../../assets/images/hire-associates-leads/v5-men-score.jpg'
 import visCardImg from '../../../../assets/images/hire-associates-leads/v5-vis-card.jpg'
@@ -18,81 +17,55 @@ export default function HireAssociatesWaysDesktop() {
   return (
     <section
       id="how"
-      style={{
-        background: green,
-        marginTop: 'clamp(56px, 5.6cqw, 80px)',
-        padding: 'clamp(56px, 5.6cqw, 80px) clamp(20px, 3.4cqw, 48px)',
-      }}
+      className="bg-[#0A3D37] mt-[clamp(56px,5.6cqw,80px)] py-[clamp(56px,5.6cqw,80px)] px-[clamp(20px,3.4cqw,48px)]"
     >
-      <div style={wrap}>
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
           <h2
-            style={{
-              margin: 0,
-              color: '#FFFFFF',
-              fontWeight: 600,
-              letterSpacing: tight,
-              fontSize: 'clamp(28px, 2.9cqw, 42px)',
-              lineHeight: 1.08,
-              textWrap: 'balance',
-            }}
+            className="m-0 text-[#FFFFFF] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
           >
             {waysContent.titleLead}
-            <span style={{ display: 'block', color: gold }}>{waysContent.titleAccent}</span>
+            <span className="block text-[#E6C258]">{waysContent.titleAccent}</span>
           </h2>
 
-          <ul style={{ margin: 'clamp(30px, 3.2cqw, 46px) 0 0', padding: 0 }}>
+          <ul className="mt-[clamp(30px,3.2cqw,46px)] mx-0 mb-0 p-0">
             {waysContent.ways.map((way) => (
               <li
                 key={way.id}
-                className="pwr"
-                style={{
-                  listStyle: 'none',
-                  borderTop: '1px solid rgba(143, 199, 190, 0.4)',
-                  display: 'grid',
-                  alignItems: 'center',
-                }}
+                className="pwr list-none [border-top:1px_solid_rgba(143,199,190,0.4)] grid items-center"
               >
                 <div>
-                  <h3 style={{ margin: 0, color: '#FFFFFF', fontSize: 29, lineHeight: 1.18, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+                  <h3 className="m-0 text-[#FFFFFF] text-[29px] leading-[1.18] font-semibold tracking-[-0.018em] text-balance">
                     {way.title}
                   </h3>
-                  <p style={{ margin: '6px 0 0', fontSize: 20, lineHeight: 1.55, color: '#E6DCC4', textWrap: 'pretty' }}>{way.subtitle}</p>
-                  <div style={{ marginTop: 20 }}>
-                    <ul style={{ margin: 0, padding: 0 }}>
+                  <p className="mt-[6px] mx-0 mb-0 text-[20px] leading-[1.55] text-[#E6DCC4] text-pretty">{way.subtitle}</p>
+                  <div className="mt-[20px]">
+                    <ul className="m-0 p-0">
                       {way.bullets.map((b) => (
                         <li
                           key={b}
-                          style={{
-                            listStyle: 'none',
-                            borderTop: '1px solid rgba(255, 255, 255, 0.24)',
-                            padding: '8px 0',
-                            fontSize: 18,
-                            lineHeight: 1.35,
-                            fontWeight: 600,
-                            color: '#FFFFFF',
-                          }}
+                          className="list-none [border-top:1px_solid_rgba(255,255,255,0.24)] py-[8px] px-0 text-[18px] leading-[1.35] font-semibold text-[#FFFFFF]"
                         >
                           {b}
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <p style={{ margin: '16px 0 0', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: gold }}>{way.bestFor}</p>
+                  <p className="mt-[16px] mx-0 mb-0 text-[17px] leading-[1.4] font-semibold text-[#E6C258]">{way.bestFor}</p>
                 </div>
 
-                <div className="psh" style={{ display: 'grid' }}>
+                <div className="psh grid">
                   {way.figures.map((fig) => (
-                    <figure key={fig.id} className={fig.className} style={{ margin: 0 }}>
+                    <figure key={fig.id} className={`${fig.className} m-0`}>
                       <ProgressiveImage
                         alt={fig.alt}
                         width={fig.width}
                         height={fig.height}
                         src={imageMap[fig.id]}
                         skeletonBg="rgba(255,255,255,0.08)"
-                        style={{ width: '100%', height: 'auto', borderRadius: 8 }}
+                        className="w-full h-auto rounded-[8px]"
                       />
-                      <figcaption style={{ margin: '12px 0 0', fontSize: 17, lineHeight: 1.4, color: '#D9E3DF' }}>{fig.caption}</figcaption>
+                      <figcaption className="mt-[12px] mx-0 mb-0 text-[17px] leading-[1.4] text-[#D9E3DF]">{fig.caption}</figcaption>
                     </figure>
                   ))}
                 </div>
@@ -100,7 +73,7 @@ export default function HireAssociatesWaysDesktop() {
             ))}
           </ul>
 
-          <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.5, color: '#C9D6D2' }}>{waysContent.footnote}</p>
+          <p className="mt-[8px] mx-0 mb-0 text-[15px] leading-[1.5] text-[#C9D6D2]">{waysContent.footnote}</p>
         </Reveal>
       </div>
     </section>

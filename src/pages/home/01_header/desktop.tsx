@@ -7,7 +7,7 @@ export default function HeaderDesktop(props: HeaderProps) {
       isScrolled={props.isScrolled}
       nav={<MainNav className="hnav" {...props} />}
       actions={
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 'none' }}>
+        <div className="flex items-center gap-[10px] flex-none">
           <ContactLink currentPath={props.currentPath} isScrolled={props.isScrolled} />
           <LanguageSwitch {...props} compact={props.isScrolled} />
           <LoginLink isScrolled={props.isScrolled} />

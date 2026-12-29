@@ -1,63 +1,33 @@
 import { Reveal } from '../../../../shared/motion'
 import { SmartLink } from '../../../../shared/SmartLink'
-import { darkGold, gold, green, grey, tight, wrap } from '../../../../shared/theme'
 import { ArrowIcon } from '../../../../shared/ui'
 import { teamCtaContent } from './data'
 
 export default function ImproveTeamCtaDesktop() {
   return (
     <>
-      <section id="book" style={{ padding: 'clamp(48px, 4.6cqw, 66px) clamp(20px, 3.4cqw, 48px) clamp(56px, 5.6cqw, 80px)' }}>
-        <div style={wrap}>
+      <section id="book" className="pt-[clamp(48px,4.6cqw,66px)] px-[clamp(20px,3.4cqw,48px)] pb-[clamp(56px,5.6cqw,80px)]">
+        <div className="max-w-[1296px] my-0 mx-auto box-border">
           <Reveal>
             <div
-              className="pst"
-              style={{
-                background: green,
-                borderRadius: 8,
-                display: 'flex',
-                gap: '24px 40px',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
+              className="pst bg-[#0A3D37] rounded-[8px] flex gap-y-[24px] gap-x-[40px] items-center justify-between"
             >
               <div>
                 <h2
-                  style={{
-                    margin: 0,
-                    color: '#FFFFFF',
-                    fontWeight: 600,
-                    letterSpacing: tight,
-                    fontSize: 'clamp(28px, 2.9cqw, 42px)',
-                    lineHeight: 1.08,
-                    textWrap: 'balance',
-                  }}
+                  className="m-0 text-[#FFFFFF] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
                 >
                   {teamCtaContent.title}
                 </h2>
-                <p style={{ margin: '8px 0 0', fontSize: 20, lineHeight: 1.55, color: '#E6DCC4', textWrap: 'pretty' }}>{teamCtaContent.subtitle}</p>
+                <p className="mt-[8px] mx-0 mb-0 text-[20px] leading-[1.55] text-[#E6DCC4] text-pretty">{teamCtaContent.subtitle}</p>
               </div>
-              <div className="tb2" style={{ flex: 'none', display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+              <div className="tb2 flex-none flex flex-wrap gap-[12px]">
                 <a
                   href={teamCtaContent.primaryCta.href}
                   target="_blank"
                   rel="noopener"
-                  className="btn"
-                  style={{
-                    display: 'inline-block',
-                    textDecoration: 'none',
-                    boxSizing: 'border-box',
-                    borderRadius: 8,
-                    fontSize: 17,
-                    lineHeight: '24px',
-                    fontWeight: 600,
-                    textAlign: 'center',
-                    padding: '14px 26px',
-                    background: gold,
-                    color: green,
-                  }}
+                  className="btn inline-block no-underline box-border rounded-[8px] text-[17px] leading-[24px] font-semibold text-center py-[14px] px-[26px] bg-[#E6C258] text-[#0A3D37]"
                 >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+                  <span className="inline-flex items-center justify-center gap-[10px]">
                     <span>{teamCtaContent.primaryCta.label}</span>
                     <ArrowIcon size={18} />
                   </span>
@@ -66,22 +36,9 @@ export default function ImproveTeamCtaDesktop() {
                   href={teamCtaContent.secondaryCta.href}
                   target="_blank"
                   rel="noopener"
-                  className="btn"
-                  style={{
-                    display: 'inline-block',
-                    textDecoration: 'none',
-                    boxSizing: 'border-box',
-                    borderRadius: 8,
-                    fontSize: 17,
-                    lineHeight: '24px',
-                    fontWeight: 600,
-                    textAlign: 'center',
-                    padding: '14px 26px',
-                    background: 'rgba(255, 255, 255, 0.14)',
-                    color: '#FFFFFF',
-                  }}
+                  className="btn inline-block no-underline box-border rounded-[8px] text-[17px] leading-[24px] font-semibold text-center py-[14px] px-[26px] bg-[rgba(255,255,255,0.14)] text-[#FFFFFF]"
                 >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+                  <span className="inline-flex items-center justify-center gap-[10px]">
                     {teamCtaContent.secondaryCta.label}
                   </span>
                 </a>
@@ -91,33 +48,14 @@ export default function ImproveTeamCtaDesktop() {
         </div>
       </section>
 
-      <nav className="nxt" aria-label="Next" style={{ padding: '0 clamp(20px, 3.4cqw, 48px) clamp(40px, 4cqw, 56px)' }}>
+      <nav className="nxt pt-0 px-[clamp(20px,3.4cqw,48px)] pb-[clamp(40px,4cqw,56px)]" aria-label="Next">
         <div
-          style={{
-            maxWidth: 1296,
-            margin: '0 auto',
-            borderTop: '1px solid rgba(11, 59, 54, 0.2)',
-            paddingTop: 22,
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '4px 14px',
-            alignItems: 'center',
-          }}
+          className="max-w-[1296px] my-0 mx-auto [border-top:1px_solid_rgba(11,59,54,0.2)] pt-[22px] flex flex-wrap gap-y-[4px] gap-x-[14px] items-center"
         >
-          <span style={{ fontSize: 18, lineHeight: 1.5, color: grey }}>{teamCtaContent.nextPrompt}</span>
+          <span className="text-[18px] leading-[1.5] text-[#3F484A]">{teamCtaContent.nextPrompt}</span>
           <SmartLink
             href={teamCtaContent.nextLinkHref}
-            style={{
-              display: 'inline-flex',
-              gap: 8,
-              alignItems: 'center',
-              minHeight: 44,
-              fontSize: 18,
-              lineHeight: 1.4,
-              fontWeight: 600,
-              color: darkGold,
-              textUnderlineOffset: 5,
-            }}
+            className="inline-flex gap-[8px] items-center min-h-[44px] text-[18px] leading-[1.4] font-semibold text-[#966E1B] underline-offset-[5px]"
           >
             <span>{teamCtaContent.nextLinkLabel}</span>
             <ArrowIcon size={19} />

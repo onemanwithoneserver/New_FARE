@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { AnimatedShinyPill, BlurText, DotPattern, SpotlightCard } from '../../../../shared/AnimatedUI'
-import { darkGold, EASE, gold, green, grey, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
+import { EASE } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import { heroContent } from './data'
 
@@ -17,7 +17,7 @@ function FunnelAvatar({ active }: { active?: boolean }) {
       strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={{ flex: 'none', display: 'block' }}
+      className="flex-none block"
     >
       <circle cx="32" cy="32" r="29" />
       <circle cx="32" cy="24" r="8" />
@@ -41,45 +41,28 @@ export default function ImproveTeamHeroDesktop() {
   const currentStage = hoveredStage ?? activeStage
 
   return (
-    <section style={{ padding: 0 }}>
+    <section className="p-0">
       <div
-        className="zh tzh"
-        style={{
-          width: '100%',
-          boxSizing: 'border-box',
-          background: heroGradient,
-          position: 'relative',
-          overflow: 'hidden',
-          color: '#FFFFFF',
-          borderRadius: 0,
-        }}
+        className="zh tzh w-full box-border [background:linear-gradient(135deg,#062622_0%,#0A3D37_52%,#11524A_100%)] relative overflow-hidden text-[#FFFFFF] rounded-none"
       >
         <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
-        <div className="thr" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
+        <div className="thr max-w-[1296px] my-0 mx-auto box-border relative z-[2] grid items-center">
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
-              <p style={{ margin: '0 0 18px' }}>
+              <p className="mt-0 mx-0 mb-[18px]">
                 <AnimatedShinyPill>{heroContent.eyebrow}</AnimatedShinyPill>
               </p>
               <h1
-                style={{
-                  margin: 0,
-                  fontWeight: 600,
-                  letterSpacing: tight,
-                  fontSize: 'clamp(34px, 4.1cqw, 58px)',
-                  lineHeight: 1.06,
-                  color: '#FFFFFF',
-                  textWrap: 'balance',
-                }}
+                className="m-0 font-semibold tracking-[-0.018em] text-[clamp(34px,4.1cqw,58px)] leading-[1.06] text-[#FFFFFF] text-balance"
               >
                 {heroContent.titleLead}
-                <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
+                <BlurText delay={0.14} className="block text-[#E6C258]">
                   {heroContent.titleAccent}
                 </BlurText>
               </h1>
-              <p style={{ margin: '22px 0 28px', maxWidth: 460, fontSize: 'clamp(18px, 1.55cqw, 20.5px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>
+              <p className="mt-[22px] mx-0 mb-[28px] max-w-[460px] text-[clamp(18px,1.55cqw,20.5px)] leading-[1.56] text-[#E6DCC4] text-pretty">
                 {heroContent.intro}
               </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+              <div className="flex flex-wrap gap-[12px]">
                 <Button href={heroContent.primaryCta.href} tone="gold" external>
                   {heroContent.primaryCta.label}
                 </Button>
@@ -90,43 +73,30 @@ export default function ImproveTeamHeroDesktop() {
             </motion.div>
 
             <motion.ol
-              className="fnl"
+              className="fnl m-0 p-0 grid gap-[9px] [justify-items:center]"
               aria-label={heroContent.funnelAriaLabel}
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
-              style={{ margin: 0, padding: 0, display: 'grid', gap: 9, justifyItems: 'center' }}
             >
               {heroContent.funnelStages.map((item, idx) => {
                 const isActive = currentStage === idx
                 return (
                   <li
                     key={item.stage}
-                    className={item.className}
+                    className={`${item.className} list-none cursor-pointer`}
                     onMouseEnter={() => setHoveredStage(idx)}
                     onMouseLeave={() => setHoveredStage(null)}
                     onClick={() => setActiveStage(idx)}
-                    style={{ listStyle: 'none', cursor: 'pointer' }}
                   >
                     <SpotlightCard
                       spotlightColor="rgba(230,194,88,0.16)"
-                      style={{
-                        boxSizing: 'border-box',
-                        background: isActive ? 'rgba(230, 194, 88, 0.16)' : 'rgba(255, 255, 255, 0.06)',
-                        border: isActive ? `1px solid ${gold}` : '1px solid rgba(255,255,255,0.12)',
-                        borderRadius: 8,
-                        padding: '11px 18px',
-                        display: 'flex',
-                        gap: 14,
-                        alignItems: 'center',
-                        transition: 'background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease',
-                        transform: isActive ? 'scale(1.02)' : 'scale(1)',
-                      }}
+                      className={`box-border rounded-[8px] py-[11px] px-[18px] flex gap-[14px] items-center [transition:background-color_0.25s_ease,border-color_0.25s_ease,transform_0.25s_ease] ${(isActive) ? "bg-[rgba(230,194,88,0.16)]" : "bg-[rgba(255,255,255,0.06)]"} ${(isActive) ? "[border:1px_solid_#E6C258]" : "[border:1px_solid_rgba(255,255,255,0.12)]"} ${(isActive) ? "[transform:scale(1.02)]" : "[transform:scale(1)]"}`}
                     >
                       <FunnelAvatar active={isActive} />
-                      <span style={{ minWidth: 0 }}>
-                        <strong style={{ display: 'block', fontSize: 19, lineHeight: 1.3, fontWeight: 600, color: isActive ? gold : '#FFFFFF' }}>{item.stage}</strong>
-                        <span style={{ display: 'block', fontSize: 17, lineHeight: 1.4, color: '#E6DCC4' }}>{item.issue}</span>
+                      <span className="min-w-0">
+                        <strong className={`block text-[19px] leading-[1.3] font-semibold ${(isActive) ? "text-[#E6C258]" : "text-[#FFFFFF]"}`}>{item.stage}</strong>
+                        <span className="block text-[17px] leading-[1.4] text-[#E6DCC4]">{item.issue}</span>
                       </span>
                     </SpotlightCard>
                   </li>
@@ -136,21 +106,21 @@ export default function ImproveTeamHeroDesktop() {
           </div>
       </div>
 
-      <div style={{ ...wrap, position: 'relative', zIndex: 3, padding: '0 clamp(20px, 3.4cqw, 48px)' }}>
-        <div className="zhf" style={{ position: 'relative' }}>
-          <div className="tsc" style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, border: '1px solid rgba(10,61,55,0.1)', boxShadow: hairlineShadow }}>
-            <p style={{ margin: '0 0 18px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{heroContent.scanLabel}</p>
-            <ol className="z3b" style={{ margin: 0, padding: 0, display: 'grid' }}>
+      <div className="max-w-[1296px] my-0 mx-auto box-border relative z-[3] py-0 px-[clamp(20px,3.4cqw,48px)]">
+        <div className="zhf relative">
+          <div className="tsc relative bg-[#FFFFFF] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.1)] shadow-[0_4px_12px_-4px_rgba(6,38,34,0.06),0_22px_42px_-20px_rgba(6,38,34,0.18)]">
+            <p className="mt-0 mx-0 mb-[18px] text-[17px] leading-[1.4] font-semibold text-[#966E1B]">{heroContent.scanLabel}</p>
+            <ol className="z3b m-0 p-0 grid">
               {heroContent.scanSteps.map((step) => (
-                <li key={step.title} style={{ listStyle: 'none', display: 'flex' }}>
+                <li key={step.title} className="list-none flex">
                   <SpotlightCard
                     spotlightColor="rgba(230,194,88,0.14)"
-                    style={{ flex: 1, borderTop: `4px solid ${gold}`, padding: '16px 8px 4px', borderRadius: '0 0 8px 8px' }}
+                    className="flex-1 [border-top:4px_solid_#E6C258] pt-[16px] px-[8px] pb-[4px] rounded-t-none rounded-b-[8px]"
                   >
-                    <h3 style={{ margin: 0, color: green, fontSize: 23, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+                    <h3 className="m-0 text-[#0A3D37] text-[23px] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">
                       {step.title}
                     </h3>
-                    <p style={{ margin: '5px 0 0', fontSize: 17, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{step.body}</p>
+                    <p className="mt-[5px] mx-0 mb-0 text-[17px] leading-[1.55] text-[#3F484A] text-pretty">{step.body}</p>
                   </SpotlightCard>
                 </li>
               ))}

@@ -1,7 +1,7 @@
 import { CheckCircle, SealCheck, UserCircle } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import { AnimatedShinyPill, BlurText, DotPattern } from '../../../../shared/AnimatedUI'
-import { EASE, gold, green, grey, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
+import { EASE } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import { ApplicantListShowcase } from './ApplicantListShowcase'
 import { candidateLaneA, candidateLaneB, heroContent, type InfiniteCandidateCard } from './data'
@@ -9,61 +9,35 @@ import { candidateLaneA, candidateLaneB, heroContent, type InfiniteCandidateCard
 function ApplicantStreamCard({ card, accent }: { card: InfiniteCandidateCard; accent: boolean }) {
   return (
     <div
-      style={{
-        boxSizing: 'border-box',
-        background: accent ? 'rgba(255, 255, 255, 0.96)' : 'rgba(9, 54, 49, 0.88)',
-        color: accent ? green : '#FFFFFF',
-        border: accent ? '1px solid rgba(255,255,255,0.4)' : '1px solid rgba(143,199,190,0.28)',
-        borderRadius: 8,
-        padding: '13px 15px',
-        boxShadow: '0 14px 28px -18px rgba(4,24,22,0.55)',
-      }}
+      className={`box-border rounded-[8px] py-[13px] px-[15px] shadow-[0_14px_28px_-18px_rgba(4,24,22,0.55)] ${(accent) ? "bg-[rgba(255,255,255,0.96)]" : "bg-[rgba(9,54,49,0.88)]"} ${(accent) ? "text-[#0A3D37]" : "text-[#FFFFFF]"} ${(accent) ? "[border:1px_solid_rgba(255,255,255,0.4)]" : "[border:1px_solid_rgba(143,199,190,0.28)]"}`}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 8 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+      <div className="flex items-center justify-between gap-[8px] mb-[8px]">
+        <div className="flex items-center gap-[8px] min-w-0">
           <span
             aria-hidden="true"
-            style={{
-              width: 32,
-              height: 32,
-              borderRadius: '50%',
-              background: accent ? '#DFF0EC' : 'rgba(230,194,88,0.16)',
-              color: accent ? green : gold,
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flex: 'none',
-            }}
+            className={`w-[32px] h-[32px] rounded-full inline-flex items-center justify-center flex-none ${(accent) ? "bg-[#DFF0EC]" : "bg-[rgba(230,194,88,0.16)]"} ${(accent) ? "text-[#0A3D37]" : "text-[#E6C258]"}`}
           >
             <UserCircle size={19} weight="duotone" />
           </span>
-          <div style={{ minWidth: 0 }}>
-            <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.25, fontWeight: 600, letterSpacing: tight, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div className="min-w-0">
+            <p className="m-0 text-[14.5px] leading-[1.25] font-semibold tracking-[-0.018em] overflow-hidden text-ellipsis whitespace-nowrap">
               {card.name}
             </p>
-            <p style={{ margin: '1px 0 0', fontSize: 12.5, lineHeight: 1.3, color: accent ? grey : '#B9DDD8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <p className={`mt-[1px] mx-0 mb-0 text-[12.5px] leading-[1.3] overflow-hidden text-ellipsis whitespace-nowrap ${(accent) ? "text-[#3F484A]" : "text-[#B9DDD8]"}`}>
               {card.role}
             </p>
           </div>
         </div>
         <span
-          style={{
-            borderRadius: 999,
-            background: accent ? '#FBF3DB' : 'rgba(230,194,88,0.2)',
-            color: accent ? green : gold,
-            fontSize: 12,
-            fontWeight: 700,
-            padding: '3px 8px',
-            flex: 'none',
-          }}
+          className={`rounded-full text-[12px] font-bold py-[3px] px-[8px] flex-none ${(accent) ? "bg-[#FBF3DB]" : "bg-[rgba(230,194,88,0.2)]"} ${(accent) ? "text-[#0A3D37]" : "text-[#E6C258]"}`}
         >
           {card.match}
         </span>
       </div>
-      <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.35, color: accent ? '#3F484A' : '#E6DCC4' }}>
+      <p className={`m-0 text-[12.5px] leading-[1.35] ${(accent) ? "text-[#3F484A]" : "text-[#E6DCC4]"}`}>
         {card.exp} · {card.area}
       </p>
-      <p style={{ margin: '8px 0 0', display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: accent ? '#1B766B' : gold }}>
+      <p className={`mt-[8px] mx-0 mb-0 inline-flex items-center gap-[5px] text-[12px] font-semibold ${(accent) ? "text-[#1B766B]" : "text-[#E6C258]"}`}>
         {accent ? <SealCheck aria-hidden="true" size={14} weight="fill" /> : <CheckCircle aria-hidden="true" size={14} weight="fill" />}
         <span>Identity checked</span>
       </p>
@@ -76,51 +50,35 @@ export default function HireEmployeeHeroDesktop() {
   const loopB = [...candidateLaneB, ...candidateLaneB]
 
   return (
-    <section style={{ padding: 0 }}>
+    <section className="p-0">
       <div
-        className="zh tzh"
-        style={{
-          width: '100%',
-          boxSizing: 'border-box',
-          background: heroGradient,
-          position: 'relative',
-          overflow: 'hidden',
-          color: '#FFFFFF',
-          borderRadius: 0,
-        }}
+        className="zh tzh w-full box-border [background:linear-gradient(135deg,#062622_0%,#0A3D37_52%,#11524A_100%)] relative overflow-hidden text-[#FFFFFF] rounded-none"
       >
         <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
-        <div className="thr" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
+        <div className="thr max-w-[1296px] my-0 mx-auto box-border relative z-[2] grid items-center">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
-            style={{ position: 'relative', zIndex: 2 }}
+            className="relative z-[2]"
           >
-            <p style={{ margin: '0 0 18px' }}>
+            <p className="mt-0 mx-0 mb-[18px]">
               <AnimatedShinyPill>{heroContent.eyebrow}</AnimatedShinyPill>
             </p>
             <h1
-              style={{
-                margin: 0,
-                fontWeight: 600,
-                letterSpacing: tight,
-                fontSize: 'clamp(34px, 4.1cqw, 58px)',
-                lineHeight: 1.06,
-                color: '#FFFFFF',
-              }}
+              className="m-0 font-semibold tracking-[-0.018em] text-[clamp(34px,4.1cqw,58px)] leading-[1.06] text-[#FFFFFF]"
             >
               <span className="hl">{heroContent.line1}</span>
               <span className="hl">{heroContent.line2}</span>
-              <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
+              <BlurText delay={0.14} className="block text-[#E6C258]">
                 {heroContent.highlightLead}
-                <span style={{ whiteSpace: 'nowrap' }}>{heroContent.highlightNoWrap}</span>
+                <span className="whitespace-nowrap">{heroContent.highlightNoWrap}</span>
               </BlurText>
             </h1>
-            <p style={{ margin: '22px 0 28px', maxWidth: 480, fontSize: 'clamp(18px, 1.55cqw, 20.5px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>
+            <p className="mt-[22px] mx-0 mb-[28px] max-w-[480px] text-[clamp(18px,1.55cqw,20.5px)] leading-[1.56] text-[#E6DCC4] text-pretty">
               {heroContent.intro}
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <div className="flex flex-wrap gap-[12px]">
               <Button href={heroContent.primaryCta.href} tone="gold">
                 {heroContent.primaryCta.label}
               </Button>
@@ -135,22 +93,13 @@ export default function HireEmployeeHeroDesktop() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
             aria-label={heroContent.imageAlt}
-            style={{
-              position: 'relative',
-              height: 368,
-              overflow: 'hidden',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-              gap: 12,
-              maskImage: 'linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent)',
-              WebkitMaskImage: 'linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent)',
-            }}
+            className="relative h-[368px] overflow-hidden grid grid-cols-[repeat(2,minmax(0,1fr))] gap-[12px] [mask-image:linear-gradient(180deg,transparent,#000_14%,#000_86%,transparent)] [-webkit-mask-image:linear-gradient(180deg,transparent,#000_14%,#000_86%,transparent)]"
           >
-            <div style={{ overflow: 'hidden', position: 'relative' }}>
+            <div className="overflow-hidden relative">
               <motion.div
                 animate={{ y: ['0%', '-50%'] }}
                 transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-                style={{ display: 'grid', gap: 12 }}
+                className="grid gap-[12px]"
               >
                 {loopA.map((card, i) => (
                   <ApplicantStreamCard key={`a-${card.name}-${i}`} card={card} accent={i % 2 === 0} />
@@ -158,11 +107,11 @@ export default function HireEmployeeHeroDesktop() {
               </motion.div>
             </div>
 
-            <div style={{ overflow: 'hidden', position: 'relative' }}>
+            <div className="overflow-hidden relative">
               <motion.div
                 animate={{ y: ['-50%', '0%'] }}
                 transition={{ duration: 26, repeat: Infinity, ease: 'linear' }}
-                style={{ display: 'grid', gap: 12 }}
+                className="grid gap-[12px]"
               >
                 {loopB.map((card, i) => (
                   <ApplicantStreamCard key={`b-${card.name}-${i}`} card={card} accent={i % 2 === 1} />
@@ -173,18 +122,17 @@ export default function HireEmployeeHeroDesktop() {
         </div>
       </div>
 
-      <div style={{ ...wrap, position: 'relative', zIndex: 3, padding: '0 clamp(20px, 3.4cqw, 48px)' }}>
+      <div className="max-w-[1296px] my-0 mx-auto box-border relative z-[3] py-0 px-[clamp(20px,3.4cqw,48px)]">
         <motion.figure
-          className="sub-zhf"
+          className="sub-zhf m-0 relative"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
-          style={{ margin: 0, position: 'relative' }}
         >
-          <div style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, border: '1px solid rgba(10,61,55,0.1)', overflow: 'hidden', boxShadow: hairlineShadow }}>
+          <div className="relative bg-[#FFFFFF] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.1)] overflow-hidden shadow-[0_4px_12px_-4px_rgba(6,38,34,0.06),0_22px_42px_-20px_rgba(6,38,34,0.18)]">
             <ApplicantListShowcase />
           </div>
-          <figcaption style={{ marginTop: 13, fontSize: 15, lineHeight: 1.5, color: grey }}>{heroContent.caption}</figcaption>
+          <figcaption className="mt-[13px] text-[15px] leading-[1.5] text-[#3F484A]">{heroContent.caption}</figcaption>
         </motion.figure>
       </div>
     </section>

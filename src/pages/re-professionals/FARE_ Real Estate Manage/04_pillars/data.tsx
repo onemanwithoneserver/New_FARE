@@ -1,13 +1,10 @@
-import type { CSSProperties, ReactNode } from 'react'
-import { darkGold, green, grey, tight } from '../../../../shared/theme'
+import type { ReactNode } from 'react'
+import { darkGold, green, grey } from '../../../../shared/theme'
 
 export const title = 'FARE, your Finishing Academy for Real Estate, is built on three pillars'
 export const banner = 'Connecting the people who learn, teach and hire in Real Estate'
 export const note = 'Sample situations'
 
-const sampleTitle: CSSProperties = { margin: '0 0 13px', fontSize: 19, lineHeight: 1.3, fontWeight: 600, letterSpacing: tight, color: green }
-const bubble: CSSProperties = { margin: 0, padding: '12px 15px', borderRadius: 8, background: '#F4F0E5', fontSize: 18, lineHeight: 1.38, fontWeight: 600, color: green }
-const factRow: CSSProperties = { margin: 0, padding: '9px 0', display: 'grid', gridTemplateColumns: '72px minmax(0, 1fr)', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: green }
 
 interface Pillar {
   title: string
@@ -37,9 +34,9 @@ export const pillars: Pillar[] = [
     samplePadding: '20px 20px 24px',
     sample: (
       <>
-        <p style={sampleTitle}>Your mentor asks</p>
-        <p style={bubble}>“Where do deals slip for you most?”</p>
-        <p style={{ margin: '13px 0 0', fontSize: 18, lineHeight: 1.4, fontWeight: 600, color: green }}>You find the answer together, 1:1.</p>
+        <p className="mt-0 mx-0 mb-[13px] text-[19px] leading-[1.3] font-semibold tracking-[-0.018em] text-[#0A3D37]">Your mentor asks</p>
+        <p className="m-0 py-[12px] px-[15px] rounded-[8px] bg-[#F4F0E5] text-[18px] leading-[1.38] font-semibold text-[#0A3D37]">“Where do deals slip for you most?”</p>
+        <p className="mt-[13px] mx-0 mb-0 text-[18px] leading-[1.4] font-semibold text-[#0A3D37]">You find the answer together, 1:1.</p>
       </>
     ),
   },
@@ -56,11 +53,11 @@ export const pillars: Pillar[] = [
     samplePadding: '20px 20px 24px',
     sample: (
       <>
-        <p style={sampleTitle}>Call review</p>
-        <div style={{ display: 'grid', gap: 9 }}>
-          <p style={bubble}>“I will send the details on WhatsApp.”</p>
-          <p style={{ margin: 0, padding: '13px 15px', borderRadius: 8, background: '#FBF3DB', fontSize: 17, lineHeight: 1.4, color: green, border: '1px solid rgba(150,110,27,0.16)' }}>
-            <strong style={{ display: 'block', fontWeight: 600 }}>Your team lead</strong>
+        <p className="mt-0 mx-0 mb-[13px] text-[19px] leading-[1.3] font-semibold tracking-[-0.018em] text-[#0A3D37]">Call review</p>
+        <div className="grid gap-[9px]">
+          <p className="m-0 py-[12px] px-[15px] rounded-[8px] bg-[#F4F0E5] text-[18px] leading-[1.38] font-semibold text-[#0A3D37]">“I will send the details on WhatsApp.”</p>
+          <p className="m-0 py-[13px] px-[15px] rounded-[8px] bg-[#FBF3DB] text-[17px] leading-[1.4] text-[#0A3D37] [border:1px_solid_rgba(150,110,27,0.16)]">
+            <strong className="block font-semibold">Your team lead</strong>
             Offer two site visit times before you end the call.
           </p>
         </div>
@@ -80,8 +77,8 @@ export const pillars: Pillar[] = [
     samplePadding: '20px 20px 18px',
     sample: (
       <>
-        <p style={sampleTitle}>One problem, in depth</p>
-        <p style={{ margin: '0 0 8px', padding: '13px 16px', borderRadius: '8px 8px 8px 4px', background: green, color: '#FFFFFF', fontSize: 18, lineHeight: 1.38, fontWeight: 600 }}>
+        <p className="mt-0 mx-0 mb-[13px] text-[19px] leading-[1.3] font-semibold tracking-[-0.018em] text-[#0A3D37]">One problem, in depth</p>
+        <p className="mt-0 mx-0 mb-[8px] py-[13px] px-[16px] rounded-[8px] rounded-bl-[4px] bg-[#0A3D37] text-[#FFFFFF] text-[18px] leading-[1.38] font-semibold">
           “I work hard. Results don’t come.”
         </p>
         {[
@@ -89,8 +86,8 @@ export const pillars: Pillar[] = [
           ['Reason', 'No fixed time for it.'],
           ['Fix', '20 minutes, every morning.'],
         ].map(([label, text], i) => (
-          <p key={label} style={{ ...factRow, borderTop: i ? '1px solid rgba(11,59,54,.16)' : undefined }}>
-            <span style={{ fontWeight: 600, color: darkGold }}>{label}</span>
+          <p key={label} className={`m-0 py-[9px] px-0 grid grid-cols-[72px_minmax(0,1fr)] text-[17px] leading-[1.4] font-semibold text-[#0A3D37] ${(i) ? "[border-top:1px_solid_rgba(11,59,54,.16)]" : ""}`}>
+            <span className="font-semibold text-[#966E1B]">{label}</span>
             <span>{text}</span>
           </p>
         ))}

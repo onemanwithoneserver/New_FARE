@@ -1,53 +1,31 @@
 import { Check } from '@phosphor-icons/react'
 import { Reveal } from '../../../shared/motion'
 import { ProgressiveImage } from '../../../shared/ProgressiveMedia'
-import { darkGold, gold, green, grey, h2, h3Small, sectionStyle, tight, wrap } from '../../../shared/theme'
 import expImg from '../../../assets/images/trainers/exp.jpg'
 import { toolColumns, toolsCopy } from './data'
 
 export function ToolPreview({ columnKey, darkBg = false }: { columnKey: 'practice' | 'implementation' | 'step-in'; darkBg?: boolean }) {
   if (columnKey === 'practice') {
     const col = toolColumns[0]
-    return <ProgressiveImage alt={col.imageAlt} src={expImg} style={{ width: '100%', height: 'auto', aspectRatio: '800 / 560', objectFit: 'cover' }} />
+    return <ProgressiveImage alt={col.imageAlt} src={expImg} className="w-full h-auto aspect-[800_/_560] object-cover" />
   }
   if (columnKey === 'implementation') {
     const col = toolColumns[1]
     return (
       <div
         aria-hidden="true"
-        className="scr"
-        style={{
-          aspectRatio: '800 / 560',
-          background: darkBg ? green : '#EBF3F0',
-          overflow: 'hidden',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          padding: '0 7%',
-          boxSizing: 'border-box',
-        }}
+        className={`scr aspect-[800_/_560] overflow-hidden flex flex-col justify-center py-0 px-[7%] box-border ${(darkBg) ? "bg-[#0A3D37]" : "bg-[#EBF3F0]"}`}
       >
-        <div style={{ background: '#FFFFFF', borderRadius: 8, padding: '14px 14px 15px', border: '1px solid rgba(10,61,55,0.09)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 14.5, lineHeight: 1.3, fontWeight: 600, color: green, marginBottom: 13 }}>
+        <div className="bg-[#FFFFFF] rounded-[8px] pt-[14px] px-[14px] pb-[15px] [border:1px_solid_rgba(10,61,55,0.09)]">
+          <div className="flex justify-between gap-[8px] text-[14.5px] leading-[1.3] font-semibold text-[#0A3D37] mb-[13px]">
             <span>{col.plannerTitle}</span>
-            <span style={{ color: darkGold }}>{col.plannerScore}</span>
+            <span className="text-[#966E1B]">{col.plannerScore}</span>
           </div>
-          <div style={{ display: 'flex', gap: 2 }}>
+          <div className="flex gap-[2px]">
             {col.days?.map((d) => (
-              <span key={d.label} style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 7, alignItems: 'center', fontSize: 14, lineHeight: 1.2, fontWeight: 600, color: green }}>
+              <span key={d.label} className="flex-1 flex flex-col gap-[7px] items-center text-[14px] leading-[1.2] font-semibold text-[#0A3D37]">
                 <span
-                  style={{
-                    width: 28,
-                    height: 28,
-                    borderRadius: '50%',
-                    boxSizing: 'border-box',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    background: d.done ? green : 'transparent',
-                    border: d.done ? undefined : `2px solid ${gold}`,
-                    color: '#FFFFFF',
-                  }}
+                  className={`w-[28px] h-[28px] rounded-full box-border flex items-center justify-center text-[#FFFFFF] ${(d.done) ? "bg-[#0A3D37]" : "bg-transparent"} ${(d.done) ? "" : "[border:2px_solid_#E6C258]"}`}
                 >
                   {d.done && <Check size={15} weight="bold" />}
                 </span>
@@ -63,38 +41,17 @@ export function ToolPreview({ columnKey, darkBg = false }: { columnKey: 'practic
   return (
     <div
       aria-hidden="true"
-      className="scr"
-      style={{
-        aspectRatio: '800 / 560',
-        background: darkBg ? green : '#EBF3F0',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        padding: '0 7%',
-        boxSizing: 'border-box',
-      }}
+      className={`scr aspect-[800_/_560] overflow-hidden flex flex-col justify-center py-0 px-[7%] box-border ${(darkBg) ? "bg-[#0A3D37]" : "bg-[#EBF3F0]"}`}
     >
-      <div style={{ background: '#FFFFFF', borderRadius: 8, padding: '14px 14px 15px', border: '1px solid rgba(10,61,55,0.09)', display: 'grid', gap: 8 }}>
-        <p style={{ margin: '0 0 3px', fontSize: 14.5, lineHeight: 1.3, fontWeight: 600, color: green }}>{col.batchTitle}</p>
+      <div className="bg-[#FFFFFF] rounded-[8px] pt-[14px] px-[14px] pb-[15px] [border:1px_solid_rgba(10,61,55,0.09)] grid gap-[8px]">
+        <p className="mt-0 mx-0 mb-[3px] text-[14.5px] leading-[1.3] font-semibold text-[#0A3D37]">{col.batchTitle}</p>
         {col.rows?.map((r) => (
           <div
             key={r.name}
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              gap: 8,
-              borderRadius: 8,
-              padding: '8px 11px',
-              fontSize: 14.5,
-              lineHeight: 1.3,
-              fontWeight: 600,
-              color: green,
-              background: r.warn ? (darkBg ? gold : '#F3E3B0') : '#F4F0E5',
-            }}
+            className={`flex justify-between gap-[8px] rounded-[8px] py-[8px] px-[11px] text-[14.5px] leading-[1.3] font-semibold text-[#0A3D37] ${r.warn ? (darkBg ? 'bg-[#E6C258]' : 'bg-[#F3E3B0]') : 'bg-[#F4F0E5]'}`}
           >
-            <span style={{ whiteSpace: 'nowrap' }}>{r.name}</span>
-            <span style={{ fontWeight: 600, whiteSpace: 'nowrap', color: green }}>{r.status}</span>
+            <span className="whitespace-nowrap">{r.name}</span>
+            <span className="font-semibold whitespace-nowrap text-[#0A3D37]">{r.status}</span>
           </div>
         ))}
       </div>
@@ -104,69 +61,52 @@ export function ToolPreview({ columnKey, darkBg = false }: { columnKey: 'practic
 
 export default function TrainersToolsDesktop() {
   return (
-    <section id="tools" className="threewrap" style={{ ...sectionStyle, overflow: 'hidden', scrollMarginTop: 12 }}>
-      <div style={wrap}>
+    <section id="tools" className="threewrap pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0 overflow-hidden scroll-mt-[12px]">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <div style={{ marginBottom: 26, maxWidth: 820 }}>
-            <h2 style={h2}>{toolsCopy.title}</h2>
+          <div className="mb-[26px] max-w-[820px]">
+            <h2 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.022em] text-balance text-[clamp(28px,2.95cqw,42px)] leading-[1.1]">{toolsCopy.title}</h2>
           </div>
         </Reveal>
         <Reveal delay={0.05}>
           <div className="three-wide">
             <div
-              style={{
-                position: 'relative',
-                zIndex: 1,
-                background: '#FBF3DB',
-                color: green,
-                borderRadius: 8,
-                minHeight: 84,
-                boxSizing: 'border-box',
-                padding: '20px 30px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textAlign: 'center',
-                              }}
+              className="relative z-[1] bg-[#FBF3DB] text-[#0A3D37] rounded-[8px] min-h-[84px] box-border py-[20px] px-[30px] flex items-center justify-center text-center"
             >
-              <p style={{ margin: 0, fontWeight: 600, letterSpacing: tight, fontSize: 'clamp(23px, 2.2cqw, 29px)', lineHeight: 1.24 }}>
+              <p className="m-0 font-semibold tracking-[-0.018em] text-[clamp(23px,2.2cqw,29px)] leading-[1.24]">
                 {toolsCopy.banner}
               </p>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 24, padding: '0 24px' }}>
+            <div className="grid grid-cols-1 @[700px]/pg:grid-cols-2 @[1020px]/pg:grid-cols-3 gap-[24px] py-[16px] @[700px]/pg:py-0 px-[14px] @[700px]/pg:px-[24px]">
               {toolColumns.map((col) => (
-                <div key={col.key} style={{ display: 'flex', flexDirection: 'column', padding: '0 14px' }}>
-                  <div aria-hidden="true" style={{ flex: 'none', height: 16, background: green, borderRadius: '0 0 4px 4px', margin: '0 -14px' }} />
-                  <div style={{ flex: 1, background: '#F4F0E5', padding: '22px 28px 24px' }}>
-                    <div style={{ borderRadius: 8, overflow: 'hidden' }}>
+                <div key={col.key} className="flex flex-col py-0 px-[14px]">
+                  <div aria-hidden="true" className="flex-none h-[16px] bg-[#0A3D37] rounded-t-none rounded-b-[4px] my-0 mx-[-14px]" />
+                  <div className="flex-1 bg-[#F4F0E5] pt-[22px] px-[28px] pb-[24px]">
+                    <div className="rounded-[8px] overflow-hidden">
                       <ToolPreview columnKey={col.key} />
                     </div>
-                    <h3 style={{ ...h3Small, margin: '18px 0 4px' }}>{col.title}</h3>
-                    <p style={{ margin: '0 0 10px', fontWeight: 600, letterSpacing: tight, fontSize: 19, lineHeight: 1.28, color: darkGold }}>{col.subtitle}</p>
-                    <p style={{ margin: '0 0 18px', fontSize: 17, lineHeight: 1.52, color: grey }}>{col.text}</p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
+                    <h3 className="mt-[18px] mx-0 mb-[4px] text-[#0A3D37] font-semibold tracking-[-0.018em] text-balance text-[clamp(20px,1.65cqw,23px)] leading-[1.22]">{col.title}</h3>
+                    <p className="mt-0 mx-0 mb-[10px] font-semibold tracking-[-0.018em] text-[19px] leading-[1.28] text-[#966E1B]">{col.subtitle}</p>
+                    <p className="mt-0 mx-0 mb-[18px] text-[17px] leading-[1.52] text-[#3F484A]">{col.text}</p>
+                    <div className="flex flex-wrap gap-[7px]">
                       {col.tags.map((tag) => (
-                        <span key={tag} style={{ borderRadius: 999, background: '#ECE5D3', color: green, fontSize: 14.5, lineHeight: 1.4, fontWeight: 600, padding: '5px 13px' }}>
+                        <span key={tag} className="rounded-full bg-[#ECE5D3] text-[#0A3D37] text-[14.5px] leading-[1.4] font-semibold py-[5px] px-[13px]">
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <div aria-hidden="true" style={{ flex: 'none', height: 18, background: green, borderRadius: '4px 4px 0 0', margin: '0 -14px' }} />
+                  <div aria-hidden="true" className="flex-none h-[18px] bg-[#0A3D37] rounded-t-[4px] rounded-b-none my-0 mx-[-14px]" />
                 </div>
               ))}
             </div>
-            <div aria-hidden="true" style={{ height: 14, background: green, borderRadius: '4px 4px 0 0' }} />
+            <div aria-hidden="true" className="h-[14px] bg-[#0A3D37] rounded-t-[4px] rounded-b-none" />
             <div
               aria-hidden="true"
-              style={{
-                height: 16,
-                borderRadius: '0 0 8px 8px',
-                background: 'repeating-linear-gradient(120deg, #AEC5C3 0px, #AEC5C3 2px, #EAE3CE 2px, #EAE3CE 11px)',
-              }}
+              className="h-[16px] rounded-t-none rounded-b-[8px] [background:repeating-linear-gradient(120deg,#AEC5C3_0px,#AEC5C3_2px,#EAE3CE_2px,#EAE3CE_11px)]"
             />
           </div>
-          <p style={{ margin: '16px 0 0', textAlign: 'center', fontSize: 15, lineHeight: 1.5, color: grey }}>{toolsCopy.caption}</p>
+          <p className="mt-[16px] mx-0 mb-0 text-center text-[15px] leading-[1.5] text-[#3F484A]">{toolsCopy.caption}</p>
         </Reveal>
       </div>
     </section>

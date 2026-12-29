@@ -1,27 +1,41 @@
-import { ArrowClockwise, CheckCircle, Clock, Play } from '@phosphor-icons/react'
+import { ArrowClockwise, CheckCircle, Checks, Clock, Play } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { AnimatedShinyPill, BlurText, DotPattern } from '../../../../shared/AnimatedUI'
 import { SmartLink } from '../../../../shared/SmartLink'
-import { darkGold, EASE, gold, green, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
+import { EASE } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
-import { hero, jumpLinks, mockCall } from './data'
+import { hero, jumpLinks, mockCall, mockCallScenarios } from './data'
+
+function BubbleTail({ side, fill }: { side: 'left' | 'right'; fill: string }) {
+  return side === 'left' ? (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 10 12"
+      className="absolute top-0 -left-[9px] w-[10px] h-[12px] pointer-events-none block"
+    >
+      <path d="M10 0H1.8C0.6 0 0 1.2 0.8 2.1L10 12V0Z" fill={fill} />
+    </svg>
+  ) : (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 10 12"
+      className="absolute top-0 -right-[9px] w-[10px] h-[12px] pointer-events-none block"
+    >
+      <path d="M0 0H8.2C9.4 0 10 1.2 9.2 2.1L0 12V0Z" fill={fill} />
+    </svg>
+  )
+}
 
 function TypingDots({ dark }: { dark?: boolean }) {
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '2px 0' }}>
+    <span className="inline-flex items-center gap-[5px] py-[2px] px-0">
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
           animate={{ opacity: [0.35, 1, 0.35], y: [0, -3, 0] }}
           transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.16, ease: 'easeInOut' }}
-          style={{
-            width: 7,
-            height: 7,
-            borderRadius: '50%',
-            background: dark ? green : '#E6DCC4',
-            display: 'block',
-          }}
+          className={`w-[7px] h-[7px] rounded-full block ${(dark) ? "bg-[#0A3D37]" : "bg-[#E6DCC4]"}`}
         />
       ))}
     </span>
@@ -29,10 +43,12 @@ function TypingDots({ dark }: { dark?: boolean }) {
 }
 
 export default function PracticeHeroDesktop() {
+  const [scenarioIdx, setScenarioIdx] = useState(0)
   const [step, setStep] = useState(1)
   const [choiceIdx, setChoiceIdx] = useState(0)
 
-  const selectedChoice = mockCall.replyChoices[choiceIdx] ?? mockCall.replyChoices[0]
+  const currentScenario = mockCallScenarios[scenarioIdx] ?? mockCallScenarios[0]
+  const selectedChoice = currentScenario.replyChoices[choiceIdx] ?? currentScenario.replyChoices[0]
 
   useEffect(() => {
     if (step >= 4) return
@@ -41,129 +57,88 @@ export default function PracticeHeroDesktop() {
       setStep((s) => Math.min(4, s + 1))
     }, delayMs)
     return () => window.clearTimeout(timer)
-  }, [step])
+  }, [step, scenarioIdx, choiceIdx])
 
   const selectReply = (idx: number) => {
     setChoiceIdx(idx)
     setStep(2)
   }
 
-  const replay = () => {
+  const nextQuestion = () => {
+    setScenarioIdx((prev) => (prev + 1) % mockCallScenarios.length)
     setChoiceIdx(0)
     setStep(1)
   }
 
+  const handlePrimaryAction = () => {
+    if (step < 4) {
+      setStep((s) => s + 1)
+      return
+    }
+    nextQuestion()
+  }
+
   return (
     <>
-      <section style={{ padding: 0 }}>
+      <section className="p-0">
         <div
-          className="zh thz"
-          style={{
-            width: '100%',
-            boxSizing: 'border-box',
-            background: heroGradient,
-            position: 'relative',
-            overflow: 'hidden',
-            color: '#FFFFFF',
-            borderRadius: 0,
-          }}
+          className="zh thz w-full box-border [background:linear-gradient(135deg,#062622_0%,#0A3D37_52%,#11524A_100%)] relative overflow-hidden text-[#FFFFFF] rounded-none"
         >
           <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
-          <div className="thb frh" style={{ ...wrap, position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
+          <div className="thb frh max-w-[1296px] my-0 mx-auto box-border relative z-[2] grid items-center">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE }}
-              style={{ minWidth: 0 }}
+              className="min-w-0"
             >
-              <p style={{ margin: '0 0 18px' }}>
+              <p className="mt-0 mx-0 mb-[18px]">
                 <AnimatedShinyPill>{hero.eyebrow}</AnimatedShinyPill>
               </p>
               <h1
-                style={{
-                  margin: 0,
-                  fontWeight: 600,
-                  letterSpacing: '-0.02em',
-                  fontSize: 'clamp(34px, 4.1cqw, 58px)',
-                  lineHeight: 1.07,
-                  color: '#FFFFFF',
-                  textWrap: 'balance',
-                }}
+                className="m-0 font-semibold tracking-[-0.02em] text-[clamp(34px,4.1cqw,58px)] leading-[1.07] text-[#FFFFFF] text-balance"
               >
                 {hero.headlineLead}
-                <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
+                <BlurText delay={0.14} className="block text-[#E6C258]">
                   {hero.headlineHighlight}
                 </BlurText>
               </h1>
-              <p style={{ margin: '22px 0 28px', maxWidth: 480, fontSize: 'clamp(18px, 1.55cqw, 20.5px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>
+              <p className="mt-[22px] mx-0 mb-[28px] max-w-[480px] text-[clamp(18px,1.55cqw,20.5px)] leading-[1.56] text-[#E6DCC4] text-pretty">
                 {hero.intro}
               </p>
               <Button href={hero.cta.href} tone="gold">
                 {hero.cta.label}
               </Button>
-              <p style={{ margin: '18px 0 0', display: 'flex', gap: 9, alignItems: 'center', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: gold }}>
-                <Clock aria-hidden="true" size={20} weight="duotone" style={{ color: gold, flex: 'none' }} />
+              <p className="mt-[18px] mx-0 mb-0 flex gap-[9px] items-center text-[16.5px] leading-[1.4] font-semibold text-[#E6C258]">
+                <Clock aria-hidden="true" size={20} weight="duotone" className="text-[#E6C258] flex-none" />
                 <span>{hero.durationNote}</span>
               </p>
             </motion.div>
 
             <motion.div
-              className="pvi"
+              className="pvi grid gap-[11px] min-w-0 bg-[rgba(6,38,34,0.42)] [border:1px_solid_rgba(255,255,255,0.12)] rounded-[8px] pt-[18px] px-[22px] pb-[16px]"
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
-              style={{
-                display: 'grid',
-                gap: 11,
-                minWidth: 0,
-                background: 'rgba(6, 38, 34, 0.42)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                borderRadius: 8,
-                padding: '18px 18px 16px',
-              }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingBottom: 8, borderBottom: '1px solid rgba(255,255,255,0.12)' }}>
-                <span style={{ fontSize: 13.5, fontWeight: 600, color: gold, letterSpacing: '0.02em' }}>
+              <div className="flex items-center justify-between gap-[10px] pb-[8px] [border-bottom:1px_solid_rgba(255,255,255,0.12)]">
+                <span className="text-[13.5px] font-semibold text-[#E6C258] tracking-[0.02em]">
                   {mockCall.caption} · Step {step} / 4
                 </span>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div className="flex items-center gap-[6px]">
                   <button
                     type="button"
-                    onClick={() => setStep((s) => (s < 4 ? s + 1 : 1))}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 5,
-                      borderRadius: 999,
-                      border: '1px solid rgba(230,194,88,0.34)',
-                      background: 'rgba(230,194,88,0.14)',
-                      color: gold,
-                      fontSize: 12.5,
-                      fontWeight: 600,
-                      padding: '4px 10px',
-                      cursor: 'pointer',
-                    }}
+                    onClick={handlePrimaryAction}
+                    className="inline-flex items-center gap-[5px] rounded-full [border:1px_solid_rgba(230,194,88,0.34)] bg-[rgba(230,194,88,0.14)] text-[#E6C258] text-[12.5px] font-semibold py-[4px] px-[10px] cursor-pointer"
                   >
                     <Play aria-hidden="true" size={12} weight="fill" />
                     <span>{step < 4 ? 'Next' : 'Start'}</span>
                   </button>
                   <button
                     type="button"
-                    onClick={replay}
-                    aria-label="Replay conversation"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 5,
-                      borderRadius: 999,
-                      border: '1px solid rgba(255,255,255,0.18)',
-                      background: 'rgba(255,255,255,0.06)',
-                      color: '#E6DCC4',
-                      fontSize: 12.5,
-                      fontWeight: 600,
-                      padding: '4px 10px',
-                      cursor: 'pointer',
-                    }}
+                    onClick={nextQuestion}
+                    aria-label="Replay conversation with a new question"
+                    className="inline-flex items-center gap-[5px] rounded-full [border:1px_solid_rgba(255,255,255,0.18)] bg-[rgba(255,255,255,0.06)] text-[#E6DCC4] text-[12.5px] font-semibold py-[4px] px-[10px] cursor-pointer"
                   >
                     <ArrowClockwise aria-hidden="true" size={13} weight="bold" />
                     <span>Replay</span>
@@ -173,164 +148,112 @@ export default function PracticeHeroDesktop() {
 
               <AnimatePresence initial={false}>
                 {step >= 1 && (
-                  <motion.p
-                    key="msg-buyer-1"
+                  <motion.div
+                    key={`msg-buyer-1-${currentScenario.id}`}
                     initial={{ opacity: 0, x: -12, y: 6 }}
                     animate={{ opacity: 1, x: 0, y: 0 }}
                     transition={{ duration: 0.28, ease: EASE }}
-                    style={{
-                      margin: 0,
-                      background: '#FFFFFF',
-                      borderRadius: '8px 8px 8px 4px',
-                      width: 'fit-content',
-                      maxWidth: '88%',
-                      padding: '11px 16px',
-                      fontSize: 16.5,
-                      lineHeight: 1.4,
-                      fontWeight: 600,
-                      color: green,
-                      border: '1px solid rgba(10,61,55,0.09)',
-                    }}
+                    className="relative m-0 ml-[6px] mr-auto bg-[#FFFFFF] rounded-[8px] rounded-tl-none w-fit max-w-[85%] pt-[10px] pr-[14px] pb-[8px] pl-[15px] text-[16.5px] leading-[1.4] font-semibold text-[#0A3D37] shadow-[0_2px_8px_-2px_rgba(4,24,22,0.22)]"
                   >
-                    {mockCall.messages[0].text}
-                  </motion.p>
+                    <BubbleTail side="left" fill="#FFFFFF" />
+                    <p className="m-0">{currentScenario.question}</p>
+                    <span className="mt-[3px] flex items-center justify-end text-[11px] leading-none font-medium text-[#5E7471] tabular-nums">
+                      10:02
+                    </span>
+                  </motion.div>
                 )}
 
                 {step === 1 && (
                   <motion.div
-                    key="typing-agent"
+                    key={`typing-agent-${currentScenario.id}`}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    style={{
-                      margin: '0 0 0 auto',
-                      background: 'rgba(97, 190, 180, 0.26)',
-                      borderRadius: '8px 8px 4px 8px',
-                      padding: '10px 15px',
-                    }}
+                    className="relative mt-0 mr-[6px] mb-0 ml-auto bg-[#3B8B82] rounded-[8px] rounded-tr-none py-[11px] px-[15px]"
                   >
+                    <BubbleTail side="right" fill="#3B8B82" />
                     <TypingDots />
                   </motion.div>
                 )}
 
                 {step >= 2 && (
-                  <motion.p
-                    key={`msg-agent-${selectedChoice.id}`}
+                  <motion.div
+                    key={`msg-agent-${currentScenario.id}-${selectedChoice.id}`}
                     initial={{ opacity: 0, x: 12, y: 6 }}
                     animate={{ opacity: 1, x: 0, y: 0 }}
                     transition={{ duration: 0.28, ease: EASE }}
-                    style={{
-                      margin: '0 0 0 auto',
-                      background: '#61BEB4',
-                      borderRadius: '8px 8px 4px 8px',
-                      width: 'fit-content',
-                      maxWidth: '88%',
-                      padding: '11px 16px',
-                      fontSize: 16.5,
-                      lineHeight: 1.4,
-                      fontWeight: 600,
-                      color: green,
-                    }}
+                    className="relative mt-0 mr-[6px] mb-0 ml-auto bg-[#61BEB4] rounded-[8px] rounded-tr-none w-fit max-w-[85%] pt-[10px] pr-[14px] pb-[8px] pl-[15px] text-[16.5px] leading-[1.4] font-semibold text-[#0A3D37] shadow-[0_2px_8px_-2px_rgba(4,24,22,0.22)]"
                   >
-                    {selectedChoice.agentText}
-                  </motion.p>
+                    <BubbleTail side="right" fill="#61BEB4" />
+                    <p className="m-0">{selectedChoice.agentText}</p>
+                    <span className="mt-[3px] flex items-center justify-end gap-[4px] text-[11px] leading-none font-semibold text-[#0A3D37]/75 tabular-nums">
+                      <span>10:02</span>
+                      <Checks aria-hidden="true" size={14} weight="bold" className="text-[#0A3D37]" />
+                    </span>
+                  </motion.div>
                 )}
 
                 {step === 2 && (
                   <motion.div
-                    key="typing-buyer"
+                    key={`typing-buyer-${currentScenario.id}-${selectedChoice.id}`}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    style={{
-                      background: 'rgba(255,255,255,0.86)',
-                      borderRadius: '8px 8px 8px 4px',
-                      width: 'fit-content',
-                      padding: '10px 15px',
-                    }}
+                    className="relative ml-[6px] mr-auto bg-[#EBF3F0] rounded-[8px] rounded-tl-none w-fit py-[11px] px-[15px]"
                   >
+                    <BubbleTail side="left" fill="#EBF3F0" />
                     <TypingDots dark />
                   </motion.div>
                 )}
 
                 {step >= 3 && (
-                  <motion.p
-                    key={`msg-buyer-2-${selectedChoice.id}`}
+                  <motion.div
+                    key={`msg-buyer-2-${currentScenario.id}-${selectedChoice.id}`}
                     initial={{ opacity: 0, x: -12, y: 6 }}
                     animate={{ opacity: 1, x: 0, y: 0 }}
                     transition={{ duration: 0.28, ease: EASE }}
-                    style={{
-                      margin: 0,
-                      background: '#FFFFFF',
-                      borderRadius: '8px 8px 8px 4px',
-                      width: 'fit-content',
-                      maxWidth: '88%',
-                      padding: '11px 16px',
-                      fontSize: 16.5,
-                      lineHeight: 1.4,
-                      fontWeight: 600,
-                      color: green,
-                      border: '1px solid rgba(10,61,55,0.09)',
-                    }}
+                    className="relative m-0 ml-[6px] mr-auto bg-[#FFFFFF] rounded-[8px] rounded-tl-none w-fit max-w-[85%] pt-[10px] pr-[14px] pb-[8px] pl-[15px] text-[16.5px] leading-[1.4] font-semibold text-[#0A3D37] shadow-[0_2px_8px_-2px_rgba(4,24,22,0.22)]"
                   >
-                    {selectedChoice.buyerReply}
-                  </motion.p>
+                    <BubbleTail side="left" fill="#FFFFFF" />
+                    <p className="m-0">{selectedChoice.buyerReply}</p>
+                    <span className="mt-[3px] flex items-center justify-end text-[11px] leading-none font-medium text-[#5E7471] tabular-nums">
+                      10:03
+                    </span>
+                  </motion.div>
                 )}
 
                 {step >= 4 && (
                   <motion.div
-                    key={`score-${selectedChoice.id}`}
+                    key={`score-${currentScenario.id}-${selectedChoice.id}`}
                     initial={{ opacity: 0, y: 12, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.32, ease: EASE }}
-                    style={{
-                      marginTop: 4,
-                      background: `linear-gradient(135deg, ${gold} 0%, #F1D47C 100%)`,
-                      color: green,
-                      borderRadius: 8,
-                      padding: '14px 18px',
-                      display: 'flex',
-                      gap: 18,
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                    }}
+                    className="mt-[4px] [background:linear-gradient(135deg,#E6C258_0%,#F1D47C_100%)] text-[#0A3D37] rounded-[8px] py-[14px] px-[18px] flex gap-[18px] items-center justify-between"
                   >
                     <span>
-                      <strong style={{ display: 'block', fontSize: 18.5, lineHeight: 1.28, fontWeight: 600, letterSpacing: tight }}>
+                      <strong className="block text-[18.5px] leading-[1.28] font-semibold tracking-[-0.018em]">
                         {selectedChoice.feedbackTitle}
                       </strong>
-                      <span style={{ display: 'block', marginTop: 2, fontSize: 15.5, lineHeight: 1.4, color: '#3B3410' }}>{selectedChoice.feedbackNote}</span>
+                      <span className="block mt-[2px] text-[15.5px] leading-[1.4] text-[#3B3410]">{selectedChoice.feedbackNote}</span>
                     </span>
-                    <span style={{ fontSize: 34, lineHeight: 1.1, fontWeight: 600, letterSpacing: '-0.02em' }}>{selectedChoice.score}</span>
+                    <span className="text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] tabular-nums">{selectedChoice.score}</span>
                   </motion.div>
                 )}
               </AnimatePresence>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, paddingTop: 4 }}>
-                <span style={{ fontSize: 12.5, fontWeight: 600, color: '#B9DDD8' }}>Try response:</span>
-                {mockCall.replyChoices.map((choice, idx) => {
+              <div className="flex flex-wrap items-center gap-[8px] pt-[4px]">
+                <span className="text-[12.5px] font-semibold text-[#B9DDD8]">Try response:</span>
+                {currentScenario.replyChoices.map((choice, idx) => {
                   const active = choiceIdx === idx && step >= 2
                   return (
                     <button
                       key={choice.id}
                       type="button"
                       onClick={() => selectReply(idx)}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 6,
-                        borderRadius: 999,
-                        border: active ? `1px solid ${gold}` : '1px solid rgba(255,255,255,0.18)',
-                        background: active ? 'rgba(230,194,88,0.2)' : 'rgba(255,255,255,0.06)',
-                        color: active ? gold : '#FFFFFF',
-                        fontSize: 12.5,
-                        fontWeight: 600,
-                        padding: '5px 11px',
-                        cursor: 'pointer',
-                      }}
+                      className={`inline-flex items-center gap-[6px] rounded-full text-[12.5px] font-semibold py-[5px] px-[11px] cursor-pointer ${(active) ? "[border:1px_solid_#E6C258]" : "[border:1px_solid_rgba(255,255,255,0.18)]"} ${(active) ? "bg-[rgba(230,194,88,0.2)]" : "bg-[rgba(255,255,255,0.06)]"} ${(active) ? "text-[#E6C258]" : "text-[#FFFFFF]"}`}
                     >
                       <CheckCircle aria-hidden="true" size={13} weight={active ? 'fill' : 'regular'} />
-                      <span>{idx === 0 ? 'Show difference' : 'Ask criteria'}</span>
+                      <span>{choice.label}</span>
                     </button>
                   )
                 })}
@@ -340,17 +263,16 @@ export default function PracticeHeroDesktop() {
         </div>
       </section>
 
-      <div className="tds" style={{ position: 'relative', zIndex: 2 }}>
-        <div style={wrap}>
+      <div className="tds relative z-[2]">
+        <div className="max-w-[1296px] my-0 mx-auto box-border">
           <nav
-            className="pjp tdbx"
+            className="pjp tdbx relative grid bg-[#FFFFFF] rounded-[8px] shadow-[0_4px_12px_-4px_rgba(6,38,34,0.06),0_22px_42px_-20px_rgba(6,38,34,0.18)]"
             aria-label="On this page"
-            style={{ position: 'relative', display: 'grid', background: '#FFFFFF', borderRadius: 8, boxShadow: hairlineShadow }}
           >
             {jumpLinks.map((item) => (
-              <SmartLink key={item.href} href={item.href} style={{ display: 'block', padding: '16px 20px 15px', color: green, textDecoration: 'none' }}>
-                <strong style={{ display: 'block', fontSize: 19.5, lineHeight: 1.28, fontWeight: 600, letterSpacing: tight }}>{item.title}</strong>
-                <span style={{ fontSize: 15, lineHeight: 1.4, color: darkGold, fontWeight: 600 }}>{item.subtitle}</span>
+              <SmartLink key={item.href} href={item.href} className="block pt-[16px] px-[20px] pb-[15px] text-[#0A3D37] no-underline">
+                <strong className="block text-[19.5px] leading-[1.28] font-semibold tracking-[-0.018em]">{item.title}</strong>
+                <span className="text-[15px] leading-[1.4] text-[#966E1B] font-semibold">{item.subtitle}</span>
               </SmartLink>
             ))}
           </nav>

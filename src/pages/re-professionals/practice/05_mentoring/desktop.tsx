@@ -1,7 +1,6 @@
 import { CheckCircle } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
 import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
-import { gold, green, h2, tight, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import mentorMeetImg from '../../../../assets/images/practice/v5-men-meet.jpg'
 import { mentoring } from './data'
@@ -10,33 +9,28 @@ export default function PracticeMentoringDesktop() {
   return (
     <section
       id="mentoring"
-      style={{
-        background: `linear-gradient(145deg, #062622 0%, ${green} 58%, #104842 100%)`,
-        marginTop: 'clamp(56px, 5.6cqw, 82px)',
-        padding: 'clamp(56px, 5.6cqw, 82px) clamp(20px, 3.4cqw, 48px)',
-        scrollMarginTop: 0,
-      }}
+      className="[background:linear-gradient(145deg,#062622_0%,#0A3D37_58%,#104842_100%)] mt-[clamp(56px,5.6cqw,82px)] py-[clamp(56px,5.6cqw,82px)] px-[clamp(20px,3.4cqw,48px)] scroll-mt-[0]"
     >
-      <div style={wrap}>
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <div className="pm2" style={{ display: 'grid' }}>
+          <div className="pm2 grid">
             <div>
-              <h2 style={{ ...h2, color: '#FFFFFF' }}>
+              <h2 className="m-0 text-[#FFFFFF] font-semibold tracking-[-0.022em] text-balance text-[clamp(28px,2.95cqw,42px)] leading-[1.1]">
                 {mentoring.title}
-                <span style={{ display: 'block', color: gold }}>{mentoring.highlight}</span>
+                <span className="block text-[#E6C258]">{mentoring.highlight}</span>
               </h2>
-              <p style={{ margin: '12px 0 0', fontSize: 19.5, lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>{mentoring.intro}</p>
-              <ul style={{ margin: '26px 0 0', padding: 0 }}>
+              <p className="mt-[12px] mx-0 mb-0 text-[19.5px] leading-[1.56] text-[#E6DCC4] text-pretty">{mentoring.intro}</p>
+              <ul className="mt-[26px] mx-0 mb-0 p-0">
                 {mentoring.steps.map((step) => (
-                  <li key={step.title} style={{ listStyle: 'none', borderTop: '1px solid rgba(255,255,255,0.2)', padding: '14px 0' }}>
-                    <strong style={{ display: 'block', fontSize: 19.5, lineHeight: 1.28, fontWeight: 600, letterSpacing: tight, color: '#FFFFFF' }}>
+                  <li key={step.title} className="list-none [border-top:1px_solid_rgba(255,255,255,0.2)] py-[14px] px-0">
+                    <strong className="block text-[19.5px] leading-[1.28] font-semibold tracking-[-0.018em] text-[#FFFFFF]">
                       {step.title}
                     </strong>
-                    <span style={{ display: 'block', marginTop: 3, fontSize: 16.5, lineHeight: 1.42, color: '#D9E3DF' }}>{step.detail}</span>
+                    <span className="block mt-[3px] text-[16.5px] leading-[1.42] text-[#D9E3DF]">{step.detail}</span>
                   </li>
                 ))}
               </ul>
-              <div style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: '12px 18px', alignItems: 'center' }}>
+              <div className="mt-[24px] flex flex-wrap gap-y-[12px] gap-x-[18px] items-center">
                 <Button href={mentoring.cta.href} tone="gold">
                   {mentoring.cta.label}
                 </Button>
@@ -45,33 +39,21 @@ export default function PracticeMentoringDesktop() {
 
             <div>
               <ProgressiveImage
-                className="pmi"
+                className="pmi w-full h-auto rounded-[8px]"
                 alt={mentoring.imageAlt}
                 width={714}
                 height={584}
                 src={mentorMeetImg}
                 skeletonBg="rgba(255,255,255,0.08)"
-                style={{ width: '100%', height: 'auto', borderRadius: 8 }}
               />
-              <p style={{ margin: '26px 0 8px', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: gold }}>{mentoring.areasTitle}</p>
-              <div className="par" style={{ display: 'grid' }}>
+              <p className="mt-[26px] mx-0 mb-[8px] text-[16.5px] leading-[1.4] font-semibold text-[#E6C258]">{mentoring.areasTitle}</p>
+              <div className="par grid">
                 {mentoring.areas.map((area) => (
                   <p
                     key={area}
-                    style={{
-                      margin: 0,
-                      borderTop: '1px solid rgba(255,255,255,0.2)',
-                      padding: '10px 0',
-                      fontSize: 17.5,
-                      lineHeight: 1.36,
-                      fontWeight: 600,
-                      color: '#FFFFFF',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8,
-                    }}
+                    className="m-0 [border-top:1px_solid_rgba(255,255,255,0.2)] py-[10px] px-0 text-[17.5px] leading-[1.36] font-semibold text-[#FFFFFF] flex items-center gap-[8px]"
                   >
-                    <CheckCircle aria-hidden="true" size={17} weight="duotone" style={{ color: gold, flex: 'none', opacity: 0.92 }} />
+                    <CheckCircle aria-hidden="true" size={17} weight="duotone" className="text-[#E6C258] flex-none opacity-[0.92]" />
                     <span>{area}</span>
                   </p>
                 ))}

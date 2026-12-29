@@ -60,13 +60,7 @@ export default function Header({ currentPath = '/' }: { currentPath?: string }) 
           setOpenMenu(null)
         }
       }}
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 95,
-        padding: isScrolled ? '6px clamp(12px, 3.4cqw, 48px) 0' : '4px clamp(12px, 3.4cqw, 48px)',
-        pointerEvents: isHidden ? 'none' : 'auto',
-      }}
+      className={`sticky top-0 z-[95] ${(isScrolled) ? "pt-[6px] px-[clamp(12px,3.4cqw,48px)] pb-0" : "py-[4px] px-[clamp(12px,3.4cqw,48px)]"} ${(isHidden) ? "pointer-events-none" : "pointer-events-auto"}`}
     >
       <motion.div
         initial={false}

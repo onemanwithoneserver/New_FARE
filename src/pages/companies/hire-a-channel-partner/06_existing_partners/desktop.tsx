@@ -1,76 +1,56 @@
 import { LottieVerifiedPulse } from '../../../../shared/AnimatedIllustrations'
 import { BorderBeam, NumberTicker } from '../../../../shared/AnimatedUI'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, green, grey, sageMist, tight, wrap } from '../../../../shared/theme'
+import { green } from '../../../../shared/theme'
 import { existingPartnersContent } from './data'
 
 export default function HireChannelPartnerExistingDesktop() {
   return (
-    <section id="ready" style={{ padding: 'clamp(48px, 4.6cqw, 66px) clamp(20px, 3.4cqw, 48px) 0' }}>
-      <div style={wrap}>
+    <section id="ready" className="pt-[clamp(48px,4.6cqw,66px)] px-[clamp(20px,3.4cqw,48px)] pb-0">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <p style={{ margin: '0 0 12px', color: darkGold, fontSize: 17, lineHeight: 1.4, fontWeight: 600 }}>{existingPartnersContent.eyebrow}</p>
+          <p className="mt-0 mx-0 mb-[12px] text-[#966E1B] text-[17px] leading-[1.4] font-semibold">{existingPartnersContent.eyebrow}</p>
           <h2
-            style={{
-              margin: 0,
-              color: green,
-              fontWeight: 600,
-              letterSpacing: tight,
-              fontSize: 'clamp(28px, 2.9cqw, 42px)',
-              lineHeight: 1.08,
-              textWrap: 'balance',
-            }}
+            className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
           >
             {existingPartnersContent.title}
           </h2>
-          <p style={{ margin: '12px 0 0', fontSize: 20, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{existingPartnersContent.subtitle}</p>
+          <p className="mt-[12px] mx-0 mb-0 text-[20px] leading-[1.55] text-[#3F484A] text-pretty">{existingPartnersContent.subtitle}</p>
 
-          <ol className="cst" style={{ margin: 'clamp(26px, 2.8cqw, 40px) 0 0', padding: 0, display: 'grid', borderBottom: `5px solid ${green}` }}>
+          <ol className="cst mt-[clamp(26px,2.8cqw,40px)] mx-0 mb-0 p-0 grid [border-bottom:5px_solid_#0A3D37]">
             {existingPartnersContent.stages.map((stage) => (
               <li
                 key={stage.title}
-                className={stage.className}
-                style={{
-                  listStyle: 'none',
-                  boxSizing: 'border-box',
-                  background: stage.bg,
-                  color: green,
-                  borderRadius: '8px 8px 0 0',
-                  padding: '24px 24px 26px',
-                }}
+                className={`${stage.className} list-none box-border text-[#0A3D37] rounded-t-[8px] rounded-b-none pt-[24px] px-[24px] pb-[26px]`}
+                style={{ background: stage.bg }}
               >
-                <h3 style={{ margin: 0, color: green, fontSize: 27, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+                <h3 className="m-0 text-[#0A3D37] text-[27px] leading-[1.2] font-semibold tracking-[-0.018em] text-balance">
                   {stage.title}
                 </h3>
-                <p style={{ margin: '6px 0 0', fontSize: 17, lineHeight: 1.45, fontWeight: 500, textWrap: 'pretty' }}>{stage.body}</p>
+                <p className="mt-[6px] mx-0 mb-0 text-[17px] leading-[1.45] font-medium text-pretty">{stage.body}</p>
               </li>
             ))}
           </ol>
 
-          <div className="clb" style={{ display: 'grid', alignItems: 'center', marginTop: 'clamp(40px, 4.2cqw, 60px)' }}>
+          <div className="clb grid items-center mt-[clamp(40px,4.2cqw,60px)]">
             <div>
-              <h3 style={{ margin: 0, color: green, fontSize: 29, lineHeight: 1.18, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+              <h3 className="m-0 text-[#0A3D37] text-[29px] leading-[1.18] font-semibold tracking-[-0.018em] text-balance">
                 {existingPartnersContent.leaderboardTitle}
               </h3>
-              <p style={{ margin: '10px 0 0', fontSize: 20, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>
+              <p className="mt-[10px] mx-0 mb-0 text-[20px] leading-[1.55] text-[#3F484A] text-pretty">
                 {existingPartnersContent.leaderboardBody}
               </p>
             </div>
 
             <div
-              style={{
-                position: 'relative',
-                background: sageMist,
-                borderRadius: 8,
-                padding: 'clamp(20px, 2.4cqw, 34px) clamp(18px, 2.6cqw, 38px)',
-                              }}
+              className="relative bg-[#EBF3F0] rounded-[8px] py-[clamp(20px,2.4cqw,34px)] px-[clamp(18px,2.6cqw,38px)]"
             >
               <BorderBeam duration={11} borderRadius={8} />
-              <p style={{ margin: '0 0 14px', color: darkGold, fontSize: 19, lineHeight: 1.3, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <p className="mt-0 mx-0 mb-[14px] text-[#966E1B] text-[19px] leading-[1.3] font-semibold flex items-center gap-[8px]">
                 <LottieVerifiedPulse size={28} />
                 <span>{existingPartnersContent.boardLabel}</span>
               </p>
-              <ol style={{ margin: 0, padding: 0 }}>
+              <ol className="m-0 p-0">
                 {existingPartnersContent.rows.map((row, idx) => {
                   const pctMatch = /^(\d+)(%?)$/.exec(row.score.trim())
                   return (
@@ -98,19 +78,19 @@ export default function HireChannelPartnerExistingDesktop() {
                             }
                       }
                     >
-                      <span style={{ fontSize: 20, lineHeight: 1.2, fontWeight: 600 }}>{row.rank}</span>
-                      <span style={{ fontSize: 19, lineHeight: 1.3, fontWeight: 600 }}>{row.name}</span>
-                      <span className="lbl" style={{ fontSize: 16, lineHeight: 1.35, fontWeight: 400, color: row.top ? green : grey }}>
+                      <span className="text-[20px] leading-[1.2] font-semibold">{row.rank}</span>
+                      <span className="text-[19px] leading-[1.3] font-semibold">{row.name}</span>
+                      <span className={`lbl text-[16px] leading-[1.35] font-normal ${(row.top) ? "text-[#0A3D37]" : "text-[#3F484A]"}`}>
                         {row.level}
                       </span>
-                      <span style={{ fontSize: 20, lineHeight: 1.2, fontWeight: 600, textAlign: 'right' }}>
+                      <span className="text-[20px] leading-[1.2] font-semibold text-right">
                         {pctMatch ? <NumberTicker value={Number(pctMatch[1])} suffix={pctMatch[2]} /> : row.score}
                       </span>
                     </li>
                   )
                 })}
               </ol>
-              <p style={{ margin: '12px 0 0', fontSize: 15, lineHeight: 1.5, color: grey }}>{existingPartnersContent.footnote}</p>
+              <p className="mt-[12px] mx-0 mb-0 text-[15px] leading-[1.5] text-[#3F484A]">{existingPartnersContent.footnote}</p>
             </div>
           </div>
         </Reveal>

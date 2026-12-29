@@ -1,7 +1,6 @@
 import gsap from 'gsap'
 import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { findScrollContainer } from './gsapPolish'
-import { gold } from './theme'
 
 interface RevealProps {
   children: ReactNode
@@ -138,26 +137,11 @@ export function ScrollProgressBar({ containerRef }: { containerRef: RefObject<HT
   return (
     <div
       aria-hidden="true"
-      style={{
-        position: 'sticky',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: 3,
-        zIndex: 70,
-        background: 'rgba(10,61,55,0.06)',
-        pointerEvents: 'none',
-      }}
+      className="sticky top-0 left-0 right-0 h-[3px] z-[70] bg-[rgba(10,61,55,0.06)] pointer-events-none"
     >
       <div
         ref={barRef}
-        style={{
-          height: '100%',
-          width: '100%',
-          transformOrigin: 'left center',
-          transform: 'scaleX(0)',
-          background: `linear-gradient(90deg, #1B766B 0%, ${gold} 62%, #F4DC8B 100%)`,
-        }}
+        className="h-full w-full [transform-origin:left_center] [transform:scaleX(0)] [background:linear-gradient(90deg,#1B766B_0%,#E6C258_62%,#F4DC8B_100%)]"
       />
     </div>
   )

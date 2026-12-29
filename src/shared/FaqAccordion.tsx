@@ -2,7 +2,7 @@ import { CaretDown, ChatCircleDots } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useId, useState, type ReactNode } from 'react'
 import { Reveal } from './motion'
-import { darkGold, EASE, gold, green, greenDeep, sectionStyle, tight, wrap } from './theme'
+import { EASE, gold, green, greenDeep } from './theme'
 
 export interface FaqEntry {
   question: string
@@ -21,16 +21,9 @@ function FaqQuestionsIllustration({
   return (
     <div
       aria-hidden="true"
-      style={{
-        marginTop: 22,
-        borderRadius: 8,
-        overflow: 'hidden',
-        background: '#07352F',
-        border: '1px solid rgba(10,61,55,0.14)',
-        boxShadow: '0 16px 34px -22px rgba(6,38,34,0.34)',
-      }}
+      className="mt-[22px] rounded-[8px] overflow-hidden bg-[#07352F] [border:1px_solid_rgba(10,61,55,0.14)] shadow-[0_16px_34px_-22px_rgba(6,38,34,0.34)]"
     >
-      <svg viewBox="0 0 420 284" style={{ display: 'block', width: '100%', height: 'auto' }}>
+      <svg viewBox="0 0 420 284" className="block w-full h-auto">
         <defs>
           <linearGradient id="faq-ill-bg" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#0C4A42" />
@@ -54,7 +47,7 @@ function FaqQuestionsIllustration({
           strokeDasharray="5 6"
           animate={{ rotate: [0, 360] }}
           transition={{ duration: 42, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '210px 112px' }}
+          className="[transform-origin:210px_112px]"
         />
 
         <ellipse cx="82" cy="217" rx="34" ry="6" fill="rgba(4,20,18,0.52)" />
@@ -229,49 +222,28 @@ export function FaqAccordionSection({
   }
 
   return (
-    <section style={{ ...sectionStyle, paddingTop: 40, paddingBottom: 52, overflow: 'clip' }}>
-      <div style={wrap}>
+    <section className="pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0 pt-[40px] pb-[52px] overflow-clip">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
           <div className="fare-faq-grid">
             <div className="fare-faq-aside">
               <h2
-                style={{
-                  margin: 0,
-                  color: green,
-                  fontWeight: 600,
-                  letterSpacing: tight,
-                  fontSize: 'clamp(28px, 2.8cqw, 40px)',
-                  lineHeight: 1.08,
-                  textWrap: 'balance',
-                }}
+                className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(28px,2.8cqw,40px)] leading-[1.08] text-balance"
               >
                 {heading}
               </h2>
-              <div style={{ marginTop: 16 }}>
+              <div className="mt-[16px]">
                 <button
                   type="button"
                   onClick={toggleAll}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    padding: '8px 14px',
-                    borderRadius: 999,
-                    border: '1px solid rgba(10,61,55,0.14)',
-                    background: '#FFFFFF',
-                    color: green,
-                    fontFamily: 'inherit',
-                    fontSize: 13.5,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
+                  className="inline-flex items-center gap-[6px] py-[8px] px-[14px] rounded-full [border:1px_solid_rgba(10,61,55,0.14)] bg-[#FFFFFF] text-[#0A3D37] [font-family:inherit] text-[13.5px] font-semibold cursor-pointer"
                 >
                 </button>
               </div>
               <FaqQuestionsIllustration leftLabel={leftLabel} topSub={topSub} pills={pills} />
             </div>
 
-            <ul style={{ margin: 0, padding: 0, display: 'grid', gap: 10 }}>
+            <ul className="m-0 p-0 grid gap-[10px]">
               {items.map((item, idx) => {
                 const isOpen = openIndexes.has(idx)
                 const panelId = `${baseId}-panel-${idx}`
@@ -279,15 +251,7 @@ export function FaqAccordionSection({
                 return (
                   <li
                     key={item.question}
-                    style={{
-                      listStyle: 'none',
-                      background: '#FFFFFF',
-                      borderRadius: 8,
-                      border: isOpen ? '1px solid rgba(196,150,43,0.45)' : '1px solid rgba(10,61,55,0.1)',
-                      boxShadow: isOpen ? '0 10px 26px -18px rgba(6,38,34,0.22)' : 'none',
-                      overflow: 'hidden',
-                      transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
-                    }}
+                    className={`list-none bg-[#FFFFFF] rounded-[8px] overflow-hidden [transition:border-color_0.2s_ease,box-shadow_0.2s_ease] ${(isOpen) ? "[border:1px_solid_rgba(196,150,43,0.45)]" : "[border:1px_solid_rgba(10,61,55,0.1)]"} ${(isOpen) ? "shadow-[0_10px_26px_-18px_rgba(6,38,34,0.22)]" : "shadow-none"}`}
                   >
                     <button
                       id={triggerId}
@@ -295,64 +259,27 @@ export function FaqAccordionSection({
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => toggleItem(idx)}
-                      style={{
-                        width: '100%',
-                        boxSizing: 'border-box',
-                        border: 0,
-                        margin: 0,
-                        padding: '15px 18px',
-                        background: isOpen ? '#FFFFFF' : 'transparent',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: 14,
-                        textAlign: 'left',
-                        cursor: 'pointer',
-                        fontFamily: 'inherit',
-                      }}
+                      className={`w-full box-border border-0 m-0 py-[15px] px-[18px] flex items-center justify-between gap-[14px] text-left cursor-pointer [font-family:inherit] ${(isOpen) ? "bg-[#FFFFFF]" : "bg-transparent"}`}
                     >
                       <span
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 12,
-                          fontSize: 17,
-                          lineHeight: 1.4,
-                          fontWeight: 600,
-                          color: green,
-                          minWidth: 0,
-                        }}
+                        className="flex items-center gap-[12px] text-[17px] leading-[1.4] font-semibold text-[#0A3D37] min-w-0"
                       >
                         <ChatCircleDots
                           aria-hidden="true"
                           size={20}
                           weight="duotone"
-                          style={{ color: isOpen ? darkGold : '#5E7471', flex: 'none', transition: 'color 0.2s ease' }}
+                          className={`flex-none [transition:color_0.2s_ease] ${(isOpen) ? "text-[#966E1B]" : "text-[#5E7471]"}`}
                         />
                         <span>{item.question}</span>
                       </span>
                       <span
                         aria-hidden="true"
-                        style={{
-                          width: 30,
-                          height: 30,
-                          borderRadius: '50%',
-                          background: isOpen ? green : '#F4F0E5',
-                          color: isOpen ? gold : green,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flex: 'none',
-                          transition: 'background-color 0.2s ease, color 0.2s ease',
-                        }}
+                        className={`w-[30px] h-[30px] rounded-full inline-flex items-center justify-center flex-none [transition:background-color_0.2s_ease,color_0.2s_ease] ${(isOpen) ? "bg-[#0A3D37]" : "bg-[#F4F0E5]"} ${(isOpen) ? "text-[#E6C258]" : "text-[#0A3D37]"}`}
                       >
                         <CaretDown
                           size={14}
                           weight="bold"
-                          style={{
-                            transition: 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)',
-                            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                          }}
+                          className={`[transition:transform_0.24s_cubic-bezier(0.22,1,0.36,1)] ${(isOpen) ? "[transform:rotate(180deg)]" : "[transform:rotate(0deg)]"}`}
                         />
                       </span>
                     </button>
@@ -367,23 +294,13 @@ export function FaqAccordionSection({
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.24, ease: EASE }}
-                          style={{ overflow: 'hidden' }}
+                          className="overflow-hidden"
                         >
                           <div
-                            style={{
-                              borderTop: '1px solid rgba(10,61,55,0.08)',
-                              background: '#FAF6EC',
-                              padding: '14px 20px 16px 50px',
-                            }}
+                            className="[border-top:1px_solid_rgba(10,61,55,0.08)] bg-[#FAF6EC] pt-[14px] pr-[20px] pb-[16px] pl-[50px]"
                           >
                             <p
-                              style={{
-                                margin: 0,
-                                fontSize: 16.5,
-                                lineHeight: 1.5,
-                                color: '#1D1D1F',
-                                textWrap: 'pretty',
-                              }}
+                              className="m-0 text-[16.5px] leading-[1.5] text-[#1D1D1F] text-pretty"
                             >
                               {item.answer}
                             </p>

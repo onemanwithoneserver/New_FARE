@@ -8,25 +8,14 @@ import {
 } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
-import { EASE, gold, green, greenDeep } from './theme'
+import { EASE, gold, greenDeep } from './theme'
 
 export function CompanyOfferIconChip({ index }: { index: number }) {
   const Icon = index === 0 ? UsersThree : TrendUp
   return (
     <span
       aria-hidden="true"
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: 34,
-        height: 34,
-        borderRadius: 8,
-        background: index === 0 ? '#FFFFFF' : '#0A3D37',
-        color: index === 0 ? '#966E1B' : gold,
-        border: index === 0 ? '1px solid rgba(150,110,27,0.22)' : '1px solid rgba(230,194,88,0.35)',
-        flex: 'none',
-      }}
+      className={`inline-flex items-center justify-center w-[34px] h-[34px] rounded-[8px] flex-none ${(index === 0) ? "bg-[#FFFFFF]" : "bg-[#0A3D37]"} ${(index === 0) ? "text-[#966E1B]" : "text-[#E6C258]"} ${(index === 0) ? "[border:1px_solid_rgba(150,110,27,0.22)]" : "[border:1px_solid_rgba(230,194,88,0.35)]"}`}
     >
       <Icon size={18} weight="duotone" />
     </span>
@@ -46,18 +35,7 @@ export function CompanyLinkBadge({ label }: { label: string }) {
   return (
     <span
       aria-hidden="true"
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: 28,
-        height: 28,
-        borderRadius: 4,
-        background: 'rgba(255,255,255,0.85)',
-        border: '1px solid rgba(10,61,55,0.12)',
-        color: green,
-        flex: 'none',
-      }}
+      className="inline-flex items-center justify-center w-[28px] h-[28px] rounded-[4px] bg-[rgba(255,255,255,0.85)] [border:1px_solid_rgba(10,61,55,0.12)] text-[#0A3D37] flex-none"
     >
       {icon}
     </span>
@@ -74,15 +52,9 @@ export function CompanyOfferIllustration({ index }: { index: number }) {
     return (
       <div
         aria-hidden="true"
-        style={{
-          marginBottom: 20,
-          borderRadius: 8,
-          overflow: 'hidden',
-          background: '#083731',
-          border: '1px solid rgba(10,61,55,0.14)',
-        }}
+        className="mb-[20px] rounded-[8px] overflow-hidden bg-[#083731] [border:1px_solid_rgba(10,61,55,0.14)]"
       >
-        <svg viewBox="0 0 480 156" style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <svg viewBox="0 0 480 156" className="block w-full h-auto">
           <defs>
             <linearGradient id="co-hire-bg" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#0C4942" />
@@ -160,15 +132,9 @@ export function CompanyOfferIllustration({ index }: { index: number }) {
   return (
     <div
       aria-hidden="true"
-      style={{
-        marginBottom: 20,
-        borderRadius: 8,
-        overflow: 'hidden',
-        background: '#07322D',
-        border: '1px solid rgba(10,61,55,0.14)',
-      }}
+      className="mb-[20px] rounded-[8px] overflow-hidden bg-[#07322D] [border:1px_solid_rgba(10,61,55,0.14)]"
     >
-      <svg viewBox="0 0 480 156" style={{ display: 'block', width: '100%', height: 'auto' }}>
+      <svg viewBox="0 0 480 156" className="block w-full h-auto">
         <defs>
           <linearGradient id="co-perf-bg" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#0B443D" />

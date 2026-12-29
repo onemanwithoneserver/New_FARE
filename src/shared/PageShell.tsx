@@ -6,13 +6,10 @@ import '@fontsource/noto-sans-telugu/400.css'
 import '@fontsource/noto-sans-telugu/600.css'
 import '@fontsource/noto-sans-devanagari/400.css'
 import '@fontsource/noto-sans-devanagari/600.css'
-import './home.css'
-import './pages.css'
 import { DeviceContext, useContainerDevice } from './device'
 import { FloatingRouteBar } from './FloatingRouteBar'
 import { useGsapPagePolish } from './gsapPolish'
 import { usePageNavigation } from './navigation'
-import { canvas, green } from './theme'
 import { useDomTranslator, useLanguage } from './useI18n'
 
 export function PageShell({ children }: { children: ReactNode }) {
@@ -27,13 +24,7 @@ export function PageShell({ children }: { children: ReactNode }) {
     <div className="fare-site">
       <div
         ref={pageRef}
-        style={{
-          fontFamily: "'Figtree', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
-          background: `radial-gradient(1200px 640px at 88% -6%, rgba(230, 194, 88, 0.08), transparent 62%), radial-gradient(900px 520px at 8% 18%, rgba(27, 118, 107, 0.055), transparent 60%), ${canvas}`,
-          color: green,
-          overflow: 'clip',
-          container: 'pg / inline-size',
-        }}
+        className="@container/pg [font-family:'Figtree','Noto_Sans_Telugu','Noto_Sans_Devanagari',system-ui,sans-serif] [background:radial-gradient(1200px_640px_at_88%_-6%,rgba(230,194,88,0.08),transparent_62%),radial-gradient(900px_520px_at_8%_18%,rgba(27,118,107,0.055),transparent_60%),#FBF9F4] text-[#0A3D37] overflow-clip"
       >
         <DeviceContext value={device}>{children}</DeviceContext>
         <FloatingRouteBar />

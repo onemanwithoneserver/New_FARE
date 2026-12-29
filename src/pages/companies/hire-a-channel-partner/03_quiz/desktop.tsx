@@ -1,74 +1,47 @@
 import { CheckCircle, Info } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, gold, green, grey, tight, wrap } from '../../../../shared/theme'
 import { quizContent, type QuizProps } from './data'
 
 export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: QuizProps) {
   const chosen = quizContent.options.find((opt) => opt.id === selectedId) ?? null
 
   return (
-    <section id="quiz" style={{ padding: 'clamp(48px, 4.6cqw, 66px) clamp(20px, 3.4cqw, 48px) 0' }}>
-      <div style={wrap}>
+    <section id="quiz" className="pt-[clamp(48px,4.6cqw,66px)] px-[clamp(20px,3.4cqw,48px)] pb-0">
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <p style={{ margin: '0 0 12px', color: darkGold, fontSize: 17, lineHeight: 1.4, fontWeight: 600 }}>{quizContent.eyebrow}</p>
+          <p className="mt-0 mx-0 mb-[12px] text-[#966E1B] text-[17px] leading-[1.4] font-semibold">{quizContent.eyebrow}</p>
           <h2
-            style={{
-              margin: 0,
-              color: green,
-              fontWeight: 600,
-              letterSpacing: tight,
-              fontSize: 'clamp(28px, 2.9cqw, 42px)',
-              lineHeight: 1.08,
-              textWrap: 'balance',
-            }}
+            className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
           >
             {quizContent.title}
           </h2>
-          <p style={{ margin: '12px 0 0', fontSize: 20, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{quizContent.subtitle}</p>
+          <p className="mt-[12px] mx-0 mb-0 text-[20px] leading-[1.55] text-[#3F484A] text-pretty">{quizContent.subtitle}</p>
 
-          <div className="cqz" style={{ display: 'grid', marginTop: 'clamp(26px, 2.8cqw, 40px)' }}>
+          <div className="cqz grid mt-[clamp(26px,2.8cqw,40px)]">
             <div
-              style={{
-                background: '#EBF3F0',
-                borderRadius: 8,
-                padding: 'clamp(26px, 3.4cqw, 50px) clamp(20px, 3.4cqw, 50px)',
-                              }}
+              className="bg-[#EBF3F0] rounded-[8px] py-[clamp(26px,3.4cqw,50px)] px-[clamp(20px,3.4cqw,50px)]"
             >
-              <p style={{ margin: '0 0 14px', color: darkGold, fontSize: 18, lineHeight: 1.35, fontWeight: 600 }}>{quizContent.buyerPrompt}</p>
+              <p className="mt-0 mx-0 mb-[14px] text-[#966E1B] text-[18px] leading-[1.35] font-semibold">{quizContent.buyerPrompt}</p>
 
               <div
-                className="cch"
-                style={{
-                  background: '#F4F0E5',
-                  borderRadius: 8,
-                  padding: 'clamp(18px, 2cqw, 26px)',
-                  border: '1px solid rgba(10,61,55,0.09)',
-                }}
+                className="cch bg-[#F4F0E5] rounded-[8px] p-[clamp(18px,2cqw,26px)] [border:1px_solid_rgba(10,61,55,0.09)]"
               >
-                <p className="cbi" style={{ background: '#FFFFFF', color: green }}>
+                <p className="cbi bg-[#FFFFFF] text-[#0A3D37]">
                   {quizContent.buyerMessage}
-                  <span style={{ display: 'block', marginTop: 6, fontSize: 15, lineHeight: 1.4, fontWeight: 400, letterSpacing: 0, color: grey }}>
+                  <span className="block mt-[6px] text-[15px] leading-[1.4] font-normal tracking-[0] text-[#3F484A]">
                     {quizContent.buyerTime}
                   </span>
                 </p>
 
-                <div style={{ marginTop: 12, minHeight: 52, display: 'flex', justifyContent: 'flex-end' }}>
+                <div className="mt-[12px] min-h-[52px] flex justify-end">
                   {chosen ? (
                     <p
-                      className="cbo"
-                      style={{
-                        background: chosen.strong ? green : '#FFFFFF',
-                        color: chosen.strong ? '#FFFFFF' : green,
-                        fontSize: 18,
-                        lineHeight: 1.38,
-                        fontWeight: 600,
-                        boxShadow: chosen.strong ? 'none' : '0 8px 18px -12px rgba(6,38,34,0.18)',
-                      }}
+                      className={`cbo text-[18px] leading-[1.38] font-semibold ${(chosen.strong) ? "bg-[#0A3D37]" : "bg-[#FFFFFF]"} ${(chosen.strong) ? "text-[#FFFFFF]" : "text-[#0A3D37]"} ${(chosen.strong) ? "shadow-none" : "shadow-[0_8px_18px_-12px_rgba(6,38,34,0.18)]"}`}
                     >
                       {chosen.text}
                     </p>
                   ) : (
-                    <span className="cbo cdt" aria-hidden="true" style={{ background: '#F4F0E5' }}>
+                    <span className="cbo cdt bg-[#F4F0E5]" aria-hidden="true">
                       <i />
                       <i />
                       <i />
@@ -77,34 +50,18 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
                 </div>
               </div>
 
-              <p style={{ margin: '24px 0 12px', fontSize: 18, lineHeight: 1.4, fontWeight: 600, color: green }}>{quizContent.questionPrompt}</p>
+              <p className="mt-[24px] mx-0 mb-[12px] text-[18px] leading-[1.4] font-semibold text-[#0A3D37]">{quizContent.questionPrompt}</p>
 
-              <ul style={{ margin: 0, padding: 0, display: 'grid', gap: 10 }}>
+              <ul className="m-0 p-0 grid gap-[10px]">
                 {quizContent.options.map((opt) => {
                   const active = opt.id === selectedId
                   return (
-                    <li key={opt.id} style={{ listStyle: 'none' }}>
+                    <li key={opt.id} className="list-none">
                       <button
                         type="button"
-                        className="qo"
+                        className={`qo [font:inherit] font-semibold text-[18px] leading-[1.3] cursor-pointer w-full text-left border-0 rounded-[8px] py-[15px] px-[20px] text-pretty ${(active) ? "bg-[#0A3D37]" : "bg-[#FFFFFF]"} ${(active) ? "text-[#FFFFFF]" : "text-[#0A3D37]"} ${(active) ? "shadow-[inset_0_0_0_2px_#E6C258]" : "shadow-[0_8px_20px_-14px_rgba(6,38,34,0.12)]"}`}
                         aria-pressed={active}
                         onClick={() => onSelect(opt.id)}
-                        style={{
-                          font: 'inherit',
-                          fontWeight: 600,
-                          fontSize: 18,
-                          lineHeight: 1.3,
-                          cursor: 'pointer',
-                          width: '100%',
-                          textAlign: 'left',
-                          border: 0,
-                          borderRadius: 8,
-                          background: active ? green : '#FFFFFF',
-                          color: active ? '#FFFFFF' : green,
-                          padding: '15px 20px',
-                          textWrap: 'pretty',
-                          boxShadow: active ? `inset 0 0 0 2px ${gold}` : '0 8px 20px -14px rgba(6,38,34,0.12)',
-                        }}
                       >
                         {opt.text}
                       </button>
@@ -113,26 +70,15 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
                 })}
               </ul>
 
-              <div aria-live="polite" style={{ marginTop: chosen ? 14 : 0 }}>
+              <div aria-live="polite" className={`${(chosen) ? "mt-[14px]" : "mt-0"}`}>
                 {chosen && (
                   <div
-                    style={{
-                      display: 'flex',
-                      gap: 10,
-                      alignItems: 'flex-start',
-                      borderRadius: 8,
-                      padding: '13px 16px',
-                      background: chosen.strong ? '#E3EFEC' : '#FBF3DB',
-                      color: green,
-                      fontSize: 16.5,
-                      lineHeight: 1.45,
-                      fontWeight: 500,
-                    }}
+                    className={`flex gap-[10px] items-start rounded-[8px] py-[13px] px-[16px] text-[#0A3D37] text-[16.5px] leading-[1.45] font-medium ${(chosen.strong) ? "bg-[#E3EFEC]" : "bg-[#FBF3DB]"}`}
                   >
                     {chosen.strong ? (
-                      <CheckCircle aria-hidden="true" size={21} weight="duotone" style={{ color: green, flex: 'none', marginTop: 2 }} />
+                      <CheckCircle aria-hidden="true" size={21} weight="duotone" className="text-[#0A3D37] flex-none mt-[2px]" />
                     ) : (
-                      <Info aria-hidden="true" size={21} weight="duotone" style={{ color: darkGold, flex: 'none', marginTop: 2 }} />
+                      <Info aria-hidden="true" size={21} weight="duotone" className="text-[#966E1B] flex-none mt-[2px]" />
                     )}
                     <span>{chosen.feedback}</span>
                   </div>
@@ -140,23 +86,16 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
               </div>
             </div>
 
-            <div className="crs" style={{ display: 'grid', gap: 14 }}>
+            <div className="crs grid gap-[14px]">
               {quizContent.results.map((res) => (
                 <div
                   key={res.title}
-                  style={{
-                    background: res.bg,
-                    borderRadius: 8,
-                    padding: 'clamp(24px, 2.6cqw, 36px) clamp(20px, 2.6cqw, 36px)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                                      }}
+                  className="rounded-[8px] py-[clamp(24px,2.6cqw,36px)] px-[clamp(20px,2.6cqw,36px)] flex flex-col justify-center" style={{ background: res.bg }}
                 >
-                  <h3 style={{ margin: 0, color: green, fontSize: 29, lineHeight: 1.18, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
+                  <h3 className="m-0 text-[#0A3D37] text-[29px] leading-[1.18] font-semibold tracking-[-0.018em] text-balance">
                     {res.title}
                   </h3>
-                  <p style={{ margin: '10px 0 0', fontSize: 18, lineHeight: 1.55, color: res.textColor, textWrap: 'pretty' }}>{res.body}</p>
+                  <p className="mt-[10px] mx-0 mb-0 text-[18px] leading-[1.55] text-pretty" style={{ color: res.textColor }}>{res.body}</p>
                 </div>
               ))}
             </div>

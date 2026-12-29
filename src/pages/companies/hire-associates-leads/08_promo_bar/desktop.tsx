@@ -1,5 +1,4 @@
 import { ChatCircleDots, X } from '@phosphor-icons/react'
-import { gold, green } from '../../../../shared/theme'
 import { ArrowIcon } from '../../../../shared/ui'
 import { associatesPromoBar, type AssociatesPromoBarProps } from './data'
 
@@ -7,63 +6,29 @@ export default function HireAssociatesPromoBarDesktop({ barRef, visible, onClose
   return (
     <aside
       ref={barRef}
-      className={visible ? 'qstrip show' : 'qstrip'}
+      className={`${`${visible ? 'qstrip show' : 'qstrip'} sticky z-20 bg-[rgba(6,38,34,0.96)] [backdrop-filter:blur(12px)] [-webkit-backdrop-filter:blur(12px)] [border-top:2px_solid_#E6C258] shadow-[0_-8px_26px_-14px_rgba(6,38,34,0.38)]`} @container`}
       aria-label={associatesPromoBar.label}
-      style={{
-        position: 'sticky',
-        zIndex: 20,
-        background: 'rgba(6, 38, 34, 0.96)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        borderTop: `2px solid ${gold}`,
-        boxShadow: '0 -8px 26px -14px rgba(6,38,34,0.38)',
-        containerType: 'inline-size',
-      }}
     >
-      <div className="qsrow" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, padding: '9px 56px 9px 20px', position: 'relative' }}>
+      <div className="qsrow flex items-center justify-center gap-[14px] pt-[9px] pr-[56px] pb-[9px] pl-[20px] relative">
         <span
-          className="qic"
-          style={{
-            flex: 'none',
-            width: 38,
-            height: 38,
-            borderRadius: '50%',
-            background: 'rgba(227, 195, 90, 0.18)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: gold,
-          }}
+          className="qic flex-none w-[38px] h-[38px] rounded-full bg-[rgba(227,195,90,0.18)] flex items-center justify-center text-[#E6C258]"
         >
           <ChatCircleDots aria-hidden="true" size={21} weight="duotone" />
         </span>
         <div className="qtx">
-          <p className="q1" style={{ color: '#FFFFFF', fontSize: 20 }}>
+          <p className="q1 text-[#FFFFFF] text-[20px]">
             {associatesPromoBar.titleLead}
-            <span style={{ color: gold }}>{associatesPromoBar.titleAccent}</span>
+            <span className="text-[#E6C258]">{associatesPromoBar.titleAccent}</span>
           </p>
         </div>
         <a
           href={associatesPromoBar.href}
           target="_blank"
           rel="noopener"
-          className="qgo"
-          style={{ marginLeft: 10, display: 'inline-flex', alignItems: 'center', minHeight: 44, textDecoration: 'none' }}
+          className="qgo ml-[10px] inline-flex items-center min-h-[44px] no-underline"
         >
           <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              borderRadius: 8,
-              background: gold,
-              color: green,
-              fontSize: 17,
-              lineHeight: '22px',
-              fontWeight: 600,
-              padding: '10px 20px',
-              whiteSpace: 'nowrap',
-            }}
+            className="inline-flex items-center gap-[8px] rounded-[8px] bg-[#E6C258] text-[#0A3D37] text-[17px] leading-[22px] font-semibold py-[10px] px-[20px] whitespace-nowrap"
           >
             <span>{associatesPromoBar.action}</span>
             <ArrowIcon size={17} />
@@ -71,25 +36,9 @@ export default function HireAssociatesPromoBarDesktop({ barRef, visible, onClose
         </a>
         <button
           type="button"
-          className="qclose"
+          className="qclose absolute right-[8px] top-[50%] [transform:translateY(-50%)] w-[38px] h-[38px] rounded-full border-0 bg-transparent text-[#B9D8D5] cursor-pointer flex items-center justify-center"
           onClick={onClose}
           aria-label="Close this bar"
-          style={{
-            position: 'absolute',
-            right: 8,
-            top: '50%',
-            transform: 'translateY(-50%)',
-            width: 38,
-            height: 38,
-            borderRadius: '50%',
-            border: 0,
-            background: 'transparent',
-            color: '#B9D8D5',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
         >
           <X aria-hidden="true" size={18} weight="bold" />
         </button>

@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { AnimatedShinyPill, BlurText, DotPattern, SpotlightCard } from '../../../../shared/AnimatedUI'
 import { pickRandomSubset } from '../../../../shared/randomSelection'
-import { darkGold, EASE, gold, green, hairlineShadow, heroGradient, tight, wrap } from '../../../../shared/theme'
+import { darkGold, EASE } from '../../../../shared/theme'
 import { ArrowIcon, Button, IconBadge } from '../../../../shared/ui'
 import { heroContent, trainerWallCards, type HireTrainerHeroProps } from './data'
 
@@ -59,38 +59,20 @@ export default function HireTrainerHeroDesktop({ onSelectSkill }: HireTrainerHer
   }, [])
 
   return (
-    <section style={{ padding: 0 }}>
+    <section className="p-0">
       <div
-        className="zh"
-        style={{
-          width: '100%',
-          boxSizing: 'border-box',
-          background: heroGradient,
-          position: 'relative',
-          overflow: 'hidden',
-          color: '#FFFFFF',
-          borderRadius: 0,
-        }}
+        className="zh w-full box-border [background:linear-gradient(135deg,#062622_0%,#0A3D37_52%,#11524A_100%)] relative overflow-hidden text-[#FFFFFF] rounded-none"
       >
         <DotPattern opacity={0.42} gap={28} color="rgba(91,183,173,0.18)" />
         <div
           aria-hidden="true"
-          className="zw"
-          style={{
-            position: 'absolute',
-            right: 0,
-            top: 0,
-            bottom: 0,
-            width: '50%',
-            maskImage: 'linear-gradient(90deg, transparent, #000 34%)',
-            WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 34%)',
-          }}
+          className="zw absolute right-0 top-0 bottom-0 w-[50%] [mask-image:linear-gradient(90deg,transparent,#000_34%)] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_34%)]"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 900 900"
             preserveAspectRatio="xMidYMid slice"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+            className="absolute inset-0 w-full h-full"
           >
             <g transform="rotate(-8 450 450) translate(-50 0)" fill="none" strokeLinecap="round" strokeLinejoin="round">
               {lineTargets.map((idx, orderIdx) => {
@@ -144,7 +126,7 @@ export default function HireTrainerHeroDesktop({ onSelectSkill }: HireTrainerHer
                         initial={{ scale: 0, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ duration: 0.22, ease: EASE }}
-                        style={{ transformOrigin: '171px 8px' }}
+                        className="[transform-origin:171px_8px]"
                       >
                         <circle cx="171" cy="8" r="14" fill="#E6C258" stroke="none" />
                         <path d="M164.5 8.5l4.5 4.5 8.5-9" fill="none" stroke="#0B3B36" strokeWidth="3" />
@@ -157,38 +139,29 @@ export default function HireTrainerHeroDesktop({ onSelectSkill }: HireTrainerHer
           </svg>
         </div>
 
-        <div style={{ ...wrap, position: 'relative', zIndex: 2 }}>
+        <div className="max-w-[1296px] my-0 mx-auto box-border relative z-[2]">
           <motion.div
-            className="zhi"
+            className="zhi relative z-[2]"
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
-            style={{ position: 'relative', zIndex: 2 }}
           >
-            <p style={{ margin: '0 0 18px' }}>
+            <p className="mt-0 mx-0 mb-[18px]">
               <AnimatedShinyPill>{heroContent.eyebrow}</AnimatedShinyPill>
             </p>
             <h1
-              style={{
-                margin: 0,
-                fontWeight: 600,
-                letterSpacing: tight,
-                fontSize: 'clamp(34px, 4.1cqw, 58px)',
-                lineHeight: 1.06,
-                color: '#FFFFFF',
-                textWrap: 'balance',
-              }}
+              className="m-0 font-semibold tracking-[-0.018em] text-[clamp(34px,4.1cqw,58px)] leading-[1.06] text-[#FFFFFF] text-balance"
             >
               {heroContent.titleLead}
-              <BlurText delay={0.14} style={{ display: 'block', color: gold }}>
+              <BlurText delay={0.14} className="block text-[#E6C258]">
                 {heroContent.titleAccent}
               </BlurText>
             </h1>
-            <p style={{ margin: '22px 0 28px', maxWidth: 480, fontSize: 'clamp(18px, 1.55cqw, 20.5px)', lineHeight: 1.56, color: '#E6DCC4', textWrap: 'pretty' }}>
-              <span style={{ display: 'block' }}>{heroContent.introLine1}</span>
+            <p className="mt-[22px] mx-0 mb-[28px] max-w-[480px] text-[clamp(18px,1.55cqw,20.5px)] leading-[1.56] text-[#E6DCC4] text-pretty">
+              <span className="block">{heroContent.introLine1}</span>
               <span>{heroContent.introLine2}</span>
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <div className="flex flex-wrap gap-[12px]">
               <Button href={heroContent.primaryCta.href} tone="gold">
                 {heroContent.primaryCta.label}
               </Button>
@@ -200,46 +173,29 @@ export default function HireTrainerHeroDesktop({ onSelectSkill }: HireTrainerHer
         </div>
       </div>
 
-      <div style={{ ...wrap, position: 'relative', zIndex: 3, padding: '0 clamp(20px, 3.4cqw, 48px)' }}>
-        <div className="zhf" style={{ position: 'relative' }}>
-          <div style={{ position: 'relative', background: '#FFFFFF', borderRadius: 8, border: '1px solid rgba(10,61,55,0.1)', boxShadow: hairlineShadow }}>
-            <ul className="zau" style={{ margin: 0, display: 'grid' }}>
+      <div className="max-w-[1296px] my-0 mx-auto box-border relative z-[3] py-0 px-[clamp(20px,3.4cqw,48px)]">
+        <div className="zhf relative">
+          <div className="relative bg-[#FFFFFF] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.1)] shadow-[0_4px_12px_-4px_rgba(6,38,34,0.06),0_22px_42px_-20px_rgba(6,38,34,0.18)]">
+            <ul className="zau m-0 grid">
               {heroContent.skillPillars.map((pillar, idx) => {
                 const PillarIcon = pillarIcons[idx] ?? Buildings
                 return (
-                  <li key={pillar.skillCode} style={{ listStyle: 'none', display: 'grid' }}>
-                    <SpotlightCard spotlightColor="rgba(230,194,88,0.14)" style={{ borderRadius: 8, display: 'flex' }}>
+                  <li key={pillar.skillCode} className="list-none grid">
+                    <SpotlightCard spotlightColor="rgba(230,194,88,0.14)" className="rounded-[8px] flex">
                       <a
-                        className="zal tsl"
+                        className="zal tsl flex-1 flex items-center gap-[14px] no-underline text-[#0A3D37] [border-top:4px_solid_#E6C258] pt-[16px] px-[8px] pb-[6px]"
                         href={pillar.href}
                         onClick={(e) => {
                           e.preventDefault()
                           onSelectSkill?.(pillar.skillCode)
                           scrollToId(pillar.href)
                         }}
-                        style={{
-                          flex: 1,
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 14,
-                          textDecoration: 'none',
-                          color: green,
-                          borderTop: `4px solid ${gold}`,
-                          padding: '16px 8px 6px',
-                        }}
                       >
                         <IconBadge size={42} radius={8} background="#FBF3DB" color={darkGold}>
                           <PillarIcon size={22} weight="duotone" />
                         </IconBadge>
                         <span
-                          style={{
-                            flex: 1,
-                            fontSize: 'clamp(21px, 1.85cqw, 26px)',
-                            lineHeight: 1.2,
-                            fontWeight: 600,
-                            letterSpacing: tight,
-                            textWrap: 'balance',
-                          }}
+                          className="flex-1 text-[clamp(21px,1.85cqw,26px)] leading-[1.2] font-semibold tracking-[-0.018em] text-balance"
                         >
                           {pillar.label}
                         </span>

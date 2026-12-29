@@ -1,7 +1,6 @@
 import { Fragment } from 'react'
 import { BorderBeam, DotPattern } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
-import { gold, green, grey, heroGradient, sandMist, sectionStyle, tight, wrap } from '../../../shared/theme'
 import { ArrowIcon } from '../../../shared/ui'
 import { getWeekStatusMessage, weekBands, weekContent, weekDays, weekRows, type BandKey, type WeekProps } from './data'
 
@@ -15,86 +14,50 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
   const statusText = getWeekStatusMessage(active)
 
   return (
-    <section id="book" style={{ ...sectionStyle, paddingTop: 40, overflow: 'hidden' }}>
+    <section id="book" className="pt-[clamp(56px,5.2cqw,84px)] px-[clamp(20px,3.4cqw,48px)] pb-0 pt-[40px] overflow-hidden">
       <Reveal>
         <div
-          style={{
-            ...wrap,
-            position: 'relative',
-            overflow: 'hidden',
-            background: heroGradient,
-            boxShadow: `inset 0 4px 0 ${gold}`,
-            borderRadius: 8,
-            padding: 'clamp(32px, 3.6cqw, 54px) clamp(16px, 4cqw, 56px)',
-          }}
+          className="max-w-[1296px] my-0 mx-auto box-border relative overflow-hidden [background:linear-gradient(135deg,#062622_0%,#0A3D37_52%,#11524A_100%)] shadow-[inset_0_4px_0_#E6C258] rounded-[8px] py-[clamp(32px,3.6cqw,54px)] px-[clamp(16px,4cqw,56px)]"
         >
           <DotPattern opacity={0.38} />
-          <div style={{ position: 'relative', zIndex: 1, maxWidth: 860, marginBottom: 28 }}>
-            <p style={{ margin: '0 0 8px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: gold }}>{weekContent.eyebrow}</p>
+          <div className="relative z-[1] max-w-[860px] mb-[28px]">
+            <p className="mt-0 mx-0 mb-[8px] text-[17px] leading-[1.4] font-semibold text-[#E6C258]">{weekContent.eyebrow}</p>
             <h2
-              style={{
-                margin: 0,
-                color: '#FFFFFF',
-                fontWeight: 600,
-                letterSpacing: tight,
-                fontSize: 'clamp(28px, 2.9cqw, 42px)',
-                lineHeight: 1.08,
-                textWrap: 'balance',
-              }}
+              className="m-0 text-[#FFFFFF] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
             >
               {weekContent.titleLead}
-              <span style={{ color: gold }}>{weekContent.titleAccent}</span>
+              <span className="text-[#E6C258]">{weekContent.titleAccent}</span>
             </h2>
           </div>
 
-          <div className="wkg" style={{ display: 'grid', gap: '24px 44px', alignItems: 'center' }}>
+          <div className="wkg grid gap-y-[24px] gap-x-[44px] items-center">
             <div>
-              <p style={{ margin: '0 0 12px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: '#E6DCC4' }}>
+              <p className="mt-0 mx-0 mb-[12px] text-[17px] leading-[1.4] font-semibold text-[#E6DCC4]">
                 {weekContent.tapPrompt}
               </p>
-              <ul style={{ margin: 0, padding: 0, display: 'grid', gap: 10 }}>
+              <ul className="m-0 p-0 grid gap-[10px]">
                 {weekBands.map((band) => {
                   const isSelected = active[band.key]
                   return (
-                    <li key={band.key} style={{ listStyle: 'none' }}>
+                    <li key={band.key} className="list-none">
                       <button
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => onToggle(band.key)}
-                        style={{
-                          cursor: 'pointer',
-                          font: 'inherit',
-                          textAlign: 'left',
-                          width: '100%',
-                          border: 0,
-                          borderRadius: 8,
-                          padding: '16px 18px 17px',
-                          background: isSelected ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.06)',
-                          color: '#FFFFFF',
-                          display: 'flex',
-                          gap: 14,
-                          transition: 'background 0.2s, transform 0.2s',
-                        }}
+                        className={`cursor-pointer [font:inherit] text-left w-full border-0 rounded-[8px] pt-[16px] px-[18px] pb-[17px] text-[#FFFFFF] flex gap-[14px] [transition:background_0.2s,transform_0.2s] ${(isSelected) ? "bg-[rgba(255,255,255,0.14)]" : "bg-[rgba(255,255,255,0.06)]"}`}
                       >
                         <span
                           aria-hidden="true"
-                          style={{
-                            flex: 'none',
-                            width: 18,
-                            height: 18,
-                            marginTop: 4,
-                            borderRadius: 4,
-                            background: band.swatch,
-                          }}
+                          className="flex-none w-[18px] h-[18px] mt-[4px] rounded-[4px]" style={{ background: band.swatch }}
                         />
                         <span>
-                          <strong style={{ display: 'block', fontSize: 20, lineHeight: 1.3, fontWeight: 600, letterSpacing: tight }}>
+                          <strong className="block text-[20px] leading-[1.3] font-semibold tracking-[-0.018em]">
                             {band.title}
                           </strong>
-                          <span style={{ display: 'block', fontSize: 16, lineHeight: 1.4, fontWeight: 600, color: gold }}>
+                          <span className="block text-[16px] leading-[1.4] font-semibold text-[#E6C258]">
                             {band.subtitle}
                           </span>
-                          <span style={{ display: 'block', marginTop: 5, fontSize: 16, lineHeight: 1.45, color: '#E6DCC4' }}>
+                          <span className="block mt-[5px] text-[16px] leading-[1.45] text-[#E6DCC4]">
                             {band.description}
                           </span>
                         </span>
@@ -106,55 +69,36 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
             </div>
 
             <div
-              style={{
-                position: 'relative',
-                background: '#FFFFFF',
-                borderRadius: 8,
-                padding: '22px clamp(14px, 2cqw, 26px) 24px',
-                boxSizing: 'border-box',
-                              }}
+              className="relative bg-[#FFFFFF] rounded-[8px] pt-[22px] px-[clamp(14px,2cqw,26px)] pb-[24px] box-border"
             >
               <BorderBeam duration={11} borderRadius={8} />
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', marginBottom: 16 }}>
-                <h3 style={{ margin: 0, fontSize: 21, lineHeight: 1.3, fontWeight: 600, letterSpacing: tight, color: green }}>
+              <div className="flex justify-between gap-[12px] items-center mb-[16px]">
+                <h3 className="m-0 text-[21px] leading-[1.3] font-semibold tracking-[-0.018em] text-[#0A3D37]">
                   {weekContent.cardTitle}
                 </h3>
                 <span
-                  style={{
-                    borderRadius: 999,
-                    background: sandMist,
-                    color: green,
-                    fontSize: 15,
-                    lineHeight: 1.3,
-                    fontWeight: 600,
-                    padding: '4px 11px',
-                  }}
+                  className="rounded-full bg-[#F4F0E5] text-[#0A3D37] text-[15px] leading-[1.3] font-semibold py-[4px] px-[11px]"
                 >
                   {weekContent.badge}
                 </span>
               </div>
 
-              <div className="wkc" role="img" aria-label={weekContent.gridAriaLabel} style={{ display: 'grid', gap: 6 }}>
+              <div className="wkc grid gap-[6px]" role="img" aria-label={weekContent.gridAriaLabel}>
                 <span />
                 {weekDays.map((day) => (
-                  <span key={day} style={{ textAlign: 'center', fontSize: 15, lineHeight: 1.3, fontWeight: 600, color: green }}>
+                  <span key={day} className="text-center text-[15px] leading-[1.3] font-semibold text-[#0A3D37]">
                     {day}
                   </span>
                 ))}
                 {weekRows.map((row) => (
                   <Fragment key={row.label}>
-                    <span className="wkr" style={{ alignSelf: 'center', fontSize: 15, lineHeight: 1.2, fontWeight: 600, color: grey }}>
+                    <span className="wkr self-center text-[15px] leading-[1.2] font-semibold text-[#3F484A]">
                       {row.label}
                     </span>
                     {row.slots.map((slotBand, idx) => (
                       <span
                         key={`${row.label}-${weekDays[idx]}`}
-                        style={{
-                          height: 'clamp(38px, 4cqw, 54px)',
-                          borderRadius: 8,
-                          background: active[slotBand] ? bandColors[slotBand] : '#F2EDE1',
-                          transition: 'background 0.45s',
-                        }}
+                        className="h-[clamp(38px,4cqw,54px)] rounded-[8px] [transition:background_0.45s]" style={{ background: active[slotBand] ? bandColors[slotBand] : '#F2EDE1' }}
                       />
                     ))}
                   </Fragment>
@@ -163,15 +107,7 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
 
               <p
                 aria-live="polite"
-                style={{
-                  margin: '18px 0 0',
-                  minHeight: 28,
-                  fontSize: 19,
-                  lineHeight: 1.4,
-                  fontWeight: 600,
-                  letterSpacing: tight,
-                  color: green,
-                }}
+                className="mt-[18px] mx-0 mb-0 min-h-[28px] text-[19px] leading-[1.4] font-semibold tracking-[-0.018em] text-[#0A3D37]"
               >
                 <span>{statusText}</span>
               </p>
@@ -179,56 +115,24 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
           </div>
 
           <div
-            style={{
-              marginTop: 30,
-              paddingTop: 28,
-              borderTop: '1px solid rgba(255, 255, 255, 0.2)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '20px 40px',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
+            className="mt-[30px] pt-[28px] [border-top:1px_solid_rgba(255,255,255,0.2)] flex flex-wrap gap-y-[20px] gap-x-[40px] items-center justify-between"
           >
-            <div style={{ flex: '1 1 380px' }}>
+            <div className="flex-[1_1_380px]">
               <p
-                style={{
-                  margin: 0,
-                  color: '#FFFFFF',
-                  fontWeight: 600,
-                  letterSpacing: tight,
-                  fontSize: 'clamp(25px, 2.6cqw, 36px)',
-                  lineHeight: 1.08,
-                  textWrap: 'balance',
-                }}
+                className="m-0 text-[#FFFFFF] font-semibold tracking-[-0.018em] text-[clamp(25px,2.6cqw,36px)] leading-[1.08] text-balance"
               >
                 {weekContent.ctaHeading}
               </p>
-              <p style={{ margin: '10px 0 0', fontSize: 17, lineHeight: 1.5, color: '#E6DCC4' }}>{weekContent.ctaNote}</p>
+              <p className="mt-[10px] mx-0 mb-0 text-[17px] leading-[1.5] text-[#E6DCC4]">{weekContent.ctaNote}</p>
             </div>
             <div>
               <a
                 href={weekContent.ctaHref}
                 target="_blank"
                 rel="noopener"
-                className="btn btn-gold fare-shimmer-btn"
-                style={{
-                  position: 'relative',
-                  overflow: 'hidden',
-                  display: 'inline-block',
-                  textDecoration: 'none',
-                  boxSizing: 'border-box',
-                  borderRadius: 8,
-                  fontSize: 19,
-                  lineHeight: '24px',
-                  fontWeight: 600,
-                  textAlign: 'center',
-                  padding: '18px 32px',
-                  background: `linear-gradient(135deg, ${gold} 0%, #F1D47C 100%)`,
-                  color: green,
-                }}
+                className="btn btn-gold fare-shimmer-btn relative overflow-hidden inline-block no-underline box-border rounded-[8px] text-[19px] leading-[24px] font-semibold text-center py-[18px] px-[32px] [background:linear-gradient(135deg,#E6C258_0%,#F1D47C_100%)] text-[#0A3D37]"
               >
-                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+                <span className="inline-flex items-center justify-center gap-[10px]">
                   <span>{weekContent.ctaLabel}</span>
                   <ArrowIcon size={19} />
                 </span>

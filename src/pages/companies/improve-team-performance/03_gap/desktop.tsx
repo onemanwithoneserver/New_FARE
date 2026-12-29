@@ -1,100 +1,59 @@
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, green, grey, tight, wrap } from '../../../../shared/theme'
 import { gapContent } from './data'
 
 export default function ImproveTeamGapDesktop() {
   return (
     <section
       id="gap"
-      style={{
-        background: '#EBF3F0',
-        marginTop: 'clamp(56px, 5.6cqw, 80px)',
-        padding: 'clamp(56px, 5.6cqw, 80px) clamp(20px, 3.4cqw, 48px)',
-      }}
+      className="bg-[#EBF3F0] mt-[clamp(56px,5.6cqw,80px)] py-[clamp(56px,5.6cqw,80px)] px-[clamp(20px,3.4cqw,48px)]"
     >
-      <div style={wrap}>
+      <div className="max-w-[1296px] my-0 mx-auto box-border">
         <Reveal>
-          <div className="tgg" style={{ display: 'grid', alignItems: 'center' }}>
+          <div className="tgg grid items-center">
             <div>
               <h2
-                style={{
-                  margin: 0,
-                  color: green,
-                  fontWeight: 600,
-                  letterSpacing: tight,
-                  fontSize: 'clamp(28px, 2.9cqw, 42px)',
-                  lineHeight: 1.08,
-                  textWrap: 'balance',
-                }}
+                className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(28px,2.9cqw,42px)] leading-[1.08] text-balance"
               >
                 {gapContent.titleLead}
-                <span style={{ display: 'block', color: '#1F7A70' }}>{gapContent.titleAccent}</span>
+                <span className="block text-[#1F7A70]">{gapContent.titleAccent}</span>
               </h2>
-              <p style={{ margin: '16px 0 0', fontSize: 20, lineHeight: 1.55, color: grey, textWrap: 'pretty' }}>{gapContent.intro}</p>
+              <p className="mt-[16px] mx-0 mb-0 text-[20px] leading-[1.55] text-[#3F484A] text-pretty">{gapContent.intro}</p>
             </div>
 
             <div>
               <div
-                className="tgr tgh"
+                className="tgr tgh grid pt-0 px-0 pb-[10px] [border-bottom:1px_solid_rgba(10,61,55,0.09)] text-[17px] leading-[1.4] font-semibold text-[#966E1B]"
                 aria-hidden="true"
-                style={{
-                  display: 'grid',
-                  padding: '0 0 10px',
-                  borderBottom: '1px solid rgba(10, 61, 55, 0.09)',
-                  fontSize: 17,
-                  lineHeight: 1.4,
-                  fontWeight: 600,
-                  color: darkGold,
-                }}
               >
                 {gapContent.headers.map((header) => (
                   <span key={header}>{header}</span>
                 ))}
               </div>
 
-              <ul style={{ margin: 0, padding: 0 }}>
+              <ul className="m-0 p-0">
                 {gapContent.rows.map((row, idx) => (
                   <li
                     key={row.name}
-                    className="tgr"
-                    style={{
-                      listStyle: 'none',
-                      display: 'grid',
-                      alignItems: 'center',
-                      borderTop: idx === 0 ? '1px solid transparent' : '1px solid rgba(10, 61, 55, 0.09)',
-                      padding: '15px 0',
-                      color: green,
-                    }}
+                    className={`tgr list-none grid items-center py-[15px] px-0 text-[#0A3D37] ${(idx === 0) ? "[border-top:1px_solid_transparent]" : "[border-top:1px_solid_rgba(10,61,55,0.09)]"}`}
                   >
                     <span>
-                      <strong style={{ display: 'block', fontSize: 20, lineHeight: 1.28, fontWeight: 600, letterSpacing: tight }}>{row.name}</strong>
-                      <span style={{ display: 'block', marginTop: 2, fontSize: 16, lineHeight: 1.4, color: grey }}>{row.role}</span>
+                      <strong className="block text-[20px] leading-[1.28] font-semibold tracking-[-0.018em]">{row.name}</strong>
+                      <span className="block mt-[2px] text-[16px] leading-[1.4] text-[#3F484A]">{row.role}</span>
                     </span>
-                    <span className="tgc" style={{ fontSize: 17, lineHeight: 1.4, color: grey }}>
-                      <span className="tgl" style={{ display: 'none', fontSize: 15, fontWeight: 600, color: darkGold }}>
+                    <span className="tgc text-[17px] leading-[1.4] text-[#3F484A]">
+                      <span className="tgl hidden text-[15px] font-semibold text-[#966E1B]">
                         Pattern
                       </span>
                       {row.pattern}
                     </span>
-                    <span className="tgc" style={{ fontSize: 17, lineHeight: 1.4, fontWeight: 600 }}>
-                      <span className="tgl" style={{ display: 'none', fontSize: 15, fontWeight: 600, color: darkGold }}>
+                    <span className="tgc text-[17px] leading-[1.4] font-semibold">
+                      <span className="tgl hidden text-[15px] font-semibold text-[#966E1B]">
                         Reason
                       </span>
                       <span>{row.reason}</span>
                     </span>
                     <span
-                      className="tgn"
-                      style={{
-                        background: '#F3E3B0',
-                        color: green,
-                        borderRadius: 8,
-                        padding: '9px 14px',
-                        fontSize: 17,
-                        lineHeight: 1.4,
-                        fontWeight: 600,
-                        width: 'fit-content',
-                        whiteSpace: 'nowrap',
-                      }}
+                      className="tgn bg-[#F3E3B0] text-[#0A3D37] rounded-[8px] py-[9px] px-[14px] text-[17px] leading-[1.4] font-semibold w-fit whitespace-nowrap"
                     >
                       {row.fix}
                     </span>
@@ -102,7 +61,7 @@ export default function ImproveTeamGapDesktop() {
                 ))}
               </ul>
 
-              <p style={{ margin: '14px 0 0', fontSize: 15, lineHeight: 1.5, color: grey }}>{gapContent.footnote}</p>
+              <p className="mt-[14px] mx-0 mb-0 text-[15px] leading-[1.5] text-[#3F484A]">{gapContent.footnote}</p>
             </div>
           </div>
         </Reveal>

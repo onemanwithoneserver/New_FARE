@@ -214,22 +214,11 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
               {isOpen && (
                 <div
                   ref={menuRef}
-                  style={{
-                    position: "fixed",
-                    inset: 0,
-                    zIndex: 99999,
-                    pointerEvents: "none",
-                  }}
+                  className="fixed inset-0 z-[99999] pointer-events-none"
                 >
                   <div
                     ref={posRef}
-                    style={{
-                      position: "fixed",
-                      top: 0,
-                      left: 12,
-                      zIndex: 99999,
-                      pointerEvents: "auto",
-                    }}
+                    className="fixed top-0 left-[12px] z-[99999] pointer-events-auto"
                   >
                     <motion.div
                       role="listbox"
@@ -238,18 +227,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -4, scale: 0.98 }}
                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      style={{
-                        width: "100%",
-                        background: "rgba(255, 255, 255, 0.98)",
-                        backdropFilter: "blur(18px)",
-                        WebkitBackdropFilter: "blur(18px)",
-                        borderRadius: 8,
-                        border: "1px solid rgba(10, 61, 55, 0.14)",
-                        boxShadow: "0 14px 32px -16px rgba(6, 38, 34, 0.22)",
-                        overflow: "visible",
-                        fontFamily:
-                          "'Figtree', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
-                      }}
+                      className="w-full bg-[rgba(255,255,255,0.98)] [backdrop-filter:blur(18px)] [-webkit-backdrop-filter:blur(18px)] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.14)] shadow-[0_14px_32px_-16px_rgba(6,38,34,0.22)] overflow-visible [font-family:'Figtree','Noto_Sans_Telugu','Noto_Sans_Devanagari',system-ui,sans-serif]"
                     >
                     {(isMobile || isTablet) && (
                       <div className="px-3.5 py-2 border-b border-[#0A3D37]/10 bg-[#FBF9F4] rounded-t-[8px] flex items-center justify-between">
@@ -316,25 +294,11 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
 
                     <ul
                       id={`${dropdownId}-list`}
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-                        gap: 2,
-                        padding: 6,
-                        margin: 0,
-                        listStyle: "none",
-                      }}
+                      className="grid gap-[2px] p-[6px] m-0 list-none" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
                     >
                       {filteredOptions.length === 0 ? (
                         <li
-                          style={{
-                            gridColumn: "1 / -1",
-                            padding: "12px 10px",
-                            textAlign: "center",
-                            fontSize: 13.5,
-                            color: "#5E7471",
-                            fontWeight: 500,
-                          }}
+                          className="col-span-full py-[12px] px-[10px] text-center text-[13.5px] text-[#5E7471] font-medium"
                         >
                           No matches found
                         </li>

@@ -17,10 +17,10 @@ import {
   X,
 } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { FareLogoMark } from '../../../components/FareLogoMark'
 import { resolveInternalPage, usePageNavigation } from '../../../shared/navigation'
-import { darkGold, EASE, gold, green, sandMist } from '../../../shared/theme'
+import { EASE } from '../../../shared/theme'
 import { SmartLink } from '../../../shared/SmartLink'
 import { contactItem, languages, loginHref, navItems, type HeaderProps } from './data'
 
@@ -52,23 +52,7 @@ export function HeaderShell({
   const headerClass = [isScrolled ? 'hd is-scrolled' : 'hd', compact ? 'hd-compact' : ''].filter(Boolean).join(' ')
   return (
     <header
-      className={headerClass}
-      style={{
-        width: '100%',
-        maxWidth: isScrolled ? (compact ? 500 : 800) : 1296,
-        margin: '0 auto',
-        boxSizing: 'border-box',
-        background: isScrolled ? 'rgba(255,255,255,0.97)' : 'transparent',
-        backdropFilter: isScrolled ? 'blur(18px)' : 'none',
-        WebkitBackdropFilter: isScrolled ? 'blur(18px)' : 'none',
-        borderRadius: 999,
-        border: isScrolled ? '1px solid rgba(10,61,55,0.14)' : '1px solid transparent',
-        boxShadow: isScrolled
-          ? '0 8px 22px -12px rgba(6,38,34,0.2)'
-          : 'none',
-        padding: isScrolled ? (compact ? '4px 10px' : '5px 12px 5px 16px') : compact ? '3px 4px' : '4px 4px',
-        transition: 'background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease, max-width 0.28s ease',
-      }}
+      className={`${headerClass} w-full my-0 mx-auto box-border rounded-full [transition:background-color_0.25s_ease,border-color_0.25s_ease,box-shadow_0.25s_ease,padding_0.25s_ease,max-width_0.28s_ease] ${(isScrolled) ? "bg-[rgba(255,255,255,0.97)] [backdrop-filter:blur(18px)] [-webkit-backdrop-filter:blur(18px)] [border:1px_solid_rgba(10,61,55,0.14)] shadow-[0_8px_22px_-12px_rgba(6,38,34,0.2)]" : "bg-transparent [backdrop-filter:none] [-webkit-backdrop-filter:none] [border:1px_solid_transparent] shadow-none"} ${isScrolled ? (compact ? "max-w-[500px] py-[4px] px-[10px]" : "max-w-[800px] pt-[5px] pr-[12px] pb-[5px] pl-[16px]") : compact ? "max-w-[1296px] py-[3px] px-[4px]" : "max-w-[1296px] p-[4px]"}`}
     >
       <div className="hd-inner">
         <motion.div
@@ -78,21 +62,12 @@ export function HeaderShell({
         >
           <SmartLink
             href="/"
-            className="hlogo-link"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: 999,
-              background: 'transparent',
-              padding: 0,
-              transition: 'opacity 0.2s ease, transform 0.22s ease',
-            }}
+            className="hlogo-link inline-flex items-center justify-center rounded-full bg-transparent p-0 [transition:opacity_0.2s_ease,transform_0.22s_ease]"
           >
             <motion.div
               animate={{ scale: isScrolled ? (compact ? 0.92 : 0.9) : 1 }}
               transition={{ duration: 0.22, ease: EASE }}
-              style={{ display: 'inline-flex' }}
+              className="inline-flex"
             >
               <FareLogoMark style={{ width: compact ? (isScrolled ? 66 : 72) : isScrolled ? 76 : 84 }} />
             </motion.div>
@@ -115,24 +90,11 @@ export function HamburgerButton({
   return (
     <button
       type="button"
-      className="hmenu-btn hmob"
+      className={`hmenu-btn hmob inline-flex items-center justify-center w-[34px] h-[34px] rounded-full cursor-pointer flex-none ${(isOpen) ? "[border:1px_solid_rgba(10,61,55,0.22)]" : "[border:1px_solid_rgba(10,61,55,0.1)]"} ${(isOpen) ? "bg-[#0A3D37]" : "bg-[#F4F0E5]"} ${(isOpen) ? "text-[#FFFFFF]" : "text-[#0A3D37]"}`}
       aria-label={isOpen ? 'Close menu' : 'Open menu'}
       aria-expanded={isOpen}
       aria-controls="mob-nav-drawer"
       onClick={() => onToggleMenu('mob')}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: 34,
-        height: 34,
-        borderRadius: '50%',
-        border: isOpen ? '1px solid rgba(10,61,55,0.22)' : '1px solid rgba(10,61,55,0.1)',
-        background: isOpen ? green : '#F4F0E5',
-        color: isOpen ? '#FFFFFF' : green,
-        cursor: 'pointer',
-        flex: 'none',
-      }}
     >
       {isOpen ? <X aria-hidden="true" size={18} weight="bold" /> : <List aria-hidden="true" size={19} weight="bold" />}
     </button>
@@ -165,67 +127,31 @@ export function MobileNavDrawer({
         <motion.nav
           id="mob-nav-drawer"
           aria-label="Mobile navigation"
-          className="hmob hmob-panel"
+          className="hmob hmob-panel absolute left-0 right-0 top-[calc(100%_+_10px)] z-[9999] bg-[#FFFFFF] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.12)] [border-top:2.5px_solid_#C4962B] shadow-[0_18px_40px_-18px_rgba(6,38,34,0.24)] p-[8px] box-border"
           initial={{ opacity: 0, y: -8, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -8, scale: 0.985 }}
           transition={{ duration: 0.2, ease: EASE }}
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            top: 'calc(100% + 10px)',
-            zIndex: 9999,
-            background: '#FFFFFF',
-            borderRadius: 8,
-            border: '1px solid rgba(10,61,55,0.12)',
-            borderTop: '2.5px solid #C4962B',
-            boxShadow: '0 18px 40px -18px rgba(6,38,34,0.24)',
-            padding: 8,
-            boxSizing: 'border-box',
-          }}
         >
-          <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 4 }}>
+          <ul className="m-0 p-0 list-none grid gap-[4px]">
             {navItems.map((item) => {
               if ('links' in item) {
                 const isGroupOpen = expandedGroup === item.id
                 const hasActiveChild = item.links.some((link) => isHrefActive(link.href))
                 return (
-                  <li key={item.id} style={{ listStyle: 'none' }}>
+                  <li key={item.id} className="list-none">
                     <button
                       type="button"
                       aria-expanded={isGroupOpen}
                       onClick={() => setExpandedGroup((curr) => (curr === item.id ? null : item.id))}
-                      style={{
-                        width: '100%',
-                        boxSizing: 'border-box',
-                        border: 0,
-                        borderRadius: 8,
-                        padding: '9px 12px',
-                        background: hasActiveChild || isGroupOpen ? sandMist : 'transparent',
-                        color: hasActiveChild || isGroupOpen ? '#966E1B' : green,
-                        fontFamily: 'inherit',
-                        fontSize: 15,
-                        fontWeight: 600,
-                        lineHeight: 1.35,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: 10,
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                      }}
+                      className={`w-full box-border border-0 rounded-[8px] py-[9px] px-[12px] [font-family:inherit] text-[15px] font-semibold leading-[1.35] flex items-center justify-between gap-[10px] cursor-pointer text-left ${(hasActiveChild || isGroupOpen) ? "bg-[#F4F0E5]" : "bg-transparent"} ${(hasActiveChild || isGroupOpen) ? "text-[#966E1B]" : "text-[#0A3D37]"}`}
                     >
                       <span>{item.label}</span>
                       <CaretDown
                         aria-hidden="true"
                         size={15}
                         weight="bold"
-                        style={{
-                          transition: 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)',
-                          transform: isGroupOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                          color: darkGold,
-                        }}
+                        className={`[transition:transform_0.2s_cubic-bezier(0.22,1,0.36,1)] text-[#966E1B] ${(isGroupOpen) ? "[transform:rotate(180deg)]" : "[transform:rotate(0deg)]"}`}
                       />
                     </button>
                     <AnimatePresence initial={false}>
@@ -235,9 +161,9 @@ export function MobileNavDrawer({
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.2, ease: EASE }}
-                          style={{ overflow: 'hidden' }}
+                          className="overflow-hidden"
                         >
-                          <div style={{ padding: '4px 0 4px 4px', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 4 }}>
+                          <div className="pt-[4px] pr-0 pb-[4px] pl-[4px] grid grid-cols-[minmax(0,1fr)] gap-[4px]">
                             {item.links.map((link) => {
                               const isCurrentLink = isHrefActive(link.href)
                               return (
@@ -245,14 +171,13 @@ export function MobileNavDrawer({
                                   key={link.href}
                                   href={link.href}
                                   aria-current={isCurrentLink ? 'page' : undefined}
-                                  className="hsp-item"
+                                  className={`hsp-item${isCurrentLink ? ' bg-[#E6C258] text-[#0A3D37]' : ''}`}
                                   onClick={onClose}
-                                  style={isCurrentLink ? { background: gold, color: green } : undefined}
                                 >
                                   <span className="hsp-icon" aria-hidden="true">
                                     {dropdownIcons[link.label]}
                                   </span>
-                                  <span style={{ flex: 1, minWidth: 0 }}>{link.label}</span>
+                                  <span className="flex-1 min-w-0">{link.label}</span>
                                   <span className="hsp-arrow" aria-hidden="true">
                                     <ArrowRight size={14} weight="bold" />
                                   </span>
@@ -269,52 +194,28 @@ export function MobileNavDrawer({
 
               const isCurrent = isHrefActive(item.href)
               return (
-                <li key={item.label} style={{ listStyle: 'none' }}>
+                <li key={item.label} className="list-none">
                   <SmartLink
                     href={item.href}
                     aria-current={isCurrent ? 'page' : undefined}
                     onClick={onClose}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '11px 14px',
-                      borderRadius: 8,
-                      textDecoration: 'none',
-                      fontSize: 15.5,
-                      fontWeight: 600,
-                      lineHeight: 1.35,
-                      color: isCurrent ? '#966E1B' : green,
-                      background: isCurrent ? sandMist : 'transparent',
-                    }}
+                    className={`flex items-center justify-between py-[11px] px-[14px] rounded-[8px] no-underline text-[15.5px] font-semibold leading-[1.35] ${(isCurrent) ? "text-[#966E1B]" : "text-[#0A3D37]"} ${(isCurrent) ? "bg-[#F4F0E5]" : "bg-transparent"}`}
                   >
                     <span>{item.label}</span>
-                    {isCurrent && <Check size={15} weight="bold" style={{ color: darkGold }} />}
+                    {isCurrent && <Check size={15} weight="bold" className="text-[#966E1B]" />}
                   </SmartLink>
                 </li>
               )
             })}
-            <li style={{ listStyle: 'none' }}>
+            <li className="list-none">
               <SmartLink
                 href={contactItem.href}
                 aria-current={isHrefActive(contactItem.href) ? 'page' : undefined}
                 onClick={onClose}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '11px 14px',
-                  borderRadius: 8,
-                  textDecoration: 'none',
-                  fontSize: 15.5,
-                  fontWeight: 600,
-                  lineHeight: 1.35,
-                  color: isHrefActive(contactItem.href) ? '#966E1B' : green,
-                  background: isHrefActive(contactItem.href) ? sandMist : 'transparent',
-                }}
+                className={`flex items-center justify-between py-[11px] px-[14px] rounded-[8px] no-underline text-[15.5px] font-semibold leading-[1.35] ${(isHrefActive(contactItem.href)) ? "text-[#966E1B]" : "text-[#0A3D37]"} ${(isHrefActive(contactItem.href)) ? "bg-[#F4F0E5]" : "bg-transparent"}`}
               >
                 <span>{contactItem.label}</span>
-                {isHrefActive(contactItem.href) && <Check size={15} weight="bold" style={{ color: darkGold }} />}
+                {isHrefActive(contactItem.href) && <Check size={15} weight="bold" className="text-[#966E1B]" />}
               </SmartLink>
             </li>
           </ul>
@@ -324,13 +225,6 @@ export function MobileNavDrawer({
   )
 }
 
-const linkStyle: CSSProperties = {
-  color: green,
-  textDecoration: 'none',
-  padding: '6px 11px',
-  borderRadius: 4,
-  transition: 'background-color 0.2s ease, color 0.2s ease',
-}
 
 export function MainNav({
   className,
@@ -347,8 +241,7 @@ export function MainNav({
     <nav
       id={navId}
       aria-label="Main"
-      className={className}
-      style={{ display: 'flex', flexWrap: 'wrap', gap: '0 4px', margin: '0 -10px', fontSize: 15.5, lineHeight: '24px', fontWeight: 600 }}
+      className={`${className} flex flex-wrap gap-y-[0] gap-x-[4px] my-0 mx-[-10px] text-[15.5px] leading-[24px] font-semibold`}
     >
       {navItems.map((item) => {
         if ('links' in item) {
@@ -369,12 +262,7 @@ export function MainNav({
                   aria-hidden="true"
                   size={14}
                   weight="bold"
-                  style={{
-                    flex: 'none',
-                    display: 'block',
-                    transition: 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)',
-                    transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  }}
+                  className={`flex-none block [transition:transform_0.22s_cubic-bezier(0.22,1,0.36,1)] ${(isOpen) ? "[transform:rotate(180deg)]" : "[transform:rotate(0deg)]"}`}
                 />
               </button>
               <AnimatePresence>
@@ -394,13 +282,12 @@ export function MainNav({
                           key={link.href}
                           href={link.href}
                           aria-current={isCurrentLink ? 'page' : undefined}
-                          className="hsp-item"
-                          style={isCurrentLink ? { background: gold, color: green } : undefined}
+                          className={`hsp-item${isCurrentLink ? ' bg-[#E6C258] text-[#0A3D37]' : ''}`}
                         >
                           <span className="hsp-icon" aria-hidden="true">
                             {dropdownIcons[link.label]}
                           </span>
-                          <span style={{ flex: 1, minWidth: 0 }}>{link.label}</span>
+                          <span className="flex-1 min-w-0">{link.label}</span>
                           <span className="hsp-arrow" aria-hidden="true">
                             <ArrowRight size={15} weight="bold" />
                           </span>
@@ -418,9 +305,8 @@ export function MainNav({
           <SmartLink
             key={item.label}
             href={item.href}
-            className={isCurrent ? 'hlink active' : 'hlink'}
+            className={`${isCurrent ? 'hlink active' : 'hlink'} text-[#0A3D37] no-underline py-[6px] px-[11px] rounded-[4px] [transition:background-color_0.2s_ease,color_0.2s_ease]`}
             aria-current={isCurrent ? 'page' : undefined}
-            style={linkStyle}
           >
             {item.label}
           </SmartLink>
@@ -477,36 +363,19 @@ export function LanguageSwitch({
   }
 
   return (
-    <div className="hlang" style={{ position: 'relative', flex: 'none' }}>
+    <div className="hlang relative flex-none">
       <button
         ref={triggerRef}
         type="button"
-        className={isOpen ? 'hlang-btn open' : 'hlang-btn'}
+        className={`${isOpen ? 'hlang-btn open' : 'hlang-btn'} inline-flex items-center box-border cursor-pointer [font-family:inherit] font-semibold leading-[20px] rounded-full text-[#0A3D37] [transition:background-color_0.2s_ease,border-color_0.2s_ease] ${(compact) ? "gap-[6px]" : "gap-[8px]"} ${(compact) ? "text-[13.5px]" : "text-[14.5px]"} ${(compact) ? "py-[6px] px-[9px]" : "pt-[6px] pr-[12px] pb-[6px] pl-[11px]"} ${(isOpen) ? "bg-[#ECE6D6]" : "bg-[#F4F0E4]"} ${(isOpen) ? "[border:1px_solid_rgba(10,61,55,0.24)]" : "[border:1px_solid_transparent]"}`}
         aria-label="Language"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={menuId}
         onClick={() => onToggleMenu('lang')}
         onKeyDown={onTriggerKeyDown}
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: compact ? 6 : 8,
-          boxSizing: 'border-box',
-          cursor: 'pointer',
-          fontFamily: 'inherit',
-          fontSize: compact ? 13.5 : 14.5,
-          fontWeight: 600,
-          lineHeight: '20px',
-          padding: compact ? '6px 9px' : '6px 12px 6px 11px',
-          borderRadius: 999,
-          color: green,
-          background: isOpen ? '#ECE6D6' : '#F4F0E4',
-          border: isOpen ? '1px solid rgba(10,61,55,0.24)' : '1px solid transparent',
-          transition: 'background-color 0.2s ease, border-color 0.2s ease',
-        }}
       >
-        <Globe aria-hidden="true" size={17} weight="duotone" style={{ color: darkGold, flex: 'none', display: 'block' }} />
+        <Globe aria-hidden="true" size={17} weight="duotone" className="text-[#966E1B] flex-none block" />
         <span lang={active.code} data-no-translate="true" className={compact ? 'hlang-code' : undefined}>
           {compact ? active.short : active.name}
         </span>
@@ -514,13 +383,7 @@ export function LanguageSwitch({
           aria-hidden="true"
           size={13}
           weight="bold"
-          style={{
-            flex: 'none',
-            display: 'block',
-            opacity: 0.78,
-            transition: 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)',
-            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-          }}
+          className={`flex-none block opacity-[0.78] [transition:transform_0.22s_cubic-bezier(0.22,1,0.36,1)] ${(isOpen) ? "[transform:rotate(180deg)]" : "[transform:rotate(0deg)]"}`}
         />
       </button>
 
@@ -531,30 +394,16 @@ export function LanguageSwitch({
             role="listbox"
             aria-label="Language"
             data-no-translate="true"
-            className="hlang-menu"
+            className="hlang-menu absolute right-0 top-[calc(100%_+_10px)] z-[9999] m-0 p-[6px] min-w-[164px] list-none bg-[#FFFFFF] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.12)] box-border"
             initial={{ opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.18, ease: EASE }}
-            style={{
-              position: 'absolute',
-              right: 0,
-              top: 'calc(100% + 10px)',
-              zIndex: 9999,
-              margin: 0,
-              padding: 6,
-              minWidth: 164,
-              listStyle: 'none',
-              background: '#FFFFFF',
-              borderRadius: 8,
-              border: '1px solid rgba(10,61,55,0.12)',
-                            boxSizing: 'border-box',
-            }}
           >
             {languages.map(({ code, name }, index) => {
               const selected = language === code
               return (
-                <li key={code} role="presentation" style={{ listStyle: 'none' }}>
+                <li key={code} role="presentation" className="list-none">
                   <button
                     ref={(el) => {
                       itemRefs.current[index] = el
@@ -563,32 +412,12 @@ export function LanguageSwitch({
                     role="option"
                     lang={code}
                     aria-selected={selected}
-                    className={selected ? 'hlang-opt selected' : 'hlang-opt'}
+                    className={`${selected ? 'hlang-opt selected' : 'hlang-opt'} w-full box-border border-0 cursor-pointer [font-family:inherit] text-[15px] leading-[22px] font-semibold py-[9px] px-[12px] rounded-[4px] flex items-center justify-between gap-[12px] text-left text-[#0A3D37] [transition:background-color_0.16s_ease,color_0.16s_ease] ${(selected) ? "bg-[#EDF4F1]" : "bg-transparent"}`}
                     onClick={() => {
                       onLanguage(code)
                       triggerRef.current?.focus()
                     }}
                     onKeyDown={(e) => onItemKeyDown(e, index)}
-                    style={{
-                      width: '100%',
-                      boxSizing: 'border-box',
-                      border: 0,
-                      cursor: 'pointer',
-                      fontFamily: 'inherit',
-                      fontSize: 15,
-                      lineHeight: '22px',
-                      fontWeight: 600,
-                      padding: '9px 12px',
-                      borderRadius: 4,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 12,
-                      textAlign: 'left',
-                      color: green,
-                      background: selected ? '#EDF4F1' : 'transparent',
-                      transition: 'background-color 0.16s ease, color 0.16s ease',
-                    }}
                   >
                     <span>{name}</span>
                     {selected && (
@@ -597,7 +426,7 @@ export function LanguageSwitch({
                         initial={{ scale: 0.5, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ duration: 0.16, ease: EASE }}
-                        style={{ display: 'inline-flex', alignItems: 'center', color: darkGold }}
+                        className="inline-flex items-center text-[#966E1B]"
                       >
                         <Check size={15} weight="bold" />
                       </motion.span>
@@ -622,16 +451,8 @@ export function ContactLink({ currentPath = '/', isScrolled = false }: { current
   return (
     <SmartLink
       href={contactItem.href}
-      className={isCurrent ? 'hlink active' : 'hlink'}
+      className={`${isCurrent ? 'hlink active' : 'hlink'} text-[#0A3D37] no-underline rounded-[4px] [transition:background-color_0.2s_ease,color_0.2s_ease] leading-[24px] font-semibold whitespace-nowrap ${(isScrolled) ? "py-[6px] px-[8px]" : "py-[6px] px-[11px]"} ${(isScrolled) ? "text-[13.5px]" : "text-[15.5px]"}`}
       aria-current={isCurrent ? 'page' : undefined}
-      style={{
-        ...linkStyle,
-        fontSize: isScrolled ? 13.5 : 15.5,
-        lineHeight: '24px',
-        fontWeight: 600,
-        whiteSpace: 'nowrap',
-        padding: isScrolled ? '6px 8px' : '6px 11px',
-      }}
     >
       {contactItem.label}
     </SmartLink>
@@ -642,26 +463,7 @@ export function LoginLink({ isScrolled = false }: { isScrolled?: boolean }) {
   return (
     <a
       href={loginHref}
-      className="hlogin fare-shimmer-btn"
-      style={{
-        flex: 'none',
-        position: 'relative',
-        overflow: 'hidden',
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 7,
-        color: '#FFFFFF',
-        background: `linear-gradient(135deg, ${green} 0%, #12544C 100%)`,
-        textDecoration: 'none',
-        fontSize: 14.5,
-        fontWeight: 600,
-        lineHeight: '20px',
-        padding: '7px 16px',
-        borderRadius: isScrolled ? 999 : 4,
-        whiteSpace: 'nowrap',
-        transition: 'background-color 0.2s ease, transform 0.2s ease, border-radius 0.25s ease',
-      }}
+      className={`hlogin fare-shimmer-btn flex-none relative overflow-hidden inline-flex items-center justify-center gap-[7px] text-[#FFFFFF] [background:linear-gradient(135deg,#0A3D37_0%,#12544C_100%)] no-underline text-[14.5px] font-semibold leading-[20px] py-[7px] px-[16px] whitespace-nowrap [transition:background-color_0.2s_ease,transform_0.2s_ease,border-radius_0.25s_ease] ${(isScrolled) ? "rounded-full" : "rounded-[4px]"}`}
     >
       <SignIn aria-hidden="true" size={16} weight="bold" />
       <span>Log in</span>

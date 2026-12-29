@@ -125,12 +125,12 @@ export function HyderabadRingRouteVisual() {
   const activeCoord = stoppedAt !== null ? stopCoords[stoppedAt] : null
 
   return (
-    <div style={{ position: 'relative', width: '100%' }}>
+    <div className="relative w-full">
       <svg
         role="img"
         aria-label="Animated Hyderabad Outer Ring Road route stopping across key city corridors"
         viewBox="0 0 580 410"
-        style={{ display: 'block', width: '100%', height: 'auto', overflow: 'visible', fontFamily: 'Figtree, sans-serif' }}
+        className="block w-full h-auto overflow-visible [font-family:Figtree,sans-serif]"
       >
         <defs>
           <filter id="hrr-car-glow" x="-60%" y="-60%" width="220%" height="220%">
@@ -162,7 +162,7 @@ export function HyderabadRingRouteVisual() {
           strokeDasharray="5 7"
           animate={{ rotate: [0, 360] }}
           transition={{ duration: 42, repeat: Infinity, ease: 'linear' }}
-          style={{ transformOrigin: '300px 208px' }}
+          className="[transform-origin:300px_208px]"
         />
         <circle
           cx="300"
@@ -312,30 +312,16 @@ export function HyderabadRingRouteVisual() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: isTopEdge ? 4 : -4, scale: 0.94 }}
               transition={{ duration: 0.24, ease: EASE }}
-              style={{
-                position: 'absolute',
-                left: `${Math.min(76, Math.max(24, (activeCoord.x / 580) * 100))}%`,
-                top: `${(((isTopEdge ? activeCoord.y + 24 : activeCoord.y - 26) / 410) * 100).toFixed(2)}%`,
-                transform: isTopEdge ? 'translate(-50%, 0%)' : 'translate(-50%, -100%)',
-                pointerEvents: 'none',
-                display: 'grid',
-                gap: 5,
-                padding: '8px 12px',
-                borderRadius: 8,
-                background: 'rgba(6, 38, 34, 0.96)',
-                border: '1px solid rgba(230, 194, 88, 0.58)',
-                boxShadow: '0 10px 26px -8px rgba(2, 16, 14, 0.65)',
-                whiteSpace: 'nowrap',
-              }}
+              className={`absolute pointer-events-none grid gap-[5px] py-[8px] px-[12px] rounded-[8px] bg-[rgba(6,38,34,0.96)] [border:1px_solid_rgba(230,194,88,0.58)] shadow-[0_10px_26px_-8px_rgba(2,16,14,0.65)] whitespace-nowrap ${(isTopEdge) ? "[transform:translate(-50%,0%)]" : "[transform:translate(-50%,-100%)]"}`} style={{ left: `${Math.min(76, Math.max(24, (activeCoord.x / 580) * 100))}%`, top: `${(((isTopEdge ? activeCoord.y + 24 : activeCoord.y - 26) / 410) * 100).toFixed(2)}%` }}
             >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 12.5, fontWeight: 600, color: '#FFFFFF' }}>
-                <span style={{ padding: '1px 6px', borderRadius: 4, background: 'rgba(230, 194, 88, 0.18)', color: gold, fontSize: 11, fontWeight: 700 }}>
+              <span className="inline-flex items-center gap-[7px] text-[12.5px] font-semibold text-[#FFFFFF]">
+                <span className="py-[1px] px-[6px] rounded-[4px] bg-[rgba(230,194,88,0.18)] text-[#E6C258] text-[11px] font-bold">
                   Q
                 </span>
                 <span>{activeStop.question}</span>
               </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 12.5, fontWeight: 600, color: '#F5DC89' }}>
-                <span style={{ padding: '1px 6px', borderRadius: 4, background: 'rgba(91, 183, 173, 0.2)', color: '#7FE0D5', fontSize: 11, fontWeight: 700 }}>
+              <span className="inline-flex items-center gap-[7px] text-[12.5px] font-semibold text-[#F5DC89]">
+                <span className="py-[1px] px-[6px] rounded-[4px] bg-[rgba(91,183,173,0.2)] text-[#7FE0D5] text-[11px] font-bold">
                   A
                 </span>
                 <span>{activeStop.answer}</span>

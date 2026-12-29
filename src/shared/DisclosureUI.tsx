@@ -9,22 +9,21 @@ import {
   type ReactNode,
 } from 'react'
 import { createPortal } from 'react-dom'
-import { darkGold, EASE, gold, green, grey, tight } from './theme'
+import { EASE } from './theme'
 import { useAnchoredPortal } from './useAnchoredPortal'
 import { useDomTranslator, useLanguage } from './useI18n'
-
-const fontStack =
-  "'Figtree', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif"
 
 export function InfoTooltip({
   content,
   children,
   maxWidth = 270,
+  className,
   style,
 }: {
   content: ReactNode
   children: ReactNode
   maxWidth?: number
+  className?: string
   style?: CSSProperties
 }) {
   const [open, setOpen] = useState(false)
@@ -64,22 +63,11 @@ export function InfoTooltip({
             {open && (
               <div
                 ref={clipRef}
-                style={{
-                  position: 'fixed',
-                  inset: 0,
-                  zIndex: 99990,
-                  pointerEvents: 'none',
-                }}
+                className="fixed inset-0 z-[99990] pointer-events-none"
               >
                 <div
                   ref={posRef}
-                  style={{
-                    position: 'fixed',
-                    top: 0,
-                    left: 12,
-                    zIndex: 99990,
-                    pointerEvents: 'none',
-                  }}
+                  className="fixed top-0 left-[12px] z-[99990] pointer-events-none"
                 >
                   <motion.div
                     id={tipId}
@@ -88,20 +76,7 @@ export function InfoTooltip({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -4, scale: 0.97 }}
                     transition={{ duration: 0.16, ease: EASE }}
-                    style={{
-                      width: '100%',
-                      boxSizing: 'border-box',
-                      padding: '9px 12px',
-                      borderRadius: 8,
-                      background: 'rgba(6, 38, 34, 0.97)',
-                      border: `1px solid ${gold}`,
-                      color: '#FBF9F4',
-                      fontFamily: fontStack,
-                      fontSize: 13.5,
-                      lineHeight: 1.45,
-                      fontWeight: 500,
-                      boxShadow: '0 12px 26px -14px rgba(4, 24, 22, 0.5)',
-                    }}
+                    className="w-full box-border py-[9px] px-[12px] rounded-[8px] bg-[rgba(6,38,34,0.97)] [border:1px_solid_#E6C258] text-[#FBF9F4] [font-family:'Figtree','Noto_Sans_Telugu','Noto_Sans_Devanagari',system-ui,sans-serif] text-[13.5px] leading-[1.45] font-medium shadow-[0_12px_26px_-14px_rgba(4,24,22,0.5)]"
                   >
                     {content}
                   </motion.div>
@@ -123,7 +98,7 @@ export function InfoTooltip({
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
       onClick={() => setOpen((v) => !v)}
-      style={{ display: 'inline-flex', alignItems: 'center', ...style }}
+      className={className ?? 'inline-flex items-center'} style={{ ...style }}
     >
       {children}
       {portal}
@@ -212,58 +187,29 @@ export function HoverCard({
             {open && (
               <div
                 ref={clipRef}
-                style={{
-                  position: 'fixed',
-                  inset: 0,
-                  zIndex: 99992,
-                  pointerEvents: 'none',
-                }}
+                className="fixed inset-0 z-[99992] pointer-events-none"
               >
                 <div
                   ref={posRef}
                   onMouseEnter={cancelClose}
                   onMouseLeave={scheduleClose}
-                  style={{
-                    position: 'fixed',
-                    top: 0,
-                    left: 12,
-                    zIndex: 99992,
-                    pointerEvents: 'auto',
-                  }}
+                  className="fixed top-0 left-[12px] z-[99992] pointer-events-auto"
                 >
                   <motion.div
                     initial={{ opacity: 0, y: -5, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -5, scale: 0.98 }}
                     transition={{ duration: 0.18, ease: EASE }}
-                    style={{
-                      width: '100%',
-                      boxSizing: 'border-box',
-                      padding: '14px 16px',
-                      borderRadius: 8,
-                      background: 'rgba(255, 255, 255, 0.99)',
-                      border: '1px solid rgba(10, 61, 55, 0.12)',
-                      borderTop: '2.5px solid #C4962B',
-                      boxShadow: '0 18px 38px -18px rgba(6, 38, 34, 0.28)',
-                      color: green,
-                      fontFamily: fontStack,
-                    }}
+                    className="w-full box-border py-[14px] px-[16px] rounded-[8px] bg-[rgba(255,255,255,0.99)] [border:1px_solid_rgba(10,61,55,0.12)] [border-top:2.5px_solid_#C4962B] shadow-[0_18px_38px_-18px_rgba(6,38,34,0.28)] text-[#0A3D37] [font-family:'Figtree','Noto_Sans_Telugu','Noto_Sans_Devanagari',system-ui,sans-serif]"
                   >
                     {title && (
                       <p
-                        style={{
-                          margin: '0 0 6px',
-                          fontSize: 13.5,
-                          lineHeight: 1.3,
-                          fontWeight: 700,
-                          color: darkGold,
-                          letterSpacing: '0.02em',
-                        }}
+                        className="mt-0 mx-0 mb-[6px] text-[13.5px] leading-[1.3] font-bold text-[#966E1B] tracking-[0.02em]"
                       >
                         {title}
                       </p>
                     )}
-                    <div style={{ fontSize: 14.5, lineHeight: 1.5, color: grey }}>
+                    <div className="text-[14.5px] leading-[1.5] text-[#3F484A]">
                       {children}
                     </div>
                   </motion.div>
@@ -284,7 +230,7 @@ export function HoverCard({
       }}
       onMouseLeave={scheduleClose}
       onClick={() => setOpen((v) => !v)}
-      style={{ display: fullWidth ? 'block' : 'inline-block', width: fullWidth ? '100%' : undefined }}
+      className={`${(fullWidth) ? "block" : "inline-block"} ${(fullWidth) ? "w-full" : ""}`}
     >
       {trigger}
       {portal}
@@ -362,22 +308,11 @@ export function InfoPopover({
             {open && (
               <div
                 ref={clipRef}
-                style={{
-                  position: 'fixed',
-                  inset: 0,
-                  zIndex: 99994,
-                  pointerEvents: 'none',
-                }}
+                className="fixed inset-0 z-[99994] pointer-events-none"
               >
                 <div
                   ref={posRef}
-                  style={{
-                    position: 'fixed',
-                    top: 0,
-                    left: 12,
-                    zIndex: 99994,
-                    pointerEvents: 'auto',
-                  }}
+                  className="fixed top-0 left-[12px] z-[99994] pointer-events-auto"
                 >
                   <motion.div
                     id={popId}
@@ -387,35 +322,13 @@ export function InfoPopover({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.98 }}
                     transition={{ duration: 0.18, ease: EASE }}
-                    style={{
-                      width: '100%',
-                      boxSizing: 'border-box',
-                      padding: '15px 16px',
-                      borderRadius: 8,
-                      background: '#FFFFFF',
-                      border: '1px solid rgba(10, 61, 55, 0.14)',
-                      borderTop: '2.5px solid #C4962B',
-                      boxShadow: '0 20px 42px -18px rgba(6, 38, 34, 0.28)',
-                      color: green,
-                      fontFamily: fontStack,
-                    }}
+                    className="w-full box-border py-[15px] px-[16px] rounded-[8px] bg-[#FFFFFF] [border:1px_solid_rgba(10,61,55,0.14)] [border-top:2.5px_solid_#C4962B] shadow-[0_20px_42px_-18px_rgba(6,38,34,0.28)] text-[#0A3D37] [font-family:'Figtree','Noto_Sans_Telugu','Noto_Sans_Devanagari',system-ui,sans-serif]"
                   >
                     <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: 10,
-                        marginBottom: 8,
-                      }}
+                      className="flex items-center justify-between gap-[10px] mb-[8px]"
                     >
                       <span
-                        style={{
-                          fontSize: 13.5,
-                          fontWeight: 700,
-                          color: darkGold,
-                          letterSpacing: '0.01em',
-                        }}
+                        className="text-[13.5px] font-bold text-[#966E1B] tracking-[0.01em]"
                       >
                         {title ?? label}
                       </span>
@@ -423,25 +336,12 @@ export function InfoPopover({
                         type="button"
                         aria-label="Close details"
                         onClick={() => setOpen(false)}
-                        style={{
-                          width: 24,
-                          height: 24,
-                          borderRadius: '50%',
-                          border: 0,
-                          background: '#F4F0E5',
-                          color: green,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          cursor: 'pointer',
-                          padding: 0,
-                          flex: 'none',
-                        }}
+                        className="w-[24px] h-[24px] rounded-full border-0 bg-[#F4F0E5] text-[#0A3D37] inline-flex items-center justify-center cursor-pointer p-0 flex-none"
                       >
                         <X size={12} weight="bold" />
                       </button>
                     </div>
-                    <div style={{ fontSize: 15, lineHeight: 1.5, color: '#1D1D1F' }}>
+                    <div className="text-[15px] leading-[1.5] text-[#1D1D1F]">
                       {children}
                     </div>
                   </motion.div>
@@ -454,46 +354,20 @@ export function InfoPopover({
       : null
 
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+    <span className="inline-flex items-center">
       <button
         ref={triggerRef}
         type="button"
         aria-expanded={open}
         aria-controls={popId}
         onClick={() => setOpen((v) => !v)}
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 7,
-          padding: '6px 12px',
-          borderRadius: 999,
-          border: isDark
-            ? open
-              ? `1px solid ${gold}`
-              : '1px solid rgba(230,194,88,0.34)'
-            : open
-              ? `1px solid ${darkGold}`
-              : '1px solid rgba(10,61,55,0.16)',
-          background: isDark
-            ? open
-              ? 'rgba(230,194,88,0.2)'
-              : 'rgba(255,255,255,0.08)'
-            : open
-              ? '#FBF3DB'
-              : 'rgba(255,255,255,0.84)',
-          color: isDark ? gold : green,
-          fontFamily: 'inherit',
-          fontSize: 14,
-          lineHeight: 1.3,
-          fontWeight: 600,
-          cursor: 'pointer',
-        }}
+        className={`inline-flex items-center gap-[7px] py-[6px] px-[12px] rounded-full [font-family:inherit] text-[14px] leading-[1.3] font-semibold cursor-pointer ${isDark ? (open ? 'text-[#E6C258] [border:1px_solid_#E6C258] bg-[rgba(230,194,88,0.2)]' : 'text-[#E6C258] [border:1px_solid_rgba(230,194,88,0.34)] bg-[rgba(255,255,255,0.08)]') : open ? 'text-[#0A3D37] [border:1px_solid_#966E1B] bg-[#FBF3DB]' : 'text-[#0A3D37] [border:1px_solid_rgba(10,61,55,0.16)] bg-[rgba(255,255,255,0.84)]'}`}
       >
         <Info
           aria-hidden="true"
           size={15}
           weight="duotone"
-          style={{ color: isDark ? gold : darkGold, flex: 'none' }}
+          className={`flex-none ${(isDark) ? "text-[#E6C258]" : "text-[#966E1B]"}`}
         />
         <span>{label}</span>
       </button>
@@ -528,7 +402,7 @@ export function CollapsiblePanel({
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.24, ease: EASE }}
-            style={{ overflow: 'hidden' }}
+            className="overflow-hidden"
           >
             {children}
           </motion.div>
@@ -539,33 +413,14 @@ export function CollapsiblePanel({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        style={{
-          marginTop: compact ? 8 : 10,
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 6,
-          padding: compact ? '4px 10px' : '6px 12px',
-          borderRadius: 999,
-          border: '1px solid rgba(10,61,55,0.14)',
-          background: open ? '#0A3D37' : 'rgba(255,255,255,0.78)',
-          color: open ? '#FBF9F4' : green,
-          fontFamily: 'inherit',
-          fontSize: compact ? 13 : 13.5,
-          lineHeight: 1.3,
-          fontWeight: 600,
-          cursor: 'pointer',
-        }}
+        className={`inline-flex items-center gap-[6px] rounded-full [border:1px_solid_rgba(10,61,55,0.14)] [font-family:inherit] leading-[1.3] font-semibold cursor-pointer ${(compact) ? "mt-[8px]" : "mt-[10px]"} ${(compact) ? "py-[4px] px-[10px]" : "py-[6px] px-[12px]"} ${(open) ? "bg-[#0A3D37]" : "bg-[rgba(255,255,255,0.78)]"} ${(open) ? "text-[#FBF9F4]" : "text-[#0A3D37]"} ${(compact) ? "text-[13px]" : "text-[13.5px]"}`}
       >
         <span>{open ? (openLabel ?? 'Show less') : closedLabel}</span>
         <CaretDown
           aria-hidden="true"
           size={13}
           weight="bold"
-          style={{
-            color: open ? gold : darkGold,
-            transition: 'transform 0.22s ease',
-            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
-          }}
+          className={`[transition:transform_0.22s_ease] ${(open) ? "text-[#E6C258]" : "text-[#966E1B]"} ${(open) ? "[transform:rotate(180deg)]" : "[transform:rotate(0deg)]"}`}
         />
       </button>
     </div>
@@ -615,20 +470,7 @@ export function ContextDialog({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2, ease: EASE }}
           onClick={onClose}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 99998,
-            background: 'rgba(6, 38, 34, 0.54)',
-            backdropFilter: 'blur(6px)',
-            WebkitBackdropFilter: 'blur(6px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 20,
-            boxSizing: 'border-box',
-            fontFamily: fontStack,
-          }}
+          className="fixed inset-0 z-[99998] bg-[rgba(6,38,34,0.54)] [backdrop-filter:blur(6px)] [-webkit-backdrop-filter:blur(6px)] flex items-center justify-center p-[20px] box-border [font-family:'Figtree','Noto_Sans_Telugu','Noto_Sans_Devanagari',system-ui,sans-serif]"
         >
           <motion.div
             role="dialog"
@@ -639,54 +481,22 @@ export function ContextDialog({
             exit={{ opacity: 0, y: 10, scale: 0.97 }}
             transition={{ duration: 0.24, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
-            style={{
-              width: '100%',
-              maxWidth,
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              background: '#FFFFFF',
-              borderRadius: 8,
-              border: '1px solid rgba(10,61,55,0.14)',
-              borderTop: `3px solid ${gold}`,
-              boxShadow: '0 24px 56px -18px rgba(4, 24, 22, 0.45)',
-              color: green,
-            }}
+            className="w-full max-h-[90vh] overflow-y-auto bg-[#FFFFFF] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.14)] [border-top:3px_solid_#E6C258] shadow-[0_24px_56px_-18px_rgba(4,24,22,0.45)] text-[#0A3D37]" style={{ maxWidth }}
           >
             <div
-              style={{
-                padding: '18px 22px 14px',
-                borderBottom: '1px solid rgba(10,61,55,0.09)',
-                display: 'flex',
-                alignItems: 'flex-start',
-                justifyContent: 'space-between',
-                gap: 14,
-              }}
+              className="pt-[18px] px-[22px] pb-[14px] [border-bottom:1px_solid_rgba(10,61,55,0.09)] flex items-start justify-between gap-[14px]"
             >
               <div>
                 {eyebrow && (
                   <p
-                    style={{
-                      margin: '0 0 4px',
-                      fontSize: 12.5,
-                      fontWeight: 700,
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
-                      color: darkGold,
-                    }}
+                    className="mt-0 mx-0 mb-[4px] text-[12.5px] font-bold tracking-[0.06em] uppercase text-[#966E1B]"
                   >
                     {eyebrow}
                   </p>
                 )}
                 <h3
                   id={titleId}
-                  style={{
-                    margin: 0,
-                    fontSize: 22,
-                    lineHeight: 1.25,
-                    fontWeight: 600,
-                    letterSpacing: tight,
-                    color: green,
-                  }}
+                  className="m-0 text-[22px] leading-[1.25] font-semibold tracking-[-0.018em] text-[#0A3D37]"
                 >
                   {title}
                 </h3>
@@ -695,34 +505,15 @@ export function ContextDialog({
                 type="button"
                 aria-label="Close dialog"
                 onClick={onClose}
-                style={{
-                  width: 32,
-                  height: 32,
-                  borderRadius: '50%',
-                  border: '1px solid rgba(10,61,55,0.12)',
-                  background: '#F4F0E5',
-                  color: green,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  flex: 'none',
-                  padding: 0,
-                }}
+                className="w-[32px] h-[32px] rounded-full [border:1px_solid_rgba(10,61,55,0.12)] bg-[#F4F0E5] text-[#0A3D37] inline-flex items-center justify-center cursor-pointer flex-none p-0"
               >
                 <X size={15} weight="bold" />
               </button>
             </div>
-            <div style={{ padding: '20px 22px 22px' }}>{children}</div>
+            <div className="pt-[20px] px-[22px] pb-[22px]">{children}</div>
             {footerNote && (
               <div
-                style={{
-                  padding: '11px 22px',
-                  background: '#FBF9F4',
-                  borderTop: '1px solid rgba(10,61,55,0.08)',
-                  fontSize: 13.5,
-                  color: grey,
-                }}
+                className="py-[11px] px-[22px] bg-[#FBF9F4] [border-top:1px_solid_rgba(10,61,55,0.08)] text-[13.5px] text-[#3F484A]"
               >
                 {footerNote}
               </div>

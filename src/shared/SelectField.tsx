@@ -1,8 +1,8 @@
 import { CaretDown, Check, MagnifyingGlass, X } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { darkGold, EASE, green, grey } from './theme'
+import { EASE } from './theme'
 import { useAnchoredPortal } from './useAnchoredPortal'
 import { useDomTranslator, useLanguage } from './useI18n'
 
@@ -173,49 +173,10 @@ export function SelectField({
     }
   }
 
-  const triggerStyle: CSSProperties =
+  const triggerClass =
     variant === 'field'
-      ? {
-          boxSizing: 'border-box',
-          width: '100%',
-          fontFamily: 'inherit',
-          fontSize: 16.5,
-          lineHeight: 1.4,
-          fontWeight: 500,
-          color: isPlaceholder ? grey : green,
-          background: '#FFFFFF',
-          border: open ? `1px solid ${green}` : '1px solid rgba(10,61,55,0.14)',
-          borderRadius: 8,
-          padding: '12px 14px',
-          minHeight: 48,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 10,
-          textAlign: 'left',
-          cursor: 'pointer',
-          boxShadow: open ? '0 0 0 3px rgba(10,61,55,0.08)' : 'none',
-        }
-      : {
-          boxSizing: 'border-box',
-          width: '100%',
-          fontFamily: 'inherit',
-          fontSize: 16,
-          lineHeight: 1.4,
-          fontWeight: 600,
-          color: isPlaceholder ? grey : green,
-          background: 'transparent',
-          border: 0,
-          borderRadius: 4,
-          padding: '2px 0',
-          minHeight: 28,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 8,
-          textAlign: 'left',
-          cursor: 'pointer',
-        }
+      ? `box-border w-full [font-family:inherit] text-[16.5px] leading-[1.4] font-medium ${isPlaceholder ? 'text-[#3F484A]' : 'text-[#0A3D37]'} bg-[#FFFFFF] ${open ? '[border:1px_solid_#0A3D37] shadow-[0_0_0_3px_rgba(10,61,55,0.08)]' : '[border:1px_solid_rgba(10,61,55,0.14)] shadow-none'} rounded-[8px] py-[12px] px-[14px] min-h-[48px] flex items-center justify-between gap-[10px] text-left cursor-pointer`
+      : `box-border w-full [font-family:inherit] text-[16px] leading-[1.4] font-semibold ${isPlaceholder ? 'text-[#3F484A]' : 'text-[#0A3D37]'} bg-transparent border-0 rounded-[4px] py-[2px] px-0 min-h-[28px] flex items-center justify-between gap-[8px] text-left cursor-pointer`
 
   const cols = 1
   const rows = Math.max(1, filteredOptions.length)
@@ -242,61 +203,31 @@ export function SelectField({
             {open && (
               <div
                 ref={menuRef}
-                style={{
-                  position: 'fixed',
-                  inset: 0,
-                  zIndex: 99999,
-                  pointerEvents: 'none',
-                }}
+                className="fixed inset-0 z-[99999] pointer-events-none"
               >
                 <div
                   ref={posRef}
-                  style={{
-                    position: 'fixed',
-                    left: 12,
-                    top: 0,
-                    zIndex: 99999,
-                    pointerEvents: 'auto',
-                  }}
+                  className="fixed left-[12px] top-0 z-[99999] pointer-events-auto"
                 >
                   <motion.div
                     id={menuId}
                     role="listbox"
-                    className="fare-portal-menu"
+                    className="fare-portal-menu w-full bg-[rgba(255,255,255,0.98)] [backdrop-filter:blur(16px)] [-webkit-backdrop-filter:blur(16px)] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.14)] shadow-[0_14px_32px_-16px_rgba(6,38,34,0.22)] box-border [font-family:'Figtree','Noto_Sans_Telugu','Noto_Sans_Devanagari',system-ui,sans-serif]"
                     initial={{ opacity: 0, y: -4, scale: 0.985 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -4, scale: 0.985 }}
                     transition={{ duration: 0.16, ease: EASE }}
-                    style={{
-                      width: '100%',
-                      background: 'rgba(255, 255, 255, 0.98)',
-                      backdropFilter: 'blur(16px)',
-                      WebkitBackdropFilter: 'blur(16px)',
-                      borderRadius: 8,
-                      border: '1px solid rgba(10,61,55,0.14)',
-                      boxShadow: '0 14px 32px -16px rgba(6,38,34,0.22)',
-                      boxSizing: 'border-box',
-                      fontFamily: "'Figtree', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif",
-                    }}
                   >
                   {isCombobox && (
                     <div
-                      style={{
-                        padding: '8px 8px 6px',
-                        borderBottom: '1px solid rgba(10,61,55,0.1)',
-                      }}
+                      className="pt-[8px] px-[8px] pb-[6px] [border-bottom:1px_solid_rgba(10,61,55,0.1)]"
                     >
-                      <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                      <div className="relative flex items-center">
                         <MagnifyingGlass
                           aria-hidden="true"
                           size={15}
                           weight="bold"
-                          style={{
-                            position: 'absolute',
-                            left: 10,
-                            color: '#5E7471',
-                            pointerEvents: 'none',
-                          }}
+                          className="absolute left-[10px] text-[#5E7471] pointer-events-none"
                         />
                         <input
                           ref={searchRef}
@@ -312,20 +243,7 @@ export function SelectField({
                           }}
                           onKeyDown={onSearchKeyDown}
                           placeholder="Search..."
-                          style={{
-                            width: '100%',
-                            height: 36,
-                            boxSizing: 'border-box',
-                            padding: '0 30px 0 32px',
-                            borderRadius: 8,
-                            border: '1px solid rgba(10,61,55,0.14)',
-                            background: '#FBF9F4',
-                            color: green,
-                            fontFamily: 'inherit',
-                            fontSize: 14,
-                            fontWeight: 500,
-                            outline: 'none',
-                          }}
+                          className="w-full h-[36px] box-border pt-0 pr-[30px] pb-0 pl-[32px] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.14)] bg-[#FBF9F4] text-[#0A3D37] [font-family:inherit] text-[14px] font-medium [outline:none]"
                         />
                         {query && (
                           <button
@@ -336,21 +254,7 @@ export function SelectField({
                               setActiveIndex(0)
                               searchRef.current?.focus()
                             }}
-                            style={{
-                              position: 'absolute',
-                              right: 7,
-                              width: 20,
-                              height: 20,
-                              border: 0,
-                              borderRadius: 999,
-                              background: '#E7DFCC',
-                              color: green,
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              cursor: 'pointer',
-                              padding: 0,
-                            }}
+                            className="absolute right-[7px] w-[20px] h-[20px] border-0 rounded-full bg-[#E7DFCC] text-[#0A3D37] inline-flex items-center justify-center cursor-pointer p-0"
                           >
                             <X aria-hidden="true" size={11} weight="bold" />
                           </button>
@@ -361,26 +265,12 @@ export function SelectField({
 
                   <ul
                     id={`${menuId}-grid`}
-                    style={{
-                      margin: 0,
-                      padding: 6,
-                      listStyle: 'none',
-                      display: 'grid',
-                      gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-                      gap: 4,
-                    }}
+                    className="m-0 p-[6px] list-none grid gap-[4px]" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
                   >
                     {filteredOptions.length === 0 ? (
                       <li
                         role="presentation"
-                        style={{
-                          gridColumn: '1 / -1',
-                          padding: '12px 10px',
-                          textAlign: 'center',
-                          fontSize: 14,
-                          color: grey,
-                          fontWeight: 500,
-                        }}
+                        className="col-span-full py-[12px] px-[10px] text-center text-[14px] text-[#3F484A] font-medium"
                       >
                         No matches found
                       </li>
@@ -389,7 +279,7 @@ export function SelectField({
                         const selected = opt.value === value
                         const highlighted = isCombobox && idx === activeIndex && !selected
                         return (
-                          <li key={`${opt.value}-${opt.label}`} role="presentation" style={{ listStyle: 'none' }}>
+                          <li key={`${opt.value}-${opt.label}`} role="presentation" className="list-none">
                             <button
                               ref={(el) => {
                                 itemRefs.current[idx] = el
@@ -397,7 +287,7 @@ export function SelectField({
                               type="button"
                               role="option"
                               aria-selected={selected}
-                              className={selected ? 'fare-select-opt selected' : 'fare-select-opt'}
+                              className={`${selected ? 'fare-select-opt selected bg-[#EBF3F0]' : highlighted ? 'fare-select-opt bg-[#F4F0E5]' : 'fare-select-opt bg-transparent'} w-full box-border border-0 rounded-[4px] py-[8px] px-[10px] text-[#0A3D37] [font-family:inherit] text-[14.5px] leading-[1.35] flex items-center justify-between gap-[8px] text-left cursor-pointer ${(selected) ? "font-semibold" : "font-medium"}`}
                               onMouseEnter={() => setActiveIndex(idx)}
                               onClick={() => {
                                 onChange(opt.value)
@@ -405,31 +295,12 @@ export function SelectField({
                                 triggerRef.current?.focus()
                               }}
                               onKeyDown={(e) => onOptionKeyDown(e, idx)}
-                              style={{
-                                width: '100%',
-                                boxSizing: 'border-box',
-                                border: 0,
-                                borderRadius: 4,
-                                padding: '8px 10px',
-                                background: selected ? '#EBF3F0' : highlighted ? '#F4F0E5' : 'transparent',
-                                color: green,
-                                fontFamily: 'inherit',
-                                fontSize: 14.5,
-                                lineHeight: 1.35,
-                                fontWeight: selected ? 600 : 500,
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                gap: 8,
-                                textAlign: 'left',
-                                cursor: 'pointer',
-                              }}
                             >
-                              <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              <span className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
                                 {opt.label}
                               </span>
                               {selected && (
-                                <Check aria-hidden="true" size={14} weight="bold" style={{ color: darkGold, flex: 'none' }} />
+                                <Check aria-hidden="true" size={14} weight="bold" className="text-[#966E1B] flex-none" />
                               )}
                             </button>
                           </li>
@@ -447,33 +318,27 @@ export function SelectField({
       : null
 
   return (
-    <div ref={rootRef} className="fare-select" style={{ position: 'relative', width: '100%' }}>
+    <div ref={rootRef} className="fare-select relative w-full">
       <button
         ref={triggerRef}
         id={id}
         type="button"
-        className={variant === 'field' ? 'fare-field fare-select-trigger' : 'fare-select-inline'}
+        className={`${variant === 'field' ? 'fare-field fare-select-trigger' : 'fare-select-inline'} ${triggerClass}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={ariaLabel}
         onClick={toggle}
         onKeyDown={onTriggerKeyDown}
-        style={triggerStyle}
       >
-        <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <span className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
           {displayLabel}
         </span>
         <CaretDown
           aria-hidden="true"
           size={16}
           weight="bold"
-          style={{
-            flex: 'none',
-            color: open ? darkGold : '#5E7471',
-            transition: 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease',
-            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
-          }}
+          className={`flex-none [transition:transform_0.22s_cubic-bezier(0.22,1,0.36,1),color_0.2s_ease] ${(open) ? "text-[#966E1B]" : "text-[#5E7471]"} ${(open) ? "[transform:rotate(180deg)]" : "[transform:rotate(0deg)]"}`}
         />
       </button>
       {portalMenu}

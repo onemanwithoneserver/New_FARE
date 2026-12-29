@@ -1,7 +1,3 @@
-import type { CSSProperties } from 'react'
-
-const fillSvg: CSSProperties = { position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }
-
 export type CardArtKind =
   | 'new-launch'
   | 'villas'
@@ -21,7 +17,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
   switch (kind) {
     case 'new-launch':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#0A3D37" />
           <circle cx="318" cy="48" r="22" fill="#E6C258" />
           <path d="M0 132H400V190H0z" fill="#0F5A52" />
@@ -44,7 +40,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'villas':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#5BB7AD" />
           <path d="M0 150H400V190H0z" fill="#17423D" opacity=".55" />
           <g>
@@ -66,7 +62,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'apartments':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#D3E6E1" />
           <path d="M0 162H400V190H0z" fill="#5BB7AD" />
           <rect x="96" y="58" width="62" height="104" fill="#0A3D37" />
@@ -86,7 +82,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'reels':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#ECE5D3" />
           <rect x="156" y="18" width="88" height="156" rx="13" fill="#0A3D37" />
           <rect x="163" y="27" width="74" height="138" rx="7" fill="#5BB7AD" />
@@ -101,7 +97,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'farmland':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#D3E6E1" />
           <circle cx="312" cy="50" r="22" fill="#E6C258" />
           <path d="M0 112c90-34 160-26 240-6s120 8 160-6v90H0z" fill="#5BB7AD" />
@@ -119,7 +115,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'plots-map':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#0F5A52" />
           <g fill="#D3E6E1">
             {[26, 76, 126, 176, 242, 292, 342].flatMap((x, xi) =>
@@ -136,7 +132,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'chat':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#E6C258" />
           <rect x="92" y="46" width="118" height="52" rx="14" fill="#FFFFFF" />
           <path d="M112 96v20l22-20z" fill="#FFFFFF" />
@@ -151,7 +147,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'legal-doc':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#96D3CC" />
           <rect x="146" y="24" width="112" height="146" rx="7" fill="#FFFFFF" />
           <g stroke="#0A3D37" strokeWidth="5" strokeLinecap="round" opacity=".75">
@@ -164,7 +160,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'recap-badge':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#0A3D37" />
           <g stroke="#8FC7BE" strokeOpacity=".25">
             <path d="M0 60H400M0 130H400M90 0V190M310 0V190" />
@@ -178,7 +174,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'location-pin':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#5BB7AD" />
           <g stroke="#FFFFFF" strokeOpacity=".5" fill="none">
             <path d="M-10 150C90 100 160 160 240 110S330 40 410 50" strokeWidth="16" />
@@ -191,7 +187,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'advanced-chart':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#E6F1EE" />
           <g stroke="#0A3D37" strokeOpacity="0.09" strokeWidth="1.5">
             <path d="M76 62H324" strokeDasharray="4 6" />
@@ -211,7 +207,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'funnel-game':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#ECE5D3" />
           <g>
             <rect x="96" y="24" width="208" height="28" rx="6" fill="#0A3D37" />
@@ -227,7 +223,7 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
       )
     case 'team-pulse':
       return (
-        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full block">
           <rect width="400" height="190" fill="#96D3CC" />
           <g transform="translate(120 100)">
             <circle r="19" cy="-20" fill="#0F5A52" />
