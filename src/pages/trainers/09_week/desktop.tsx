@@ -112,8 +112,7 @@ export default function TrainersWeekDesktop({ active, onToggle }: WeekProps) {
                 borderRadius: 8,
                 padding: '22px clamp(14px, 2cqw, 26px) 24px',
                 boxSizing: 'border-box',
-                boxShadow: '0 18px 36px -22px rgba(6,38,34,0.45)',
-              }}
+                              }}
             >
               <BorderBeam duration={11} borderRadius={8} />
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', marginBottom: 16 }}>

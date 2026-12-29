@@ -20,8 +20,7 @@ export default function FreelanceHeroDesktop() {
             overflow: 'hidden',
             color: '#FFFFFF',
             borderRadius: 8,
-            boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
-          }}
+                      }}
         >
           <DotPattern opacity={0.5} />
           <HeroScene3D opacity={0.42} />
@@ -70,10 +69,9 @@ export default function FreelanceHeroDesktop() {
               transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
               style={{ minWidth: 0, position: 'relative' }}
             >
-              <GsapFloat y={7} duration={4.8}>
-                <div style={{ position: 'relative' }}>
-                  <RiveInteractiveAccent size={48} style={{ position: 'absolute', top: 10, right: 12, zIndex: 2 }} />
-                  <svg aria-hidden="true" viewBox="0 0 560 400" style={{ display: 'block', width: '100%', height: 'auto', fontFamily: 'Figtree, sans-serif' }}>
+              <GsapFloat y={7} duration={4.8} style={{ position: 'relative' }}>
+                <RiveInteractiveAccent size={48} style={{ position: 'absolute', top: 10, right: 12, zIndex: 2 }} />
+                <svg aria-hidden="true" viewBox="0 0 560 400" style={{ display: 'block', width: '100%', height: 'auto', fontFamily: 'Figtree, sans-serif' }}>
                     <g stroke="#8FC7BE" strokeOpacity=".22">
                       <path d="M90 0V400" />
                       <path d="M210 0V400" />
@@ -108,8 +106,7 @@ export default function FreelanceHeroDesktop() {
                         </text>
                       </g>
                     ))}
-                  </svg>
-                </div>
+                </svg>
               </GsapFloat>
             </motion.div>
           </div>

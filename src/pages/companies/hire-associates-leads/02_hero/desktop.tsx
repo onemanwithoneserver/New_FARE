@@ -18,8 +18,7 @@ export default function HireAssociatesHeroDesktop() {
             overflow: 'hidden',
             color: '#FFFFFF',
             borderRadius: 8,
-            boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
-          }}
+                      }}
         >
           <DotPattern opacity={0.48} />
           <HeroScene3D opacity={0.42} />

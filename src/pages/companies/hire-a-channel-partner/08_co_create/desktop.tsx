@@ -42,8 +42,7 @@ export default function HireChannelPartnerCoCreateDesktop() {
               padding: 'clamp(26px, 3.2cqw, 46px) clamp(20px, 3.4cqw, 50px)',
               display: 'grid',
               alignItems: 'center',
-              boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-            }}
+                          }}
           >
             <div>
               <p style={{ margin: '0 0 12px', color: darkGold, fontSize: 17, lineHeight: 1.4, fontWeight: 600 }}>{coCreateContent.afterEyebrow}</p>

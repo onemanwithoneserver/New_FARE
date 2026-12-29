@@ -51,13 +51,10 @@ function LessonPart({ label, title, bg, lessons }: { label: string; title: strin
         background: bg,
         borderRadius: 8,
         padding: 'clamp(24px, 2.8cqw, 38px) clamp(24px, 2.8cqw, 40px)',
-        boxShadow: '0 12px 28px -18px rgba(6,38,34,0.14)',
-      }}
+              }}
     >
       <p style={{ margin: 0, fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{label}</p>
-      <div style={{ margin: '3px 0 18px' }}>
-        <h3 style={{ margin: 0, color: green, fontSize: 27, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>{title}</h3>
-      </div>
+      <h3 style={{ margin: '3px 0 18px', color: green, fontSize: 27, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>{title}</h3>
       <ol style={{ margin: 0, padding: 0 }}>
         {lessons.map((lesson) => (
           <li
@@ -155,7 +152,7 @@ export default function HireChannelPartnerCourseDesktop() {
               </p>
             </div>
 
-            <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden', boxShadow: '0 16px 36px -22px rgba(6,38,34,0.16)' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden' }}>
               <p
                 style={{
                   margin: 0,

@@ -54,8 +54,8 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
                 boxSizing: 'border-box',
                 listStyle: 'none',
                 background: '#FFFFFF',
+                border: '1px solid rgba(10,61,55,0.09)',
                 borderRadius: 8,
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                 overflow: 'hidden',
               }}
             >
@@ -115,13 +115,12 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
               aria-label={paused ? 'Play slides' : 'Pause slides'}
               style={{
                 cursor: 'pointer',
-                border: 0,
+                border: '1px solid rgba(10,61,55,0.12)',
                 width: 46,
                 height: 46,
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -135,13 +134,12 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
               aria-label="Previous problem"
               style={{
                 cursor: 'pointer',
-                border: 0,
+                border: '1px solid rgba(10,61,55,0.12)',
                 width: 46,
                 height: 46,
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -156,13 +154,12 @@ export default function HireEmployeeProblemsMobile({ slide, onSlide, paused, onT
               aria-label="Next problem"
               style={{
                 cursor: 'pointer',
-                border: 0,
+                border: '1px solid rgba(10,61,55,0.12)',
                 width: 46,
                 height: 46,
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',

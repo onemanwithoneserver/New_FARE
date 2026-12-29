@@ -66,8 +66,7 @@ export default function TrainersIndependentDesktop() {
                 style={{
                   background: '#FFFFFF',
                   borderRadius: 8,
-                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                  boxSizing: 'border-box',
+                                    boxSizing: 'border-box',
                   padding: 26,
                 }}
               >

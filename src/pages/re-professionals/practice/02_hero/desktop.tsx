@@ -21,7 +21,6 @@ export default function PracticeHeroDesktop() {
               overflow: 'hidden',
               color: '#FFFFFF',
               borderRadius: 8,
-              boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
             }}
           >
             <DotPattern opacity={0.5} />
@@ -85,7 +84,7 @@ export default function PracticeHeroDesktop() {
                       lineHeight: 1.42,
                       fontWeight: 600,
                       color: green,
-                      boxShadow: '0 8px 20px -12px rgba(6,38,34,0.35)',
+                      border: '1px solid rgba(10,61,55,0.09)',
                     }}
                   >
                     {msg.text}
@@ -104,7 +103,6 @@ export default function PracticeHeroDesktop() {
                       gap: 20,
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      boxShadow: '0 14px 28px -14px rgba(6,38,34,0.45)',
                     }}
                   >
                     <BorderBeam colorFrom="#FFFFFF" colorTo={green} duration={8} borderRadius={8} />

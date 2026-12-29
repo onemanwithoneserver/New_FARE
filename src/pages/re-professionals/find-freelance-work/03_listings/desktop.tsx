@@ -1,11 +1,16 @@
-import { Buildings, LockKey, MagnifyingGlass, MapPin, ShieldCheck, SlidersHorizontal, Star } from '@phosphor-icons/react'
+import { Buildings, LockKey, MagnifyingGlass, MapPin, ShieldCheck, SlidersHorizontal, Star, X } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import type { CSSProperties } from 'react'
 import { CardArt } from '../../../../shared/cardArt'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, EASE, gold, green, grey, h2, hairlineShadow, h3Small, wrap } from '../../../../shared/theme'
+import { SelectField } from '../../../../shared/SelectField'
+import { darkGold, EASE, gold, green, grey, h2, h3Small, wrap } from '../../../../shared/theme'
 import { IconBadge } from '../../../../shared/ui'
 import { areaOptions, freelanceListings, listingsCopy, propOptions, searchCopy, workOptions, type ListingsProps } from './data'
+
+const workSelectOptions = [{ value: '', label: searchCopy.workAll }, ...workOptions.map((opt) => ({ value: opt, label: opt }))]
+const areaSelectOptions = [{ value: '', label: searchCopy.areaAll }, ...areaOptions.map((opt) => ({ value: opt, label: opt }))]
+const propSelectOptions = [{ value: '', label: searchCopy.propAll }, ...propOptions.map((opt) => ({ value: opt, label: opt }))]
 
 const fieldStyle: CSSProperties = {
   display: 'block',
@@ -56,7 +61,12 @@ export default function FreelanceListingsDesktop({
             className="tdb"
             role="search"
             aria-label={searchCopy.regionLabel}
-            style={{ background: '#FFFFFF', borderRadius: 8, boxShadow: hairlineShadow }}
+            style={{
+              background: '#FFFFFF',
+              borderRadius: 8,
+              border: '1px solid rgba(10,61,55,0.12)',
+              boxShadow: '0 8px 24px -18px rgba(6,38,34,0.14)',
+            }}
           >
             <div className="tdr">
               <label className="tdc" htmlFor="freelance-q">
@@ -72,6 +82,29 @@ export default function FreelanceListingsDesktop({
                     onChange={(e) => onQuery(e.target.value)}
                     style={fieldStyle}
                   />
+                  {query && (
+                    <button
+                      type="button"
+                      aria-label="Clear search"
+                      onClick={() => onQuery('')}
+                      className="fare-clear-btn"
+                      style={{
+                        flex: 'none',
+                        width: 22,
+                        height: 22,
+                        borderRadius: '50%',
+                        border: 0,
+                        background: '#F4F0E5',
+                        color: green,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <X size={12} weight="bold" />
+                    </button>
+                  )}
                 </span>
               </label>
               <button
@@ -87,7 +120,7 @@ export default function FreelanceListingsDesktop({
                   lineHeight: '24px',
                   color: green,
                   background: '#F4F0E5',
-                  border: 0,
+                  border: '1px solid rgba(10,61,55,0.08)',
                   borderRadius: 8,
                   padding: '9px 14px',
                   cursor: 'pointer',
@@ -98,39 +131,18 @@ export default function FreelanceListingsDesktop({
               </button>
             </div>
             <div id="tdpanel" className={filtersOpen ? 'tdp open' : 'tdp'}>
-              <label className="tdc" htmlFor="freelance-work">
-                <span className="tdl">{searchCopy.workLabel}</span>
-                <select id="freelance-work" className="tdf" value={work} onChange={(e) => onWork(e.target.value)} style={fieldStyle}>
-                  <option value="">{searchCopy.workAll}</option>
-                  {workOptions.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="tdc" htmlFor="freelance-area">
-                <span className="tdl">{searchCopy.areaLabel}</span>
-                <select id="freelance-area" className="tdf" value={area} onChange={(e) => onArea(e.target.value)} style={fieldStyle}>
-                  <option value="">{searchCopy.areaAll}</option>
-                  {areaOptions.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="tdc" htmlFor="freelance-prop">
-                <span className="tdl">{searchCopy.propLabel}</span>
-                <select id="freelance-prop" className="tdf" value={prop} onChange={(e) => onProp(e.target.value)} style={fieldStyle}>
-                  <option value="">{searchCopy.propAll}</option>
-                  {propOptions.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div className="tdc">
+                <label className="tdl" htmlFor="freelance-work">{searchCopy.workLabel}</label>
+                <SelectField id="freelance-work" value={work} options={workSelectOptions} onChange={onWork} variant="inline" ariaLabel={searchCopy.workLabel} />
+              </div>
+              <div className="tdc">
+                <label className="tdl" htmlFor="freelance-area">{searchCopy.areaLabel}</label>
+                <SelectField id="freelance-area" value={area} options={areaSelectOptions} onChange={onArea} variant="inline" ariaLabel={searchCopy.areaLabel} />
+              </div>
+              <div className="tdc">
+                <label className="tdl" htmlFor="freelance-prop">{searchCopy.propLabel}</label>
+                <SelectField id="freelance-prop" value={prop} options={propSelectOptions} onChange={onProp} variant="inline" ariaLabel={searchCopy.propLabel} />
+              </div>
             </div>
           </div>
         </div>
@@ -165,8 +177,7 @@ export default function FreelanceListingsDesktop({
                     background: '#FFFFFF',
                     borderRadius: 8,
                     overflow: 'hidden',
-                    boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                  }}
+                                      }}
                 >
                   <div className="fca" style={{ position: 'relative', overflow: 'hidden' }}>
                     <CardArt kind={item.art} />

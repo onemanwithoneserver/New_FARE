@@ -63,8 +63,7 @@ export default function HireChannelPartnerExistingDesktop() {
                 background: sageMist,
                 borderRadius: 8,
                 padding: 'clamp(20px, 2.4cqw, 34px) clamp(18px, 2.6cqw, 38px)',
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <BorderBeam duration={11} borderRadius={8} />
               <p style={{ margin: '0 0 14px', color: darkGold, fontSize: 19, lineHeight: 1.3, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>

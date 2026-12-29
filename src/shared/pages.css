@@ -35,8 +35,9 @@ html .fare-site .jrw {
 html .fare-site .jrw:hover { background: #F8F5EC; }
 html .fare-site .jls > :first-child .jrw,
 html .fare-site .jls > .jrw:first-child { border-top-color: transparent !important; }
+html .fare-site .jch { border: 1px solid rgba(10, 61, 55, 0.09); transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
 html .fare-site .jch:focus-visible { outline: 2.5px solid #966E1B; outline-offset: 2px; }
-html .fare-site .jch:hover { box-shadow: inset 0 0 0 1.5px #E6C258; }
+html .fare-site .jch:hover { border-color: rgba(10, 61, 55, 0.28); }
 html .fare-site .japply:hover { background: #0A3D37 !important; color: #FFFFFF !important; }
 html .fare-site .japply:hover svg { color: #E6C258 !important; stroke: #E6C258 !important; }
 
@@ -80,16 +81,18 @@ html .fare-site .tdb {
   margin: 0 clamp(14px, 3cqw, 44px);
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.9fr);
+  overflow: visible;
 }
 html .fare-site .tdp { display: grid; grid-template-columns: 1fr 1fr 1fr; }
 html .fare-site .tdc {
   display: block;
   min-width: 0;
   padding: 13px 18px 12px;
-  border-left: 1px solid rgba(11, 59, 54, 0.11);
+  border-left: 1px solid rgba(10, 61, 55, 0.08);
   cursor: pointer;
   transition: background-color 0.18s ease;
 }
+html .fare-site .tdc:hover { background: #FAF8F2; }
 html .fare-site .tdr .tdc { border-left: 0; cursor: text; }
 html .fare-site .tdl { display: block; margin: 0 0 2px; font-size: 14.5px; line-height: 1.35; font-weight: 600; color: #966E1B; }
 html .fare-site .tdt { display: none; }
@@ -216,11 +219,18 @@ html .fare-site .cse {
 html .fare-site .cg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 html .fare-site .cg4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 html .fare-site .cct {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  border: 1px solid rgba(10, 61, 55, 0.09);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
 }
 html .fare-site .cct:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 34px -18px rgba(6, 38, 34, 0.22), 0 4px 12px -6px rgba(150, 110, 27, 0.14) !important;
+  border-color: rgba(10, 61, 55, 0.24) !important;
+  box-shadow: 0 14px 28px -20px rgba(6, 38, 34, 0.16);
+}
+html .fare-site .wbc,
+html .fare-site .fc,
+html .fare-site .mod {
+  border: 1px solid rgba(10, 61, 55, 0.09);
 }
 html .fare-site .cct:focus-visible,
 html .fare-site .cpl:focus-visible { outline: 2.5px solid #966E1B; outline-offset: 2px; }
@@ -291,8 +301,28 @@ html .fare-site .prob-slim { display: none; }
   html .fare-site .prob-wide { display: none; }
   html .fare-site .prob-slim { display: block; }
 }
-html .fare-site .prob-tab:hover { background: #F4F0E5 !important; color: #0A3D37 !important; }
-html .fare-site .prob-tab[aria-pressed="true"]:hover { background: #0A3D37 !important; color: #FFFFFF !important; }
+html .fare-site .prob-tab {
+  border: 1px solid rgba(10, 61, 55, 0.09);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+html .fare-site .prob-tab:hover { background: #F4F0E5 !important; color: #0A3D37 !important; border-color: rgba(10, 61, 55, 0.26) !important; }
+html .fare-site .prob-tab[aria-pressed="true"]:hover { background: #0A3D37 !important; color: #FFFFFF !important; border-color: #0A3D37 !important; }
+html .fare-site .mod,
+html .fare-site .a3,
+html .fare-site .pbk > li,
+html .fare-site .twk > li {
+  border: 1px solid rgba(10, 61, 55, 0.09);
+  box-sizing: border-box;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+html .fare-site .mod:hover,
+html .fare-site .a3:hover,
+html .fare-site .pbk > li:hover,
+html .fare-site .twk > li:hover {
+  transform: translateY(-2px);
+  border-color: rgba(10, 61, 55, 0.24) !important;
+  box-shadow: 0 14px 28px -20px rgba(6, 38, 34, 0.16);
+}
 
 html .fare-site .dirg { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 html .fare-site .dwide { display: block; }
@@ -438,8 +468,8 @@ html .fare-site .cdt { display: flex; gap: 6px; align-items: center; height: 48p
 html .fare-site .cdt i { width: 8px; height: 8px; border-radius: 50%; background: #2F7F76; animation: cdt 1.4s infinite; }
 html .fare-site .cdt i:nth-child(2) { animation-delay: 0.2s; }
 html .fare-site .cdt i:nth-child(3) { animation-delay: 0.4s; }
-html .fare-site .qo { transition: background 0.18s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease; }
-html .fare-site .qo:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -14px rgba(6, 38, 34, 0.24); }
+html .fare-site .qo { border: 1px solid rgba(10, 61, 55, 0.1); transition: background 0.18s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease; }
+html .fare-site .qo:hover { transform: translateY(-1px); border-color: rgba(10, 61, 55, 0.28) !important; }
 html .fare-site .qo:focus-visible { outline: 3px solid #E6C258; outline-offset: 3px; }
 html .fare-site .cst { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
 html .fare-site .cs0 { min-height: 150px; }
@@ -573,4 +603,47 @@ html .fare-site .tgr { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.1fr)
 }
 @container pg (max-width: 560px) {
   html .fare-site .twk { grid-template-columns: minmax(0, 1fr); }
+}
+
+html .fare-site .fare-card,
+html .fare-site .zpl,
+html .fare-site .cct,
+html .fare-site .mod,
+html .fare-site .a3,
+html .fare-site .wbc,
+html .fare-site .fc,
+html .fare-site .pjp,
+html .fare-site .tsc,
+html .fare-site .jls,
+html .fare-site .lkw,
+html .fare-site .pst,
+html .fare-site .cof,
+html .fare-site .pcp,
+html .fare-site .lkc {
+  border: 1px solid rgba(10, 61, 55, 0.09);
+  box-sizing: border-box;
+}
+html .fare-site .fare-card:hover,
+html .fare-site .zpl:hover,
+html .fare-site .cct:hover,
+html .fare-site .mod:hover,
+html .fare-site .a3:hover,
+html .fare-site .wbc:hover,
+html .fare-site .fc:hover,
+html .fare-site .cof:hover {
+  border-color: rgba(10, 61, 55, 0.24);
+}
+html .fare-site .zso {
+  border-radius: 0;
+}
+html .fare-site .zst {
+  border-bottom: 0;
+}
+html .fare-site .zrl > * {
+  min-width: 0;
+}
+html .fare-site .zrl .fare-card {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
 }

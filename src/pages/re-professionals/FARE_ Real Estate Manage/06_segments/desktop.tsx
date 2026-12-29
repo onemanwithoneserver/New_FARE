@@ -28,8 +28,7 @@ export default function SegmentsDesktop() {
               background: '#F4F0E5',
               borderRadius: 8,
               padding: 'clamp(24px, 3cqw, 44px) clamp(20px, 3.4cqw, 48px)',
-              boxShadow: '0 16px 38px -24px rgba(6,38,34,0.14)',
-            }}
+                          }}
           >
             <div className="zr" style={{ display: 'grid', alignItems: 'center' }}>
               <div>
@@ -46,7 +45,8 @@ export default function SegmentsDesktop() {
                     borderRadius: 8,
                     overflow: 'hidden',
                     aspectRatio: '16 / 9',
-                    boxShadow: '0 12px 28px -16px rgba(6,38,34,0.22)',
+                    border: '1px solid rgba(10,61,55,0.08)',
+                    boxShadow: '0 22px 44px -18px rgba(6,38,34,0.28), 0 4px 12px -4px rgba(6,38,34,0.1)',
                     background: '#E8E2D2',
                   }}
                 >
@@ -84,8 +84,7 @@ export default function SegmentsDesktop() {
                       background: '#FFFFFF',
                       borderRadius: 8,
                       padding: '18px 18px 16px',
-                      boxShadow: '0 10px 26px -18px rgba(6,38,34,0.14)',
-                      display: 'flex',
+                                            display: 'flex',
                       flexDirection: 'column',
                     }}
                   >
@@ -93,8 +92,8 @@ export default function SegmentsDesktop() {
                       <SegArt />
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <IconBadge size={34} radius={8} background="#F4F0E5" color={idx === 1 ? green : darkGold}>
-                        <SegIcon size={17} weight="duotone" />
+                      <IconBadge size={36} radius={8} background="#F4F0E5" color={idx === 1 ? green : darkGold}>
+                        <SegIcon size={19} weight="duotone" />
                       </IconBadge>
                       <h3 style={h3Small}>{segment.title}</h3>
                     </div>

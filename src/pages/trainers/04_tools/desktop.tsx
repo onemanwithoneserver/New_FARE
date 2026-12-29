@@ -26,7 +26,7 @@ export function ToolPreview({ columnKey, darkBg = false }: { columnKey: 'practic
           boxSizing: 'border-box',
         }}
       >
-        <div style={{ background: '#FFFFFF', borderRadius: 8, padding: '14px 14px 15px', boxShadow: '0 8px 22px -14px rgba(6,38,34,0.16)' }}>
+        <div style={{ background: '#FFFFFF', borderRadius: 8, padding: '14px 14px 15px', border: '1px solid rgba(10,61,55,0.09)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 14.5, lineHeight: 1.3, fontWeight: 600, color: green, marginBottom: 13 }}>
             <span>{col.plannerTitle}</span>
             <span style={{ color: darkGold }}>{col.plannerScore}</span>
@@ -74,7 +74,7 @@ export function ToolPreview({ columnKey, darkBg = false }: { columnKey: 'practic
         boxSizing: 'border-box',
       }}
     >
-      <div style={{ background: '#FFFFFF', borderRadius: 8, padding: '14px 14px 15px', boxShadow: '0 8px 22px -14px rgba(6,38,34,0.16)', display: 'grid', gap: 8 }}>
+      <div style={{ background: '#FFFFFF', borderRadius: 8, padding: '14px 14px 15px', border: '1px solid rgba(10,61,55,0.09)', display: 'grid', gap: 8 }}>
         <p style={{ margin: '0 0 3px', fontSize: 14.5, lineHeight: 1.3, fontWeight: 600, color: green }}>{col.batchTitle}</p>
         {col.rows?.map((r) => (
           <div
@@ -126,8 +126,7 @@ export default function TrainersToolsDesktop() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 textAlign: 'center',
-                boxShadow: '0 10px 26px -18px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <p style={{ margin: 0, fontWeight: 600, letterSpacing: tight, fontSize: 'clamp(23px, 2.2cqw, 29px)', lineHeight: 1.24 }}>
                 {toolsCopy.banner}
@@ -138,7 +137,7 @@ export default function TrainersToolsDesktop() {
                 <div key={col.key} style={{ display: 'flex', flexDirection: 'column', padding: '0 14px' }}>
                   <div aria-hidden="true" style={{ flex: 'none', height: 16, background: green, borderRadius: '0 0 4px 4px', margin: '0 -14px' }} />
                   <div style={{ flex: 1, background: '#F4F0E5', padding: '22px 28px 24px' }}>
-                    <div style={{ borderRadius: 8, overflow: 'hidden', boxShadow: '0 10px 24px -16px rgba(6,38,34,0.16)' }}>
+                    <div style={{ borderRadius: 8, overflow: 'hidden' }}>
                       <ToolPreview columnKey={col.key} />
                     </div>
                     <h3 style={{ ...h3Small, margin: '18px 0 4px' }}>{col.title}</h3>

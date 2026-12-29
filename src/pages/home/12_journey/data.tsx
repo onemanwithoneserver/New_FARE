@@ -10,7 +10,7 @@ export const paths = [
     textColor: grey,
     action: { label: 'Register free', href: `${SITE}/register` },
     background: '#EBF3F0',
-    border: '0 14px 32px -20px rgba(6,38,34,0.14)',
+    border: 'none',
   },
   {
     title: 'Trainers & Subject Matter Experts',
@@ -18,7 +18,7 @@ export const paths = [
     textColor: grey,
     action: { label: 'Get Early Access', href: `${SITE}/contact-us` },
     background: '#F4F0E5',
-    border: '0 14px 32px -20px rgba(6,38,34,0.14)',
+    border: 'none',
   },
   {
     title: 'Companies',
@@ -26,7 +26,7 @@ export const paths = [
     textColor: '#3B3410',
     action: { label: 'Get Early Access', href: `${SITE}/contact-us` },
     background: '#FBF3DB',
-    border: '0 14px 32px -20px rgba(6,38,34,0.14)',
+    border: 'none',
   },
 ]
 

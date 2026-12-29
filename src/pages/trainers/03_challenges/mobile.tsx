@@ -71,8 +71,8 @@ export default function TrainersChallengesMobile() {
                 boxSizing: 'border-box',
                 listStyle: 'none',
                 background: '#FFFFFF',
+                border: '1px solid rgba(10,61,55,0.09)',
                 borderRadius: 8,
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                 overflow: 'hidden',
               }}
             >
@@ -117,13 +117,12 @@ export default function TrainersChallengesMobile() {
               onClick={() => setPaused((p) => !p)}
               style={{
                 cursor: 'pointer',
-                border: 0,
+                border: '1px solid rgba(10,61,55,0.12)',
                 width: 44,
                 height: 44,
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -137,13 +136,12 @@ export default function TrainersChallengesMobile() {
               onClick={() => goTo(slide - 1)}
               style={{
                 cursor: 'pointer',
-                border: 0,
+                border: '1px solid rgba(10,61,55,0.12)',
                 width: 44,
                 height: 44,
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -158,13 +156,12 @@ export default function TrainersChallengesMobile() {
               onClick={() => goTo(slide + 1)}
               style={{
                 cursor: 'pointer',
-                border: 0,
+                border: '1px solid rgba(10,61,55,0.12)',
                 width: 44,
                 height: 44,
                 borderRadius: '50%',
                 background: '#FFFFFF',
                 color: green,
-                boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -180,7 +177,7 @@ export default function TrainersChallengesMobile() {
           style={{
             margin: '22px 0 0',
             background: '#EBF3F0',
-            boxShadow: `inset 0 4px 0 ${gold}, 0 14px 32px -20px rgba(6,38,34,0.14)`,
+            borderTop: `3px solid ${gold}`,
             borderRadius: 8,
             padding: '22px 20px',
             display: 'flex',

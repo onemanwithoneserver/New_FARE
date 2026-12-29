@@ -15,8 +15,7 @@ export default function TrainersCategoriesDesktop({ flips, onFlip, areaRef }: Ca
                 ...panel,
                 borderRadius: 8,
                 background: '#EBF3F0',
-                boxShadow: '0 12px 28px -20px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <h2
                 style={{

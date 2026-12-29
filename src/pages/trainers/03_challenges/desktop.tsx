@@ -26,8 +26,11 @@ export function ChallengeGraphic({ kind, width = 74, height = 56 }: { kind: Chal
     case 'bars':
       return (
         <svg aria-hidden="true" viewBox="0 0 78 60" width={width} height={height} style={{ display: 'block' }}>
-          <path d="M8 6v46h62" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <path d="M20 44v-8M34 44v-15M48 44v-22M62 44v-30" stroke="#D1A62B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" strokeDasharray="3 5" />
+          <path d="M10 50h58" stroke="currentColor" strokeOpacity="0.28" strokeWidth="2" strokeLinecap="round" />
+          <rect x="16" y="34" width="9" height="16" rx="2" fill="currentColor" fillOpacity="0.28" />
+          <rect x="30" y="25" width="9" height="25" rx="2" fill="currentColor" fillOpacity="0.52" />
+          <rect x="44" y="16" width="9" height="34" rx="2" fill="currentColor" fillOpacity="0.82" />
+          <rect x="58" y="8" width="9" height="42" rx="2" fill="#E6C258" />
         </svg>
       )
     case 'stack':
@@ -41,9 +44,8 @@ export function ChallengeGraphic({ kind, width = 74, height = 56 }: { kind: Chal
     case 'split':
       return (
         <svg aria-hidden="true" viewBox="0 0 78 60" width={width} height={height} style={{ display: 'block' }}>
-          <circle cx="39" cy="29" r="23" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <path d="M39 6v46" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <path d="M39 14l-13 9M39 24l-19 13M39 35l-14 11" stroke="#D1A62B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <path d="M37 31V9A22 22 0 1 0 59 31H37Z" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M41 27V7A20 20 0 0 1 61 27H41Z" fill="#E6C258" stroke="#966E1B" strokeWidth="2" strokeLinejoin="round" />
         </svg>
       )
   }
@@ -63,7 +65,7 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
 
         <Reveal delay={0.05}>
           <div className="prob-wide">
-            <div style={{ background: '#FFFFFF', borderRadius: 8, boxShadow: '0 14px 34px -22px rgba(6,38,34,0.14)', boxSizing: 'border-box', overflow: 'hidden' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: 8, boxSizing: 'border-box', overflow: 'hidden' }}>
               <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E6C258 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
               <div style={{ padding: 'clamp(20px, 2.6cqw, 34px)' }}>
                 <h3 style={{ margin: '0 0 18px', fontWeight: 600, letterSpacing: tight, fontSize: 19.5, lineHeight: 1.28, color: '#1D1D1F' }}>
@@ -143,7 +145,7 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
             style={{
               margin: '22px 0 0',
               background: '#EBF3F0',
-              boxShadow: `inset 0 4px 0 ${gold}, 0 14px 32px -20px rgba(6,38,34,0.14)`,
+              borderTop: `3px solid ${gold}`,
               borderRadius: 8,
               padding: '24px clamp(22px, 3cqw, 40px) 22px',
               display: 'flex',

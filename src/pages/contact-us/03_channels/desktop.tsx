@@ -41,8 +41,7 @@ export default function ContactChannelsDesktop() {
                         color: green,
                         borderRadius: 8,
                         padding: '22px clamp(20px, 2cqw, 28px)',
-                        boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                      }}
+                                              }}
                     >
                       <IconBadge size={48} radius={8} background="#FBF3DB" color={darkGold}>
                         <ChannelIcon size={23} weight="duotone" />

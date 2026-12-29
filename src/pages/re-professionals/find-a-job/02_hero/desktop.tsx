@@ -22,8 +22,7 @@ export default function FindAJobHeroDesktop() {
             overflow: 'hidden',
             color: '#FFFFFF',
             borderRadius: 8,
-            boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
-          }}
+                      }}
         >
           <DotPattern opacity={0.5} />
           <HeroScene3D opacity={0.4} />
@@ -107,6 +106,7 @@ export default function FindAJobHeroDesktop() {
                       background: '#FFFFFF',
                       color: green,
                       borderRadius: 8,
+                      border: '1px solid rgba(10,61,55,0.1)',
                       padding: '24px 24px 22px',
                       boxShadow: hairlineShadow,
                     }}

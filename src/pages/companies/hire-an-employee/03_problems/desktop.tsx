@@ -108,8 +108,7 @@ export default function HireEmployeeProblemsDesktop({ selected, onSelect }: Prob
             style={{
               background: '#FFFFFF',
               borderRadius: 8,
-              boxShadow: '0 14px 34px -22px rgba(6,38,34,0.14)',
-              boxSizing: 'border-box',
+                            boxSizing: 'border-box',
               overflow: 'hidden',
             }}
           >

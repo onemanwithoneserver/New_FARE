@@ -77,7 +77,7 @@ export function FlipCard({ area, flipped, onFlip, darkBack }: FlipCardProps) {
       }}
     >
       <span className="fin" style={{ display: 'grid', transformStyle: 'preserve-3d', transform: `rotateY(${flipped ? 180 : 0}deg)` }}>
-        <span style={{ ...face, background: area.background, boxShadow: '0 10px 26px -18px rgba(6,38,34,0.14)' }}>
+        <span style={{ ...face, background: area.background }}>
           <IconBadge
             size={38}
             radius={8}
@@ -99,7 +99,7 @@ export function FlipCard({ area, flipped, onFlip, darkBack }: FlipCardProps) {
           style={{
             ...face,
             transform: 'rotateY(180deg)',
-            ...(darkBack ? { background: green, color: '#FFFFFF' } : { background: '#EEF5F2', color: green, boxShadow: '0 14px 30px -18px rgba(6,38,34,0.18)' }),
+            ...(darkBack ? { background: green, color: '#FFFFFF' } : { background: '#EEF5F2', color: green }),
           }}
         >
           <strong style={{ fontSize: 16.5, lineHeight: 1.25, fontWeight: 600, letterSpacing: tight, color: darkBack ? gold : darkGold }}>{area.title}</strong>
@@ -124,8 +124,8 @@ export function RequestPanel() {
       style={{
         ...panel,
         background: '#FAF6EC',
+        border: '1px solid rgba(10,61,55,0.09)',
         borderTop: `3px solid ${gold}`,
-        boxShadow: '0 14px 30px -20px rgba(150,110,27,0.18)',
       }}
     >
       <div>

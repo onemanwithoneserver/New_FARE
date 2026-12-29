@@ -81,13 +81,12 @@ export default function TrainersCategoriesMobile({ flips, onFlip, areaRef, slide
                   aria-label={label}
                   style={{
                     cursor: 'pointer',
-                    border: 0,
+                    border: '1px solid rgba(10,61,55,0.12)',
                     width: 46,
                     height: 46,
                     borderRadius: '50%',
                     background: '#FFFFFF',
                     color: green,
-                    boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

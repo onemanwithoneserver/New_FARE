@@ -34,8 +34,7 @@ export default function HireChannelPartnerFaqDesktop() {
                   background: '#FFFFFF',
                   borderRadius: 8,
                   overflow: 'hidden',
-                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                  display: 'flex',
+                                    display: 'flex',
                   flexWrap: 'wrap',
                   listStyle: 'none',
                 }}

@@ -76,7 +76,7 @@ export function TrainerFlipCard({ category, flipped, onFlip, darkBack }: Trainer
       }}
     >
       <span className="fin" style={{ display: 'grid', transformStyle: 'preserve-3d', transform: `rotateY(${flipped ? 180 : 0}deg)` }}>
-        <span style={{ ...faceStyle, background: '#FFFFFF', boxShadow: '0 10px 26px -18px rgba(6,38,34,0.14)' }}>
+        <span style={{ ...faceStyle, background: '#FFFFFF' }}>
           <IconBadge size={38} radius={8} background="#F6F4EC" color="#5E817C">
             {categoryIcons[category.title] ?? <TrendUp size={19} weight="duotone" />}
           </IconBadge>
@@ -108,7 +108,7 @@ export function TrainerFlipCard({ category, flipped, onFlip, darkBack }: Trainer
           style={{
             ...faceStyle,
             transform: 'rotateY(180deg)',
-            ...(darkBack ? { background: green, color: '#FFFFFF' } : { background: '#EBF3F0', color: green, boxShadow: '0 14px 30px -18px rgba(6,38,34,0.18)' }),
+            ...(darkBack ? { background: green, color: '#FFFFFF' } : { background: '#EBF3F0', color: green }),
           }}
         >
           <strong style={{ fontSize: 17, lineHeight: 1.25, fontWeight: 600, letterSpacing: tight, color: darkBack ? gold : darkGold }}>
@@ -137,8 +137,7 @@ export function TrainerRequestPanel() {
         borderRadius: 8,
         background: '#FAF6EC',
         borderTop: `3px solid ${gold}`,
-        boxShadow: '0 14px 30px -20px rgba(150,110,27,0.18)',
-      }}
+              }}
     >
       <div>
         <h3 style={{ margin: 0, color: green, fontWeight: 600, letterSpacing: tight, fontSize: 23, lineHeight: 1.18 }}>
@@ -180,8 +179,7 @@ export function SegmentsBar() {
         marginTop: 14,
         background: '#FFFFFF',
         borderRadius: 8,
-        boxShadow: '0 12px 28px -20px rgba(6,38,34,0.14)',
-        boxSizing: 'border-box',
+                boxSizing: 'border-box',
         padding: '18px 22px',
         display: 'flex',
         flexWrap: 'wrap',

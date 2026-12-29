@@ -33,8 +33,7 @@ export default function HireChannelPartnerNewPartnersDesktop() {
                   background: step.bg,
                   borderRadius: 8,
                   padding: '28px 26px 30px',
-                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                }}
+                                  }}
               >
                 <span
                   aria-hidden="true"

@@ -13,8 +13,7 @@ export default function HireEmployeeTalentPoolDesktop() {
             background: '#EBF3F0',
             borderRadius: 8,
             padding: 'clamp(30px, 3.4cqw, 52px) clamp(18px, 4cqw, 56px)',
-            boxShadow: '0 16px 38px -24px rgba(6,38,34,0.15)',
-          }}
+                      }}
         >
           <h2
             style={{
@@ -84,8 +83,7 @@ export default function HireEmployeeTalentPoolDesktop() {
                 borderRadius: 8,
                 padding: '22px 22px 24px',
                 boxSizing: 'border-box',
-                boxShadow: '0 10px 24px -18px rgba(6,38,34,0.12)',
-              }}
+                              }}
             >
               <IdentificationCard aria-hidden="true" size={30} weight="duotone" style={{ display: 'block', color: green }} />
               <h3 style={{ margin: '12px 0 0', fontSize: 23, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
@@ -103,8 +101,7 @@ export default function HireEmployeeTalentPoolDesktop() {
                 borderRadius: 8,
                 padding: '22px 22px 24px',
                 boxSizing: 'border-box',
-                boxShadow: '0 10px 24px -18px rgba(6,38,34,0.12)',
-              }}
+                              }}
             >
               <ShieldCheck aria-hidden="true" size={30} weight="duotone" style={{ display: 'block', color: green }} />
               <h3 style={{ margin: '12px 0 0', fontSize: 23, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>

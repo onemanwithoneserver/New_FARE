@@ -11,7 +11,7 @@ export default function TrainersNextStepDesktop() {
           <div style={{ marginBottom: 26, maxWidth: 820 }}>
             <h2 style={h2}>{nextStepCopy.title}</h2>
           </div>
-          <div style={{ background: '#FFFFFF', borderRadius: 8, boxShadow: '0 14px 34px -22px rgba(6,38,34,0.14)', boxSizing: 'border-box', overflow: 'hidden' }}>
+          <div style={{ background: '#FFFFFF', borderRadius: 8, boxSizing: 'border-box', overflow: 'hidden' }}>
             <div aria-hidden="true" style={{ height: 4, background: 'linear-gradient(90deg, #E6C258 0%, #F1E2B0 60%, #FFFFFF 100%)' }} />
             <div style={{ padding: '24px clamp(18px, 2.4cqw, 32px) 30px' }}>
               <p style={{ margin: '0 0 14px', fontSize: 16, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>{nextStepCopy.stageLabel}</p>

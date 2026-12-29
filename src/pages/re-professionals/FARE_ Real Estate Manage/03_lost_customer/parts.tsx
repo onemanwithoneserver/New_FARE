@@ -1,7 +1,7 @@
 import { CheckCircle2, CircleAlert, Target } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Reveal } from '../../../../shared/motion'
-import { darkGold, gold, green, h2, h3, lead, line, ring, sectionStyle, tight, wrap } from '../../../../shared/theme'
+import { darkGold, gold, green, h2, h3, lead, line, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { Button, IconBadge } from '../../../../shared/ui'
 import { callout, gaps, gapsTitle, subtitle, title } from './data'
 
@@ -49,7 +49,9 @@ export function LostSection({ children }: { children: ReactNode }) {
           <div
             style={{
               marginTop: 'clamp(32px, 3.4cqw, 48px)',
-              background: '#FBF3DB',
+              background: '#FAF3DD',
+              border: '1px solid rgba(10,61,55,0.1)',
+              borderLeft: `4px solid ${gold}`,
               borderRadius: 8,
               padding: 'clamp(24px, 2.8cqw, 38px) clamp(20px, 3.4cqw, 46px)',
               display: 'flex',
@@ -57,7 +59,6 @@ export function LostSection({ children }: { children: ReactNode }) {
               gap: '20px 36px',
               alignItems: 'center',
               justifyContent: 'space-between',
-              boxShadow: `inset 4px 0 0 ${gold}, ${ring(0.1)}`,
             }}
           >
             <div style={{ flex: '1 1 420px', display: 'flex', alignItems: 'center', gap: 18 }}>

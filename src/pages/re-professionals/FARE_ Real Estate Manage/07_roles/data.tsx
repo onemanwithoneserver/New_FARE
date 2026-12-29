@@ -1,4 +1,4 @@
-import { darkGold, green, grey, SITE } from '../../../../shared/theme'
+import { darkGold, green, greenDeep, grey, SITE } from '../../../../shared/theme'
 
 export const title = 'Whatever your role, there is something for you with us'
 
@@ -14,7 +14,7 @@ export const roles = [
       ['Fresher', '#ECE5D3', green],
       ['Executive', '#5BB7AD', green],
       ['Manager', '#2F7F76', '#FFFFFF'],
-      ['Head of department', green, '#FFFFFF'],
+      ['Head of department', greenDeep, '#FFFFFF'],
     ],
     promise: 'Do well now. Get ready for the next role.',
     link: { label: 'See the employee path', href: `${SITE}/find-a-job`, color: green },
@@ -31,7 +31,7 @@ export const roles = [
       ['Starting out', '#B9DDD8', green],
       ['Working independently', '#5BB7AD', green],
       ['Building a team', '#2F7F76', '#FFFFFF'],
-      ['Expanding the business', green, '#FFFFFF'],
+      ['Expanding the business', greenDeep, '#FFFFFF'],
     ],
     promise: 'Find work. Build a team. Grow your business.',
     link: { label: 'See the freelance path', href: `${SITE}/find-freelance-work`, color: darkGold },

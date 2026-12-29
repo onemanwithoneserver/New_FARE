@@ -192,15 +192,21 @@ export function CardArt({ kind }: { kind: CardArtKind }) {
     case 'advanced-chart':
       return (
         <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
-          <rect width="400" height="190" fill="#D3E6E1" />
-          <g fill="#0A3D37">
-            <rect x="112" y="104" width="44" height="58" rx="4" />
-            <rect x="178" y="74" width="44" height="88" rx="4" fill="#0F5A52" />
-            <rect x="244" y="40" width="44" height="122" rx="4" />
+          <rect width="400" height="190" fill="#E6F1EE" />
+          <g stroke="#0A3D37" strokeOpacity="0.09" strokeWidth="1.5">
+            <path d="M76 62H324" strokeDasharray="4 6" />
+            <path d="M76 108H324" strokeDasharray="4 6" />
           </g>
-          <path d="M84 162H316" stroke="#0A3D37" strokeWidth="5" strokeLinecap="round" />
-          <path d="M112 78l64-32 34 10 62-36" fill="none" stroke="#E6C258" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+          <rect x="96" y="112" width="42" height="46" rx="4" fill="#6BBFB5" />
+          <rect x="152" y="88" width="42" height="70" rx="4" fill="#1B766B" />
+          <rect x="208" y="64" width="42" height="94" rx="4" fill="#12544C" />
+          <rect x="264" y="40" width="42" height="118" rx="4" fill="#0A3D37" />
+          <path d="M76 158H324" stroke="#0A3D37" strokeOpacity="0.34" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M117 96L173 70L229 48L285 26" fill="none" stroke="#E6C258" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="117" cy="96" r="4.5" fill="#E6C258" />
+          <circle cx="173" cy="70" r="4.5" fill="#E6C258" />
+          <circle cx="229" cy="48" r="4.5" fill="#E6C258" />
+          <circle cx="285" cy="26" r="5.5" fill="#E6C258" stroke="#0A3D37" strokeWidth="2" />
         </svg>
       )
     case 'funnel-game':

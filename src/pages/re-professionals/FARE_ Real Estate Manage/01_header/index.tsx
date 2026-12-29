@@ -20,7 +20,7 @@ export default function Header({ currentPath = '/' }: { currentPath?: string }) 
     if (!openMenu) return
     const onPointerDown = (e: PointerEvent) => {
       const target = e.target instanceof Element ? e.target : null
-      if (openMenu && !target?.closest('.hsub') && !target?.closest('.hlang')) {
+      if (openMenu && !target?.closest('.hsub') && !target?.closest('.hlang') && !target?.closest('.hmob')) {
         setOpenMenu(null)
       }
     }

@@ -1,12 +1,12 @@
-import { Monitor, Smartphone, Tablet, X } from "lucide-react";
+import { Desktop, DeviceMobile, DeviceTablet, X } from "@phosphor-icons/react";
 import { useRef } from "react";
 import { useDomTranslator, useLanguage } from "../shared/useI18n";
 import Dropdown from "./Dropdown";
 export type ViewMode = "desktop" | "tablet" | "mobile";
 const viewModes = [
-  { mode: "desktop", label: "Desktop", Icon: Monitor },
-  { mode: "tablet", label: "Tablet", Icon: Tablet },
-  { mode: "mobile", label: "Mobile", Icon: Smartphone },
+  { mode: "desktop", label: "Desktop", Icon: Desktop },
+  { mode: "tablet", label: "Tablet", Icon: DeviceTablet },
+  { mode: "mobile", label: "Mobile", Icon: DeviceMobile },
 ] as const;
 interface HeaderProps {
   viewMode: ViewMode;
@@ -40,15 +40,15 @@ export default function Header({
     { value: "hire-associates-leads", label: "Hire Associates & Leads" },
   ];
   return (
-    <header ref={barRef} className="h-[60px] bg-[#FBF9F4]/95 backdrop-blur-md border-b border-[#0A3D37]/12 px-3 sm:px-4 md:px-6 flex items-center justify-between shrink-0 shadow-[0_1px_12px_-6px_rgba(6,38,34,0.16)] relative z-[200] gap-2 sm:gap-4 pointer-events-auto">
+    <header ref={barRef} className="h-[58px] bg-[#FBF9F4]/95 backdrop-blur-md border-b border-[#0A3D37]/10 px-3 sm:px-4 md:px-6 flex items-center justify-between shrink-0 relative z-[200] gap-2 sm:gap-4 pointer-events-auto">
       <div className="flex items-center gap-3 md:gap-6 shrink-0" data-no-translate="true">
         <div className="flex items-center gap-2 text-[#0A3D37] font-black text-lg md:text-xl tracking-wide">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#E6C258] ring-2 ring-[#0A3D37]/15" />
+          <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#E6C258]" />
           <span>FARE</span>
         </div>
       </div>
       <div className="flex items-center justify-center">
-        <div role="group" aria-label="Preview device" className="flex bg-[#F4F0E5] p-0.5 md:p-1 rounded-[8px] border border-[#0A3D37]/12 shadow-inner">
+        <div role="group" aria-label="Preview device" className="flex bg-[#F4F0E5] p-0.5 md:p-1 rounded-[8px] border border-transparent hover:border-[#0A3D37]/12 transition-colors">
           {viewModes.map(({ mode, label, Icon }) => (
             <button
               key={mode}
@@ -57,13 +57,13 @@ export default function Header({
               title={`${label} View`}
               aria-label={`${label} View`}
               aria-pressed={viewMode === mode}
-              className={`flex items-center gap-1.5 px-2 sm:px-3 lg:px-5 py-1 md:py-1.5 rounded-[4px] text-xs md:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2 sm:px-3 lg:px-4 py-1 md:py-1.5 rounded-[4px] text-xs md:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                 viewMode === mode
-                  ? "bg-[#0A3D37] text-[#FBF9F4] shadow-sm"
-                  : "text-[#3F484A] hover:text-[#0A3D37] hover:bg-white/75"
+                  ? "bg-[#0A3D37] text-[#FBF9F4]"
+                  : "text-[#3F484A] hover:text-[#0A3D37] hover:bg-white/80"
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" />
+              <Icon size={16} weight="duotone" className="shrink-0" />
               <span className="hidden lg:inline">{label}</span>
             </button>
           ))}
@@ -88,9 +88,9 @@ export default function Header({
           onClick={onClose}
           title="Close header (Press Ctrl+M to reopen)"
           aria-label="Close header"
-          className="w-8 h-8 sm:w-9 sm:h-9 rounded-[8px] border border-[#0A3D37]/15 bg-white text-[#3F484A] hover:text-[#0A3D37] hover:border-[#E6C258] hover:bg-[#FAF6EC] flex items-center justify-center shadow-sm cursor-pointer shrink-0 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 ease-out"
+          className="w-8 h-8 sm:w-9 sm:h-9 rounded-[8px] border border-transparent hover:border-[#0A3D37]/18 bg-[#F4F0E5]/70 text-[#3F484A] hover:text-[#0A3D37] hover:bg-white flex items-center justify-center cursor-pointer shrink-0 transition-all duration-200"
         >
-          <X className="w-4 h-4 sm:w-5 sm:h-5" />
+          <X size={17} weight="bold" />
         </button>
       </div>
     </header>

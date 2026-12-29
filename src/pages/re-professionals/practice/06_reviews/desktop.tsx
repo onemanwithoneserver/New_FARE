@@ -19,10 +19,10 @@ export default function PracticeReviewsDesktop() {
             </div>
 
             <div
+              className="fare-card"
               style={{
                 background: '#FFFFFF',
                 borderRadius: 8,
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
                 padding: 'clamp(22px, 2.4cqw, 34px)',
               }}
             >
@@ -53,9 +53,9 @@ export default function PracticeReviewsDesktop() {
                 style={{
                   marginTop: 20,
                   background: '#FBF3DB',
+                  border: '1px solid rgba(10,61,55,0.09)',
                   borderRadius: 8,
                   padding: '16px 20px 10px',
-                  boxShadow: '0 6px 16px -10px rgba(150,110,27,0.18)',
                 }}
               >
                 <strong style={{ display: 'block', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, marginBottom: 6, color: green }}>

@@ -27,8 +27,7 @@ export default function HireAssociatesCtaDesktop() {
                 gap: '24px 40px',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <div>
                 <h2

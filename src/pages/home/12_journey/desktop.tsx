@@ -40,7 +40,6 @@ export default function JourneyDesktop() {
                     flexDirection: 'column',
                     justifyContent: 'space-between',
                     gap: 30,
-                    boxShadow: path.border,
                   }}
                 >
                   <div>

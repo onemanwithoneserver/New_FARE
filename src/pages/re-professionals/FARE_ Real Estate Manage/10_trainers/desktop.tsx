@@ -18,9 +18,9 @@ export default function TrainersDesktop() {
           <div
             style={{
               background: '#EBF3F0',
+              border: '1px solid rgba(10,61,55,0.09)',
               borderRadius: 8,
               padding: 'clamp(30px, 4cqw, 58px) clamp(20px, 4cqw, 58px)',
-              boxShadow: '0 16px 38px -24px rgba(6,38,34,0.15)',
             }}
           >
             <p
@@ -132,8 +132,7 @@ export default function TrainersDesktop() {
                         color: green,
                         borderRadius: 8,
                         padding: '26px 26px 26px',
-                        boxShadow: '0 12px 28px -18px rgba(6,38,34,0.14)',
-                      }}
+                                              }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                         <IconBadge size={40} radius={8} background="#FFFFFF" color={i === 0 ? darkGold : green}>

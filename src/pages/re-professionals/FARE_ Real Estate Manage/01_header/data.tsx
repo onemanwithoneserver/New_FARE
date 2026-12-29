@@ -5,7 +5,6 @@ export type NavItem =
   | { label: string; id: string; links: { label: string; href: string }[] }
 
 export const navItems: NavItem[] = [
-  { label: 'Home', href: '/', current: true },
   {
     label: 'RE Professionals',
     id: 'prosub',

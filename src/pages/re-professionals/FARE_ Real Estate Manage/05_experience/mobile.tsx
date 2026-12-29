@@ -67,13 +67,12 @@ export default function ExperienceMobile({ flips, onFlip, areaRef, slide, onSlid
                   aria-label={label}
                   style={{
                     cursor: 'pointer',
-                    border: 0,
+                    border: '1px solid rgba(10,61,55,0.12)',
                     width: 44,
                     height: 44,
                     borderRadius: '50%',
                     background: '#FFFFFF',
                     color: green,
-                    boxShadow: '0 8px 20px -10px rgba(6,38,34,0.2)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

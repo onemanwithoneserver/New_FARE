@@ -19,8 +19,7 @@ export default function TrainersDirectoryDesktop() {
             display: 'grid',
             gap: '30px 56px',
             alignItems: 'center',
-            boxShadow: '0 16px 38px -24px rgba(6,38,34,0.15)',
-          }}
+                      }}
         >
           <div>
             <p style={{ margin: '0 0 8px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: darkGold }}>
@@ -73,8 +72,7 @@ export default function TrainersDirectoryDesktop() {
               borderRadius: 8,
               overflow: 'hidden',
               background: '#FBF9F4',
-              boxShadow: '0 14px 32px -20px rgba(6,38,34,0.16)',
-            }}
+                          }}
           >
             <div
               style={{

@@ -47,8 +47,7 @@ export default function HireEmployeeAdvantageDesktop() {
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                }}
+                                  }}
               >
                 <div style={{ padding: '28px 26px 26px', flex: 1 }}>
                   <h3 style={{ margin: 0, color: green, fontSize: 29, lineHeight: 1.18, fontWeight: 600, letterSpacing: tight }}>{card.title}</h3>
@@ -60,7 +59,8 @@ export default function HireEmployeeAdvantageDesktop() {
                     borderRadius: '8px 8px 0 0',
                     overflow: 'hidden',
                     background: '#FFFFFF',
-                    boxShadow: '0 8px 22px -14px rgba(6,38,34,0.16)',
+                    border: '1px solid rgba(10,61,55,0.09)',
+                    borderBottom: 0,
                   }}
                 >
                   <img

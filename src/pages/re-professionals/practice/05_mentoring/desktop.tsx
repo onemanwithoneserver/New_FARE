@@ -55,8 +55,7 @@ export default function PracticeMentoringDesktop() {
                   width: '100%',
                   height: 'auto',
                   borderRadius: 8,
-                  boxShadow: '0 16px 34px -20px rgba(6,38,34,0.35)',
-                }}
+                                  }}
               />
               <p style={{ margin: '26px 0 8px', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: gold }}>{mentoring.areasTitle}</p>
               <div className="par" style={{ display: 'grid' }}>

@@ -1,24 +1,27 @@
-import { PhoneCall, WhatsappLogo } from '@phosphor-icons/react'
+import { PhoneCall, WhatsappLogo, X } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import type { CSSProperties } from 'react'
-import { AnimatedShinyPill, BlurText, BorderBeam, DotPattern } from '../../../shared/AnimatedUI'
+import { AnimatedShinyPill, BlurText, DotPattern } from '../../../shared/AnimatedUI'
 import { HeroScene3D } from '../../../shared/HeroScene3D'
-import { EASE, gold, green, grey, hairlineShadow, heroGradient, sandMist, tight, wrap } from '../../../shared/theme'
+import { SelectField } from '../../../shared/SelectField'
+import { EASE, gold, green, grey, heroGradient, tight, wrap } from '../../../shared/theme'
 import { formCopy, hero, intents, type ContactHeroProps } from './data'
 
 const inputStyle: CSSProperties = {
   boxSizing: 'border-box',
   width: '100%',
   fontFamily: 'inherit',
-  fontSize: 17.5,
+  fontSize: 16.5,
   lineHeight: 1.4,
   color: green,
-  background: sandMist,
-  border: 0,
+  background: '#FFFFFF',
+  border: '1px solid rgba(10,61,55,0.14)',
   borderRadius: 8,
   padding: '12px 14px',
-  minHeight: 50,
+  minHeight: 48,
 }
+
+const intentOptions = intents.map((opt) => ({ value: opt, label: opt }))
 
 export default function ContactHeroDesktop({ name, onName, intent, onIntent, message, onMessage }: ContactHeroProps) {
   const lines = ['Hi FARE.']
@@ -35,14 +38,15 @@ export default function ContactHeroDesktop({ name, onName, intent, onIntent, mes
           style={{
             background: heroGradient,
             position: 'relative',
-            overflow: 'hidden',
+            overflow: 'visible',
             color: '#FFFFFF',
             borderRadius: 8,
-            boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
           }}
         >
-          <DotPattern opacity={0.48} />
-          <HeroScene3D opacity={0.44} />
+          <div aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: 8, overflow: 'hidden', pointerEvents: 'none' }}>
+            <DotPattern opacity={0.42} />
+            <HeroScene3D opacity={0.38} />
+          </div>
           <div className="cth" style={{ position: 'relative', zIndex: 2, display: 'grid', alignItems: 'center' }}>
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -88,7 +92,7 @@ export default function ContactHeroDesktop({ name, onName, intent, onIntent, mes
                     padding: '13px 24px',
                     background: 'rgba(255,255,255,0.09)',
                     color: '#FFFFFF',
-                    boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.28)',
+                    border: '1px solid rgba(255,255,255,0.22)',
                   }}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 9 }}>
@@ -108,46 +112,75 @@ export default function ContactHeroDesktop({ name, onName, intent, onIntent, mes
               style={{
                 position: 'relative',
                 margin: 0,
-                background: 'rgba(255,255,255,0.98)',
+                background: '#FBF9F4',
                 color: green,
                 borderRadius: 8,
+                border: '1px solid rgba(255,255,255,0.22)',
                 display: 'grid',
                 gap: 16,
-                boxShadow: hairlineShadow,
               }}
             >
-              <BorderBeam duration={10} borderRadius={8} />
               <h3 style={{ margin: 0, color: green, fontSize: 'clamp(23px, 1.9cqw, 27px)', lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
                 {formCopy.title}
               </h3>
 
               <label htmlFor="c_n" style={{ display: 'block' }}>
-                <span style={{ display: 'block', margin: '0 0 6px', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: green }}>
+                <span style={{ display: 'block', margin: '0 0 6px', fontSize: 15.5, lineHeight: 1.4, fontWeight: 600, color: green }}>
                   {formCopy.nameLabel}
                 </span>
-                <input id="c_n" className="cin" autoComplete="name" type="text" value={name} onChange={(e) => onName(e.target.value)} style={inputStyle} />
+                <span style={{ position: 'relative', display: 'block' }}>
+                  <input
+                    id="c_n"
+                    className="cin fare-field"
+                    autoComplete="name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => onName(e.target.value)}
+                    style={{ ...inputStyle, paddingRight: name ? 38 : 14 }}
+                  />
+                  {name && (
+                    <button
+                      type="button"
+                      aria-label="Clear name"
+                      onClick={() => onName('')}
+                      className="fare-clear-btn"
+                      style={{
+                        position: 'absolute',
+                        right: 10,
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        width: 24,
+                        height: 24,
+                        borderRadius: '50%',
+                        border: 0,
+                        background: '#F4F0E5',
+                        color: green,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <X size={13} weight="bold" />
+                    </button>
+                  )}
+                </span>
               </label>
 
-              <label htmlFor="c_w" style={{ display: 'block' }}>
-                <span style={{ display: 'block', margin: '0 0 6px', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: green }}>
+              <div style={{ display: 'block' }}>
+                <label htmlFor="c_w" style={{ display: 'block', margin: '0 0 6px', fontSize: 15.5, lineHeight: 1.4, fontWeight: 600, color: green }}>
                   {formCopy.intentLabel}
-                </span>
-                <select id="c_w" className="cin cse" value={intent} onChange={(e) => onIntent(e.target.value)} style={inputStyle}>
-                  {intents.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                </label>
+                <SelectField id="c_w" value={intent} options={intentOptions} onChange={onIntent} variant="field" ariaLabel={formCopy.intentLabel} />
+              </div>
 
               <label htmlFor="c_m" style={{ display: 'block' }}>
-                <span style={{ display: 'block', margin: '0 0 6px', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: green }}>
+                <span style={{ display: 'block', margin: '0 0 6px', fontSize: 15.5, lineHeight: 1.4, fontWeight: 600, color: green }}>
                   {formCopy.messageLabel}
                 </span>
                 <textarea
                   id="c_m"
-                  className="cin"
+                  className="cin fare-field"
                   rows={3}
                   placeholder={formCopy.messagePlaceholder}
                   value={message}

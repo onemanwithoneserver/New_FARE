@@ -71,8 +71,7 @@ export default function HireEmployeeProfileInsideDesktop() {
               borderRadius: 8,
               overflow: 'hidden',
               background: '#FBF9F4',
-              boxShadow: '0 14px 32px -20px rgba(6,38,34,0.16)',
-            }}
+                          }}
           >
             <div style={{ background: '#FFFFFF', padding: '9px 14px', display: 'flex', gap: 12, alignItems: 'center' }}>
               <span aria-hidden="true" style={{ display: 'flex', gap: 6 }}>

@@ -18,9 +18,9 @@ export default function LostCustomerMobile() {
               style={{
                 listStyle: 'none',
                 background: '#EBF3F0',
+                border: '1px solid rgba(10,61,55,0.09)',
                 borderRadius: 8,
                 padding: '16px 18px',
-                boxShadow: '0 10px 24px -16px rgba(6,38,34,0.14)',
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: 13,

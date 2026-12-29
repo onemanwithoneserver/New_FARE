@@ -1,4 +1,4 @@
-import { Check, ChevronDown, X } from "lucide-react";
+import { CaretDown, Check, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   forwardRef,
@@ -209,8 +209,8 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
                           background: "#FBF9F4",
                           borderTopLeftRadius: 8,
                           borderTopRightRadius: 8,
-                          boxShadow:
-                            "0 -12px 40px -10px rgba(6, 38, 34, 0.32), inset 0 1px 0 rgba(255,255,255,0.8)",
+                          borderTop: "1px solid rgba(10, 61, 55, 0.12)",
+                          boxShadow: "0 -10px 28px -16px rgba(6, 38, 34, 0.22)",
                           display: "flex",
                           flexDirection: "column",
                           pointerEvents: "auto",
@@ -229,7 +229,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
                               aria-label="Close view menu"
                               className="w-8 h-8 rounded-full bg-[#F4F0E5] text-[#0A3D37] flex items-center justify-center cursor-pointer"
                             >
-                              <X size={16} />
+                              <X size={16} weight="bold" />
                             </button>
                           </div>
                         </div>
@@ -249,14 +249,15 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
                                 }}
                                 className={`flex items-center justify-between gap-3 px-4 py-3 rounded-[8px] text-[15px] font-semibold cursor-pointer transition-colors ${
                                   isSelected
-                                    ? "bg-[#0A3D37] text-[#FBF9F4] shadow-sm"
-                                    : "bg-white text-[#0A3D37] border border-[#0A3D37]/10 active:bg-[#F4F0E5]"
+                                    ? "bg-[#0A3D37] text-[#FBF9F4]"
+                                    : "bg-white text-[#0A3D37] border border-transparent hover:border-[#0A3D37]/14 active:bg-[#F4F0E5]"
                                 }`}
                               >
                                 <span className="leading-snug">{opt.label}</span>
                                 {isSelected && (
                                   <Check
                                     size={17}
+                                    weight="bold"
                                     className="shrink-0 text-[#E6C258]"
                                   />
                                 )}
@@ -285,8 +286,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
                         WebkitBackdropFilter: "blur(18px)",
                         borderRadius: 8,
                         border: "1px solid rgba(10, 61, 55, 0.14)",
-                        boxShadow:
-                          "0 20px 48px -12px rgba(6, 38, 34, 0.28), 0 0 0 1px rgba(230, 194, 88, 0.22)",
+                        boxShadow: "0 12px 28px -16px rgba(6, 38, 34, 0.18)",
                         overflowY: "auto",
                         pointerEvents: "auto",
                       }}
@@ -335,6 +335,7 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
                               {isSelected && (
                                 <Check
                                   size={15}
+                                  weight="bold"
                                   className="shrink-0 text-[#E6C258]"
                                 />
                               )}
@@ -369,12 +370,12 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
           className={`
             w-full min-w-0 flex items-center justify-between gap-2
             ${sizeClasses[size]}
-            bg-white/95 backdrop-blur-md
-            border border-[#0A3D37]/15 rounded-[8px] font-semibold text-[#0A3D37]
-            shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C258] focus-visible:border-[#0A3D37]
-            disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-sm
-            ${isOpen ? "border-[#0A3D37]/50 shadow-md ring-2 ring-[#E6C258]/40" : "hover:border-[#0A3D37]/30"}
+            bg-white
+            border rounded-[8px] font-semibold text-[#0A3D37]
+            transition-all duration-200 cursor-pointer
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A3D37]/15 focus-visible:border-[#0A3D37]
+            disabled:opacity-50 disabled:cursor-not-allowed
+            ${isOpen ? "border-[#0A3D37]/50 ring-2 ring-[#0A3D37]/10" : "border-[#0A3D37]/12 hover:border-[#0A3D37]/28"}
           `}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
@@ -382,8 +383,9 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
           <span className="truncate min-w-0 text-left">
             {selectedOption?.label || "Select..."}
           </span>
-          <ChevronDown
-            size={16}
+          <CaretDown
+            size={15}
+            weight="bold"
             className={`transition-transform duration-200 shrink-0 ${isOpen ? "rotate-180 text-[#966E1B]" : "text-[#3F484A]"}`}
           />
         </button>

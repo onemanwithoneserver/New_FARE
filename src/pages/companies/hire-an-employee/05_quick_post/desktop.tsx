@@ -66,7 +66,7 @@ export default function HireEmployeeQuickPostDesktop() {
                     <p style={{ margin: '3px 0 0', fontSize: 17, lineHeight: 1.45, color: grey }}>{quickPostHeader.step1.subtitle}</p>
                   </div>
                 </div>
-                <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden', boxShadow: '0 12px 28px -18px rgba(6,38,34,0.14)' }}>
+                <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden' }}>
                   <div className="cw">
                     <img
                       alt={quickPostHeader.step1.desktopAlt}
@@ -96,7 +96,7 @@ export default function HireEmployeeQuickPostDesktop() {
                     <p style={{ margin: '3px 0 0', fontSize: 17, lineHeight: 1.45, color: grey }}>{quickPostHeader.step2.subtitle}</p>
                   </div>
                 </div>
-                <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden', boxShadow: '0 12px 28px -18px rgba(6,38,34,0.14)' }}>
+                <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden' }}>
                   <div className="cw">
                     <img
                       alt={quickPostHeader.step2.alt}
@@ -130,7 +130,7 @@ export default function HireEmployeeQuickPostDesktop() {
             </p>
           </div>
 
-          <div className="pcp pf" style={{ background: '#EEF5F2', borderRadius: 8, boxShadow: '0 14px 32px -22px rgba(6,38,34,0.14)' }}>
+          <div className="pcp pf" style={{ background: '#EEF5F2', borderRadius: 8 }}>
             <div style={{ display: 'flex', gap: 13, alignItems: 'flex-start', marginBottom: 16 }}>
               <StepBadge num={quickPostHeader.step3.number} />
               <div style={{ paddingTop: 3 }}>
@@ -166,9 +166,9 @@ export default function HireEmployeeQuickPostDesktop() {
                         style={{
                           listStyle: 'none',
                           background: '#FFFFFF',
+                          border: '1px solid rgba(10,61,55,0.09)',
                           borderRadius: 8,
                           padding: '12px 15px',
-                          boxShadow: '0 8px 20px -14px rgba(6,38,34,0.12)',
                         }}
                       >
                         <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.35, fontWeight: 600, color: green }}>{cand.name}</p>

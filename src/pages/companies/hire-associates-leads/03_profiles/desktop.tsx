@@ -34,8 +34,7 @@ export default function HireAssociatesProfilesDesktop() {
                   padding: 'clamp(24px, 2.6cqw, 38px)',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                }}
+                                  }}
               >
                 <h3 style={{ margin: 0, color: green, fontSize: 29, lineHeight: 1.18, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
                   {card.title}

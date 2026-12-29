@@ -1,17 +1,21 @@
 import {
   BookOpenText,
   Briefcase,
+  CaretDown,
   ChalkboardTeacher,
+  Check,
   Compass,
+  Globe,
   Handshake,
+  List,
   Target,
   TrendUp,
   UserCheck,
   UsersThree,
+  X,
 } from '@phosphor-icons/react'
-import { Check, ChevronDown, Globe } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { FareLogoMark } from '../../../../components/FareLogoMark'
 import { darkGold, EASE, gold, green, sandMist } from '../../../../shared/theme'
 import { SmartLink } from '../../../../shared/SmartLink'
@@ -31,16 +35,21 @@ const dropdownIcons: Record<string, ReactNode> = {
 
 export function HeaderShell({
   isScrolled = false,
+  compact = false,
   nav,
   actions,
+  drawer,
 }: {
   isScrolled?: boolean
-  nav: ReactNode
+  compact?: boolean
+  nav?: ReactNode
   actions: ReactNode
+  drawer?: ReactNode
 }) {
+  const headerClass = [isScrolled ? 'hd is-scrolled' : 'hd', compact ? 'hd-compact' : ''].filter(Boolean).join(' ')
   return (
     <header
-      className={isScrolled ? 'hd is-scrolled' : 'hd'}
+      className={headerClass}
       style={{
         maxWidth: 1296,
         margin: '0 auto',
@@ -49,11 +58,12 @@ export function HeaderShell({
         backdropFilter: isScrolled ? 'blur(18px)' : 'none',
         WebkitBackdropFilter: isScrolled ? 'blur(18px)' : 'none',
         borderRadius: 999,
+        border: isScrolled ? '1px solid rgba(10,61,55,0.14)' : '1px solid transparent',
         boxShadow: isScrolled
-          ? '0 0 0 1.5px rgba(10,61,55,0.22), 0 18px 40px -14px rgba(6,38,34,0.26)'
+          ? '0 10px 26px -18px rgba(6,38,34,0.18)'
           : 'none',
-        padding: isScrolled ? '9px 14px 9px 18px' : '8px 4px',
-        transition: 'background-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease',
+        padding: isScrolled ? (compact ? '7px 12px' : '9px 14px 9px 18px') : compact ? '6px 4px' : '8px 4px',
+        transition: 'background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease',
       }}
     >
       <div className="hd-inner">
@@ -76,19 +86,210 @@ export function HeaderShell({
             }}
           >
             <motion.div
-              animate={{ scale: isScrolled ? 0.9 : 1 }}
+              animate={{ scale: isScrolled ? (compact ? 0.92 : 0.9) : 1 }}
               transition={{ duration: 0.22, ease: EASE }}
               style={{ display: 'inline-flex' }}
             >
-              <FareLogoMark style={{ width: isScrolled ? 88 : 98 }} />
+              <FareLogoMark style={{ width: compact ? (isScrolled ? 76 : 82) : isScrolled ? 88 : 98 }} />
             </motion.div>
           </SmartLink>
         </motion.div>
 
-        <div className="hd-nav-slot">{nav}</div>
+        {nav && <div className="hd-nav-slot">{nav}</div>}
         <div className="hd-actions-slot">{actions}</div>
       </div>
+      {drawer}
     </header>
+  )
+}
+
+export function HamburgerButton({
+  openMenu,
+  onToggleMenu,
+}: Pick<HeaderProps, 'openMenu' | 'onToggleMenu'>) {
+  const isOpen = openMenu === 'mob'
+  return (
+    <button
+      type="button"
+      className="hmenu-btn hmob"
+      aria-label={isOpen ? 'Close menu' : 'Open menu'}
+      aria-expanded={isOpen}
+      aria-controls="mob-nav-drawer"
+      onClick={() => onToggleMenu('mob')}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: 38,
+        height: 38,
+        borderRadius: '50%',
+        border: isOpen ? '1px solid rgba(10,61,55,0.22)' : '1px solid rgba(10,61,55,0.1)',
+        background: isOpen ? green : '#F4F0E5',
+        color: isOpen ? '#FFFFFF' : green,
+        cursor: 'pointer',
+        flex: 'none',
+      }}
+    >
+      {isOpen ? <X aria-hidden="true" size={18} weight="bold" /> : <List aria-hidden="true" size={19} weight="bold" />}
+    </button>
+  )
+}
+
+export function MobileNavDrawer({
+  openMenu,
+  onClose,
+  currentPath = '/',
+}: {
+  openMenu: string | null
+  onClose: () => void
+  currentPath?: string
+}) {
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(() => {
+    const activeGroup = navItems.find(
+      (item) => 'links' in item && item.links.some((link) => currentPath !== '/' && link.href.endsWith(currentPath)),
+    )
+    return activeGroup && 'id' in activeGroup ? activeGroup.id : 'prosub'
+  })
+
+  return (
+    <AnimatePresence>
+      {openMenu === 'mob' && (
+        <motion.nav
+          id="mob-nav-drawer"
+          aria-label="Mobile navigation"
+          className="hmob hmob-panel"
+          initial={{ opacity: 0, y: -8, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -8, scale: 0.985 }}
+          transition={{ duration: 0.2, ease: EASE }}
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: 'calc(100% + 10px)',
+            zIndex: 9999,
+            background: 'rgba(255,255,255,0.98)',
+            backdropFilter: 'blur(18px)',
+            WebkitBackdropFilter: 'blur(18px)',
+            borderRadius: 8,
+            border: '1px solid rgba(10,61,55,0.14)',
+            boxShadow: '0 16px 36px -18px rgba(6,38,34,0.22)',
+            padding: 10,
+            maxHeight: '72vh',
+            overflowY: 'auto',
+            boxSizing: 'border-box',
+          }}
+        >
+          <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 4 }}>
+            {navItems.map((item) => {
+              if ('links' in item) {
+                const isGroupOpen = expandedGroup === item.id
+                const hasActiveChild = item.links.some((link) => currentPath !== '/' && link.href.endsWith(currentPath))
+                return (
+                  <li key={item.id} style={{ listStyle: 'none' }}>
+                    <button
+                      type="button"
+                      aria-expanded={isGroupOpen}
+                      onClick={() => setExpandedGroup((curr) => (curr === item.id ? null : item.id))}
+                      style={{
+                        width: '100%',
+                        boxSizing: 'border-box',
+                        border: 0,
+                        borderRadius: 8,
+                        padding: '11px 14px',
+                        background: hasActiveChild || isGroupOpen ? sandMist : 'transparent',
+                        color: green,
+                        fontFamily: 'inherit',
+                        fontSize: 15.5,
+                        fontWeight: 600,
+                        lineHeight: 1.35,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <span>{item.label}</span>
+                      <CaretDown
+                        aria-hidden="true"
+                        size={15}
+                        weight="bold"
+                        style={{
+                          transition: 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)',
+                          transform: isGroupOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                          color: darkGold,
+                        }}
+                      />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isGroupOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2, ease: EASE }}
+                          style={{ overflow: 'hidden' }}
+                        >
+                          <div style={{ padding: '4px 0 6px 8px', display: 'grid', gap: 2 }}>
+                            {item.links.map((link) => {
+                              const isCurrentLink = currentPath !== '/' && link.href.endsWith(currentPath)
+                              return (
+                                <SmartLink
+                                  key={link.href}
+                                  href={link.href}
+                                  aria-current={isCurrentLink ? 'page' : undefined}
+                                  className="hsp-item"
+                                  onClick={onClose}
+                                  style={isCurrentLink ? { background: gold, color: green } : undefined}
+                                >
+                                  <span className="hsp-icon" aria-hidden="true">
+                                    {dropdownIcons[link.label]}
+                                  </span>
+                                  <span>{link.label}</span>
+                                </SmartLink>
+                              )
+                            })}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </li>
+                )
+              }
+
+              const isCurrent = item.href === currentPath
+              return (
+                <li key={item.label} style={{ listStyle: 'none' }}>
+                  <SmartLink
+                    href={item.href}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    onClick={onClose}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '11px 14px',
+                      borderRadius: 8,
+                      textDecoration: 'none',
+                      fontSize: 15.5,
+                      fontWeight: 600,
+                      lineHeight: 1.35,
+                      color: green,
+                      background: isCurrent ? sandMist : 'transparent',
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    {isCurrent && <Check size={15} weight="bold" style={{ color: darkGold }} />}
+                  </SmartLink>
+                </li>
+              )
+            })}
+          </ul>
+        </motion.nav>
+      )}
+    </AnimatePresence>
   )
 }
 
@@ -128,10 +329,10 @@ export function MainNav({
                 style={{ background: openMenu === item.id || hasActiveChild ? sandMist : 'transparent' }}
               >
                 <span>{item.label}</span>
-                <ChevronDown
+                <CaretDown
                   aria-hidden="true"
-                  size={15}
-                  strokeWidth={2.2}
+                  size={14}
+                  weight="bold"
                   style={{
                     flex: 'none',
                     display: 'block',
@@ -253,7 +454,6 @@ export function LanguageSwitch({
           alignItems: 'center',
           gap: compact ? 6 : 8,
           boxSizing: 'border-box',
-          border: 0,
           cursor: 'pointer',
           fontFamily: 'inherit',
           fontSize: compact ? 14 : 15,
@@ -262,19 +462,19 @@ export function LanguageSwitch({
           padding: compact ? '8px 10px' : '9px 13px 9px 12px',
           borderRadius: 999,
           color: green,
-          background: isOpen ? '#ECE6D6' : '#F4F0E5',
-          boxShadow: isOpen ? 'inset 0 0 0 1px rgba(10,61,55,0.22)' : 'inset 0 0 0 1px rgba(10,61,55,0.09)',
-          transition: 'background-color 0.2s ease, box-shadow 0.2s ease',
+          background: isOpen ? '#ECE6D6' : '#F4F0E4',
+          border: isOpen ? '1px solid rgba(10,61,55,0.24)' : '1px solid transparent',
+          transition: 'background-color 0.2s ease, border-color 0.2s ease',
         }}
       >
-        <Globe aria-hidden="true" size={16} strokeWidth={1.9} style={{ color: darkGold, flex: 'none', display: 'block' }} />
+        <Globe aria-hidden="true" size={17} weight="duotone" style={{ color: darkGold, flex: 'none', display: 'block' }} />
         <span lang={active.code} data-no-translate="true" className={compact ? 'hlang-code' : undefined}>
           {compact ? active.short : active.name}
         </span>
-        <ChevronDown
+        <CaretDown
           aria-hidden="true"
-          size={14}
-          strokeWidth={2.2}
+          size={13}
+          weight="bold"
           style={{
             flex: 'none',
             display: 'block',
@@ -308,8 +508,8 @@ export function LanguageSwitch({
               listStyle: 'none',
               background: '#FFFFFF',
               borderRadius: 8,
-              boxShadow: '0 0 0 1px rgba(10,61,55,0.1), 0 14px 32px -14px rgba(10,61,55,0.2)',
-              boxSizing: 'border-box',
+              border: '1px solid rgba(10,61,55,0.12)',
+                            boxSizing: 'border-box',
             }}
           >
             {languages.map(({ code, name }, index) => {
@@ -360,7 +560,7 @@ export function LanguageSwitch({
                         transition={{ duration: 0.16, ease: EASE }}
                         style={{ display: 'inline-flex', alignItems: 'center', color: darkGold }}
                       >
-                        <Check size={15} strokeWidth={2.5} />
+                        <Check size={15} weight="bold" />
                       </motion.span>
                     )}
                   </button>

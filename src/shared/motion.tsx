@@ -25,38 +25,14 @@ export function Reveal({ children, delay = 0, y = 20, className, style }: Reveal
     }
 
     const root = findScrollContainer(el)
-    let shown = false
-    const show = () => {
-      if (shown) return
-      shown = true
-      setVisible(true)
-    }
-
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting || entry.intersectionRatio > 0)) {
-          show()
-          observer.disconnect()
-        }
+        entries.forEach((entry) => setVisible(entry.isIntersecting))
       },
-      { root, threshold: 0.02, rootMargin: '0px 0px -16px 0px' },
+      { root, threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
     )
-
-    const raf = requestAnimationFrame(() => {
-      const rect = el.getBoundingClientRect()
-      const rootRect = root ? root.getBoundingClientRect() : { top: 0, bottom: window.innerHeight }
-      if (rect.top < rootRect.bottom - 12 && rect.bottom > rootRect.top) {
-        show()
-        observer.disconnect()
-      } else {
-        observer.observe(el)
-      }
-    })
-
-    return () => {
-      cancelAnimationFrame(raf)
-      observer.disconnect()
-    }
+    observer.observe(el)
+    return () => observer.disconnect()
   }, [])
 
   return (
@@ -64,7 +40,7 @@ export function Reveal({ children, delay = 0, y = 20, className, style }: Reveal
       ref={ref}
       initial={{ opacity: 0, y }}
       animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration: 0.52, delay, ease: EASE }}
+      transition={{ duration: visible ? 0.52 : 0.2, delay: visible ? delay : 0, ease: EASE }}
       className={className}
       style={style}
     >

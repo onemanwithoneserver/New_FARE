@@ -17,7 +17,7 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
     <LostSection>
       <Reveal delay={0.04}>
         <div className="zpw" style={{ display: 'grid', marginTop: 'clamp(28px, 2.8cqw, 42px)', alignItems: 'stretch' }}>
-          <ul aria-label="Sales stages" style={{ margin: 0, padding: 0, display: 'grid', gap: 4, alignContent: 'start' }}>
+          <ul aria-label="Sales stages" style={{ margin: 0, padding: 0, borderBottom: '1px solid rgba(10,61,55,0.14)', alignSelf: 'start' }}>
             {stages.map(({ name }, i) => {
               const StageIcon = stageIcons[i] ?? UsersThree
               const isSelected = stage === i
@@ -32,13 +32,13 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
                       font: 'inherit',
                       cursor: 'pointer',
                       border: 0,
-                      borderBottom: isSelected ? '1px solid transparent' : '1px solid rgba(10,61,55,0.08)',
-                      borderRadius: 8,
+                      borderTop: '1px solid rgba(10,61,55,0.14)',
+                      borderRadius: isSelected ? 4 : 0,
                       background: isSelected ? gold : 'transparent',
                       color: green,
                       width: '100%',
                       textAlign: 'left',
-                      padding: '13px 16px',
+                      padding: '14px 16px',
                       fontSize: 'clamp(18.5px, 1.5cqw, 21px)',
                       lineHeight: 1.28,
                       fontWeight: 600,
@@ -46,7 +46,6 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
                       display: 'flex',
                       alignItems: 'center',
                       gap: 12,
-                      boxShadow: isSelected ? '0 10px 24px -14px rgba(150,110,27,0.42)' : 'none',
                     }}
                   >
                     <StageIcon
@@ -65,13 +64,13 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
             aria-live="polite"
             style={{
               background: '#EBF3F0',
+              border: '1px solid rgba(10,61,55,0.1)',
               borderRadius: 8,
               padding: 'clamp(30px, 4cqw, 56px)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
               boxSizing: 'border-box',
-              boxShadow: '0 16px 36px -22px rgba(6,38,34,0.16)',
               position: 'relative',
               overflow: 'hidden',
             }}

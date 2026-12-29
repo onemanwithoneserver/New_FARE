@@ -26,8 +26,7 @@ export default function LearnWebinarsDesktop() {
                   boxSizing: 'border-box',
                   background: '#FFFFFF',
                   borderRadius: 8,
-                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                  padding: 'clamp(22px, 2.2cqw, 32px)',
+                                    padding: 'clamp(22px, 2.2cqw, 32px)',
                 }}
               >
                 <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>

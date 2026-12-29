@@ -49,7 +49,7 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
             })}
           </div>
 
-          <div style={{ marginTop: 14, background: '#FFFFFF', borderRadius: 8, boxShadow: '0 14px 34px -22px rgba(6,38,34,0.14)', overflow: 'hidden' }}>
+          <div style={{ marginTop: 14, background: '#FFFFFF', borderRadius: 8, overflow: 'hidden' }}>
             <ul className="jls" style={{ margin: 0, padding: 0 }}>
               <AnimatePresence mode="popLayout">
                 {filtered.map((job) => (

@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { motion } from 'motion/react'
 import type { CSSProperties, ReactNode, SVGProps } from 'react'
 import { SmartLink } from './SmartLink'
 import { bareList, gold, green, line } from './theme'
@@ -49,9 +50,11 @@ export function IconBadge({
   const safeRadius = radius === 999 || radius === 8 || radius === 4 || radius === 2 ? radius : radius <= 4 ? 4 : 8
   const hasBorder = borderColor !== 'transparent'
   return (
-    <span
+    <motion.span
       aria-hidden="true"
       className="fare-icon-badge"
+      whileHover={{ scale: 1.07, rotate: -3 }}
+      transition={{ type: 'spring', stiffness: 360, damping: 22 }}
       style={{
         flex: 'none',
         width: size,
@@ -59,9 +62,8 @@ export function IconBadge({
         borderRadius: safeRadius,
         background,
         color,
-        boxShadow: hasBorder
-          ? `inset 0 0 0 1px ${borderColor}, 0 4px 12px -6px rgba(6,38,34,0.18)`
-          : '0 6px 14px -8px rgba(6,38,34,0.16)',
+        border: hasBorder ? `1px solid ${borderColor}` : '1px solid rgba(10,61,55,0.08)',
+        boxSizing: 'border-box',
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -69,7 +71,7 @@ export function IconBadge({
       }}
     >
       {children}
-    </span>
+    </motion.span>
   )
 }
 
@@ -77,19 +79,17 @@ const buttonTones: Record<'gold' | 'ghost' | 'dark', CSSProperties> = {
   gold: {
     background: `linear-gradient(135deg, ${gold} 0%, #DFB544 100%)`,
     color: green,
-    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.42), 0 8px 20px -12px rgba(230,194,88,0.55)',
   },
   ghost: {
     background: 'rgba(255,255,255,0.09)',
     color: '#FFFFFF',
-    boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.3)',
+    border: '1px solid rgba(255,255,255,0.24)',
     backdropFilter: 'blur(8px)',
     WebkitBackdropFilter: 'blur(8px)',
   },
   dark: {
     background: `linear-gradient(135deg, ${green} 0%, #12544C 100%)`,
     color: '#FFFFFF',
-    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 20px -12px rgba(6,38,34,0.45)',
   },
 }
 

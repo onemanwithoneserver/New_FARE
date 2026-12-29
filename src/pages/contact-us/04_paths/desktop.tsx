@@ -29,8 +29,7 @@ export default function ContactPathsDesktop() {
                     background: group.background,
                     borderRadius: 8,
                     padding: 'clamp(22px, 2.2cqw, 30px)',
-                    boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                  }}
+                                      }}
                 >
                   <IconBadge
                     size={40}

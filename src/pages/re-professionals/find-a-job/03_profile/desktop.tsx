@@ -30,8 +30,7 @@ export default function FindAJobProfileDesktop() {
                 padding: 'clamp(24px, 2.2cqw, 32px)',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <IconBadge size={40} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 14 }}>
                 <Sparkle size={20} weight="duotone" />
@@ -73,8 +72,7 @@ export default function FindAJobProfileDesktop() {
                 padding: 'clamp(24px, 2.2cqw, 32px)',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <IconBadge size={40} radius={8} background="#FFFFFF" color={darkGold} style={{ marginBottom: 14 }}>
                 <Trophy size={20} weight="duotone" />
@@ -98,8 +96,7 @@ export default function FindAJobProfileDesktop() {
                 padding: 'clamp(24px, 2.2cqw, 32px)',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <IconBadge size={40} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 14 }}>
                 <Medal size={20} weight="duotone" />
@@ -138,8 +135,7 @@ export default function FindAJobProfileDesktop() {
                 padding: 'clamp(24px, 2.2cqw, 32px)',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <IconBadge size={40} radius={8} background="#FFFFFF" color={darkGold} style={{ marginBottom: 14 }}>
                 <BookOpenText size={20} weight="duotone" />
@@ -160,8 +156,7 @@ export default function FindAJobProfileDesktop() {
                 padding: 'clamp(24px, 2.2cqw, 32px)',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <IconBadge size={40} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 14 }}>
                 <SealCheck size={20} weight="duotone" />

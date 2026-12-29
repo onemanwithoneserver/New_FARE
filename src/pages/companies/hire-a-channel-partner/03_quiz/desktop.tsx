@@ -32,8 +32,7 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
                 background: '#EBF3F0',
                 borderRadius: 8,
                 padding: 'clamp(26px, 3.4cqw, 50px) clamp(20px, 3.4cqw, 50px)',
-                boxShadow: '0 14px 34px -22px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <p style={{ margin: '0 0 14px', color: darkGold, fontSize: 18, lineHeight: 1.35, fontWeight: 600 }}>{quizContent.buyerPrompt}</p>
 
@@ -43,7 +42,7 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
                   background: '#F4F0E5',
                   borderRadius: 8,
                   padding: 'clamp(18px, 2cqw, 26px)',
-                  boxShadow: '0 8px 20px -14px rgba(6,38,34,0.12)',
+                  border: '1px solid rgba(10,61,55,0.09)',
                 }}
               >
                 <p className="cbi" style={{ background: '#FFFFFF', color: green }}>
@@ -152,8 +151,7 @@ export default function HireChannelPartnerQuizDesktop({ selectedId, onSelect }: 
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'center',
-                    boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                  }}
+                                      }}
                 >
                   <h3 style={{ margin: 0, color: green, fontSize: 29, lineHeight: 1.18, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>
                     {res.title}

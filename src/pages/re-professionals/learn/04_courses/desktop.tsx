@@ -22,8 +22,7 @@ export default function LearnCoursesDesktop() {
               marginTop: 'clamp(24px, 2.4cqw, 34px)',
               borderRadius: 8,
               background: '#EEF5F2',
-              boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-            }}
+                          }}
           >
             <div className="lkg" aria-hidden="true" style={{ display: 'grid', gap: 18, padding: 22, filter: 'blur(7px)', opacity: 0.75 }}>
               {previewCards.map((card) => (
@@ -50,6 +49,7 @@ export default function LearnCoursesDesktop() {
                   backdropFilter: 'blur(12px)',
                   WebkitBackdropFilter: 'blur(12px)',
                   borderRadius: 8,
+                  border: '1px solid rgba(10,61,55,0.1)',
                   boxShadow: hairlineShadow,
                   padding: '30px 28px',
                   textAlign: 'center',

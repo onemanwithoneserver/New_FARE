@@ -5,23 +5,29 @@ const svgBase: CSSProperties = { display: 'block', width: '100%', height: 'auto'
 export function PlottedIllustration() {
   return (
     <svg aria-hidden="true" viewBox="0 0 320 112" style={svgBase}>
-      <rect width="320" height="112" rx="10" fill="#ECE6D5" />
-      <path d="M0 78h320M116 0v112M216 0v112" stroke="#FBF9F4" strokeWidth="8" />
-      <path d="M0 78h320M116 0v112M216 0v112" stroke="#0A3D37" strokeOpacity="0.14" strokeWidth="1" strokeDasharray="4 4" />
-      <rect x="20" y="16" width="84" height="50" rx="6" fill="#E3EFEC" stroke="#0A3D37" strokeOpacity="0.18" strokeWidth="1.2" />
-      <rect x="128" y="16" width="76" height="50" rx="6" fill="#E6C258" fillOpacity="0.45" stroke="#966E1B" strokeOpacity="0.4" strokeWidth="1.4" />
-      <rect x="228" y="16" width="72" height="50" rx="6" fill="#F8F5EC" stroke="#0A3D37" strokeOpacity="0.18" strokeWidth="1.2" />
-      <circle cx="134" cy="22" r="2.6" fill="#0A3D37" />
-      <circle cx="198" cy="22" r="2.6" fill="#0A3D37" />
-      <circle cx="134" cy="60" r="2.6" fill="#0A3D37" />
-      <circle cx="198" cy="60" r="2.6" fill="#0A3D37" />
-      <circle cx="42" cy="40" r="10" fill="#2F7F76" fillOpacity="0.8" />
-      <circle cx="62" cy="46" r="7" fill="#5BB7AD" fillOpacity="0.85" />
-      <circle cx="256" cy="38" r="9" fill="#2F7F76" fillOpacity="0.65" />
-      <circle cx="278" cy="48" r="6" fill="#5BB7AD" fillOpacity="0.75" />
-      <rect x="20" y="88" width="84" height="14" rx="4" fill="#D4E6E1" />
-      <rect x="128" y="88" width="76" height="14" rx="4" fill="#D4E6E1" />
-      <rect x="228" y="88" width="72" height="14" rx="4" fill="#D4E6E1" />
+      <defs>
+        <filter id="ill-shadow-plot" x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#062622" floodOpacity="0.1" />
+        </filter>
+      </defs>
+      <rect width="320" height="112" rx="8" fill="#F2EDE1" />
+      <path d="M0 78h320M116 0v112M216 0v112" stroke="#FBF9F4" strokeWidth="7" />
+      <g filter="url(#ill-shadow-plot)">
+        <rect x="20" y="16" width="84" height="50" rx="4" fill="#E3EFEC" />
+        <rect x="128" y="16" width="76" height="50" rx="4" fill="#E6C258" fillOpacity="0.52" />
+        <rect x="228" y="16" width="72" height="50" rx="4" fill="#FFFFFF" />
+      </g>
+      <circle cx="136" cy="24" r="2.4" fill="#0A3D37" />
+      <circle cx="196" cy="24" r="2.4" fill="#0A3D37" />
+      <circle cx="136" cy="58" r="2.4" fill="#0A3D37" />
+      <circle cx="196" cy="58" r="2.4" fill="#0A3D37" />
+      <circle cx="44" cy="40" r="10" fill="#1B766B" fillOpacity="0.72" />
+      <circle cx="64" cy="46" r="7" fill="#5BB7AD" fillOpacity="0.82" />
+      <circle cx="256" cy="39" r="9" fill="#1B766B" fillOpacity="0.58" />
+      <circle cx="277" cy="48" r="6" fill="#5BB7AD" fillOpacity="0.72" />
+      <rect x="20" y="88" width="84" height="12" rx="4" fill="#D9EAE5" />
+      <rect x="128" y="88" width="76" height="12" rx="4" fill="#D9EAE5" />
+      <rect x="228" y="88" width="72" height="12" rx="4" fill="#D9EAE5" />
     </svg>
   )
 }
@@ -29,29 +35,36 @@ export function PlottedIllustration() {
 export function CommercialIllustration() {
   return (
     <svg aria-hidden="true" viewBox="0 0 320 112" style={svgBase}>
-      <rect width="320" height="112" rx="10" fill="#E6F0ED" />
-      <rect x="0" y="92" width="320" height="20" fill="#D5E5E0" />
-      <rect x="38" y="34" width="66" height="58" rx="4" fill="#FFFFFF" stroke="#0A3D37" strokeOpacity="0.22" strokeWidth="1.4" />
+      <defs>
+        <filter id="ill-shadow-comm" x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#062622" floodOpacity="0.14" />
+        </filter>
+      </defs>
+      <rect width="320" height="112" rx="8" fill="#E9F2EF" />
+      <rect x="0" y="92" width="320" height="20" fill="#D9E8E3" />
+      <g filter="url(#ill-shadow-comm)">
+        <rect x="38" y="34" width="66" height="58" rx="4" fill="#FFFFFF" />
+        <rect x="114" y="14" width="92" height="78" rx="4" fill="#0A3D37" />
+        <rect x="216" y="46" width="68" height="46" rx="4" fill="#FBF3DB" />
+      </g>
       <g stroke="#5BB7AD" strokeWidth="3" strokeLinecap="round">
         <path d="M50 48h42M50 59h42M50 70h42M50 81h24" />
       </g>
-      <rect x="114" y="14" width="92" height="78" rx="5" fill="#0A3D37" />
-      <rect x="122" y="24" width="76" height="6" rx="2" fill="#E6C258" />
-      <g fill="#2F7F76">
+      <rect x="122" y="24" width="76" height="5" rx="2" fill="#E6C258" />
+      <g fill="#248A6E">
         <rect x="122" y="36" width="22" height="9" rx="2" />
         <rect x="149" y="36" width="22" height="9" rx="2" />
         <rect x="176" y="36" width="22" height="9" rx="2" />
         <rect x="122" y="50" width="22" height="9" rx="2" />
-        <rect x="149" y="50" width="22" height="9" rx="2" fill="#E6C258" fillOpacity="0.85" />
+        <rect x="149" y="50" width="22" height="9" rx="2" fill="#E6C258" fillOpacity="0.9" />
         <rect x="176" y="50" width="22" height="9" rx="2" />
         <rect x="122" y="64" width="22" height="9" rx="2" />
         <rect x="149" y="64" width="22" height="9" rx="2" />
         <rect x="176" y="64" width="22" height="9" rx="2" />
       </g>
       <rect x="144" y="78" width="32" height="14" rx="2" fill="#E6C258" />
-      <rect x="216" y="46" width="68" height="46" rx="4" fill="#FBF3DB" stroke="#0A3D37" strokeOpacity="0.2" strokeWidth="1.4" />
-      <rect x="226" y="56" width="48" height="16" rx="3" fill="#2F7F76" fillOpacity="0.24" />
-      <rect x="240" y="78" width="20" height="14" rx="2" fill="#0A3D37" fillOpacity="0.8" />
+      <rect x="226" y="56" width="48" height="14" rx="2" fill="#1B766B" fillOpacity="0.22" />
+      <rect x="240" y="78" width="20" height="14" rx="2" fill="#0A3D37" fillOpacity="0.82" />
     </svg>
   )
 }
@@ -59,20 +72,31 @@ export function CommercialIllustration() {
 export function ReitsIllustration() {
   return (
     <svg aria-hidden="true" viewBox="0 0 320 112" style={svgBase}>
-      <rect width="320" height="112" rx="10" fill="#F2EDE1" />
-      <path d="M28 84 C 84 82, 118 64, 166 50 S 246 28, 290 22" fill="none" stroke="#2F7F76" strokeWidth="2.2" strokeDasharray="4 4" strokeOpacity="0.45" />
-      <g>
-        <rect x="36" y="64" width="46" height="30" rx="5" fill="#D8E8E4" stroke="#0A3D37" strokeOpacity="0.18" strokeWidth="1.3" />
-        <rect x="94" y="48" width="46" height="46" rx="5" fill="#5BB7AD" fillOpacity="0.65" stroke="#0A3D37" strokeOpacity="0.18" strokeWidth="1.3" />
-        <rect x="152" y="34" width="46" height="60" rx="5" fill="#2F7F76" />
-        <rect x="210" y="20" width="54" height="74" rx="6" fill="#0A3D37" />
-        <rect x="220" y="30" width="15" height="15" rx="3" fill="#E6C258" />
-        <rect x="239" y="30" width="15" height="15" rx="3" fill="#2F7F76" />
-        <rect x="220" y="49" width="15" height="15" rx="3" fill="#2F7F76" />
-        <rect x="239" y="49" width="15" height="15" rx="3" fill="#E6C258" fillOpacity="0.7" />
-        <rect x="220" y="68" width="34" height="14" rx="3" fill="#FFFFFF" fillOpacity="0.16" />
+      <defs>
+        <filter id="ill-shadow-reits" x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="3" stdDeviation="3.5" floodColor="#062622" floodOpacity="0.14" />
+        </filter>
+      </defs>
+      <rect width="320" height="112" rx="8" fill="#F4F0E5" />
+      <g stroke="#0A3D37" strokeOpacity="0.08" strokeWidth="1">
+        <path d="M24 90h168" />
+        <path d="M24 68h168" strokeDasharray="3 4" />
+        <path d="M24 46h168" strokeDasharray="3 4" />
       </g>
-      <circle cx="286" cy="22" r="5" fill="#E6C258" stroke="#0A3D37" strokeWidth="1.6" />
+      <g filter="url(#ill-shadow-reits)">
+        <rect x="32" y="64" width="28" height="26" rx="4" fill="#CFE3DE" />
+        <rect x="70" y="50" width="28" height="40" rx="4" fill="#68BDB3" />
+        <rect x="108" y="36" width="28" height="54" rx="4" fill="#1B766B" />
+        <rect x="146" y="22" width="28" height="68" rx="4" fill="#0A3D37" />
+      </g>
+      <path d="M46 56L84 42L122 28L160 15" fill="none" stroke="#E6C258" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="160" cy="15" r="4" fill="#E6C258" />
+      <g transform="translate(248 56)" filter="url(#ill-shadow-reits)">
+        <path d="M0 0V-32A32 32 0 1 0 32 0H0Z" fill="#0A3D37" />
+        <path d="M0 0L-27.7 16A32 32 0 0 0 32 0H0Z" fill="#1B766B" />
+        <path d="M4 -4V-34A30 30 0 0 1 34 -4H4Z" fill="#E6C258" />
+        <circle cx="0" cy="0" r="13" fill="#F4F0E5" />
+      </g>
     </svg>
   )
 }

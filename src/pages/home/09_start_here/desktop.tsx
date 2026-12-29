@@ -25,7 +25,8 @@ export default function StartHereDesktop() {
                   marginTop: 30,
                   borderRadius: 8,
                   overflow: 'hidden',
-                  boxShadow: '0 18px 36px -22px rgba(6,38,34,0.24)',
+                  border: '1px solid rgba(10,61,55,0.1)',
+                  boxShadow: '0 22px 46px -18px rgba(6,38,34,0.26), 0 4px 12px -4px rgba(6,38,34,0.08)',
                   background: sandMist,
                   maxWidth: 440,
                 }}

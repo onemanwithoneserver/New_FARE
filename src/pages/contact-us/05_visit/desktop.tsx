@@ -20,8 +20,7 @@ export default function ContactVisitDesktop() {
               overflow: 'hidden',
               display: 'grid',
               alignItems: 'center',
-              boxShadow: '0 16px 36px -22px rgba(6,38,34,0.15)',
-            }}
+                          }}
           >
             <BorderBeam duration={12} borderRadius={8} />
             <div className="cot">

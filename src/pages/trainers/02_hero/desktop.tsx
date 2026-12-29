@@ -35,8 +35,7 @@ export default function TrainersHeroDesktop() {
           overflow: 'hidden',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(440px, 100%), 1fr))',
-          boxShadow: '0 24px 56px -28px rgba(6,38,34,0.52)',
-        }}
+                  }}
       >
         <DotPattern opacity={0.44} />
         <HeroScene3D opacity={0.36} />

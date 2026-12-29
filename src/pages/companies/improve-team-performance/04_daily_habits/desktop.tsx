@@ -31,8 +31,7 @@ export default function ImproveTeamDailyHabitsDesktop() {
                   background: card.bg,
                   borderRadius: 8,
                   padding: '26px 26px 30px',
-                  boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-                }}
+                                  }}
               >
                 <p style={{ margin: '0 0 10px', fontSize: 17, lineHeight: 1.4, fontWeight: 600, color: card.stageColor }}>{card.stage}</p>
                 <h3 style={{ margin: 0, color: green, fontSize: 27, lineHeight: 1.2, fontWeight: 600, letterSpacing: tight, textWrap: 'balance' }}>

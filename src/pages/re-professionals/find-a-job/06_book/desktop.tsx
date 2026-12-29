@@ -20,8 +20,7 @@ export default function FindAJobBookDesktop() {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 borderLeft: `4px solid ${gold}`,
-                boxShadow: '0 14px 32px -20px rgba(6,38,34,0.14)',
-              }}
+                              }}
             >
               <div>
                 <h2 style={h2}>{book.title}</h2>
