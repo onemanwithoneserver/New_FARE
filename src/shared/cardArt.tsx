@@ -1,0 +1,243 @@
+import type { CSSProperties } from 'react'
+
+const fillSvg: CSSProperties = { position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }
+
+export type CardArtKind =
+  | 'new-launch'
+  | 'villas'
+  | 'apartments'
+  | 'reels'
+  | 'farmland'
+  | 'plots-map'
+  | 'chat'
+  | 'legal-doc'
+  | 'recap-badge'
+  | 'location-pin'
+  | 'advanced-chart'
+  | 'funnel-game'
+  | 'team-pulse'
+
+export function CardArt({ kind }: { kind: CardArtKind }) {
+  switch (kind) {
+    case 'new-launch':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#0B3B36" />
+          <circle cx="318" cy="48" r="22" fill="#E3C35A" />
+          <path d="M0 132H400V190H0z" fill="#0F5A52" />
+          <path d="M178 132h44l70 58H108z" fill="#D3E6E1" opacity=".55" />
+          <path d="M200 142v10M200 164v14" stroke="#FFF" strokeWidth="4" />
+          <g fill="#ECE5D3">
+            <rect x="138" y="62" width="18" height="72" />
+            <rect x="244" y="62" width="18" height="72" />
+            <path d="M128 66c22-26 122-26 144 0v12c-28-20-116-20-144 0z" />
+          </g>
+          <rect x="172" y="56" width="56" height="15" rx="2" fill="#E3C35A" />
+          <g fill="#5BB7AD">
+            <circle cx="66" cy="124" r="15" />
+            <circle cx="98" cy="126" r="12" />
+            <circle cx="302" cy="126" r="12" />
+            <circle cx="334" cy="124" r="15" />
+          </g>
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'villas':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#5BB7AD" />
+          <path d="M0 150H400V190H0z" fill="#17423D" opacity=".55" />
+          <g>
+            <path d="M112 82l66-38 66 38v68H112z" fill="#FFFFFF" />
+            <path d="M102 86l76-46 76 46-7 11-69-41-69 41z" fill="#0B3B36" />
+            <rect x="232" y="78" width="72" height="72" fill="#ECE5D3" />
+            <rect x="226" y="70" width="84" height="10" fill="#0B3B36" />
+            <rect x="164" y="108" width="28" height="42" fill="#0B3B36" />
+            <rect x="130" y="102" width="22" height="22" fill="#E3C35A" />
+            <rect x="204" y="102" width="20" height="22" fill="#E3C35A" />
+            <rect x="250" y="94" width="38" height="24" fill="#E3C35A" />
+          </g>
+          <g fill="#0F5A52">
+            <circle cx="72" cy="132" r="19" />
+            <circle cx="338" cy="130" r="21" />
+          </g>
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'apartments':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#D3E6E1" />
+          <path d="M0 162H400V190H0z" fill="#5BB7AD" />
+          <rect x="96" y="58" width="62" height="104" fill="#0B3B36" />
+          <rect x="168" y="28" width="66" height="134" fill="#0F5A52" />
+          <rect x="244" y="74" width="62" height="88" fill="#0B3B36" />
+          {[107, 124, 141].flatMap((x) =>
+            [70, 90, 110, 130].map((y) => <rect key={`l-${x}-${y}`} x={x} y={y} width="9" height="11" rx="1.5" fill="#E3C35A" />),
+          )}
+          {[180, 197, 214].flatMap((x) =>
+            [42, 62, 82, 102, 122].map((y) => <rect key={`m-${x}-${y}`} x={x} y={y} width="9" height="11" rx="1.5" fill="#ECE5D3" />),
+          )}
+          {[255, 272, 289].flatMap((x) =>
+            [86, 106, 126].map((y) => <rect key={`r-${x}-${y}`} x={x} y={y} width="9" height="11" rx="1.5" fill="#E3C35A" />),
+          )}
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'reels':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#ECE5D3" />
+          <rect x="156" y="18" width="88" height="156" rx="13" fill="#0B3B36" />
+          <rect x="163" y="27" width="74" height="138" rx="7" fill="#5BB7AD" />
+          <path d="M163 128l26-22 22 16 26-26v69h-74z" fill="#0F5A52" />
+          <circle cx="200" cy="88" r="21" fill="#FFFFFF" />
+          <path d="M194 78l16 10-16 10z" fill="#0B3B36" />
+          <g fill="none" stroke="#E3C35A" strokeWidth="6" strokeLinecap="round">
+            <path d="M126 66c-14 16-14 44 0 60M274 66c14 16 14 44 0 60" />
+          </g>
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'farmland':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#D3E6E1" />
+          <circle cx="312" cy="50" r="22" fill="#E3C35A" />
+          <path d="M0 112c90-34 160-26 240-6s120 8 160-6v90H0z" fill="#5BB7AD" />
+          <path d="M0 146c120-28 260-20 400 0v44H0z" fill="#0F5A52" />
+          <g stroke="#96D3CC" strokeWidth="3" opacity=".7">
+            <path d="M40 190l60-46M120 190l36-48M200 190v-50M280 190l-34-48M360 190l-58-46" />
+          </g>
+          <g>
+            <path d="M116 116V84" stroke="#0B3B36" strokeWidth="7" />
+            <circle cx="116" cy="70" r="24" fill="#0B3B36" />
+            <circle cx="138" cy="82" r="15" fill="#0B3B36" />
+          </g>
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'plots-map':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#0F5A52" />
+          <g fill="#D3E6E1">
+            {[26, 76, 126, 176, 242, 292, 342].flatMap((x, xi) =>
+              [14, 52, 112, 150].map((y, yi) => (
+                <rect key={`p-${x}-${y}`} x={x} y={y} width="40" height="32" rx="2" opacity={(xi + yi) % 3 === 0 ? 0.5 : 0.95} />
+              )),
+            )}
+          </g>
+          <path d="M0 98H400" stroke="#E3C35A" strokeWidth="3" strokeDasharray="12 10" />
+          <path d="M200 84c-12-15-17-23-17-31a17 17 0 0 1 34 0c0 8-5 16-17 31z" fill="#E3C35A" />
+          <circle cx="200" cy="53" r="6" fill="#0B3B36" />
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'chat':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#E3C35A" />
+          <rect x="92" y="46" width="118" height="52" rx="14" fill="#FFFFFF" />
+          <path d="M112 96v20l22-20z" fill="#FFFFFF" />
+          <g stroke="#0B3B36" strokeWidth="6" strokeLinecap="round">
+            <path d="M112 64h76M112 80h48" />
+          </g>
+          <rect x="196" y="100" width="112" height="46" rx="14" fill="#0B3B36" />
+          <path d="M286 144v18l-20-18z" fill="#0B3B36" />
+          <path d="M216 123h70" stroke="#E3C35A" strokeWidth="6" strokeLinecap="round" />
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'legal-doc':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#96D3CC" />
+          <rect x="146" y="24" width="112" height="146" rx="7" fill="#FFFFFF" />
+          <g stroke="#0B3B36" strokeWidth="5" strokeLinecap="round" opacity=".75">
+            <path d="M166 52h50M166 72h72M166 90h72M166 108h44" />
+          </g>
+          <circle cx="236" cy="138" r="22" fill="#E3C35A" />
+          <path d="M226 138l7 8 14-15" fill="none" stroke="#0B3B36" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'recap-badge':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#0B3B36" />
+          <g stroke="#8FC7BE" strokeOpacity=".25">
+            <path d="M0 60H400M0 130H400M90 0V190M310 0V190" />
+          </g>
+          <path d="M172 20l20 62M228 20l-20 62" stroke="#5BB7AD" strokeWidth="20" />
+          <circle cx="200" cy="112" r="46" fill="#E3C35A" />
+          <circle cx="200" cy="112" r="34" fill="none" stroke="#0B3B36" strokeWidth="3" />
+          <path d="M200 92l6.5 13 14.5 2-10.5 10.2 2.5 14.3-13-6.8-13 6.8 2.5-14.3-10.5-10.2 14.5-2z" fill="#0B3B36" />
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'location-pin':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#5BB7AD" />
+          <g stroke="#FFFFFF" strokeOpacity=".5" fill="none">
+            <path d="M-10 150C90 100 160 160 240 110S330 40 410 50" strokeWidth="16" />
+            <path d="M90 -10C130 60 120 120 150 200" strokeWidth="10" />
+          </g>
+          <path d="M200 142c-26-32-37-50-37-67a37 37 0 0 1 74 0c0 17-11 35-37 67z" fill="#0B3B36" />
+          <circle cx="200" cy="74" r="14" fill="#E3C35A" />
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'advanced-chart':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#D3E6E1" />
+          <g fill="#0B3B36">
+            <rect x="112" y="104" width="44" height="58" rx="4" />
+            <rect x="178" y="74" width="44" height="88" rx="4" fill="#0F5A52" />
+            <rect x="244" y="40" width="44" height="122" rx="4" />
+          </g>
+          <path d="M84 162H316" stroke="#0B3B36" strokeWidth="5" strokeLinecap="round" />
+          <path d="M112 78l64-32 34 10 62-36" fill="none" stroke="#E3C35A" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'funnel-game':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#ECE5D3" />
+          <g>
+            <rect x="96" y="24" width="208" height="28" rx="6" fill="#0B3B36" />
+            <rect x="122" y="60" width="156" height="28" rx="6" fill="#0F5A52" />
+            <rect x="150" y="96" width="100" height="28" rx="6" fill="#5BB7AD" />
+            <rect x="176" y="132" width="48" height="28" rx="6" fill="#E3C35A" />
+          </g>
+          <g fill="none" stroke="#8A6620" strokeWidth="5" strokeLinecap="round">
+            <path d="M264 110h34M288 100l10 10-10 10" />
+          </g>
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+    case 'team-pulse':
+      return (
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" style={fillSvg}>
+          <rect width="400" height="190" fill="#96D3CC" />
+          <g transform="translate(120 100)">
+            <circle r="19" cy="-20" fill="#0F5A52" />
+            <path d="M-32 34c2-28 14-42 32-42s30 14 32 42z" fill="#0F5A52" />
+          </g>
+          <g transform="translate(280 100)">
+            <circle r="19" cy="-20" fill="#0F5A52" />
+            <path d="M-32 34c2-28 14-42 32-42s30 14 32 42z" fill="#0F5A52" />
+          </g>
+          <g transform="translate(200 118)">
+            <circle r="19" cy="-20" fill="#0B3B36" />
+            <path d="M-32 34c2-28 14-42 32-42s30 14 32 42z" fill="#0B3B36" />
+          </g>
+          <path d="M190 128l8 8 15-16" fill="none" stroke="#E3C35A" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          <rect width="400" height="190" fill="#FFFFFF" opacity=".32" />
+        </svg>
+      )
+  }
+}

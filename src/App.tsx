@@ -1,20 +1,74 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import { useEffect, useState, useSyncExternalStore } from 'react'
-import Header, { type ViewMode } from './Components/Header'
-import MobileViewport from './Components/MobileViewport'
-import Home from './home'
-import { deviceFor } from './home/shared/device'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import Header, { type ViewMode } from './components/Header'
+import MobileViewport from './components/MobileViewport'
+import ContactUsPage from './pages/contact-us'
+import FareRealEstateManagePage from './pages/re-professionals/FARE_ Real Estate Manage'
+import FindAJobPage from './pages/re-professionals/find-a-job'
+import FindFreelanceWorkPage from './pages/re-professionals/find-freelance-work'
+import HireAChannelPartnerPage from './pages/companies/hire-a-channel-partner'
+import HireAnEmployeePage from './pages/companies/hire-an-employee'
+import HireAssociatesLeadsPage from './pages/companies/hire-associates-leads'
+import Home from './pages/home'
+import { deviceFor } from './shared/device'
+import { NavigationContext, scrollToHash, type PageViewId } from './shared/navigation'
+import ImproveTeamPerformancePage from './pages/companies/improve-team-performance'
+import LearnPage from './pages/re-professionals/learn'
+import PracticePage from './pages/re-professionals/practice'
+import TrainersPage from './pages/trainers'
 
 const onResize = (callback: () => void) => {
   window.addEventListener('resize', callback)
   return () => window.removeEventListener('resize', callback)
 }
 
+function renderActivePage(view: PageViewId) {
+  switch (view) {
+    case 'fare-real-estate-manage':
+      return <FareRealEstateManagePage />
+    case 'find-a-job':
+      return <FindAJobPage />
+    case 'find-freelance-work':
+      return <FindFreelanceWorkPage />
+    case 'learn':
+      return <LearnPage />
+    case 'practice':
+      return <PracticePage />
+    case 'trainers':
+      return <TrainersPage />
+    case 'contact-us':
+      return <ContactUsPage />
+    case 'hire-an-employee':
+      return <HireAnEmployeePage />
+    case 'hire-a-channel-partner':
+      return <HireAChannelPartnerPage />
+    case 'hire-associates-leads':
+      return <HireAssociatesLeadsPage />
+    case 'improve-team-performance':
+      return <ImproveTeamPerformancePage />
+    case 'home':
+    default:
+      return <Home />
+  }
+}
+
 function App() {
   const [showToolbar, setShowToolbar] = useState(true)
   const [viewMode, setViewMode] = useState<ViewMode | null>(null)
   const windowDevice = useSyncExternalStore(onResize, () => deviceFor(window.innerWidth))
-  const [view, setView] = useState('home')
+  const [view, setView] = useState<PageViewId>('home')
+  const viewportRef = useRef<HTMLDivElement>(null)
+
+  const handleNavigate = useCallback((nextPage: PageViewId, hash?: string) => {
+    setView(nextPage)
+    requestAnimationFrame(() => {
+      if (hash) {
+        scrollToHash(hash)
+      } else {
+        viewportRef.current?.scrollTo({ top: 0, behavior: 'auto' })
+      }
+    })
+  }, [])
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -29,34 +83,35 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex h-dvh flex-col overflow-hidden">
-        <AnimatePresence initial={false}>
-          {showToolbar && (
-            <motion.div
-              initial={{ height: 0, overflow: 'hidden' }}
-              // Overflow is released once expanded so the view dropdown is not clipped.
-              animate={{ height: 'auto', transitionEnd: { overflow: 'visible' } }}
-              exit={{ height: 0, overflow: 'hidden' }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-              className="relative z-[100] shrink-0"
-            >
-              <Header
-                viewMode={viewMode ?? windowDevice}
-                onViewModeChange={setViewMode}
-                view={view}
-                onViewChange={setView}
-                onClose={() => setShowToolbar(false)}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
+      <NavigationContext value={{ activePage: view, onNavigate: handleNavigate }}>
+        <div className="flex h-dvh flex-col overflow-hidden">
+          <AnimatePresence initial={false}>
+            {showToolbar && (
+              <motion.div
+                initial={{ height: 0, overflow: 'hidden' }}
+                animate={{ height: 'auto', transitionEnd: { overflow: 'visible' } }}
+                exit={{ height: 0, overflow: 'hidden' }}
+                transition={{ duration: 0.3, ease: 'easeInOut' }}
+                className="relative z-[100] shrink-0"
+              >
+                <Header
+                  viewMode={viewMode ?? windowDevice}
+                  onViewModeChange={setViewMode}
+                  view={view}
+                  onViewChange={(next) => handleNavigate(next as PageViewId)}
+                  onClose={() => setShowToolbar(false)}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-        <div className="min-h-0 flex-1">
-          <MobileViewport mode={viewMode}>
-            <Home />
-          </MobileViewport>
+          <div className="min-h-0 flex-1">
+            <MobileViewport ref={viewportRef} mode={viewMode}>
+              {renderActivePage(view)}
+            </MobileViewport>
+          </div>
         </div>
-      </div>
+      </NavigationContext>
     </MotionConfig>
   )
 }
