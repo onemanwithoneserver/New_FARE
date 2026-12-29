@@ -1,6 +1,7 @@
 import { Buildings, Heartbeat, Medal, PhoneCall, ShieldCheck, Star, TrendUp, VideoCamera } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { Reveal } from '../../../../shared/motion'
+import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
 import { darkGold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import profileDesktopImg from '../../../../assets/images/hire-an-employee/pd.jpg'
 import profileMobileImg from '../../../../assets/images/hire-an-employee/pm.jpg'
@@ -98,20 +99,16 @@ export default function HireEmployeeProfileInsideDesktop() {
                 {profileInsideContent.badge}
               </span>
             </div>
-            <img
+            <ProgressiveImage
               className="dwide"
               alt={profileInsideContent.imageAlt}
               src={profileDesktopImg}
-              loading="eager"
-              decoding="async"
               style={{ width: '100%', height: 'auto', aspectRatio: '1480 / 1226' }}
             />
-            <img
+            <ProgressiveImage
               className="dslim"
               alt={profileInsideContent.imageAlt}
               src={profileMobileImg}
-              loading="eager"
-              decoding="async"
               style={{ width: '100%', height: 'auto', aspectRatio: '780 / 1546' }}
             />
           </figure>

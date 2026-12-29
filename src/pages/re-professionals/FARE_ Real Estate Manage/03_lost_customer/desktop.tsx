@@ -29,12 +29,14 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
                     onClick={() => onStage(i)}
                     aria-pressed={isSelected}
                     style={{
+                      position: 'relative',
+                      overflow: 'hidden',
                       font: 'inherit',
                       cursor: 'pointer',
                       border: 0,
                       borderTop: '1px solid rgba(10,61,55,0.14)',
                       borderRadius: isSelected ? 4 : 0,
-                      background: isSelected ? gold : 'transparent',
+                      background: 'transparent',
                       color: green,
                       width: '100%',
                       textAlign: 'left',
@@ -48,13 +50,26 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
                       gap: 12,
                     }}
                   >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="re-lost-stage-pill"
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          borderRadius: 4,
+                          background: gold,
+                          zIndex: 0,
+                        }}
+                      />
+                    )}
                     <StageIcon
                       aria-hidden="true"
                       size={20}
                       weight="duotone"
-                      style={{ color: isSelected ? green : darkGold, flex: 'none' }}
+                      style={{ position: 'relative', zIndex: 1, color: isSelected ? green : darkGold, flex: 'none' }}
                     />
-                    <span>{name}</span>
+                    <span style={{ position: 'relative', zIndex: 1 }}>{name}</span>
                   </button>
                 </li>
               )
@@ -84,10 +99,10 @@ export default function LostCustomerDesktop({ stage, onStage }: LostProps) {
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.name}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.24, ease: EASE }}
+                initial={{ opacity: 0, y: 8, filter: 'blur(3px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: -8, filter: 'blur(2px)' }}
+                transition={{ duration: 0.26, ease: EASE }}
               >
                 <IconBadge size={44} radius={8} background="#FFFFFF" color={green} style={{ marginBottom: 20 }}>
                   <ActiveIcon aria-hidden="true" size={22} weight="duotone" />

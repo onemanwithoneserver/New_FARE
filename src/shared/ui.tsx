@@ -159,6 +159,7 @@ export function LineList({ items, alpha = 0.16, fontSize = 16.5, className, dotC
       {items.map((item) => (
         <li
           key={item}
+          className="fare-line-item"
           style={{
             listStyle: 'none',
             borderTop: line(alpha),

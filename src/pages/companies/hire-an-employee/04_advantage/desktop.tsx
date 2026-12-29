@@ -1,4 +1,5 @@
 import { Reveal } from '../../../../shared/motion'
+import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
 import { darkGold, green, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import knowImg from '../../../../assets/images/hire-an-employee/v3-know2.jpg'
 import qaImg from '../../../../assets/images/hire-an-employee/v2-qa-m.jpg'
@@ -63,13 +64,10 @@ export default function HireEmployeeAdvantageDesktop() {
                     borderBottom: 0,
                   }}
                 >
-                  <img
+                  <ProgressiveImage
                     alt={card.imageAlt}
                     src={cardImages[card.id]}
-                    loading="eager"
-                    decoding="async"
                     style={{
-                      display: 'block',
                       width: '100%',
                       height: 'auto',
                       aspectRatio: '716 / 850',

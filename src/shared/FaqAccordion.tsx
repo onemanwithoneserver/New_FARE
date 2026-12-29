@@ -1,6 +1,6 @@
 import { CaretDown, ChatCircleDots } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useId, useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { Reveal } from './motion'
 import { darkGold, EASE, gold, green, greenDeep, sectionStyle, tight, wrap } from './theme'
 
@@ -9,7 +9,15 @@ export interface FaqEntry {
   answer: string
 }
 
-function FaqQuestionsIllustration() {
+function FaqQuestionsIllustration({
+  leftLabel = 'Your Team',
+  topSub = 'Clear hiring rules',
+  pills = ['Verified IDs', 'Zero Fake Claims', 'Direct Hiring'],
+}: {
+  leftLabel?: string
+  topSub?: string
+  pills?: [string, string, string]
+}) {
   return (
     <div
       aria-hidden="true"
@@ -91,7 +99,7 @@ function FaqQuestionsIllustration() {
 
           <rect x="44" y="219" width="76" height="14" rx="4" fill="rgba(255,255,255,0.1)" />
           <text x="82" y="229" textAnchor="middle" fontSize="9" fontWeight="700" fill="#E6F2EF" fontFamily="'Figtree', sans-serif">
-            Your Team
+            {leftLabel}
           </text>
         </g>
 
@@ -143,7 +151,7 @@ function FaqQuestionsIllustration() {
               DIRECT Q &amp; A
             </text>
             <text x="44" y="34" fontSize="11" fontWeight="700" fill={green} fontFamily="'Figtree', sans-serif">
-              Clear hiring rules
+              {topSub}
             </text>
           </motion.g>
         </g>
@@ -164,9 +172,9 @@ function FaqQuestionsIllustration() {
 
         <g transform="translate(14 238)">
           {[
-            { x: 0, label: 'Verified IDs' },
-            { x: 133, label: 'Zero Fake Claims' },
-            { x: 266, label: 'Direct Hiring' },
+            { x: 0, label: pills[0] },
+            { x: 133, label: pills[1] },
+            { x: 266, label: pills[2] },
           ].map((pill) => (
             <g key={pill.label} transform={`translate(${pill.x} 0)`}>
               <rect x="0" y="0" width="126" height="34" rx="8" fill="#0B3E38" stroke="rgba(230,194,88,0.45)" strokeWidth="1.2" />
@@ -186,9 +194,17 @@ function FaqQuestionsIllustration() {
 export function FaqAccordionSection({
   heading,
   items,
+  leftLabel,
+  topSub,
+  pills,
+  afterContent,
 }: {
   heading: string
   items: FaqEntry[]
+  leftLabel?: string
+  topSub?: string
+  pills?: [string, string, string]
+  afterContent?: ReactNode
 }) {
   const [openIndexes, setOpenIndexes] = useState<Set<number>>(() => new Set([0]))
   const baseId = useId()
@@ -252,7 +268,7 @@ export function FaqAccordionSection({
                 >
                 </button>
               </div>
-              <FaqQuestionsIllustration />
+              <FaqQuestionsIllustration leftLabel={leftLabel} topSub={topSub} pills={pills} />
             </div>
 
             <ul style={{ margin: 0, padding: 0, display: 'grid', gap: 10 }}>
@@ -380,6 +396,7 @@ export function FaqAccordionSection({
               })}
             </ul>
           </div>
+          {afterContent}
         </Reveal>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { Check } from '@phosphor-icons/react'
 import { Reveal } from '../../../shared/motion'
+import { ProgressiveImage } from '../../../shared/ProgressiveMedia'
 import { darkGold, green, grey, sectionStyle, tight, wrap } from '../../../shared/theme'
 import ddImage from '../../../assets/images/trainers/dd.jpg'
 import dpImage from '../../../assets/images/trainers/dp.jpg'
@@ -106,13 +107,13 @@ export default function TrainersDirectoryDesktop() {
                 {directoryContent.badge}
               </span>
             </div>
-            <img
+            <ProgressiveImage
               className="dwide"
               alt={directoryContent.imageAlt}
               src={ddImage}
               style={{ width: '100%', height: 'auto', aspectRatio: '1240 / 1020' }}
             />
-            <img
+            <ProgressiveImage
               className="dslim"
               alt={directoryContent.imageAlt}
               src={dpImage}

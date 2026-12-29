@@ -30,6 +30,84 @@ html .fare-site svg { display: inline; vertical-align: baseline; }
   0%, 100% { box-shadow: 0 0 0 0 rgba(230, 194, 88, 0.55); transform: scale(1); }
   50% { box-shadow: 0 0 0 6px rgba(230, 194, 88, 0); transform: scale(1.12); }
 }
+@keyframes fareSkeletonSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+html .fare-site .fare-skeleton {
+  display: block;
+  background: linear-gradient(100deg, #ECE6D8 25%, #F8F5EC 48%, #E4EFEA 62%, #ECE6D8 82%);
+  background-size: 240% 100%;
+  animation: fareSkeletonSweep 1.55s ease-in-out infinite;
+}
+
+html .fare-site .fare-media-frame {
+  display: block;
+}
+html .fare-site .fare-media-zoom img {
+  transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), filter 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html .fare-site .fare-media-zoom:hover img {
+  transform: scale(1.028) !important;
+}
+
+html .fare-site .fare-line-item {
+  transition: padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+}
+html .fare-site .fare-line-item:hover {
+  padding-left: 5px;
+  color: #12544C;
+}
+
+html .fare-site .fare-applicant-row {
+  transition: background-color 0.2s ease;
+}
+html .fare-site .fare-applicant-row:hover {
+  background: rgba(244, 240, 229, 0.52);
+}
+
+html .fare-site .jrw {
+  transition: background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html .fare-site .jrw:hover {
+  background: #FBF9F4;
+}
+html .fare-site .jrw:hover .japply {
+  background: #0A3D37 !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+html .fare-site .emp-fs {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html .fare-site .emp-fs:hover {
+  transform: translateY(-3px);
+}
+
+html .fare-site .a3 {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+html .fare-site .a3:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -22px rgba(6, 38, 34, 0.22);
+}
+
+html .fare-site .fare-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.28s ease;
+}
+html .fare-site .fare-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(10, 61, 55, 0.2) !important;
+  box-shadow: 0 16px 34px -22px rgba(6, 38, 34, 0.2);
+}
+html .fare-site .fare-card .tav > span {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html .fare-site .fare-card:hover .tav > span {
+  transform: scale(1.08);
+}
 
 html .fare-site .fare-border-beam::before {
   content: '';
@@ -162,10 +240,10 @@ html .fare-site .fare-link .fare-arrow {
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 html .fare-site .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 html .fare-site .btn:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.985);
 }
 html .fare-site .btn:hover .fare-arrow,
 html .fare-site .fare-link:hover .fare-arrow {
@@ -868,6 +946,7 @@ html .fare-site.local h3, html .fare-site.local h4 { line-height: 1.36 !importan
 
 @media (prefers-reduced-motion: reduce) {
   .fare-site *,
+  html .fare-site .fare-skeleton,
   html .fare-site .qstrip,
   html .fare-site .fin,
   html .fare-site .qgo svg,

@@ -82,12 +82,14 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
                         aria-pressed={selected}
                         onClick={() => onActive(i)}
                         style={{
+                          position: 'relative',
+                          overflow: 'hidden',
                           font: 'inherit',
                           cursor: 'pointer',
                           border: 0,
                           borderRadius: 8,
                           padding: '20px 10px 16px',
-                          background: selected ? green : '#F8F5EC',
+                          background: '#F8F5EC',
                           color: selected ? '#FFFFFF' : green,
                           boxShadow: selected ? '0 12px 26px -14px rgba(6,38,34,0.34)' : 'none',
                           display: 'flex',
@@ -97,8 +99,23 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
                           textAlign: 'center',
                         }}
                       >
-                        <ChallengeGraphic kind={item.icon} />
-                        <span style={{ fontSize: 'clamp(14px, 1.12cqw, 16px)', lineHeight: 1.3, fontWeight: 600 }}>{item.title}</span>
+                        {selected && (
+                          <motion.span
+                            layoutId="trainer-challenge-pill"
+                            transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                            style={{
+                              position: 'absolute',
+                              inset: 0,
+                              borderRadius: 8,
+                              background: green,
+                              zIndex: 0,
+                            }}
+                          />
+                        )}
+                        <span style={{ position: 'relative', zIndex: 1 }}>
+                          <ChallengeGraphic kind={item.icon} />
+                        </span>
+                        <span style={{ position: 'relative', zIndex: 1, fontSize: 'clamp(14px, 1.12cqw, 16px)', lineHeight: 1.3, fontWeight: 600 }}>{item.title}</span>
                       </button>
                     )
                   })}
@@ -119,10 +136,10 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
                   <AnimatePresence mode="wait">
                     <motion.p
                       key={current.title}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.22, ease: EASE }}
+                      initial={{ opacity: 0, y: 8, filter: 'blur(3px)' }}
+                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      exit={{ opacity: 0, y: -6, filter: 'blur(2px)' }}
+                      transition={{ duration: 0.24, ease: EASE }}
                       style={{
                         margin: 0,
                         color: green,

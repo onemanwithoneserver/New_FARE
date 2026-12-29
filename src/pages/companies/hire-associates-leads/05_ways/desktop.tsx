@@ -1,4 +1,5 @@
 import { Reveal } from '../../../../shared/motion'
+import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
 import { gold, green, tight, wrap } from '../../../../shared/theme'
 import menMeetImg from '../../../../assets/images/hire-associates-leads/v5-men-meet.jpg'
 import menScoreImg from '../../../../assets/images/hire-associates-leads/v5-men-score.jpg'
@@ -83,14 +84,13 @@ export default function HireAssociatesWaysDesktop() {
                 <div className="psh" style={{ display: 'grid' }}>
                   {way.figures.map((fig) => (
                     <figure key={fig.id} className={fig.className} style={{ margin: 0 }}>
-                      <img
+                      <ProgressiveImage
                         alt={fig.alt}
                         width={fig.width}
                         height={fig.height}
-                        loading="eager"
-                        decoding="async"
                         src={imageMap[fig.id]}
-                        style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 8 }}
+                        skeletonBg="rgba(255,255,255,0.08)"
+                        style={{ width: '100%', height: 'auto', borderRadius: 8 }}
                       />
                       <figcaption style={{ margin: '12px 0 0', fontSize: 17, lineHeight: 1.4, color: '#D9E3DF' }}>{fig.caption}</figcaption>
                     </figure>

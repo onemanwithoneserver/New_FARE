@@ -1,12 +1,15 @@
 import { LockKey, MapPin, ShieldCheck } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Reveal } from '../../../../shared/motion'
+import { JobSkeletonList } from '../../../../shared/ProgressiveMedia'
+import { useFilterSkeleton } from '../../../../shared/useFilterSkeleton'
 import { darkGold, EASE, green, grey, h2, lead, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { IconBadge } from '../../../../shared/ui'
 import { departments, jobListings, jobsSection, type JobsProps } from './data'
 
 export default function FindAJobListingsDesktop({ department, onDepartment }: JobsProps) {
   const filtered = department === 'All jobs' ? jobListings : jobListings.filter((job) => job.department === department)
+  const isFiltering = useFilterSkeleton(department)
 
   return (
     <section id="jobs" style={{ ...sectionStyle, scrollMarginTop: 12 }}>
@@ -30,6 +33,8 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
                   aria-pressed={active}
                   onClick={() => onDepartment(dept)}
                   style={{
+                    position: 'relative',
+                    overflow: 'hidden',
                     font: 'inherit',
                     cursor: 'pointer',
                     border: 0,
@@ -40,29 +45,45 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
                     lineHeight: '24px',
                     fontWeight: 600,
                     color: active ? '#FFFFFF' : green,
-                    background: active ? green : '#ECE5D3',
+                    background: '#ECE5D3',
                   }}
                 >
-                  {dept}
+                  {active && (
+                    <motion.span
+                      layoutId="job-dept-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        borderRadius: 8,
+                        background: green,
+                        zIndex: 0,
+                      }}
+                    />
+                  )}
+                  <span style={{ position: 'relative', zIndex: 1 }}>{dept}</span>
                 </button>
               )
             })}
           </div>
 
           <div style={{ marginTop: 14, background: '#FFFFFF', borderRadius: 8, overflow: 'hidden' }}>
-            <ul className="jls" style={{ margin: 0, padding: 0 }}>
-              <AnimatePresence mode="popLayout">
-                {filtered.map((job) => (
-                  <motion.li
-                    key={job.role}
-                    layout
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22, ease: EASE }}
-                    className="jrw"
-                    style={{ listStyle: 'none', display: 'grid', alignItems: 'center', borderTop: '1px solid rgba(10,61,55,0.09)' }}
-                  >
+            {isFiltering ? (
+              <JobSkeletonList count={Math.min(4, Math.max(2, filtered.length || 3))} />
+            ) : (
+              <ul className="jls" style={{ margin: 0, padding: 0 }}>
+                <AnimatePresence mode="popLayout">
+                  {filtered.map((job, idx) => (
+                    <motion.li
+                      key={job.role}
+                      layout
+                      initial={{ opacity: 0, y: 8, filter: 'blur(2px)' }}
+                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.24, delay: Math.min(idx * 0.035, 0.16), ease: EASE }}
+                      className="jrw"
+                      style={{ listStyle: 'none', display: 'grid', alignItems: 'center', borderTop: '1px solid rgba(10,61,55,0.09)' }}
+                    >
                     <div>
                       <h3 style={{ margin: 0, fontSize: 20, lineHeight: 1.28, fontWeight: 600, letterSpacing: tight, color: green }}>{job.role}</h3>
                       <p className="jco" aria-hidden="true" style={{ margin: '4px 0 0', fontSize: 16.5, lineHeight: 1.4, color: grey, filter: 'blur(5px)', userSelect: 'none', width: 'fit-content' }}>
@@ -97,10 +118,11 @@ export default function FindAJobListingsDesktop({ department, onDepartment }: Jo
                       <LockKey aria-hidden="true" size={18} weight="duotone" style={{ color: darkGold, flex: 'none' }} />
                       <span>{jobsSection.applyLabel}</span>
                     </a>
-                  </motion.li>
-                ))}
-              </AnimatePresence>
-            </ul>
+                    </motion.li>
+                  ))}
+                </AnimatePresence>
+              </ul>
+            )}
           </div>
 
           <p style={{ margin: '14px 0 0', fontSize: 15, lineHeight: 1.5, color: grey }}>{jobsSection.note}</p>

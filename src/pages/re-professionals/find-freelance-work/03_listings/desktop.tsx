@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'motion/react'
 import type { CSSProperties } from 'react'
 import { CardArt } from '../../../../shared/cardArt'
 import { Reveal } from '../../../../shared/motion'
+import { CardSkeletonGrid } from '../../../../shared/ProgressiveMedia'
+import { useFilterSkeleton } from '../../../../shared/useFilterSkeleton'
 import { SelectField } from '../../../../shared/SelectField'
 import { darkGold, EASE, gold, green, grey, h2, h3Small, wrap } from '../../../../shared/theme'
 import { IconBadge } from '../../../../shared/ui'
@@ -52,6 +54,7 @@ export default function FreelanceListingsDesktop({
   })
 
   const isUnfiltered = !q && !work && !area && !prop
+  const isFiltering = useFilterSkeleton(`${q}|${work}|${area}|${prop}`)
 
   return (
     <>
@@ -161,17 +164,24 @@ export default function FreelanceListingsDesktop({
             </div>
           </Reveal>
 
-          <ul className={isUnfiltered ? 'fg a' : 'fg'} style={{ margin: 'clamp(22px, 2.4cqw, 32px) 0 0', padding: 0, display: 'grid' }}>
-            <AnimatePresence mode="popLayout">
-              {filtered.map((item) => (
-                <motion.li
-                  key={item.title}
-                  layout
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.26, ease: EASE }}
-                  className={item.featured && isUnfiltered ? 'fc f2 fare-card' : 'fc fare-card'}
+          {isFiltering ? (
+            <CardSkeletonGrid
+              gridClassName={isUnfiltered ? 'fg a' : 'fg'}
+              count={Math.min(6, Math.max(2, filtered.length || 3))}
+              mediaHeight={174}
+            />
+          ) : (
+            <ul className={isUnfiltered ? 'fg a' : 'fg'} style={{ margin: 'clamp(22px, 2.4cqw, 32px) 0 0', padding: 0, display: 'grid' }}>
+              <AnimatePresence mode="popLayout">
+                {filtered.map((item, idx) => (
+                  <motion.li
+                    key={item.title}
+                    layout
+                    initial={{ opacity: 0, y: 10, filter: 'blur(2px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.28, delay: Math.min(idx * 0.04, 0.18), ease: EASE }}
+                    className={item.featured && isUnfiltered ? 'fc f2 fare-card' : 'fc fare-card'}
                   style={{
                     listStyle: 'none',
                     background: '#FFFFFF',
@@ -269,10 +279,11 @@ export default function FreelanceListingsDesktop({
                       <span>{listingsCopy.applyLabel}</span>
                     </a>
                   </div>
-                </motion.li>
-              ))}
-            </AnimatePresence>
-          </ul>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </ul>
+          )}
 
           <div style={{ marginTop: 26, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
             <IconBadge size={38} radius={8} background="#FBF3DB" color={darkGold}>

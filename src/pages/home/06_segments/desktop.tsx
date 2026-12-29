@@ -3,6 +3,7 @@ import residentialPhoto from '../../../assets/images/home/residential-showcase.j
 import { SpotlightCard } from '../../../shared/AnimatedUI'
 import { CommercialIllustration, PlottedIllustration, ReitsIllustration } from '../../../shared/illustrations'
 import { Reveal } from '../../../shared/motion'
+import { ProgressiveImage } from '../../../shared/ProgressiveMedia'
 import { darkGold, gold, green, h2, h3, h3Small, lead, sectionStyle, wrap } from '../../../shared/theme'
 import { IconBadge, LineList } from '../../../shared/ui'
 import { residential, segments, subtitle, title } from './data'
@@ -50,7 +51,11 @@ export default function SegmentsDesktop() {
                     background: '#E8E2D2',
                   }}
                 >
-                  <img src={residentialPhoto} alt="" loading="eager" decoding="async" />
+                  <ProgressiveImage
+                    src={residentialPhoto}
+                    alt=""
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
                 </div>
               </div>
               <div className="z3l" style={{ display: 'grid' }}>

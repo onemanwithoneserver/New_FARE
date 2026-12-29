@@ -2,6 +2,8 @@ import { LockKey, MagnifyingGlass, ShieldCheck, SlidersHorizontal, X } from '@ph
 import { AnimatePresence, motion } from 'motion/react'
 import type { CSSProperties } from 'react'
 import { Reveal } from '../../../../shared/motion'
+import { CardSkeletonGrid } from '../../../../shared/ProgressiveMedia'
+import { useFilterSkeleton } from '../../../../shared/useFilterSkeleton'
 import { SelectField } from '../../../../shared/SelectField'
 import { SmartLink } from '../../../../shared/SmartLink'
 import { darkGold, EASE, gold, green, grey, h2, h3, h3Small, sageMist, tight, wrap } from '../../../../shared/theme'
@@ -265,6 +267,7 @@ export default function HireTrainerDirectoryDesktop({
   })
 
   const hasFilters = Boolean(q || skill || segment || mode || lang)
+  const isFiltering = useFilterSkeleton(`${q}|${skill}|${segment}|${mode}|${lang}`)
   const statusLabel = !hasFilters
     ? directoryCopy.allTrainersStatus
     : filtered.length === 0
@@ -437,17 +440,20 @@ export default function HireTrainerDirectoryDesktop({
             </p>
           </div>
 
-          <ul className="tdg" style={{ margin: '14px 0 0', padding: 0, display: 'grid' }}>
-            <AnimatePresence mode="popLayout">
-              {filtered.map((item) => (
-                <motion.li
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.25, ease: EASE }}
-                  className="fare-card"
+          {isFiltering ? (
+            <CardSkeletonGrid gridClassName="tdg" count={Math.min(6, Math.max(2, filtered.length || 3))} mediaHeight={210} />
+          ) : (
+            <ul className="tdg" style={{ margin: '14px 0 0', padding: 0, display: 'grid' }}>
+              <AnimatePresence mode="popLayout">
+                {filtered.map((item, idx) => (
+                  <motion.li
+                    key={item.id}
+                    layout
+                    initial={{ opacity: 0, y: 10, filter: 'blur(2px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.26, delay: Math.min(idx * 0.04, 0.18), ease: EASE }}
+                    className="fare-card"
                   style={{
                     listStyle: 'none',
                     background: '#FFFFFF',
@@ -604,7 +610,8 @@ export default function HireTrainerDirectoryDesktop({
                 </Button>
               </div>
             </li>
-          </ul>
+            </ul>
+          )}
 
           <p style={{ margin: '18px 0 0', fontSize: 15, lineHeight: 1.5, color: grey }}>
             {directoryCopy.footnote}

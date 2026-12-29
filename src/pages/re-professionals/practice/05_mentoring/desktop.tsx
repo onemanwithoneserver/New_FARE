@@ -1,5 +1,6 @@
 import { CheckCircle } from '@phosphor-icons/react'
 import { Reveal } from '../../../../shared/motion'
+import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
 import { gold, green, h2, tight, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import mentorMeetImg from '../../../../assets/images/practice/v5-men-meet.jpg'
@@ -43,20 +44,14 @@ export default function PracticeMentoringDesktop() {
             </div>
 
             <div>
-              <img
+              <ProgressiveImage
                 className="pmi"
                 alt={mentoring.imageAlt}
                 width={714}
                 height={584}
-                loading="eager"
-                decoding="async"
                 src={mentorMeetImg}
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  height: 'auto',
-                  borderRadius: 8,
-                                  }}
+                skeletonBg="rgba(255,255,255,0.08)"
+                style={{ width: '100%', height: 'auto', borderRadius: 8 }}
               />
               <p style={{ margin: '26px 0 8px', fontSize: 16.5, lineHeight: 1.4, fontWeight: 600, color: gold }}>{mentoring.areasTitle}</p>
               <div className="par" style={{ display: 'grid' }}>

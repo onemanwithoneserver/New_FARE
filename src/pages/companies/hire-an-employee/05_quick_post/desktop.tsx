@@ -1,4 +1,5 @@
 import { Reveal } from '../../../../shared/motion'
+import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
 import { darkGold, gold, green, grey, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import jobDesktopImg from '../../../../assets/images/hire-an-employee/v2-j4-d.jpg'
 import jobMobileImg from '../../../../assets/images/hire-an-employee/v2-j4-m.jpg'
@@ -68,21 +69,17 @@ export default function HireEmployeeQuickPostDesktop() {
                 </div>
                 <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden' }}>
                   <div className="cw">
-                    <img
+                    <ProgressiveImage
                       alt={quickPostHeader.step1.desktopAlt}
                       src={templatesDesktopImg}
-                      loading="eager"
-                      decoding="async"
-                      style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '1296 / 1440' }}
+                      style={{ width: '100%', height: 'auto', aspectRatio: '1296 / 1440' }}
                     />
                   </div>
                   <div className="cs">
-                    <img
+                    <ProgressiveImage
                       alt={quickPostHeader.step1.mobileAlt}
                       src={templatesMobileImg}
-                      loading="eager"
-                      decoding="async"
-                      style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '816 / 1610', objectFit: 'cover', objectPosition: 'center top' }}
+                      style={{ width: '100%', height: 'auto', aspectRatio: '816 / 1610', objectFit: 'cover', objectPosition: 'center top' }}
                     />
                   </div>
                 </div>
@@ -100,21 +97,17 @@ export default function HireEmployeeQuickPostDesktop() {
                 </div>
                 <div style={{ background: '#FFFFFF', borderRadius: 8, overflow: 'hidden' }}>
                   <div className="cw">
-                    <img
+                    <ProgressiveImage
                       alt={quickPostHeader.step2.alt}
                       src={jobDesktopImg}
-                      loading="eager"
-                      decoding="async"
-                      style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '1120 / 1111' }}
+                      style={{ width: '100%', height: 'auto', aspectRatio: '1120 / 1111' }}
                     />
                   </div>
                   <div className="cs">
-                    <img
+                    <ProgressiveImage
                       alt={quickPostHeader.step2.alt}
                       src={jobMobileImg}
-                      loading="eager"
-                      decoding="async"
-                      style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '808 / 1312' }}
+                      style={{ width: '100%', height: 'auto', aspectRatio: '808 / 1312' }}
                     />
                   </div>
                 </div>

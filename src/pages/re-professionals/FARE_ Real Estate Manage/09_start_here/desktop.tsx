@@ -2,6 +2,7 @@ import { Briefcase, Compass, Medal, RocketLaunch, TrendUp, Trophy, UsersThree } 
 import careerGrowthArt from '../../../../assets/images/home/career-growth-art.jpg'
 import { BorderBeam } from '../../../../shared/AnimatedUI'
 import { GsapFloat, Reveal } from '../../../../shared/motion'
+import { ProgressiveImage } from '../../../../shared/ProgressiveMedia'
 import { darkGold, green, h2, sandMist, sectionStyle, tight, wrap } from '../../../../shared/theme'
 import { Button } from '../../../../shared/ui'
 import { goals, register, title } from './data'
@@ -31,12 +32,10 @@ export default function StartHereDesktop() {
                   maxWidth: 440,
                 }}
               >
-                <img
+                <ProgressiveImage
                   src={careerGrowthArt}
                   alt=""
-                  loading="eager"
-                  decoding="async"
-                  style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'cover' }}
+                  style={{ width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'cover' }}
                 />
                 <BorderBeam duration={10} borderRadius={8} />
               </div>

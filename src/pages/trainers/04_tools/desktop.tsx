@@ -1,5 +1,6 @@
 import { Check } from '@phosphor-icons/react'
 import { Reveal } from '../../../shared/motion'
+import { ProgressiveImage } from '../../../shared/ProgressiveMedia'
 import { darkGold, gold, green, grey, h2, h3Small, sectionStyle, tight, wrap } from '../../../shared/theme'
 import expImg from '../../../assets/images/trainers/exp.jpg'
 import { toolColumns, toolsCopy } from './data'
@@ -7,7 +8,7 @@ import { toolColumns, toolsCopy } from './data'
 export function ToolPreview({ columnKey, darkBg = false }: { columnKey: 'practice' | 'implementation' | 'step-in'; darkBg?: boolean }) {
   if (columnKey === 'practice') {
     const col = toolColumns[0]
-    return <img alt={col.imageAlt} src={expImg} style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '800 / 560', objectFit: 'cover' }} />
+    return <ProgressiveImage alt={col.imageAlt} src={expImg} style={{ width: '100%', height: 'auto', aspectRatio: '800 / 560', objectFit: 'cover' }} />
   }
   if (columnKey === 'implementation') {
     const col = toolColumns[1]
