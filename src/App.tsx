@@ -12,6 +12,7 @@ import HireAnEmployeePage from './pages/companies/hire-an-employee'
 import HireAssociatesLeadsPage from './pages/companies/hire-associates-leads'
 import HireATrainerPage from './pages/companies/hire-a-trainer'
 import Home from './pages/home'
+import Home02 from './pages/home-02'
 import { deviceFor } from './shared/device'
 import { LanguageProvider } from './shared/LanguageProvider'
 import { NavigationContext, pageForPath, pagePaths, pageTitles, scrollToHash, type PageViewId } from './shared/navigation'
@@ -51,6 +52,8 @@ function renderActivePage(view: PageViewId) {
       return <HireAssociatesLeadsPage />
     case 'improve-team-performance':
       return <ImproveTeamPerformancePage />
+    case 'home-02':
+      return <Home02 />
     case 'home':
     default:
       return <Home />

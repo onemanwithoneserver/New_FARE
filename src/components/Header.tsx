@@ -28,6 +28,7 @@ export default function Header({
   useDomTranslator(barRef, language);
   const dropdownOptions = [
     { value: "home", label: "Home" },
+    { value: "home-02", label: "Home 02" },
     { value: "fare-real-estate-manage", label: "FARE: Real Estate Manage" },
     { value: "find-a-job", label: "Find a Job" },
     { value: "find-freelance-work", label: "Find Freelance Work" },

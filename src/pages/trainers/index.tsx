@@ -4,7 +4,6 @@ import TrainersHero from './02_hero'
 import TrainersChallenges from './03_challenges'
 import TrainersTools from './04_tools'
 import TrainersNextStep from './05_next_step'
-import TrainersCategories from './06_categories'
 import TrainersDirectory from './07_directory'
 import TrainersIndependent from './08_independent'
 import TrainersWeek from './09_week'
@@ -20,7 +19,6 @@ export default function TrainersPage() {
         <TrainersChallenges />
         <TrainersTools />
         <TrainersNextStep />
-        <TrainersCategories />
         <TrainersDirectory />
         <TrainersIndependent />
         <TrainersWeek />

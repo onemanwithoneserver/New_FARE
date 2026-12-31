@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 
 export type PageViewId =
   | 'home'
+  | 'home-02'
   | 'fare-real-estate-manage'
   | 'find-a-job'
   | 'find-freelance-work'
@@ -30,6 +31,7 @@ export const NavigationContext = createContext<NavigationContextValue>({
 
 export const pagePaths: Record<PageViewId, string> = {
   home: '/',
+  'home-02': '/home-02',
   'fare-real-estate-manage': '/fare-real-estate-manage',
   'find-a-job': '/find-a-job',
   'find-freelance-work': '/find-freelance-work',
@@ -46,6 +48,7 @@ export const pagePaths: Record<PageViewId, string> = {
 
 export const pageTitles: Record<PageViewId, string> = {
   home: 'FARE — Finishing Academy for Real Estate',
+  'home-02': 'Home 02 | FARE',
   'fare-real-estate-manage': 'FARE — Real Estate Manage',
   'find-a-job': 'Find a Job | FARE',
   'find-freelance-work': 'Find Freelance Work | FARE',
@@ -62,6 +65,7 @@ export const pageTitles: Record<PageViewId, string> = {
 
 const pathToPageMap: Record<string, PageViewId> = {
   '/': 'home',
+  '/home-02': 'home-02',
   '/fare-real-estate-manage': 'fare-real-estate-manage',
   '/find-a-job': 'find-a-job',
   '/find-freelance-work': 'find-freelance-work',
@@ -85,6 +89,7 @@ export function pageForPath(pathname: string): PageViewId {
 
 const internalRouteMap: Record<string, PageViewId> = {
   '/': 'home',
+  '/home-02': 'home-02',
   '/fare-real-estate-manage': 'fare-real-estate-manage',
   '/find-a-job': 'find-a-job',
   '/find-freelance-work': 'find-freelance-work',
@@ -101,6 +106,7 @@ const internalRouteMap: Record<string, PageViewId> = {
   '/re-companies': 'hire-an-employee',
   'https://fare.training': 'home',
   'https://fare.training/': 'home',
+  'https://fare.training/home-02': 'home-02',
   'https://fare.training/fare-real-estate-manage': 'fare-real-estate-manage',
   'https://fare.training/find-a-job': 'find-a-job',
   'https://fare.training/find-freelance-work': 'find-freelance-work',

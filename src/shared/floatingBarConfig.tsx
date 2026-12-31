@@ -55,6 +55,15 @@ const pageConfigs: Record<PageViewId, FloatingBarRouteConfig> = {
     href: `${SITE}/recap-quiz`,
     iconKey: 'trophy',
   },
+  'home-02': {
+    id: 'home-02',
+    shortName: '2026 Hyd Quiz',
+    title: '2026 Hyd Market at a glance',
+    subtitle: '3 Mins FREE Quiz',
+    action: 'Take the quiz',
+    href: `${SITE}/recap-quiz`,
+    iconKey: 'trophy',
+  },
   'fare-real-estate-manage': {
     id: 'fare-real-estate-manage',
     shortName: 'RE Career Hub',
