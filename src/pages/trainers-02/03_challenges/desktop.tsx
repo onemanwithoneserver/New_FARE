@@ -4,7 +4,7 @@ import { DotPattern } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
 import { EASE } from '../../../shared/theme'
 import { Button } from '../../../shared/ui'
-import { YoutubeLongPlayer } from '../../../shared/YoutubeVideoShowcase'
+import { YoutubeShortPlayer } from '../../../shared/YoutubeVideoShowcase'
 import { challenges, challengesCopy, type ChallengeIconKind, type ChallengesProps } from './data'
 
 export function ChallengeGraphic({ kind, width = 32, height = 24 }: { kind: ChallengeIconKind; width?: number; height?: number }) {
@@ -72,133 +72,131 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
         </Reveal>
 
         <Reveal delay={0.05}>
-          <div className="grid grid-cols-1 @[920px]/pg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-[22px] items-center">
-            <div className="flex flex-col justify-between gap-[16px] min-w-0">
-              <ul role="group" aria-label="Trainer challenges" className="m-0 p-0 grid gap-[8px]">
-                {challenges.map((item, i) => {
-                  const selected = active === i
-                  return (
-                    <motion.li
-                      key={item.title}
-                      initial={{ opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: false, amount: 0.15 }}
-                      transition={{ duration: 0.32, delay: i * 0.04, ease: EASE }}
-                      className="list-none"
-                    >
-                      <button
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => onActive(i)}
-                        className={`group relative overflow-hidden [font:inherit] cursor-pointer border-0 w-full text-left rounded-[8px] py-[12px] px-[14px] flex items-center justify-between gap-[12px] [transition:background-color_0.2s_ease,color_0.2s_ease,transform_0.2s_ease] ${
-                          selected ? 'text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#0A3D37] hover:bg-[#FAF6EC] hover:translate-x-[2px]'
-                        }`}
-                      >
-                        {selected && (
-                          <motion.span
-                            layoutId="trainer02-challenge-pill"
-                            transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                            className="absolute inset-0 rounded-[8px] bg-[#0A3D37] z-0"
-                          />
-                        )}
-                        <span className="relative z-[1] flex items-center gap-[11px] min-w-0">
-                          <span
-                            className={`text-[12px] font-bold tabular-nums flex-none ${
-                              selected ? 'text-[#E6C258]' : 'text-[#966E1B]'
-                            }`}
-                          >
-                            0{i + 1}
-                          </span>
-                          <ChallengeGraphic kind={item.icon} />
-                          <span className="text-[16px] leading-[1.3] font-semibold truncate">
-                            {item.title}
-                          </span>
-                        </span>
-                        <CaretRight
-                          aria-hidden="true"
-                          size={15}
-                          weight="bold"
-                          className={`relative z-[1] flex-none [transition:transform_0.2s_ease] group-hover:translate-x-[2px] ${
-                            selected ? 'text-[#E6C258]' : 'text-[#5E7471]'
-                          }`}
-                        />
-                      </button>
-                    </motion.li>
-                  )
-                })}
-              </ul>
-
-              <div
-                aria-live="polite"
-                className="flex-1 [background:linear-gradient(135deg,#062622_0%,#0A3D37_58%,#11524A_100%)] rounded-[8px] p-[clamp(20px,2.4cqw,28px)] flex flex-col justify-between gap-[16px] box-border relative overflow-hidden"
-              >
-                <DotPattern opacity={0.28} />
-
-                <div className="relative z-[1] flex items-center justify-between gap-[12px]">
-                  <span className="text-[#E6C258] text-[14px] font-semibold tracking-[0.02em] tabular-nums">
-                    0{active + 1} · {current.title}
-                  </span>
-
-                  <div className="flex items-center gap-[8px]">
-                    <button
-                      type="button"
-                      aria-label="Previous challenge"
-                      disabled={active === 0}
-                      onClick={() => onActive(Math.max(0, active - 1))}
-                      className={`lost-nav-btn w-[32px] h-[32px] rounded-full border-0 bg-[rgba(255,255,255,0.12)] text-[#FFFFFF] inline-flex items-center justify-center p-0 ${
-                        active === 0 ? 'cursor-default opacity-[0.35]' : 'cursor-pointer opacity-[1]'
-                      }`}
-                    >
-                      <CaretLeft size={15} weight="bold" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next challenge"
-                      disabled={active === challenges.length - 1}
-                      onClick={() => onActive(Math.min(challenges.length - 1, active + 1))}
-                      className={`lost-nav-btn w-[32px] h-[32px] rounded-full border-0 bg-[rgba(255,255,255,0.12)] text-[#FFFFFF] inline-flex items-center justify-center p-0 ${
-                        active === challenges.length - 1 ? 'cursor-default opacity-[0.35]' : 'cursor-pointer opacity-[1]'
-                      }`}
-                    >
-                      <CaretRight size={15} weight="bold" />
-                    </button>
-                  </div>
-                </div>
-
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.title}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.24, ease: EASE }}
-                    className="relative z-[1] pl-[16px] [border-left:3px_solid_#E6C258]"
+          <div className="grid grid-cols-1 @[720px]/pg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @[1020px]/pg:grid-cols-[minmax(0,0.88fr)_minmax(0,0.92fr)_210px] gap-[18px] items-stretch">
+            <ul role="group" aria-label="Trainer challenges" className="m-0 p-0 grid gap-[8px] content-between">
+              {challenges.map((item, i) => {
+                const selected = active === i
+                return (
+                  <motion.li
+                    key={item.title}
+                    initial={{ opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{ duration: 0.32, delay: i * 0.04, ease: EASE }}
+                    className="list-none flex"
                   >
-                    <Quotes
-                      aria-hidden="true"
-                      size={36}
-                      weight="duotone"
-                      className="absolute top-[-4px] right-0 text-[rgba(230,194,88,0.16)] pointer-events-none"
-                    />
-                    <p className="m-0 pr-[32px] text-[#FFFFFF] font-semibold tracking-[-0.02em] text-[clamp(20px,2.1cqw,28px)] leading-[1.2] text-balance">
-                      {current.quote}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="relative z-[1] flex items-center gap-[6px]">
-                  {challenges.map((c, idx) => (
                     <button
-                      key={c.title}
                       type="button"
-                      aria-label={c.title}
-                      onClick={() => onActive(idx)}
-                      className={`h-[5px] border-0 rounded-full cursor-pointer [transition:width_0.25s_ease,background-color_0.25s_ease] ${
-                        active === idx ? 'w-[28px] bg-[#E6C258]' : 'w-[8px] bg-[rgba(255,255,255,0.28)]'
+                      aria-pressed={selected}
+                      onClick={() => onActive(i)}
+                      className={`group relative overflow-hidden [font:inherit] cursor-pointer border-0 w-full text-left rounded-[8px] py-[13px] px-[14px] flex items-center justify-between gap-[12px] [transition:background-color_0.2s_ease,color_0.2s_ease,transform_0.2s_ease] ${
+                        selected ? 'text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#0A3D37] hover:bg-[#FAF6EC] hover:translate-x-[2px]'
                       }`}
-                    />
-                  ))}
+                    >
+                      {selected && (
+                        <motion.span
+                          layoutId="trainer02-challenge-pill"
+                          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                          className="absolute inset-0 rounded-[8px] bg-[#0A3D37] z-0"
+                        />
+                      )}
+                      <span className="relative z-[1] flex items-center gap-[11px] min-w-0">
+                        <span
+                          className={`text-[12px] font-bold tabular-nums flex-none ${
+                            selected ? 'text-[#E6C258]' : 'text-[#966E1B]'
+                          }`}
+                        >
+                          0{i + 1}
+                        </span>
+                        <ChallengeGraphic kind={item.icon} />
+                        <span className="text-[16px] leading-[1.3] font-semibold truncate">
+                          {item.title}
+                        </span>
+                      </span>
+                      <CaretRight
+                        aria-hidden="true"
+                        size={15}
+                        weight="bold"
+                        className={`relative z-[1] flex-none [transition:transform_0.2s_ease] group-hover:translate-x-[2px] ${
+                          selected ? 'text-[#E6C258]' : 'text-[#5E7471]'
+                        }`}
+                      />
+                    </button>
+                  </motion.li>
+                )
+              })}
+            </ul>
+
+            <div
+              aria-live="polite"
+              className="[background:linear-gradient(135deg,#062622_0%,#0A3D37_58%,#11524A_100%)] rounded-[8px] p-[clamp(20px,2.2cqw,28px)] flex flex-col justify-between gap-[18px] box-border relative overflow-hidden min-w-0"
+            >
+              <DotPattern opacity={0.28} />
+
+              <div className="relative z-[1] flex items-center justify-between gap-[12px]">
+                <span className="text-[#E6C258] text-[14px] font-semibold tracking-[0.02em] tabular-nums">
+                  0{active + 1} · {current.title}
+                </span>
+
+                <div className="flex items-center gap-[8px]">
+                  <button
+                    type="button"
+                    aria-label="Previous challenge"
+                    disabled={active === 0}
+                    onClick={() => onActive(Math.max(0, active - 1))}
+                    className={`lost-nav-btn w-[32px] h-[32px] rounded-full border-0 bg-[rgba(255,255,255,0.12)] text-[#FFFFFF] inline-flex items-center justify-center p-0 ${
+                      active === 0 ? 'cursor-default opacity-[0.35]' : 'cursor-pointer opacity-[1]'
+                    }`}
+                  >
+                    <CaretLeft size={15} weight="bold" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next challenge"
+                    disabled={active === challenges.length - 1}
+                    onClick={() => onActive(Math.min(challenges.length - 1, active + 1))}
+                    className={`lost-nav-btn w-[32px] h-[32px] rounded-full border-0 bg-[rgba(255,255,255,0.12)] text-[#FFFFFF] inline-flex items-center justify-center p-0 ${
+                      active === challenges.length - 1 ? 'cursor-default opacity-[0.35]' : 'cursor-pointer opacity-[1]'
+                    }`}
+                  >
+                    <CaretRight size={15} weight="bold" />
+                  </button>
                 </div>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.title}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.24, ease: EASE }}
+                  className="relative z-[1] pl-[16px] [border-left:3px_solid_#E6C258]"
+                >
+                  <Quotes
+                    aria-hidden="true"
+                    size={36}
+                    weight="duotone"
+                    className="absolute top-[-4px] right-0 text-[rgba(230,194,88,0.16)] pointer-events-none"
+                  />
+                  <p className="m-0 pr-[28px] text-[#FFFFFF] font-semibold tracking-[-0.02em] text-[clamp(21px,2cqw,28px)] leading-[1.2] text-balance">
+                    {current.quote}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="relative z-[1] flex items-center gap-[6px]">
+                {challenges.map((c, idx) => (
+                  <button
+                    key={c.title}
+                    type="button"
+                    aria-label={c.title}
+                    onClick={() => onActive(idx)}
+                    className={`h-[5px] border-0 rounded-full cursor-pointer [transition:width_0.25s_ease,background-color_0.25s_ease] ${
+                      active === idx ? 'w-[28px] bg-[#E6C258]' : 'w-[8px] bg-[rgba(255,255,255,0.28)]'
+                    }`}
+                  />
+                ))}
               </div>
             </div>
 
@@ -208,15 +206,15 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
                 initial={{ opacity: 0.35 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.22, ease: EASE }}
-                className="flex min-w-0"
+                className="@[720px]/pg:@max-[1019px]/pg:col-span-2 @[1020px]/pg:col-span-1 flex items-center justify-center"
               >
-                <YoutubeLongPlayer title={current.title} />
+                <YoutubeShortPlayer title={current.title} />
               </motion.div>
             </AnimatePresence>
           </div>
 
           <div
-            className="mt-[22px] mx-0 mb-0 bg-[#EBF3F0] rounded-[8px] pt-[24px] px-[clamp(22px,3cqw,40px)] pb-[22px] flex flex-wrap gap-y-[18px] gap-x-[32px] items-center justify-between"
+            className="mt-[20px] mx-0 mb-0 bg-[#EBF3F0] rounded-[8px] pt-[22px] px-[clamp(22px,3cqw,40px)] pb-[20px] flex flex-wrap gap-y-[16px] gap-x-[32px] items-center justify-between"
           >
             <p className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-[clamp(22px,2cqw,28px)] leading-[1.12] text-balance">
               {challengesCopy.calloutLead}
