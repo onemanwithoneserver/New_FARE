@@ -14,6 +14,9 @@ npm run dev
 
 `npm run deploy` builds the site and pushes `dist` to the `gh-pages` branch,
 served at https://onemanwithoneserver.github.io/New_FARE/.
+GitHub Pages uses `public/404.html` to redirect direct visits and refreshes of
+client-side routes back to the app. Keep its `/New_FARE/` base path in sync
+with `vite.config.ts` if the deployment location changes.
 
 ## Home page
 
