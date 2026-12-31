@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting | FARE</title>
+    <script>
+      // GitHub Pages serves this file for routes that exist only in the app.
+      var path = location.pathname + location.search + location.hash
+      location.replace('/New_FARE/?__fare_path=' + encodeURIComponent(path))
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to FARE...</p>
+  </body>
+</html>
