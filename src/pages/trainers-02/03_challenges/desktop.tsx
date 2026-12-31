@@ -72,19 +72,26 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
         </Reveal>
 
         <Reveal delay={0.05}>
-          <div className="grid grid-cols-1 @[920px]/pg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-[22px] items-stretch">
+          <div className="grid grid-cols-1 @[920px]/pg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-[22px] items-center">
             <div className="flex flex-col justify-between gap-[16px] min-w-0">
               <ul role="group" aria-label="Trainer challenges" className="m-0 p-0 grid gap-[8px]">
                 {challenges.map((item, i) => {
                   const selected = active === i
                   return (
-                    <li key={item.title} className="list-none">
+                    <motion.li
+                      key={item.title}
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: false, amount: 0.15 }}
+                      transition={{ duration: 0.32, delay: i * 0.04, ease: EASE }}
+                      className="list-none"
+                    >
                       <button
                         type="button"
                         aria-pressed={selected}
                         onClick={() => onActive(i)}
-                        className={`relative overflow-hidden [font:inherit] cursor-pointer border-0 w-full text-left rounded-[8px] py-[12px] px-[14px] flex items-center justify-between gap-[12px] [transition:background-color_0.2s_ease,color_0.2s_ease] ${
-                          selected ? 'text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#0A3D37] hover:bg-[#FAF6EC]'
+                        className={`group relative overflow-hidden [font:inherit] cursor-pointer border-0 w-full text-left rounded-[8px] py-[12px] px-[14px] flex items-center justify-between gap-[12px] [transition:background-color_0.2s_ease,color_0.2s_ease,transform_0.2s_ease] ${
+                          selected ? 'text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#0A3D37] hover:bg-[#FAF6EC] hover:translate-x-[2px]'
                         }`}
                       >
                         {selected && (
@@ -111,12 +118,12 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
                           aria-hidden="true"
                           size={15}
                           weight="bold"
-                          className={`relative z-[1] flex-none ${
+                          className={`relative z-[1] flex-none [transition:transform_0.2s_ease] group-hover:translate-x-[2px] ${
                             selected ? 'text-[#E6C258]' : 'text-[#5E7471]'
                           }`}
                         />
                       </button>
-                    </li>
+                    </motion.li>
                   )
                 })}
               </ul>
@@ -203,10 +210,7 @@ export default function TrainersChallengesDesktop({ active, onActive }: Challeng
                 transition={{ duration: 0.22, ease: EASE }}
                 className="flex min-w-0"
               >
-                <YoutubeLongPlayer
-                  title={current.title}
-                  className="aspect-auto h-full min-h-[280px] @[920px]/pg:min-h-0"
-                />
+                <YoutubeLongPlayer title={current.title} />
               </motion.div>
             </AnimatePresence>
           </div>

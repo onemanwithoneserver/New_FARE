@@ -1,5 +1,7 @@
 import { Check } from '@phosphor-icons/react'
+import { motion } from 'motion/react'
 import { Reveal } from '../../../shared/motion'
+import { EASE } from '../../../shared/theme'
 import { YoutubeLongPlayer } from '../../../shared/YoutubeVideoShowcase'
 import { directoryContent } from './data'
 
@@ -23,16 +25,20 @@ export default function TrainersDirectoryDesktop() {
               {directoryContent.intro}
             </p>
             <ul className="m-0 p-0 grid gap-[12px]">
-              {directoryContent.bullets.map((bullet) => (
-                <li
+              {directoryContent.bullets.map((bullet, idx) => (
+                <motion.li
                   key={bullet}
+                  initial={{ opacity: 0, x: -8 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{ duration: 0.32, delay: idx * 0.06, ease: EASE }}
                   className="list-none flex gap-[11px] items-start text-[17.5px] leading-[1.45] font-semibold text-[#0A3D37]"
                 >
                   <span className="flex-none w-[24px] h-[24px] mt-[2px] rounded-full bg-[#FFFFFF] [border:1px_solid_rgba(150,110,27,0.22)] inline-flex items-center justify-center">
                     <Check aria-hidden="true" size={14} weight="bold" className="text-[#966E1B] block" />
                   </span>
                   <span>{bullet}</span>
-                </li>
+                </motion.li>
               ))}
             </ul>
           </div>

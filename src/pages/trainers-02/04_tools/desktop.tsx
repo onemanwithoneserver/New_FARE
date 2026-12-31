@@ -1,7 +1,8 @@
 import { CalendarCheck, Headset, UserFocus } from '@phosphor-icons/react'
+import { motion } from 'motion/react'
 import { SpotlightCard } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, green } from '../../../shared/theme'
+import { darkGold, EASE, green } from '../../../shared/theme'
 import { IconBadge } from '../../../shared/ui'
 import { YoutubeShortPlayer } from '../../../shared/YoutubeVideoShowcase'
 import { toolColumns, toolsCopy } from './data'
@@ -56,7 +57,6 @@ export default function TrainersToolsDesktop() {
 
                     <YoutubeShortPlayer
                       title={`${col.title} — ${col.subtitle}`}
-                      aspectClassName="aspect-[5/4]"
                       className="mb-[18px]"
                     />
 
@@ -75,13 +75,18 @@ export default function TrainersToolsDesktop() {
                     </p>
 
                     <div className="mt-auto pt-[14px] [border-top:1px_dashed_rgba(10,61,55,0.12)] flex flex-wrap gap-[7px]">
-                      {col.tags.map((tag) => (
-                        <span
+                      {col.tags.map((tag, tIdx) => (
+                        <motion.span
                           key={tag}
-                          className="rounded-full bg-[#FFFFFF] [border:1px_solid_rgba(10,61,55,0.09)] text-[#0A3D37] text-[13.5px] leading-[1.35] font-semibold py-[4px] px-[11px]"
+                          initial={{ opacity: 0, y: 6 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: false, amount: 0.2 }}
+                          transition={{ duration: 0.26, delay: tIdx * 0.04, ease: EASE }}
+                          whileHover={{ y: -1 }}
+                          className="rounded-full bg-[#FFFFFF] [border:1px_solid_rgba(10,61,55,0.09)] text-[#0A3D37] text-[13.5px] leading-[1.35] font-semibold py-[4px] px-[11px] [transition:box-shadow_0.2s_ease] hover:shadow-[0_6px_14px_-8px_rgba(6,38,34,0.22)]"
                         >
                           {tag}
-                        </span>
+                        </motion.span>
                       ))}
                     </div>
                   </SpotlightCard>

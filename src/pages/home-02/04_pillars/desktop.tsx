@@ -5,7 +5,7 @@ import { ContextDialog, InfoPopover, InfoTooltip } from '../../../shared/Disclos
 import { Reveal } from '../../../shared/motion'
 import { PillarIconChip, PillarsHeaderBridge, type PillarKind } from '../../../shared/PillarIllustrations'
 import { ArrowIcon, LineList } from '../../../shared/ui'
-import { YoutubeShortPlayer } from '../../../shared/YoutubeVideoShowcase'
+import { YoutubeLongPlayer } from '../../../shared/YoutubeVideoShowcase'
 import { banner, note, pillars, title } from './data'
 
 const sampleLabels = ['Your mentor asks', 'Call review', 'One problem, in depth']
@@ -59,13 +59,10 @@ export default function PillarsDesktop() {
                         style={{ background: pillar.background }}
                       >
                         <div className="pt-[22px] px-[24px] pb-[20px] flex-1">
-                          <YoutubeShortPlayer
+                          <YoutubeLongPlayer
                             title={shortMeta.title}
                             subtitle={shortMeta.subtitle}
                             durationSeconds={shortMeta.durationSeconds}
-                            likesLabel={shortMeta.likesLabel}
-                            commentsLabel={shortMeta.commentsLabel}
-                            aspectClassName="aspect-[5/4]"
                             className="mb-[18px]"
                           />
                           <div className="flex items-center justify-between gap-[10px] flex-wrap">

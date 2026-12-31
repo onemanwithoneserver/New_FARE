@@ -1,6 +1,6 @@
 import { ArrowsClockwise } from '@phosphor-icons/react'
 import { Reveal } from '../../../shared/motion'
-import { YoutubeShortPlayer } from '../../../shared/YoutubeVideoShowcase'
+import { YoutubeLongPlayer } from '../../../shared/YoutubeVideoShowcase'
 import { areas, heading, introGrid, seeAreas, type ExperienceProps } from './data'
 import { ExperienceSection, FlipCard } from './parts'
 
@@ -54,12 +54,9 @@ export default function ExperienceDesktop({ flips, bulkFlip, allFlipped, onFlip,
             </Reveal>
           </li>
         ))}
-        <li className="col-span-1 @[541px]/pg:col-span-2 grid list-none min-h-[248px]">
-          <Reveal delay={0.22} y={14} className="grid h-full">
-            <YoutubeShortPlayer
-              title="What you will experience with FARE"
-              aspectClassName="h-full min-h-[248px]"
-            />
+        <li className="col-span-1 @[541px]/pg:col-span-2 grid place-items-center list-none min-h-[248px]">
+          <Reveal delay={0.22} y={14} className="w-full flex justify-center">
+            <YoutubeLongPlayer title="What you will experience with FARE" />
           </Reveal>
         </li>
       </ul>

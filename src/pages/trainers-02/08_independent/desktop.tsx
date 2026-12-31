@@ -1,7 +1,8 @@
 import { Check, Handshake, UserCircle } from '@phosphor-icons/react'
+import { motion } from 'motion/react'
 import { SpotlightCard } from '../../../shared/AnimatedUI'
 import { Reveal } from '../../../shared/motion'
-import { darkGold, green } from '../../../shared/theme'
+import { darkGold, EASE, green } from '../../../shared/theme'
 import { IconBadge } from '../../../shared/ui'
 import { YoutubeLongPlayer } from '../../../shared/YoutubeVideoShowcase'
 import { independentCards, independentHeading } from './data'
@@ -57,9 +58,13 @@ export default function TrainersIndependentDesktop() {
                     <YoutubeLongPlayer title={card.title} className="mb-[20px]" />
 
                     <ul className="m-0 p-0 grid gap-[10px]">
-                      {card.bullets.map((bullet) => (
-                        <li
+                      {card.bullets.map((bullet, bIdx) => (
+                        <motion.li
                           key={bullet}
+                          initial={{ opacity: 0, x: -8 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: false, amount: 0.2 }}
+                          transition={{ duration: 0.3, delay: bIdx * 0.05, ease: EASE }}
                           className="list-none flex gap-[10px] items-start text-[16.5px] leading-[1.45] font-semibold text-[#0A3D37]"
                         >
                           <span className="pt-[2px] flex-none">
@@ -71,7 +76,7 @@ export default function TrainersIndependentDesktop() {
                             />
                           </span>
                           <span>{bullet}</span>
-                        </li>
+                        </motion.li>
                       ))}
                     </ul>
 
