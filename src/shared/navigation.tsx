@@ -9,6 +9,7 @@ export type PageViewId =
   | 'learn'
   | 'practice'
   | 'trainers'
+  | 'trainers-02'
   | 'contact-us'
   | 'hire-an-employee'
   | 'hire-a-channel-partner'
@@ -38,6 +39,7 @@ export const pagePaths: Record<PageViewId, string> = {
   learn: '/learn',
   practice: '/practice',
   trainers: '/trainers',
+  'trainers-02': '/trainers-02',
   'contact-us': '/contact-us',
   'hire-an-employee': '/hire-an-employee',
   'hire-a-channel-partner': '/hire-a-channel-partner',
@@ -55,6 +57,7 @@ export const pageTitles: Record<PageViewId, string> = {
   learn: 'Learn | FARE',
   practice: 'Practice | FARE',
   trainers: 'FARE for Trainers | FARE',
+  'trainers-02': 'FARE for Trainers 02 | FARE',
   'contact-us': 'Contact Us | FARE',
   'hire-an-employee': 'Hire an Employee | FARE',
   'hire-a-channel-partner': 'Hire a Channel Partner | FARE',
@@ -72,6 +75,7 @@ const pathToPageMap: Record<string, PageViewId> = {
   '/learn': 'learn',
   '/practice': 'practice',
   '/trainers': 'trainers',
+  '/trainers-02': 'trainers-02',
   '/hire-a-trainer': 'hire-a-trainer',
   '/contact': 'contact-us',
   '/contact-us': 'contact-us',
@@ -96,6 +100,7 @@ const internalRouteMap: Record<string, PageViewId> = {
   '/learn': 'learn',
   '/practice': 'practice',
   '/trainers': 'trainers',
+  '/trainers-02': 'trainers-02',
   '/contact': 'contact-us',
   '/contact-us': 'contact-us',
   '/hire-an-employee': 'hire-an-employee',
@@ -113,6 +118,7 @@ const internalRouteMap: Record<string, PageViewId> = {
   'https://fare.training/learn': 'learn',
   'https://fare.training/practice': 'practice',
   'https://fare.training/trainers': 'trainers',
+  'https://fare.training/trainers-02': 'trainers-02',
   'https://fare.training/hire-a-trainer': 'hire-a-trainer',
   'https://fare.training/contact': 'contact-us',
   'https://fare.training/contact-us': 'contact-us',

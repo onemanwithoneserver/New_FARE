@@ -121,6 +121,17 @@ const pageConfigs: Record<PageViewId, FloatingBarRouteConfig> = {
     external: true,
     iconKey: 'chalkboard',
   },
+  'trainers-02': {
+    id: 'trainers-02',
+    shortName: '2X Revenue',
+    titleGold: '2X',
+    titleTail: ' your revenue now',
+    title: '2X your revenue now',
+    action: 'Book a demo',
+    href: 'https://wa.me/919502537979?text=Hi%20FARE%2C%20I%20am%20a%20trainer.%20I%20want%20to%20book%20a%20demo.',
+    external: true,
+    iconKey: 'chalkboard',
+  },
   'contact-us': {
     id: 'contact-us',
     shortName: 'Contact FARE',

@@ -59,16 +59,15 @@ export default function PillarsDesktop() {
                         style={{ background: pillar.background }}
                       >
                         <div className="pt-[22px] px-[24px] pb-[20px] flex-1">
-                          <div className="mb-[18px]">
-                            <YoutubeShortPlayer
-                              title={shortMeta.title}
-                              subtitle={shortMeta.subtitle}
-                              durationSeconds={shortMeta.durationSeconds}
-                              likesLabel={shortMeta.likesLabel}
-                              commentsLabel={shortMeta.commentsLabel}
-                              aspectClassName="aspect-[5/4]"
-                            />
-                          </div>
+                          <YoutubeShortPlayer
+                            title={shortMeta.title}
+                            subtitle={shortMeta.subtitle}
+                            durationSeconds={shortMeta.durationSeconds}
+                            likesLabel={shortMeta.likesLabel}
+                            commentsLabel={shortMeta.commentsLabel}
+                            aspectClassName="aspect-[5/4]"
+                            className="mb-[18px]"
+                          />
                           <div className="flex items-center justify-between gap-[10px] flex-wrap">
                             <div className="flex items-center gap-[10px]">
                               <PillarIconChip index={i as PillarKind} />

@@ -70,15 +70,14 @@ export default function CompaniesDesktop() {
                       </span>
                     </div>
 
-                    <div className="mb-[20px]">
-                      <YoutubeLongPlayer
-                        title={videoMeta.title}
-                        chapter={videoMeta.chapter}
-                        subtitle={videoMeta.subtitle}
-                        durationSeconds={videoMeta.durationSeconds}
-                        highlights={videoMeta.highlights}
-                      />
-                    </div>
+                    <YoutubeLongPlayer
+                      title={videoMeta.title}
+                      chapter={videoMeta.chapter}
+                      subtitle={videoMeta.subtitle}
+                      durationSeconds={videoMeta.durationSeconds}
+                      highlights={videoMeta.highlights}
+                      className="mb-[20px]"
+                    />
 
                     <h3 className="m-0 text-[#0A3D37] font-semibold tracking-[-0.018em] text-balance text-[clamp(24px,2cqw,29px)] leading-[1.18]">{offer.title}</h3>
                     <p className="text-[17.5px] leading-[1.58] text-[#3F484A] text-pretty mt-[8px] mx-0 mb-0" style={{ color: offer.textColor }}>{offer.text}</p>

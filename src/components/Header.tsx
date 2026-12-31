@@ -35,6 +35,7 @@ export default function Header({
     { value: "learn", label: "Learn" },
     { value: "practice", label: "Practice" },
     { value: "trainers", label: "FARE for Trainers" },
+    { value: "trainers-02", label: "FARE for Trainers 02" },
     { value: "contact-us", label: "Contact Us" },
     { value: "hire-an-employee", label: "Hire an Employee" },
     { value: "hire-a-channel-partner", label: "Hire a Channel Partner" },

@@ -20,7 +20,7 @@ export function LostSection({ children }: { children: ReactNode }) {
 
         <Reveal delay={0.05}>
           <div
-            className="mt-[clamp(28px,3cqw,40px)] bg-[#F4F0E5] rounded-[8px] [border:1px_solid_rgba(10,61,55,0.09)] py-[18px] px-[24px] flex flex-wrap items-center justify-between gap-y-[14px] gap-x-[24px]"
+            className="mt-[22px] bg-[#F4F0E5] rounded-[8px] py-[18px] px-[24px] flex flex-wrap items-center justify-between gap-y-[14px] gap-x-[24px]"
           >
             <div className="flex items-center gap-[14px]">
               <IconBadge size={40} radius={8} background="#FFFFFF" color={darkGold}>

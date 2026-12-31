@@ -20,6 +20,7 @@ import ImproveTeamPerformancePage from './pages/companies/improve-team-performan
 import LearnPage from './pages/re-professionals/learn'
 import PracticePage from './pages/re-professionals/practice'
 import TrainersPage from './pages/trainers'
+import Trainers02Page from './pages/trainers-02'
 
 const onResize = (callback: () => void) => {
   window.addEventListener('resize', callback)
@@ -40,6 +41,8 @@ function renderActivePage(view: PageViewId) {
       return <PracticePage />
     case 'trainers':
       return <TrainersPage />
+    case 'trainers-02':
+      return <Trainers02Page />
     case 'contact-us':
       return <ContactUsPage />
     case 'hire-an-employee':
